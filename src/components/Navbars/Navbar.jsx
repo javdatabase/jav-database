@@ -30,7 +30,7 @@ import { center } from "../../themes/styled";
 import { XLarge } from "../../themes/font";
 
 const Container = styled.div`
-  width: 300px;
+  width: min(300px, 90vw);
   height: 100vh;
   position: fixed;
   z-index: 300;
@@ -40,7 +40,8 @@ const Container = styled.div`
     props.main === "true"
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : `linear-gradient(to right, ${Blue}, ${Grey})`};
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   transition: 0.3s;
   display: flex;
   flex-direction: column;
@@ -62,8 +63,9 @@ const ImageLogo = styled.img`
 const CompanyName = styled.div`
   font-weight: 900;
   font-size: ${XLarge};
-  margin-top: 20px
+  margin-top: 20px;
   color: ${White};
+  text-align: center;
 `;
 
 const ButtonContainer = styled.div`

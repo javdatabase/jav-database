@@ -71,14 +71,17 @@ const ButtonRight = styled(Link)`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(21vw + 800px);
+  width: min(calc(21vw + 800px), 100%);
   height: calc(14vw + 100px);
+  overflow: hidden;
 `;
 
 const DetailContainer = styled.div`
   ${center}
   margin-top: 20px;
-  width: calc(60vw + 50px);
+  width: min(calc(60vw + 50px), 100%);
+  padding: 0 16px;
+  box-sizing: border-box;
 `;
 
 function Home() {

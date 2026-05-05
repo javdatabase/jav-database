@@ -65,8 +65,11 @@ const ButtonRight = styled(Link)`
 `;
 
 const VideoContainer = styled.div`
-  max-width: 930px;
+  width: 100%;
+  max-width: 943px;
   margin-bottom: 30px;
+  padding: 0 16px;
+  box-sizing: border-box;
 `;
 
 const Title = styled.div`
@@ -91,10 +94,16 @@ const TagStar = styled(StarTag)`
 `;
 
 const VideoContent = styled.div`
-  width: 943px;
-  height: 530px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 `;
 
 const PaginationContainer = styled.div`

@@ -43,7 +43,12 @@ const Container = styled.div`
   transform: translate(-50%, -50%);
   ${center}
   display: ${(props) => (props.show ? "flex" : "none")};
+  flex-wrap: wrap;
   padding: 10px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   background: ${(props) =>
     props.uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
@@ -52,13 +57,14 @@ const Container = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 36vw;
-  height: 24vw;
+  width: clamp(200px, 36vw, 520px);
+  aspect-ratio: 3 / 2;
+  height: auto;
 `;
 
 const DetailContainer = styled.div`
-  width: 36vw;
-  height: calc(24vw + 6px);
+  width: clamp(200px, 36vw, 520px);
+  min-height: clamp(134px, calc(24vw + 6px), 346px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

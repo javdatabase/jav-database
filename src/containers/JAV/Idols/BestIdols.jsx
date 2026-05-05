@@ -25,8 +25,9 @@ const Container = styled.div`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(14vw + 800px);
+  width: min(calc(14vw + 800px), 100vw);
   height: calc(19.25vw + 100px);
+  overflow: hidden;
 `;
 
 const DetailContainer = styled.div`
