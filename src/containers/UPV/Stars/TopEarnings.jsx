@@ -42,7 +42,7 @@ const Value = styled.span`
 
 const ListWrapper = styled.div`
   width: 100%;
-  height: calc(100vh - 180px);
+  height: calc(100vh - var(--header-h) - 80px);
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
@@ -60,6 +60,7 @@ const StarItem = styled.div`
   ${center}
   width: 100%;
   padding: 0 20px;
+  box-sizing: border-box;
   animation: ${fadeIn} 1s linear;
 `;
 

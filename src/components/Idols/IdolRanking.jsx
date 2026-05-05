@@ -108,9 +108,70 @@ const InformationIdol = styled.div`
   color: ${White};
 `;
 
+const MobileDvdsBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${Orange}, ${Pink});
+    color: ${Black};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
+`;
+
+const DvdsSheetBackdrop = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 299;
+  background: rgba(0, 0, 0, 0.5);
+`;
+
+const DvdsSheet = styled.div`
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: #1c1c1e;
+  max-height: 60vh;
+  padding: 16px;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border-top: solid 3px ${Pink};
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  overflow-y: auto;
+`;
+
+const SheetDvdItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+`;
+
+const SheetPosterDvd = styled(DvdPoster)`
+  width: min(25vw, 120px);
+  height: min(17vw, 80px);
+`;
+
 const StylesIdolContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const StyleIdol = styled(IdolStyle)`
@@ -126,11 +187,15 @@ const InfoWrapper = styled.div`
 `;
 
 const DvdsContainer = styled.div`
-  width: auto;
+  flex: 1;
+  min-width: 0;
+  height: calc(2 * (5vw + 10px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
 
   @media (max-width: 768px) {
@@ -216,6 +281,9 @@ function IdolRanking({ data }) {
   const location = useLocation();
   const [show, setShow] = useState(false);
   const [dvd, setDvd] = useState(null);
+  const [showDvds, setShowDvds] = useState(false);
+
+  const toggleDvds = useCallback(() => setShowDvds((prev) => !prev), []);
 
   const dvds = useMemo(
     () =>
@@ -289,6 +357,7 @@ function IdolRanking({ data }) {
                 <StyleIdol key={item.tag} tag={item.tag} />
               ))}
             </StylesIdolContainer>
+            <MobileDvdsBtn onClick={toggleDvds}>DVDs ({dvds.length})</MobileDvdsBtn>
           </IdolInformationContainer>
           <DvdsContainer>
             {dvds.map((item) => (
@@ -303,6 +372,27 @@ function IdolRanking({ data }) {
         </InfoWrapper>
         <Points color={color}>{data.points}p</Points>
       </Container>
+      {showDvds && (
+        <>
+          <DvdsSheetBackdrop onClick={toggleDvds} />
+          <DvdsSheet>
+            {dvds.map((item) => (
+              <SheetDvdItem
+                key={item.idDvd}
+                onClick={() => {
+                  setShowDvds(false);
+                  handleChangeDvd(item);
+                }}
+              >
+                <SheetPosterDvd src={item.poster} />
+                <CodeDvd uncensored={item.type === "Uncensored"}>
+                  {item.code}
+                </CodeDvd>
+              </SheetDvdItem>
+            ))}
+          </DvdsSheet>
+        </>
+      )}
       <DvdDetail show={show} toggleModal={toggleModal} data={dvd} />
     </Fragment>
   );

@@ -19,9 +19,19 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 0px;
+  padding: 10px 0px;
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
+`;
+
+const ButtonRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 clamp(8px, 3vw, 45px);
+  box-sizing: border-box;
+  margin-bottom: 20px;
 `;
 
 const ButtonLeft = styled.div`
@@ -29,10 +39,6 @@ const ButtonLeft = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: linear-gradient(to right, ${Blue}, ${Grey});
-  position: absolute;
-  top: 20px;
-  left: clamp(8px, 3vw, 45px);
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   color: ${Black};
@@ -48,10 +54,6 @@ const ButtonRight = styled(Link)`
   padding: 5px;
   border-radius: 6px;
   background: transparent;
-  position: absolute;
-  top: 20px;
-  right: clamp(8px, 3vw, 45px);
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   text-decoration: none;
@@ -129,8 +131,10 @@ function Home() {
 
   return (
     <Container>
-      <ButtonLeft>NEW ADDED</ButtonLeft>
-      <ButtonRight to={"/upv/lucky-box"}>LUCKY BOX</ButtonRight>
+      <ButtonRow>
+        <ButtonLeft>NEW ADDED</ButtonLeft>
+        <ButtonRight to={"/upv/lucky-box"}>LUCKY BOX</ButtonRight>
+      </ButtonRow>
       <VideoContainer>
         <Title>
           {get(ALL_VIDEOS[highlight], "title", "")}{" "}

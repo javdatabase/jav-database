@@ -12,7 +12,7 @@ import { XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100vw;
-  height: 100px;
+  height: var(--header-h);
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -44,6 +44,11 @@ const MenuButton = styled.div`
   &:hover {
     background: ${Black};
   }
+
+  @media (max-width: 768px) {
+    width: 40px;
+    height: 40px;
+  }
 `;
 
 const Bar = styled.div`
@@ -53,6 +58,12 @@ const Bar = styled.div`
   background: ${White};
   margin: 5px 0px;
   transition: 0.3s;
+
+  @media (max-width: 768px) {
+    width: 30px;
+    height: 4px;
+    margin: 3px 0;
+  }
 `;
 
 const LogoContainer = styled(Link)`

@@ -30,15 +30,34 @@ const Container = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
 
+const ButtonRow = styled.div`
+  position: absolute;
+  top: calc(35px + 20px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(8px, 3vw, 45px);
+  pointer-events: none;
+
+  @media (max-width: 640px) {
+    position: static;
+    pointer-events: auto;
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+  }
+`;
+
 const ButtonLeft = styled.div`
   ${center}
+  pointer-events: all;
   padding: 5px;
   border-radius: 6px;
   background: linear-gradient(to right, ${Pink}, ${Orange});
-  position: absolute;
-  top: 20px;
-  left: clamp(8px, 3vw, 45px);
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   color: ${Black};
@@ -51,13 +70,10 @@ const ButtonLeft = styled.div`
 
 const ButtonRight = styled(Link)`
   ${center}
+  pointer-events: all;
   padding: 5px;
   border-radius: 6px;
   background: transparent;
-  position: absolute;
-  top: 20px;
-  right: clamp(8px, 3vw, 45px);
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   text-decoration: none;
@@ -89,6 +105,11 @@ const DetailContainer = styled.div`
   width: min(calc(60vw + 50px), 100%);
   padding: 0 16px;
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding: 0;
+  }
 `;
 
 function Home() {
@@ -100,9 +121,11 @@ function Home() {
 
   return (
     <Container>
-      <WaterWheelSliderContainer>
+      <ButtonRow>
         <ButtonLeft>NEW RELEASE</ButtonLeft>
         <ButtonRight to={"/jav/lucky-box"}>LUCKY BOX</ButtonRight>
+      </ButtonRow>
+      <WaterWheelSliderContainer>
         <WaterWheelSlider
           highlight={highlight}
           onSelect={changeHighlight}
@@ -122,6 +145,7 @@ function Home() {
           ))}
         </WaterWheelSlider>
       </WaterWheelSliderContainer>
+
       <DetailContainer>
         {NEW_DVDS_RELEASE.map((item, index) => (
           <NewDvdReleaseDetail

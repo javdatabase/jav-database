@@ -9,7 +9,7 @@ import { Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(100vh - var(--header-h));
   display: flex;
   flex-direction: column;
   padding: 35px clamp(20px, 15vw, 320px);

@@ -25,6 +25,7 @@ import {
   Pink,
   Orange,
   White,
+  Black,
   DarkPurple,
   LightPurple,
   DarkBlue,
@@ -34,6 +35,30 @@ import {
 import { Regular } from "../../../themes/font";
 import { center, fadeIn } from "../../../themes/styled";
 
+const MobileFilterBar = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    border-bottom: solid 3px ${Pink};
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+`;
+
+const FilterToggleButton = styled.div`
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: linear-gradient(to right, ${Pink}, ${Orange});
+  color: ${White};
+  cursor: pointer;
+  font-size: ${Regular};
+`;
+
 const FilterIdolsContainer = styled.div`
   position: relative;
   display: flex;
@@ -41,6 +66,22 @@ const FilterIdolsContainer = styled.div`
   width: 100%;
   border-bottom: solid 3px ${Pink};
   box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: ${Black};
+    max-height: 80vh;
+    overflow-y: auto;
+    border-top: solid 3px ${Pink};
+    border-bottom: none;
+    padding-bottom: 20px;
+    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
+    transition: transform 0.3s ease-in-out;
+  }
 `;
 
 const RowFilter = styled.div`
@@ -68,12 +109,17 @@ const Result = styled.div`
   transform: translateY(-50%);
   color: ${White};
   font-size: ${Regular};
+
+  @media (max-width: 768px) {
+    position: static;
+    transform: none;
+  }
 `;
 
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - 100px - ${(props) => props.filterHeight}px);
+  height: calc(100vh - var(--header-h) - ${(props) => props.filterHeight}px);
   overflow: auto;
   box-sizing: border-box;
 
@@ -86,6 +132,10 @@ const Container = styled.div`
   &::-webkit-scrollbar-thumb {
     background: linear-gradient(${Orange}, ${Pink});
     border-radius: 10px;
+  }
+
+  @media (max-width: 768px) {
+    height: calc(100vh - var(--header-h) - 48px);
   }
 `;
 
@@ -131,8 +181,13 @@ function Idols() {
   const navigate = useNavigate();
   const location = useLocation();
   const [filterHeight, setFilterHeight] = useState(160);
+  const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const idols = useMemo(() => {
     setShow(false);
@@ -300,7 +355,15 @@ function Idols() {
 
   return (
     <Fragment>
-      <FilterIdolsContainer id={"filter-idols"}>
+      <MobileFilterBar>
+        <FilterToggleButton onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <Result>
+          ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
+        </Result>
+      </MobileFilterBar>
+      <FilterIdolsContainer id={"filter-idols"} showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}

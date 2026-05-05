@@ -43,6 +43,34 @@ const Container = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
 
+const MobileTabBar = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+`;
+
+const TabButton = styled.div`
+  flex: 1;
+  ${center}
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: ${(props) =>
+    props.active
+      ? `linear-gradient(to right, ${Pink}, ${Orange})`
+      : "transparent"};
+  border: solid 1px ${(props) => (props.active ? "transparent" : White)};
+  cursor: pointer;
+  font-size: ${Large};
+  color: ${(props) => (props.active ? Black : White)};
+`;
+
 const ButtonLeft = styled.div`
   ${center}
   padding: 5px;
@@ -62,6 +90,10 @@ const ButtonLeft = styled.div`
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
     color: ${Black};
+  }
+
+  @media (max-width: 640px) {
+    display: none;
   }
 `;
 
@@ -84,6 +116,10 @@ const ButtonRight = styled.div`
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
     color: ${Black};
+  }
+
+  @media (max-width: 640px) {
+    display: none;
   }
 `;
 
@@ -113,6 +149,12 @@ const DetailContainer = styled.div`
   ${center}
   margin-top: 20px;
   width: calc(100vw - 40px);
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding: 0;
+    margin-top: 10px;
+  }
 `;
 
 function LuckyBox() {
@@ -190,6 +232,11 @@ function LuckyBox() {
 
   return (
     <Container>
+      <MobileTabBar>
+        <TabButton active={type === "dvds"} onClick={() => changeType("dvds")}>DVDS</TabButton>
+        <TabButton active={type === "videos"} onClick={() => changeType("videos")}>VIDEOS</TabButton>
+        <TabButton active={type === "idols"} onClick={() => changeType("idols")}>IDOLS</TabButton>
+      </MobileTabBar>
       <WaterWheelSliderContainer type={type}>
         <ButtonLeft active={type === "dvds"} onClick={() => changeType("dvds")}>
           DVDS
