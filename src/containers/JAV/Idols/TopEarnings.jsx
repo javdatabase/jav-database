@@ -1,5 +1,6 @@
 import React, {
   Fragment,
+  useRef,
   useState,
   useMemo,
   useEffect,
@@ -9,7 +10,7 @@ import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -48,10 +49,15 @@ const FilterIdolsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 20px 0px;
   border-bottom: solid 3px ${Pink};
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+    padding: 12px 0px;
+  }
 `;
 
 const CheckboxGroup = styled.div`
@@ -70,18 +76,17 @@ const Value = styled.span`
   color: ${Pink};
 `;
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
+const ListWrapper = styled.div`
+  width: 100%;
+  height: calc(100vh - 180px);
 
-  & > .ReactVirtualized__List::-webkit-scrollbar {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
     background: transparent;
     border-radius: 12px;
   }
 
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
     background: linear-gradient(${Orange}, ${Pink});
     border-radius: 10px;
   }
@@ -90,20 +95,15 @@ const Container = styled.div`
 const IdolItem = styled.div`
   ${center};
   width: 100%;
+  padding: 0 20px;
   animation: ${fadeIn} 1s linear;
 `;
-
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
 
 function TopEarnings() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
 
   const idols = useMemo(() => {
     if (get(location.state, "bonus", false)) {
@@ -116,21 +116,11 @@ function TopEarnings() {
   }, [location]);
 
   useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
-
-  useEffect(() => {
     return () => {
-      Cookies.set("scroll", String(scroll));
+      if (scrollerRef.current) {
+        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
-
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
   }, []);
 
   const handleChangeBonus = useCallback(() => {
@@ -150,15 +140,6 @@ function TopEarnings() {
       },
     });
   }, [navigate, location]);
-
-  const loadMoreRows = useCallback(
-    ({ startIndex, stopIndex }) => {
-      return new Promise((resolve) => {
-        resolve(idols.slice(startIndex, stopIndex));
-      }).then((response) => response);
-    },
-    [idols]
-  );
 
   return (
     <Fragment>
@@ -195,42 +176,25 @@ function TopEarnings() {
           </Value>
         </Total>
       </FilterIdolsContainer>
-      <Container>
-        <InfiniteLoader
-          isRowLoaded={isRowLoaded}
-          loadMoreRows={loadMoreRows}
-          rowCount={idols.length}
-        >
-          {({ onRowsRendered, registerChild }) => (
-            <List
-              style={{ padding: "30px 20px" }}
-              ref={registerChild}
-              width={window.innerWidth}
-              height={window.innerHeight - 180}
-              rowCount={idols.length}
-              rowHeight={320}
-              scrollTop={scroll}
-              onScroll={handleScroll}
-              onRowsRendered={onRowsRendered}
-              rowRenderer={({ index, key, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <IdolItem>
-                    <IdolEarning data={idols[index]} />
-                  </IdolItem>
-                </div>
-              )}
-            />
+      <ListWrapper>
+        <Virtuoso
+          style={{ height: "100%" }}
+          data={idols}
+          initialScrollTop={initialScroll}
+          scrollerRef={(ref) => {
+            if (ref) scrollerRef.current = ref;
+          }}
+          components={{
+            Header: () => <div style={{ height: 20 }} />,
+            Footer: () => <div style={{ height: 20 }} />,
+          }}
+          itemContent={(index, idol) => (
+            <IdolItem>
+              <IdolEarning data={idol} />
+            </IdolItem>
           )}
-        </InfiniteLoader>
-      </Container>
+        />
+      </ListWrapper>
     </Fragment>
   );
 }

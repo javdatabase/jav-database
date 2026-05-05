@@ -1,8 +1,7 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get, chunk } from "lodash";
+import { get } from "lodash";
 import styled from "styled-components";
 import { useParams } from "react-router-dom";
-import { Grid } from "react-virtualized";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -26,7 +25,7 @@ const Container = styled.div`
   width: 100%;
   height: calc(100vh - 100px);
   overflow: auto;
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 
@@ -47,7 +46,7 @@ const ProfileContainer = styled.div`
   min-width: 280px;
   display: flex;
   flex-direction: column;
-  margin: 20px;
+  margin: clamp(8px, 2vw, 20px);
 `;
 
 const InformationContainer = styled.div`
@@ -78,10 +77,13 @@ const AvatarStar = styled(Image)`
 `;
 
 const Information = styled.div`
+  flex: 1;
+  min-width: 0;
   margin-left: 10px;
   color: ${Grey};
   font-size: ${Large};
-  line-height: 35px;
+  line-height: clamp(24px, 3.5vh, 35px);
+  overflow: hidden;
 `;
 
 const NameStar = styled.div`
@@ -95,7 +97,7 @@ const PointsStar = styled.div`
   ${center}
   width: 150px;
   margin-top: 10px;
-  margin-bottom: 50px;
+  margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
   background: linear-gradient(to right, ${Grey}, ${Blue});
   color: ${Black};
@@ -124,7 +126,10 @@ const Content = styled.div`
 `;
 
 const TabContainer = styled.div`
-  ${center};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
   padding: 15px 0px;
 `;
 
@@ -179,10 +184,6 @@ function Star() {
     return [get(data, "avatar", "")].concat(
       get(data, "album", []).map((item) => item.picture)
     );
-  }, [data]);
-
-  const gridImages = useMemo(() => {
-    return chunk(get(data, "album", []), 2);
   }, [data]);
 
   const earnings = useMemo(() => {
@@ -257,40 +258,15 @@ function Star() {
             />
             <Content>
               <TabContainer>
-                <Grid
-                  style={{ overflow: "visible" }}
-                  containerStyle={{ overflow: "visible" }}
-                  columnCount={2}
-                  rowCount={gridImages.length}
-                  columnWidth={(window.innerWidth < 768 ? window.innerWidth - 60 : Math.max(window.innerWidth / 2 - 110, 300)) / 2}
-                  rowHeight={425}
-                  width={window.innerWidth < 768 ? window.innerWidth - 60 : Math.max(window.innerWidth / 2 - 110, 300)}
-                  height={425 * gridImages.length}
-                  cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                    <div
-                      key={key}
-                      style={{
-                        ...style,
-                        display: "flex",
-                        justifyContent: "center",
-                      }}
-                    >
-                      {!!gridImages?.[rowIndex][columnIndex] && (
-                        <PictureBorder>
-                          <Picture
-                            src={gridImages[rowIndex][columnIndex].picture}
-                            onClick={() =>
-                              handleModalPicture(
-                                gridImages[rowIndex][columnIndex].picture
-                              )
-                            }
-                            alt={""}
-                          />
-                        </PictureBorder>
-                      )}
-                    </div>
-                  )}
-                />
+                {get(data, "album", []).map((item) => (
+                  <PictureBorder key={item.picture}>
+                    <Picture
+                      src={item.picture}
+                      onClick={() => handleModalPicture(item.picture)}
+                      alt={""}
+                    />
+                  </PictureBorder>
+                ))}
               </TabContainer>
             </Content>
           </div>

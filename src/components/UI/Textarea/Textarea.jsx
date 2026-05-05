@@ -5,8 +5,8 @@ import { Grey } from "../../../themes/colors";
 import { Large } from "../../../themes/font";
 
 const TextareaCustom = styled.textarea`
-  width: 300px;
-  min-width: 300px;
+  width: min(300px, 100%);
+  min-width: 0;
   border-radius: 6px;
   border: none;
   padding: 10px 10px;

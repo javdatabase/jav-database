@@ -54,7 +54,7 @@ const RowFilter = styled.div`
 `;
 
 const SelectCustom = styled(Select)`
-  width: 300px;
+  width: min(300px, 80vw);
 `;
 
 const CheckboxGroup = styled.div`

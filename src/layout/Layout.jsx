@@ -53,6 +53,32 @@ const ButtonLink = styled(Link)`
   }
 `;
 
+const TopEarningsLink = styled(Link)`
+  position: fixed;
+  bottom: unset;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  ${center};
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background: ${Black};
+  box-shadow: 0px 0px 20px 0px ${Black};
+  font-size: ${XXLarge};
+  text-decoration: none;
+  color: ${Pink};
+
+  &:hover {
+    box-shadow: 0px 0px 20px 0px ${Grey};
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+`;
+
 function Layout() {
   const location = useLocation();
   const [show, setShow] = useState(false);
@@ -120,21 +146,7 @@ function Layout() {
     <Container>
       <Navbar show={show} toggleMenu={toggleMenu} />
       <Header title={title} toggleMenu={toggleMenu} />
-      <ButtonLink
-        to={"/top-earnings"}
-        style={{
-          bottom: "unset",
-          top: "25px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          fontSize: XXLarge,
-          textDecoration: "none",
-          backgroundColor: Black,
-          color: Pink,
-        }}
-      >
-        ❂
-      </ButtonLink>
+      <TopEarningsLink to={"/top-earnings"}>❂</TopEarningsLink>
       <Body>
         <ErrorBoundary>
           <Routes />

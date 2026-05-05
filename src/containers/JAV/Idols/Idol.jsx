@@ -1,8 +1,7 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get, chunk } from "lodash";
+import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Grid } from "react-virtualized";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -46,7 +45,7 @@ const Container = styled.div`
   width: 100%;
   height: calc(100vh - 100px);
   overflow: auto;
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 
@@ -67,7 +66,7 @@ const ProfileContainer = styled.div`
   min-width: 280px;
   display: flex;
   flex-direction: column;
-  margin: 20px;
+  margin: clamp(8px, 2vw, 20px);
 `;
 
 const InformationContainer = styled.div`
@@ -130,10 +129,13 @@ const RankIdol = styled.div`
 `;
 
 const Information = styled.div`
+  flex: 1;
+  min-width: 0;
   margin-left: 10px;
   color: ${White};
   font-size: ${Large};
-  line-height: 35px;
+  line-height: clamp(24px, 3.5vh, 35px);
+  overflow: hidden;
 `;
 
 const NameIdol = styled.div`
@@ -152,7 +154,7 @@ const PointsIdol = styled.div`
   ${center}
   width: 150px;
   margin-top: 10px;
-  margin-bottom: 50px;
+  margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
   background: ${(props) =>
     props.queen
@@ -192,7 +194,10 @@ const TabContent = styled.div`
 
 const TabContainer = styled.div`
   position: relative;
-  ${center};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
   padding: 15px 0px;
 `;
 
@@ -294,14 +299,6 @@ function Idol() {
     );
   }, [data]);
 
-  const gridImages = useMemo(() => {
-    return chunk(get(data, "album", []), 2);
-  }, [data]);
-
-  const gridDvds = useMemo(() => {
-    return chunk(get(data, "dvds", []), 3);
-  }, [data]);
-
   const earnings = useMemo(() => {
     const uncensored = get(data, "dvds", []).filter(
       (item) => item.type === "Uncensored"
@@ -385,48 +382,19 @@ function Idol() {
   }, []);
 
   const renderTabContent = useCallback(() => {
-    const isMobile = window.innerWidth < 768;
-    const tabWidth = isMobile
-      ? window.innerWidth - 60
-      : Math.max(window.innerWidth / 2 - 110, 300);
     switch (tab) {
       case 0:
         return (
           <TabContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={2}
-              rowCount={gridImages.length}
-              columnWidth={tabWidth / 2}
-              rowHeight={425}
-              width={tabWidth}
-              height={425 * gridImages.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridImages?.[rowIndex][columnIndex] && (
-                    <PictureBorder>
-                      <Picture
-                        src={gridImages[rowIndex][columnIndex].picture}
-                        onClick={() =>
-                          handleModalPicture(
-                            gridImages[rowIndex][columnIndex].picture
-                          )
-                        }
-                        alt={""}
-                      />
-                    </PictureBorder>
-                  )}
-                </div>
-              )}
-            />
+            {get(data, "album", []).map((item) => (
+              <PictureBorder key={item.picture}>
+                <Picture
+                  src={item.picture}
+                  onClick={() => handleModalPicture(item.picture)}
+                  alt={""}
+                />
+              </PictureBorder>
+            ))}
           </TabContainer>
         );
 
@@ -450,50 +418,14 @@ function Idol() {
               />
             </div>
             <TabContainer>
-              <Grid
-                style={{ overflow: "visible" }}
-                containerStyle={{ overflow: "visible" }}
-                columnCount={3}
-                rowCount={gridDvds.length}
-                columnWidth={tabWidth / 3}
-                rowHeight={180}
-                width={tabWidth}
-                height={180 * gridDvds.length}
-                cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                  <div
-                    key={key}
-                    style={{
-                      ...style,
-                      display: "flex",
-                      justifyContent: "center",
-                      width: tabWidth / 3,
-                      height: 180,
-                      left: columnIndex * (tabWidth / 3),
-                      top: rowIndex * 180,
-                    }}
-                  >
-                    {!!gridDvds?.[rowIndex][columnIndex] && (
-                      <DvdItem
-                        onClick={() =>
-                          handleChangeDvd(gridDvds[rowIndex][columnIndex])
-                        }
-                      >
-                        <PosterDvd
-                          src={gridDvds[rowIndex][columnIndex].poster}
-                        />
-                        <CodeDvd
-                          uncensored={
-                            gridDvds[rowIndex][columnIndex].type ===
-                            "Uncensored"
-                          }
-                        >
-                          {gridDvds[rowIndex][columnIndex].code}
-                        </CodeDvd>
-                      </DvdItem>
-                    )}
-                  </div>
-                )}
-              />
+              {get(data, "dvds", []).map((dvd) => (
+                <DvdItem key={dvd.idDvd} onClick={() => handleChangeDvd(dvd)}>
+                  <PosterDvd src={dvd.poster} />
+                  <CodeDvd uncensored={dvd.type === "Uncensored"}>
+                    {dvd.code}
+                  </CodeDvd>
+                </DvdItem>
+              ))}
             </TabContainer>
           </>
         );
@@ -501,15 +433,7 @@ function Idol() {
       default:
         return null;
     }
-  }, [
-    tab,
-    sort,
-    gridImages,
-    gridDvds,
-    handleModalPicture,
-    handleChangeDvd,
-    handleChangeSort,
-  ]);
+  }, [tab, sort, data, handleModalPicture, handleChangeDvd, handleChangeSort]);
 
   return (
     <Fragment>
