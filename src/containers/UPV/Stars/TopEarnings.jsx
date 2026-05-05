@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback, Fragment } from "react";
+import React, { useRef, useState, useEffect, Fragment } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -23,7 +23,7 @@ const FilterStarsContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 20px 0px;
   border-bottom: solid 3px ${Blue};
   box-sizing: border-box;
@@ -40,18 +40,17 @@ const Value = styled.span`
   color: ${Blue};
 `;
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
+const ListWrapper = styled.div`
+  width: 100%;
+  height: calc(100vh - 180px);
 
-  & > .ReactVirtualized__List::-webkit-scrollbar {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
     background: transparent;
     border-radius: 12px;
   }
 
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
     background: linear-gradient(${Grey}, ${Blue});
     border-radius: 10px;
   }
@@ -60,41 +59,20 @@ const Container = styled.div`
 const StarItem = styled.div`
   ${center}
   width: 100%;
+  padding: 0 20px;
   animation: ${fadeIn} 1s linear;
 `;
 
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function TopEarnings() {
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
-
-  useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
 
   useEffect(() => {
     return () => {
-      Cookies.set("scroll", String(scroll));
+      if (scrollerRef.current) {
+        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
-
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
-  }, []);
-
-  const loadMoreRows = useCallback(({ startIndex, stopIndex }) => {
-    return new Promise((resolve) => {
-      resolve(ALL_EARNING_STARS.slice(startIndex, stopIndex));
-    }).then((response) => response);
   }, []);
 
   return (
@@ -107,42 +85,25 @@ function TopEarnings() {
           </Value>
         </Total>
       </FilterStarsContainer>
-      <Container>
-        <InfiniteLoader
-          isRowLoaded={isRowLoaded}
-          loadMoreRows={loadMoreRows}
-          rowCount={ALL_EARNING_STARS.length}
-        >
-          {({ onRowsRendered, registerChild }) => (
-            <List
-              style={{ padding: "30px 20px" }}
-              ref={registerChild}
-              width={window.innerWidth}
-              height={window.innerHeight - 180}
-              rowCount={ALL_EARNING_STARS.length}
-              rowHeight={320}
-              scrollTop={scroll}
-              onScroll={handleScroll}
-              onRowsRendered={onRowsRendered}
-              rowRenderer={({ index, key, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <StarItem>
-                    <StarEarning data={ALL_EARNING_STARS[index]} />
-                  </StarItem>
-                </div>
-              )}
-            />
+      <ListWrapper>
+        <Virtuoso
+          style={{ height: "100%" }}
+          data={ALL_EARNING_STARS}
+          initialScrollTop={initialScroll}
+          scrollerRef={(ref) => {
+            if (ref) scrollerRef.current = ref;
+          }}
+          components={{
+            Header: () => <div style={{ height: 20 }} />,
+            Footer: () => <div style={{ height: 20 }} />,
+          }}
+          itemContent={(index, star) => (
+            <StarItem>
+              <StarEarning data={star} />
+            </StarItem>
           )}
-        </InfiniteLoader>
-      </Container>
+        />
+      </ListWrapper>
     </Fragment>
   );
 }

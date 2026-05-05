@@ -130,6 +130,7 @@ const StyleIdol = styled(IdolStyle)`
 
 const DvdWrapper = styled.div`
   display: flex;
+  flex-wrap: wrap;
   padding: 10px 2px 5px;
   gap: 10px;
 `;

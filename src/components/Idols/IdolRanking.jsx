@@ -57,9 +57,9 @@ const RankingIdol = styled.div`
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   overflow: hidden;
 `;
@@ -80,17 +80,19 @@ const BadgeIdol = styled(Link)`
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
 `;
 
 const IdolInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -116,6 +118,13 @@ const StyleIdol = styled(IdolStyle)`
   margin-top: 10px;
 `;
 
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+`;
+
 const DvdsContainer = styled.div`
   width: auto;
   display: flex;
@@ -123,6 +132,10 @@ const DvdsContainer = styled.div`
   justify-content: flex-start;
   flex-wrap: wrap;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -164,13 +177,20 @@ const Points = styled.div`
   font-size: ${XXLarge};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
+
+  @media (max-width: 640px) {
+    width: 60px;
+    min-width: 60px;
+    font-size: ${Regular};
+    -webkit-text-stroke-width: 1px;
+  }
 `;
 
 const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
@@ -227,7 +247,7 @@ function IdolRanking({ data }) {
     <Fragment>
       <Container queen={data.rank === 1} runnerUp={data.rank === 2}>
         <RankingIdol>{data.rank}</RankingIdol>
-        <div style={{ display: "flex", width: "100%" }}>
+        <InfoWrapper>
           <AvatarContainer>
             {checkBestIdol(data.idIdol) && (
               <BadgeIdol
@@ -280,7 +300,7 @@ function IdolRanking({ data }) {
               </DvdItem>
             ))}
           </DvdsContainer>
-        </div>
+        </InfoWrapper>
         <Points color={color}>{data.points}p</Points>
       </Container>
       <DvdDetail show={show} toggleModal={toggleModal} data={dvd} />

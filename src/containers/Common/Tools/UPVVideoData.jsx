@@ -31,7 +31,7 @@ const Container = styled.div`
   height: calc(100vh - 100px);
   display: flex;
   flex-direction: column;
-  padding: 35px 160px;
+  padding: 35px clamp(20px, 8vw, 160px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
@@ -60,6 +60,11 @@ const Row = styled.div`
   flex: 1;
   display: flex;
   margin: 0px -30px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    margin: 0;
+  }
 `;
 
 const Column = styled.div`
@@ -67,6 +72,11 @@ const Column = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0px 30px;
+
+  @media (max-width: 640px) {
+    margin: 0;
+    margin-bottom: 20px;
+  }
 `;
 
 const Content = styled.div`

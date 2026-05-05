@@ -44,7 +44,7 @@ const FilterDvdsContainer = styled.div`
 `;
 
 const SelectCustom = styled(Select)`
-  width: 300px;
+  width: min(300px, 80vw);
 `;
 
 const Result = styled.div`
@@ -193,7 +193,7 @@ function Dvds() {
   return (
     <Fragment>
       <FilterDvdsContainer id={"filter-dvds"}>
-        <div style={{ display: "flex" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
             value={get(location.state, "code", "")}

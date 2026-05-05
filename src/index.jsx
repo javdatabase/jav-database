@@ -5,7 +5,6 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { prewarm } from "./services/prewarm";
 
-import "react-virtualized/styles.css";
 import "./index.css";
 
 const root = createRoot(document.getElementById("root"));

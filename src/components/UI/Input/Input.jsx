@@ -5,8 +5,8 @@ import { Grey } from "../../../themes/colors";
 import { Large } from "../../../themes/font";
 
 const InputCustom = styled.input`
-  width: 300px;
-  min-width: 300px;
+  width: min(300px, 100%);
+  min-width: 0;
   height: 40px;
   border-radius: 6px;
   border: none;

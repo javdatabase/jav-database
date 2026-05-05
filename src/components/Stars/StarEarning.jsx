@@ -51,25 +51,38 @@ const PositionStar = styled.div`
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   overflow: hidden;
 `;
 
 const AvatarStar = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
 `;
 
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+  }
+`;
+
 const StarInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -93,6 +106,10 @@ const PicturesContainer = styled.div`
   justify-content: flex-start;
   flex-wrap: wrap;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const PictureBorder = styled.div`
@@ -118,10 +135,18 @@ const Picture = styled(Image)`
 
 const EarningContainer = styled.div`
   flex: 1;
-  padding-left: 50px;
+  padding-left: clamp(8px, 3vw, 50px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    flex: none;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 8px;
+  }
 `;
 
 const PriceStar = styled.div`
@@ -140,7 +165,7 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
@@ -192,7 +217,7 @@ function StarEarning({ data, overall }) {
     <Fragment>
       <Container overall={overall}>
         <PositionStar>{data.position}</PositionStar>
-        <div style={{ display: "flex", width: "100%" }}>
+        <InfoWrapper>
           <AvatarContainer>
             <AvatarStar src={data.avatar} />
             <ViewProfile to={`/upv/star/${data.idStar}`} overall={overall}>
@@ -231,7 +256,7 @@ function StarEarning({ data, overall }) {
               {priceCurrency(data.earnings)} ({priceCurrency(price)}) ❂
             </PriceStar>
           </EarningContainer>
-        </div>
+        </InfoWrapper>
       </Container>
       <StarPicture
         show={show}

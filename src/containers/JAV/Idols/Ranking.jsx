@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { getAllIdolsDetail } from "../../../services/jav/idols.service";
 
@@ -11,18 +11,17 @@ import IdolRanking from "../../../components/Idols/IdolRanking";
 import { Orange, Pink } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
+const ListWrapper = styled.div`
+  width: 100%;
+  height: calc(100vh - 100px);
 
-  & > .ReactVirtualized__List::-webkit-scrollbar {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
     background: transparent;
     border-radius: 12px;
   }
 
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
     background: linear-gradient(${Orange}, ${Pink});
     border-radius: 10px;
   }
@@ -31,80 +30,42 @@ const Container = styled.div`
 const IdolItem = styled.div`
   ${center};
   width: 100%;
+  padding: 0 20px;
   animation: ${fadeIn} 1s linear;
 `;
 
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function Ranking() {
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
-
-  useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
 
   useEffect(() => {
     return () => {
-      Cookies.set("scroll", String(scroll));
+      if (scrollerRef.current) {
+        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
-
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
-  }, []);
-
-  const loadMoreRows = useCallback(({ startIndex, stopIndex }) => {
-    return new Promise((resolve) => {
-      resolve(ALL_IDOLS_DETAIL.slice(startIndex, stopIndex));
-    }).then((response) => response);
   }, []);
 
   return (
-    <Container>
-      <InfiniteLoader
-        isRowLoaded={isRowLoaded}
-        loadMoreRows={loadMoreRows}
-        rowCount={ALL_IDOLS_DETAIL.length}
-      >
-        {({ onRowsRendered, registerChild }) => (
-          <List
-            style={{ padding: "30px 20px" }}
-            ref={registerChild}
-            width={window.innerWidth}
-            height={window.innerHeight - 100}
-            rowCount={ALL_IDOLS_DETAIL.length}
-            rowHeight={320}
-            scrollTop={scroll}
-            onScroll={handleScroll}
-            onRowsRendered={onRowsRendered}
-            rowRenderer={({ index, key, style }) => (
-              <div
-                key={key}
-                style={{
-                  ...style,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <IdolItem>
-                  <IdolRanking data={ALL_IDOLS_DETAIL[index]} />
-                </IdolItem>
-              </div>
-            )}
-          />
+    <ListWrapper>
+      <Virtuoso
+        style={{ height: "100%" }}
+        data={ALL_IDOLS_DETAIL}
+        initialScrollTop={initialScroll}
+        scrollerRef={(ref) => {
+          if (ref) scrollerRef.current = ref;
+        }}
+        components={{
+          Header: () => <div style={{ height: 20 }} />,
+          Footer: () => <div style={{ height: 20 }} />,
+        }}
+        itemContent={(index, idol) => (
+          <IdolItem>
+            <IdolRanking data={idol} />
+          </IdolItem>
         )}
-      </InfiniteLoader>
-    </Container>
+      />
+    </ListWrapper>
   );
 }
 

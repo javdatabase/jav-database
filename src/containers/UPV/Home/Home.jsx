@@ -31,7 +31,7 @@ const ButtonLeft = styled.div`
   background: linear-gradient(to right, ${Blue}, ${Grey});
   position: absolute;
   top: 20px;
-  left: 45px;
+  left: clamp(8px, 3vw, 45px);
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
@@ -50,7 +50,7 @@ const ButtonRight = styled(Link)`
   background: transparent;
   position: absolute;
   top: 20px;
-  right: 45px;
+  right: clamp(8px, 3vw, 45px);
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};

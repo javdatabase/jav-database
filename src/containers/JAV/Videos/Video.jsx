@@ -46,8 +46,14 @@ const Container = styled.div`
 `;
 
 const VideoContainer = styled.div`
+  width: 100%;
   max-width: 930px;
   margin-bottom: 30px;
+`;
+
+const IframeWrapper = styled.div`
+  width: 100%;
+  aspect-ratio: 16 / 9;
 `;
 
 const Code = styled.div`
@@ -142,14 +148,16 @@ function Video() {
             ),
           )}
         </StarsContainer>
-        <iframe
-          title={get(data, "xid", "")}
-          src={link}
-          width={943}
-          height={530}
-          frameborder={0}
-          allowFullScreen={true}
-        />
+        <IframeWrapper>
+          <iframe
+            title={get(data, "xid", "")}
+            src={link}
+            width="100%"
+            height="100%"
+            frameBorder={0}
+            allowFullScreen={true}
+          />
+        </IframeWrapper>
         <LinkVideoContainer>
           <LinkVideo href={link} target={"_blank"} rel={"noreferrer noopener"}>
             {link}
