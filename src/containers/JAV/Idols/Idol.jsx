@@ -42,6 +42,7 @@ import { Large, XLarge, XXLarge } from "../../../themes/font";
 const Container = styled.div`
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
   height: calc(100vh - 100px);
   overflow: auto;
@@ -63,6 +64,7 @@ const Container = styled.div`
 
 const ProfileContainer = styled.div`
   flex: 1;
+  min-width: 280px;
   display: flex;
   flex-direction: column;
   margin: 20px;
@@ -76,11 +78,12 @@ const InformationContainer = styled.div`
 const AvatarContainer = styled.div`
   position: relative;
   ${center}
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   border-radius: 18px;
   border: solid 5px transparent;
   overflow: hidden;
+  flex-shrink: 0;
   transition: border 0.3s ease-in-out;
 
   &:hover {
@@ -104,8 +107,8 @@ const BadgeIdol = styled(Link)`
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   object-fit: cover;
 `;
 
@@ -113,7 +116,7 @@ const RankIdol = styled.div`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 18vw;
+  width: 100%;
   height: 50px;
   border-radius: 0px 0px 12px 12px;
   background: ${(props) =>
@@ -207,8 +210,8 @@ const DvdItem = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 12vw;
-  height: 8vw;
+  width: clamp(80px, 12vw, 180px);
+  height: clamp(53px, 8vw, 120px);
   object-fit: cover;
 `;
 
@@ -225,7 +228,7 @@ const CodeDvd = styled.div`
 
 const PictureBorder = styled.div`
   ${center}
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   padding: 0px;
   border-radius: 12px;
   border: solid 5px transparent;
@@ -240,14 +243,14 @@ const PictureBorder = styled.div`
 `;
 
 const Picture = styled(Image)`
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   object-fit: cover;
 `;
 
 const EarningContainer = styled.div`
   position: absolute;
-  left: 50px;
-  bottom: 100px;
+  left: clamp(15px, 3vw, 50px);
+  bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
 `;
@@ -382,7 +385,10 @@ function Idol() {
   }, []);
 
   const renderTabContent = useCallback(() => {
-    const tabWidth = window.innerWidth / 2 - 110;
+    const isMobile = window.innerWidth < 768;
+    const tabWidth = isMobile
+      ? window.innerWidth - 60
+      : Math.max(window.innerWidth / 2 - 110, 300);
     switch (tab) {
       case 0:
         return (

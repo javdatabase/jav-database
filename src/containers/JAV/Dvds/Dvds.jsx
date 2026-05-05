@@ -34,6 +34,8 @@ import { Regular } from "../../../themes/font";
 const FilterDvdsContainer = styled.div`
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: space-between;
   width: 100%;
   min-height: 80px;
@@ -44,7 +46,6 @@ const FilterDvdsContainer = styled.div`
 
 const SelectCustom = styled(Select)`
   width: 300px;
-  margin-left: 30px;
 `;
 
 const Result = styled.div`

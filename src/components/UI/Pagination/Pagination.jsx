@@ -11,7 +11,7 @@ import { Regular } from "../../../themes/font";
 const Container = styled.div`
   display: flex;
   align-items: center;
-  width: 350px;
+  width: min(350px, 90vw);
   overflow: hidden;
   position: relative;
 `;

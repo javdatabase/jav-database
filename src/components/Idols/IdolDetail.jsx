@@ -32,10 +32,13 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  ${center}
   display: ${(props) => (props.show ? "block" : "none")};
   padding: 10px;
   border-radius: 18px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   background: ${(props) =>
     props.queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
@@ -48,14 +51,23 @@ const Container = styled.div`
 const Wrapper = styled.div`
   display: flex;
   margin-bottom: 10px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+  }
 `;
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 16vw;
-  height: 22vw;
+  width: clamp(180px, 16vw, 280px);
+  aspect-ratio: 8 / 11;
   border-radius: 18px;
   overflow: hidden;
+
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+  }
 `;
 
 const BadgeIdol = styled(Link)`
@@ -74,20 +86,25 @@ const BadgeIdol = styled(Link)`
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 16vw;
-  height: 22vw;
+  width: 100%;
+  height: 100%;
   border-radius: 18px;
   object-fit: cover;
 `;
 
 const DetailContainer = styled.div`
-  width: 28vw;
-  height: calc(22vw + 6px);
+  width: clamp(180px, 28vw, 450px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+    padding: 10px 5px;
+    min-height: 180px;
+  }
 `;
 
 const NameIdol = styled.div`
@@ -123,10 +140,9 @@ const DvdItem = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 7.5vw;
-  max-width: 7.5vw;
-  height: 5vw;
-  max-height: 5vw;
+  width: clamp(60px, 7.5vw, 120px);
+  aspect-ratio: 3 / 2;
+  height: auto;
 `;
 
 const CodeDvd = styled.div`
@@ -140,7 +156,7 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 16vw;
+  width: 100%;
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
