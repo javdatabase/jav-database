@@ -99,15 +99,23 @@ const TagStar = styled(StarTag)`
 `;
 
 const VideoContent = styled.div`
-  width: 943px;
-  height: 530px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(14vw + 800px);
-  height: calc(19.25vw + 100px);
+  --slide-w: 14vw;
+  --slide-h: calc(var(--slide-w) * 11 / 8 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: 35vw;
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -208,8 +216,6 @@ function LuckyBox() {
           <WaterWheelSliderContainer type={type}>
             <WaterWheelSlider
               highlight={highlight}
-              width={"14vw"}
-              height={"calc(19.25vw + 40px)"}
               onSelect={changeHighlight}
               endLoop={endLoop}
               customColor={`linear-gradient(to right, ${Blue}, ${Grey})`}

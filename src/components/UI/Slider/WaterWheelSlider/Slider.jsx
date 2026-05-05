@@ -16,8 +16,8 @@ const Container = styled.div`
 `;
 
 const SliderContainer = styled.div`
-  width: 100%;
-  height: 100%;
+  width: var(--slide-w, 21vw);
+  height: var(--slide-h, calc(14vw + 40px));
   ${center}
   position: relative;
 `;
@@ -87,14 +87,13 @@ function Slider({
 
   return (
     <Container>
-      <SliderContainer style={{ width: width, height: height }}>
+      <SliderContainer>
         {props.children.map((item, index) => (
           <Item
             key={"item-" + index.toString()}
             current={current}
             size={get(props.children, "length", 1)}
             index={index}
-            style={{ width: width, height: height }}
             onClick={() => changeCurrent(index)}
           >
             <div className={"item-water-wheel"}>{item}</div>

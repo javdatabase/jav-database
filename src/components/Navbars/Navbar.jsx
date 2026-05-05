@@ -30,12 +30,12 @@ import { center } from "../../themes/styled";
 import { XLarge } from "../../themes/font";
 
 const Container = styled.div`
-  width: min(300px, 90vw);
+  width: min(300px, 85vw);
   height: 100vh;
   position: fixed;
   z-index: 300;
   top: 0;
-  left: ${(props) => (props.show ? 0 : -300)}px;
+  left: ${(props) => (props.show ? 0 : "-100%")};
   background: ${(props) =>
     props.main === "true"
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
@@ -47,6 +47,10 @@ const Container = styled.div`
   flex-direction: column;
   padding: 30px 0px;
   box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 20px 0px;
+  }
 `;
 
 const LogoContainer = styled.div`
@@ -54,10 +58,18 @@ const LogoContainer = styled.div`
   flex-direction: column;
   cursor: pointer;
   margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 12px;
+  }
 `;
 
 const ImageLogo = styled.img`
   height: 80px;
+
+  @media (max-width: 768px) {
+    height: 50px;
+  }
 `;
 
 const CompanyName = styled.div`
@@ -66,6 +78,11 @@ const CompanyName = styled.div`
   margin-top: 20px;
   color: ${White};
   text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+    margin-top: 12px;
+  }
 `;
 
 const ButtonContainer = styled.div`
@@ -110,9 +127,15 @@ const Navigate = styled(Link)`
   text-decoration: none;
   color: ${White};
   border-bottom: solid 1px ${White};
+  font-size: 16px;
 
   &:hover {
     background: ${Black};
+  }
+
+  @media (max-width: 768px) {
+    padding: 14px 20px;
+    font-size: 14px;
   }
 `;
 

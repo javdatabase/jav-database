@@ -81,6 +81,14 @@ const CompanyName = styled.span`
 const Title = styled.span`
   font-size: ${XXLarge};
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40vw;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+    max-width: 35vw;
+  }
 `;
 
 function Header({ title, toggleMenu }) {

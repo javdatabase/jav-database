@@ -13,14 +13,14 @@ const Container = styled.div`
   align-items: center;
   position: relative;
   cursor: pointer;
-  width: 21vw;
-  height: calc(14vw + 40px);
+  width: var(--slide-w, 21vw);
+  height: var(--slide-h, calc(14vw + 40px));
 `;
 
 const PosterDvdContainer = styled.div`
   ${center}
-  width: calc(21vw + 6px);
-  height: calc(14vw + 6px);
+  width: calc(var(--slide-w, 21vw) + 6px);
+  height: calc(var(--slide-w, 21vw) * 2 / 3 + 6px);
   background: ${(props) =>
     props.active
       ? props.uncensored
@@ -30,8 +30,8 @@ const PosterDvdContainer = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 21vw;
-  height: 14vw;
+  width: var(--slide-w, 21vw);
+  height: calc(var(--slide-w, 21vw) * 2 / 3);
 `;
 
 const CodeDvd = styled.div`

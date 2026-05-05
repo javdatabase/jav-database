@@ -71,9 +71,16 @@ const ButtonRight = styled(Link)`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: min(calc(21vw + 800px), 100%);
-  height: calc(14vw + 100px);
+  --slide-w: 21vw;
+  --slide-h: calc(var(--slide-w) * 2 / 3 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
   overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: 42vw;
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -98,8 +105,6 @@ function Home() {
         <ButtonRight to={"/jav/lucky-box"}>LUCKY BOX</ButtonRight>
         <WaterWheelSlider
           highlight={highlight}
-          width={"21vw"}
-          height={"calc(14vw + 40px)"}
           onSelect={changeHighlight}
           customColor={
             NEW_DVDS_RELEASE[highlight] &&
