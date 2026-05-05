@@ -45,17 +45,28 @@ const Container = styled.div`
 
 const PosterDvdContainer = styled.div`
   ${center}
-  width: calc(30vw + 6px);
-  height: calc(20vw + 6px);
+  width: calc(min(30vw, 200px) + 6px);
+  height: calc(min(20vw, 133px) + 6px);
+  flex-shrink: 0;
   background: ${(props) =>
     props.uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
+
+  @media (max-width: 640px) {
+    width: calc(min(40vw, 160px) + 6px);
+    height: calc(min(27vw, 107px) + 6px);
+  }
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 30vw;
-  height: 20vw;
+  width: min(30vw, 200px);
+  height: min(20vw, 133px);
+
+  @media (max-width: 640px) {
+    width: min(40vw, 160px);
+    height: min(27vw, 107px);
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -64,8 +75,14 @@ const DetailContainer = styled.div`
   justify-content: space-between;
   padding: 20px;
   box-sizing: border-box;
-  width: 30vw;
-  height: calc(20vw + 6px);
+  flex: 1;
+  min-width: 0;
+  height: calc(min(20vw, 133px) + 6px);
+
+  @media (max-width: 640px) {
+    padding: 10px;
+    height: calc(min(27vw, 107px) + 6px);
+  }
 `;
 
 const CodeDvdContainer = styled.div`

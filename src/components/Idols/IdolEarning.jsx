@@ -92,6 +92,7 @@ const InfoWrapper = styled.div`
 
   @media (max-width: 640px) {
     flex-wrap: wrap;
+    align-items: flex-start;
   }
 `;
 
@@ -116,9 +117,29 @@ const InformationIdol = styled.div`
   color: ${Black};
 `;
 
+const MobilePhotosBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${LightBlue}, ${DarkBlue});
+    color: ${White};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
+`;
+
 const StylesIdolContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const StyleIdol = styled(IdolStyle)`
@@ -129,10 +150,13 @@ const StyleIdol = styled(IdolStyle)`
 const PicturesContainer = styled.div`
   width: calc(25vw + 50px);
   min-width: calc(25vw + 50px);
+  height: calc(2 * (7.5vw + 10px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
 
   @media (max-width: 768px) {
@@ -163,11 +187,11 @@ const Picture = styled(Image)`
 
 const EarningContainer = styled.div`
   flex: 1;
+  min-width: 0;
   padding-left: clamp(8px, 3vw, 50px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden;
 
   @media (max-width: 640px) {
     flex: none;
@@ -186,7 +210,7 @@ const PriceIdol = styled.div`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const BonusContainer = styled.div`
@@ -194,7 +218,7 @@ const BonusContainer = styled.div`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const BonusIdol = styled(PriceIdol)`
@@ -205,7 +229,7 @@ const BonusIdol = styled(PriceIdol)`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const TotalIdol = styled(BonusIdol)`
@@ -215,7 +239,7 @@ const TotalIdol = styled(BonusIdol)`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const ViewProfile = styled(Link)`
@@ -316,6 +340,13 @@ function IdolEarning({ data, overall }) {
                 <StyleIdol key={item.tag} tag={item.tag} />
               ))}
             </StylesIdolContainer>
+            {data.album.length > 0 && (
+              <MobilePhotosBtn
+                onClick={() => handleModal(data.album[0].picture)}
+              >
+                Photos ({Math.min(data.album.length, 10)})
+              </MobilePhotosBtn>
+            )}
           </IdolInformationContainer>
           <PicturesContainer>
             {data.album

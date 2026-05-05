@@ -35,7 +35,7 @@ import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(100vh - var(--header-h));
   display: flex;
   flex-direction: column;
   padding: 35px clamp(20px, 8vw, 160px);

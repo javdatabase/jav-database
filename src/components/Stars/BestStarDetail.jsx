@@ -38,22 +38,34 @@ const PositionStar = styled.div`
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
+  border-radius: 18px;
+  overflow: hidden;
 `;
 
 const AvatarStar = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
 `;
 
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+`;
+
 const StarInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -69,13 +81,37 @@ const InformationStar = styled.div`
   color: ${Black};
 `;
 
+const MobilePhotosBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${Yellow}, ${LightBlue});
+    color: ${Black};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
+`;
+
 const PicturesContainer = styled.div`
-  width: auto;
+  width: calc(25vw + 50px);
+  min-width: calc(25vw + 50px);
+  height: calc(2 * (7.5vw + 10px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const PictureBorder = styled.div`
@@ -103,7 +139,7 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
@@ -150,7 +186,7 @@ function BestStarDetail({ data, active, customColor }) {
       {active && (
         <Container customColor={customColor}>
           <PositionStar>{data.position}</PositionStar>
-          <div style={{ display: "flex", width: "100%" }}>
+          <InfoWrapper>
             <AvatarContainer>
               <AvatarStar src={data.avatar} />
               <ViewProfile
@@ -172,7 +208,11 @@ function BestStarDetail({ data, active, customColor }) {
                 <br />● Waist: {data.waist}
                 <br />● Hips: {data.hips}
               </InformationStar>
-              <div style={{ height: 46 }} />
+              {data.album.length > 0 && (
+                <MobilePhotosBtn onClick={() => handleModal(data.album[0].picture)}>
+                  Photos ({Math.min(data.album.length, 10)})
+                </MobilePhotosBtn>
+              )}
             </StarInformationContainer>
             <PicturesContainer>
               {data.album
@@ -187,7 +227,7 @@ function BestStarDetail({ data, active, customColor }) {
                   </PictureBorder>
                 ))}
             </PicturesContainer>
-          </div>
+          </InfoWrapper>
         </Container>
       )}
       <StarPicture
