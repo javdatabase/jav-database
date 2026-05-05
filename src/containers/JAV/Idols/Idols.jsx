@@ -5,10 +5,9 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get, chunk } from "lodash";
+import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Grid } from "react-virtualized";
 import ElementResizeEvent from "element-resize-event";
 
 import SizesCup from "../../../helpers/sizes-cup";
@@ -90,14 +89,28 @@ const Container = styled.div`
   }
 `;
 
-const IdolContainer = styled.div`
-  ${center};
-  padding: 30px 0px;
+const IdolGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px 12px;
+  }
 `;
 
 const IdolItem = styled.div`
   ${center};
-  width: 82%;
+  width: 100%;
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -142,10 +155,6 @@ function Idols() {
     );
     return result;
   }, [location.state]);
-
-  const gridIdols = useMemo(() => {
-    return chunk(idols.data, 5);
-  }, [idols]);
 
   const changeFilterHeight = useCallback(() => {
     const element = document.getElementById("filter-idols");
@@ -394,39 +403,16 @@ function Idols() {
         {idols.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (
-          <IdolContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={5}
-              rowCount={gridIdols.length}
-              columnWidth={(window.innerWidth - 20) / 5}
-              rowHeight={520}
-              width={window.innerWidth - 20}
-              height={520 * gridIdols.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridIdols?.[rowIndex][columnIndex] && (
-                    <IdolItem>
-                      <IdolCard
-                        data={gridIdols[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridIdols[rowIndex][columnIndex])
-                        }
-                      />
-                    </IdolItem>
-                  )}
-                </div>
-              )}
-            />
-          </IdolContainer>
+          <IdolGrid>
+            {idols.data.map((idol) => (
+              <IdolItem key={idol.idIdol}>
+                <IdolCard
+                  data={idol}
+                  click={() => handleChangeData(idol)}
+                />
+              </IdolItem>
+            ))}
+          </IdolGrid>
         )}
         <PaginationContainer>
           <Pagination

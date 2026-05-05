@@ -1,7 +1,5 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { chunk } from "lodash";
 import styled from "styled-components";
-import { Grid } from "react-virtualized";
 
 import {
   ALL_DVDS_AMATEUR_BY_PAGE,
@@ -33,14 +31,28 @@ const Container = styled.div`
   }
 `;
 
-const DvdContainer = styled.div`
-  ${center}
-  padding: 30px 10px;
+const DvdGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 16px 12px;
+  }
 `;
 
 const DvdItem = styled.div`
   ${center}
-  width: 88%;
+  width: 100%;
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -66,9 +78,6 @@ function AmateurDvds() {
     return ALL_DVDS_AMATEUR_BY_PAGE(page, 60);
   }, [page]);
 
-  const gridDvds = useMemo(() => {
-    return chunk(dvds, 6);
-  }, [dvds]);
 
   const handleChangePage = useCallback((page) => {
     setPage(page);
@@ -96,39 +105,16 @@ function AmateurDvds() {
         {SIZE_AMATEUR_DVDS === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (
-          <DvdContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={6}
-              rowCount={gridDvds.length}
-              columnWidth={(window.innerWidth - 20) / 6}
-              rowHeight={228}
-              width={window.innerWidth - 20}
-              height={228 * gridDvds.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridDvds?.[rowIndex][columnIndex] && (
-                    <DvdItem>
-                      <DvdCard
-                        data={gridDvds[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridDvds[rowIndex][columnIndex])
-                        }
-                      />
-                    </DvdItem>
-                  )}
-                </div>
-              )}
-            />
-          </DvdContainer>
+          <DvdGrid>
+            {dvds.map((dvd) => (
+              <DvdItem key={dvd.code}>
+                <DvdCard
+                  data={dvd}
+                  click={() => handleChangeData(dvd)}
+                />
+              </DvdItem>
+            ))}
+          </DvdGrid>
         )}
         <PaginationContainer>
           <Pagination

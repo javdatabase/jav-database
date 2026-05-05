@@ -88,16 +88,25 @@ const ButtonRight = styled.div`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(
-    ${(props) =>
-        props.type === "dvds" || props.type === "videos" ? "21vw" : "14vw"} +
-      800px
-  );
-  height: calc(
-    ${(props) =>
-        props.type === "dvds" || props.type === "videos" ? "14vw" : "19.25vw"} +
-      100px
-  );
+  --slide-w: ${(props) =>
+    props.type === "dvds" || props.type === "videos" ? "21vw" : "14vw"};
+  --slide-h: ${(props) =>
+    props.type === "dvds" || props.type === "videos"
+      ? "calc(14vw + 40px)"
+      : "calc(19.25vw + 40px)"};
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: ${(props) =>
+      props.type === "dvds" || props.type === "videos" ? "42vw" : "35vw"};
+    --slide-h: ${(props) =>
+      props.type === "dvds" || props.type === "videos"
+        ? "calc(28vw + 40px)"
+        : "calc(48.125vw + 40px)"};
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -200,12 +209,6 @@ function LuckyBox() {
         </ButtonRight>
         <WaterWheelSlider
           highlight={highlight}
-          width={type === "dvds" || type === "videos" ? "21vw" : "14vw"}
-          height={
-            type === "dvds" || type === "videos"
-              ? "calc(14vw + 40px)"
-              : "calc(19.25vw + 40px)"
-          }
           onSelect={changeHighlight}
           endLoop={endLoop}
           customColor={customColor}

@@ -5,10 +5,9 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get, chunk } from "lodash";
+import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Grid } from "react-virtualized";
 import ElementResizeEvent from "element-resize-event";
 
 import SizesCup from "../../../helpers/sizes-cup";
@@ -75,14 +74,28 @@ const Container = styled.div`
   }
 `;
 
-const StarContainer = styled.div`
-  ${center};
-  padding: 30px 0px;
+const StarGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px 12px;
+  }
 `;
 
 const StarItem = styled.div`
   ${center};
-  width: 82%;
+  width: 100%;
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -120,10 +133,6 @@ function Stars() {
     );
     return result;
   }, [location.state]);
-
-  const gridStars = useMemo(() => {
-    return chunk(stars.data, 5);
-  }, [stars]);
 
   const changeFilterHeight = useCallback(() => {
     const element = document.getElementById("filter-stars");
@@ -254,39 +263,16 @@ function Stars() {
         {stars.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (
-          <StarContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={5}
-              rowCount={gridStars.length}
-              columnWidth={(window.innerWidth - 20) / 5}
-              rowHeight={520}
-              width={window.innerWidth - 20}
-              height={520 * gridStars.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridStars?.[rowIndex][columnIndex] && (
-                    <StarItem>
-                      <StarCard
-                        data={gridStars[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridStars[rowIndex][columnIndex])
-                        }
-                      />
-                    </StarItem>
-                  )}
-                </div>
-              )}
-            />
-          </StarContainer>
+          <StarGrid>
+            {stars.data.map((star) => (
+              <StarItem key={star.idStar}>
+                <StarCard
+                  data={star}
+                  click={() => handleChangeData(star)}
+                />
+              </StarItem>
+            ))}
+          </StarGrid>
         )}
         <PaginationContainer>
           <Pagination

@@ -25,9 +25,16 @@ const Container = styled.div`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: min(calc(14vw + 800px), 100vw);
-  height: calc(19.25vw + 100px);
+  --slide-w: 14vw;
+  --slide-h: calc(var(--slide-w) * 11 / 8 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
   overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: 35vw;
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -52,8 +59,6 @@ function BestIdols() {
       <WaterWheelSliderContainer>
         <WaterWheelSlider
           highlight={highlight}
-          width={"14vw"}
-          height={"calc(19.25vw + 40px)"}
           onSelect={changeHighlight}
           customColor={
             getIdolRank(data[highlight].idIdol) === 1

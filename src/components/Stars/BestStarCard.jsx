@@ -13,14 +13,14 @@ const Container = styled.div`
   align-items: center;
   position: relative;
   cursor: pointer;
-  width: 14vw;
-  height: calc(19.25vw + 40px);
+  width: var(--slide-w, 14vw);
+  height: calc(var(--slide-w, 14vw) * 11 / 8 + 40px);
 `;
 
 const AvatarContainer = styled.div`
   ${center}
-  width: calc(14vw + 6px);
-  height: calc(19.25vw + 6px);
+  width: calc(var(--slide-w, 14vw) + 6px);
+  height: calc(var(--slide-w, 14vw) * 11 / 8 + 6px);
   background: ${(props) =>
     props.active
       ? props.customColor
@@ -31,8 +31,8 @@ const AvatarContainer = styled.div`
 `;
 
 const AvatarStar = styled(Image)`
-  width: 14vw;
-  height: 19.25vw;
+  width: var(--slide-w, 14vw);
+  height: calc(var(--slide-w, 14vw) * 11 / 8);
   border-radius: 18px;
   object-fit: cover;
 `;
