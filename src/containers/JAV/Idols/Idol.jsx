@@ -49,6 +49,11 @@ const Container = styled.div`
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 
+  @media (max-width: 640px) {
+    padding: 8px 4px;
+    align-content: flex-start;
+  }
+
   &::-webkit-scrollbar {
     width: 6px;
     background: transparent;
@@ -67,6 +72,12 @@ const ProfileContainer = styled.div`
   display: flex;
   flex-direction: column;
   margin: clamp(8px, 2vw, 20px);
+
+  @media (max-width: 640px) {
+    min-width: 0;
+    width: 100%;
+    margin: 4px 0;
+  }
 `;
 
 const InformationContainer = styled.div`
@@ -173,12 +184,21 @@ const StylesIdolContainer = styled.div`
 
 const ProductContainer = styled(ProfileContainer)`
   align-items: center;
+
+  @media (max-width: 640px) {
+    align-items: stretch;
+  }
 `;
 
 const TabContent = styled.div`
   max-height: calc(100vh - 204px);
   margin-top: 5px;
   overflow: auto;
+
+  @media (max-width: 640px) {
+    max-height: none;
+    overflow: visible;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -199,6 +219,13 @@ const TabContainer = styled.div`
   align-items: flex-start;
   justify-content: center;
   padding: 15px 0px;
+
+  @media (max-width: 640px) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 0;
+    gap: 4px;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -212,12 +239,22 @@ const DvdItem = styled.div`
   &:hover {
     transform: translateY(-10px);
   }
+
+  @media (max-width: 640px) {
+    padding: 2px;
+  }
 `;
 
 const PosterDvd = styled(DvdPoster)`
   width: clamp(80px, 12vw, 180px);
   height: clamp(53px, 8vw, 120px);
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
 `;
 
 const CodeDvd = styled.div`
@@ -258,6 +295,14 @@ const EarningContainer = styled.div`
   bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 640px) {
+    position: static;
+    width: 100%;
+    padding: 8px 4px;
+    box-sizing: border-box;
+    margin-top: 8px;
+  }
 `;
 
 const PriceIdol = styled.div`

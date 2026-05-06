@@ -10,7 +10,7 @@ const Component = styled.div`
   position: fixed;
   top: 0px;
   right: 0px;
-  z-index: 200;
+  z-index: 510;
   background: ${Black};
   opacity: 0.6;
   transition: 0.3s;

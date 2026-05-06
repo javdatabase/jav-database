@@ -59,6 +59,12 @@ const AvatarContainer = styled.div`
   height: max(15vw, 105px);
   border-radius: 18px;
   overflow: hidden;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const BadgeIdol = styled(Link)`
@@ -82,6 +88,12 @@ const AvatarIdol = styled(Image)`
   height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const InfoWrapper = styled.div`

@@ -11,7 +11,7 @@ import { XXLarge } from "../../themes/font";
 
 const AvatarModal = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -20,6 +20,12 @@ const AvatarModal = styled.div`
   height: 90vh;
   border-radius: 12px;
   animation: ${fadeIn} 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
+    height: 65vh;
+  }
 `;
 
 const AvatarIdol = styled(Image)`
@@ -27,11 +33,17 @@ const AvatarIdol = styled(Image)`
   height: 90vh;
   object-fit: cover;
   border-radius: 12px;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
+    height: 65vh;
+  }
 `;
 
 const PrevButton = styled.div`
   position: fixed;
-  z-index: 500;
+  z-index: 530;
   top: 50%;
   left: 28%;
   transform: translateY(-50%);
@@ -52,11 +64,17 @@ const PrevButton = styled.div`
     background: ${Pink};
     color: ${White};
   }
+
+  @media (max-width: 640px) {
+    left: 8px;
+    width: 36px;
+    height: 36px;
+  }
 `;
 
 const NextButton = styled.div`
   position: fixed;
-  z-index: 500;
+  z-index: 530;
   top: 50%;
   right: 28%;
   transform: translateY(-50%);
@@ -76,6 +94,12 @@ const NextButton = styled.div`
   &:hover {
     background: ${Pink};
     color: ${White};
+  }
+
+  @media (max-width: 640px) {
+    right: 8px;
+    width: 36px;
+    height: 36px;
   }
 `;
 

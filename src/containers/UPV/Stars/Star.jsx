@@ -29,6 +29,11 @@ const Container = styled.div`
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 
+  @media (max-width: 640px) {
+    padding: 8px 4px;
+    align-content: flex-start;
+  }
+
   &::-webkit-scrollbar {
     width: 6px;
     background: transparent;
@@ -47,6 +52,12 @@ const ProfileContainer = styled.div`
   display: flex;
   flex-direction: column;
   margin: clamp(8px, 2vw, 20px);
+
+  @media (max-width: 640px) {
+    min-width: 0;
+    width: 100%;
+    margin: 4px 0;
+  }
 `;
 
 const InformationContainer = styled.div`
@@ -106,12 +117,21 @@ const PointsStar = styled.div`
 
 const ProductContainer = styled(ProfileContainer)`
   align-items: center;
+
+  @media (max-width: 640px) {
+    align-items: stretch;
+  }
 `;
 
 const Content = styled.div`
   max-height: calc(100vh - 204px);
   margin-top: 5px;
   overflow: auto;
+
+  @media (max-width: 640px) {
+    max-height: none;
+    overflow: visible;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -160,6 +180,14 @@ const EarningContainer = styled.div`
   bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 640px) {
+    position: static;
+    width: 100%;
+    padding: 8px 4px;
+    box-sizing: border-box;
+    margin-top: 8px;
+  }
 `;
 
 const PriceStar = styled.div`

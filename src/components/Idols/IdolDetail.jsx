@@ -28,7 +28,7 @@ import { Regular, Large, XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -133,6 +133,13 @@ const DvdWrapper = styled.div`
   flex-wrap: wrap;
   padding: 10px 2px 5px;
   gap: 10px;
+
+  @media (max-width: 600px) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -144,6 +151,10 @@ const PosterDvd = styled(DvdPoster)`
   width: clamp(60px, 7.5vw, 120px);
   aspect-ratio: 3 / 2;
   height: auto;
+
+  @media (max-width: 600px) {
+    width: 100%;
+  }
 `;
 
 const CodeDvd = styled.div`

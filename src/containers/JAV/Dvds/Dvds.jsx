@@ -72,7 +72,7 @@ const FilterDvdsContainer = styled.div`
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 200;
+    z-index: 520;
     background: ${Black};
     max-height: 80vh;
     overflow-y: auto;

@@ -62,6 +62,12 @@ const AvatarContainer = styled.div`
   height: max(15vw, 105px);
   border-radius: 18px;
   overflow: hidden;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const BadgeIdol = styled(Link)`
@@ -85,6 +91,12 @@ const AvatarIdol = styled(Image)`
   height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const IdolInformationContainer = styled.div`
@@ -130,7 +142,7 @@ const DvdsSheetBackdrop = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 299;
+  z-index: 510;
   background: rgba(0, 0, 0, 0.5);
 `;
 
@@ -139,7 +151,7 @@ const DvdsSheet = styled.div`
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 300;
+  z-index: 520;
   background: #1c1c1e;
   max-height: 60vh;
   padding: 16px;
