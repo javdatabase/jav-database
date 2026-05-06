@@ -9,10 +9,10 @@ import { Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px clamp(20px, 15vw, 320px);
+  padding: 35px clamp(16px, 4vw, 60px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;

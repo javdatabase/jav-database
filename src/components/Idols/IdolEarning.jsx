@@ -25,7 +25,7 @@ import {
   DarkPurple,
 } from "../../themes/colors";
 import { center } from "../../themes/styled";
-import { Regular, Large, XLarge, XXLarge } from "../../themes/font";
+import { Regular, Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -69,16 +69,16 @@ const AvatarContainer = styled.div`
 
 const BadgeIdol = styled(Link)`
   position: absolute;
-  top: -5px;
-  left: -35px;
+  top: -4px;
+  left: -28px;
   ${center}
-  width: 100px;
-  height: 40px;
+  width: 80px;
+  height: 26px;
   background: linear-gradient(to right, ${LightPurple}, ${DarkPurple});
   transform: rotate(135deg);
   text-align: center;
   text-decoration: none;
-  font-size: ${XLarge};
+  font-size: ${Regular};
   color: ${White};
 `;
 
@@ -268,6 +268,10 @@ const ViewProfile = styled(Link)`
   color: ${Black};
   font-size: ${Regular};
   transition: height 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+  }
 
   ${Container}:hover & {
     height: 30px;

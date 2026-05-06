@@ -23,7 +23,7 @@ const Container = styled.div`
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
   overflow: auto;
   padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;
@@ -124,7 +124,7 @@ const ProductContainer = styled(ProfileContainer)`
 `;
 
 const Content = styled.div`
-  max-height: calc(100vh - 204px);
+  max-height: calc(var(--full-h) - 204px);
   margin-top: 5px;
   overflow: auto;
 

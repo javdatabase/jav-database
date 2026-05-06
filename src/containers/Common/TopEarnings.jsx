@@ -71,10 +71,10 @@ const SubValue = styled.span`
 
 const ListWrapper = styled.div`
   width: 100%;
-  height: calc(100vh - var(--header-h) - 80px);
+  height: calc(var(--full-h) - var(--header-h) - 80px);
 
   @media (max-width: 640px) {
-    height: calc(100vh - var(--header-h) - 48px);
+    height: calc(var(--full-h) - var(--header-h) - 48px);
   }
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar {

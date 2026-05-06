@@ -163,6 +163,10 @@ const ViewProfile = styled(Link)`
   font-size: ${Regular};
   transition: height 0.3s ease-in-out;
 
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+  }
+
   ${Container}:hover & {
     height: 30px;
     border: solid 1px ${Black};

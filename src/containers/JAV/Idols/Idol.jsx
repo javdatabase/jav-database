@@ -189,7 +189,7 @@ const ProductContainer = styled(ProfileContainer)`
 `;
 
 const TabContent = styled.div`
-  max-height: calc(100vh - 204px);
+  max-height: calc(var(--full-h) - 204px);
   margin-top: 5px;
   overflow: auto;
 

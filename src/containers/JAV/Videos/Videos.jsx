@@ -97,7 +97,7 @@ const Result = styled.div`
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--header-h) - ${(props) => props.filterHeight}px);
+  height: calc(var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px);
   overflow: auto;
   box-sizing: border-box;
 
@@ -113,7 +113,7 @@ const Container = styled.div`
   }
 
   @media (max-width: 768px) {
-    height: calc(100vh - var(--header-h) - 48px);
+    height: calc(var(--full-h) - var(--header-h) - 48px);
   }
 `;
 
