@@ -7,17 +7,13 @@ import { prewarm } from "./services/prewarm";
 
 import "./index.css";
 
+prewarm();
+
 const root = createRoot(document.getElementById("root"));
 root.render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
-
-if (typeof requestIdleCallback !== "undefined") {
-  requestIdleCallback(prewarm);
-} else {
-  setTimeout(prewarm, 1);
-}
 
 reportWebVitals(console.log);
