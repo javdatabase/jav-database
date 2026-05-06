@@ -24,7 +24,7 @@ import { XXLarge, Large } from "../../../themes/font";
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
   align-items: center;

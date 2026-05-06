@@ -15,7 +15,7 @@ import { center, fadeIn } from "../../../themes/styled";
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
   overflow: auto;
   box-sizing: border-box;
 

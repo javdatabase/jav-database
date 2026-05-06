@@ -13,7 +13,7 @@ import { center, fadeIn } from "../../../themes/styled";
 
 const ListWrapper = styled.div`
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
