@@ -20,7 +20,7 @@ import {
   Red,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Regular, XXLarge } from "../../themes/font";
+import { Regular, XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -51,6 +51,16 @@ const RankingIdol = styled.div`
   background: ${White};
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: ${Regular};
+    align-self: flex-start;
+    margin-top: 10px;
+  }
 `;
 
 const AvatarContainer = styled.div`
@@ -104,10 +114,19 @@ const IdolInformationContainer = styled.div`
 const NameIdol = styled.div`
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    font-size: ${XLarge};
+  }
 `;
 
 const InformationIdol = styled.div`
   color: ${White};
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
 `;
 
 const MobileDvdsBtn = styled.div`
@@ -239,9 +258,10 @@ const Points = styled.div`
   -webkit-text-stroke-color: ${Black};
 
   @media (max-width: 640px) {
-    width: 60px;
-    min-width: 60px;
-    font-size: ${Regular};
+    width: 46px;
+    min-width: 46px;
+    margin: -10px -10px -10px 0px;
+    font-size: 12px;
     -webkit-text-stroke-width: 1px;
   }
 `;

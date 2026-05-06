@@ -18,16 +18,13 @@ const selectStyle = {
   }),
   input: (styles) => ({
     ...styles,
-    fontFamily: "Fredoka One !important",
+    fontFamily: "Fredoka One",
     fontSize: "16px",
-    "& input": {
-      font: "inherit",
-    },
   }),
   placeholder: (styles) => ({
     ...styles,
     fontFamily: "Fredoka One",
-    fontSize: Large,
+    fontSize: "16px",
     color: Grey,
   }),
   singleValue: (styles) => ({ ...styles, fontSize: Large }),
@@ -38,10 +35,19 @@ const selectStyle = {
       ? `linear-gradient(to right, ${data.colors[0]}, ${data.colors[1]})`
       : data.color,
   }),
+  menuPortal: (base) => ({ ...base, zIndex: 9999 }),
 };
 
 function Selectable({ menuPlacement = "auto", ...props }) {
-  return <Select {...props} styles={selectStyle} menuPlacement={menuPlacement} />;
+  return (
+    <Select
+      {...props}
+      styles={selectStyle}
+      menuPlacement={menuPlacement}
+      menuPortalTarget={document.body}
+      menuPosition="fixed"
+    />
+  );
 }
 
 const MemoSelectable = memo(Selectable);

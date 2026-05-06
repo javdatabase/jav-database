@@ -101,10 +101,11 @@ const VideoContent = styled.div`
   aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
+  overflow: hidden;
 
   iframe {
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
     display: block;
   }
 `;

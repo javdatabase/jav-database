@@ -120,6 +120,8 @@ const MobileTotal = styled.div`
 
   @media (max-width: 640px) {
     display: flex;
+    align-items: center;
+    gap: 4px;
     align-self: center;
     color: ${White};
     font-size: 14px;

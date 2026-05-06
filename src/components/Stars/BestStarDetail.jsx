@@ -8,7 +8,7 @@ import StarPicture from "./StarPicture";
 
 import { Black, White, Blue, LightBlue, Yellow } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Regular, XXLarge } from "../../themes/font";
+import { Regular, XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -34,6 +34,16 @@ const PositionStar = styled.div`
   background: ${White};
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: ${Regular};
+    align-self: flex-start;
+    margin-top: 10px;
+  }
 `;
 
 const AvatarContainer = styled.div`
@@ -87,10 +97,19 @@ const StarInformationContainer = styled.div`
 const NameStar = styled.div`
   color: ${Blue};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    font-size: ${XLarge};
+  }
 `;
 
 const InformationStar = styled.div`
   color: ${Black};
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
 `;
 
 const MobilePhotosBtn = styled.div`
