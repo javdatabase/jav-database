@@ -27,6 +27,13 @@ const FilterStarsContainer = styled.div`
   padding: 20px 0px;
   border-bottom: solid 3px ${Blue};
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    min-height: 48px;
+    height: 48px;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
 `;
 
 const Total = styled.div`
@@ -34,6 +41,11 @@ const Total = styled.div`
   color: ${White};
   font-size: ${XLarge};
   margin-right: 30px;
+
+  @media (max-width: 640px) {
+    margin-right: 0;
+    font-size: 14px;
+  }
 `;
 
 const Value = styled.span`
@@ -43,6 +55,10 @@ const Value = styled.span`
 const ListWrapper = styled.div`
   width: 100%;
   height: calc(100vh - var(--header-h) - 80px);
+
+  @media (max-width: 640px) {
+    height: calc(100vh - var(--header-h) - 48px);
+  }
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;

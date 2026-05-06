@@ -37,7 +37,7 @@ import { Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);

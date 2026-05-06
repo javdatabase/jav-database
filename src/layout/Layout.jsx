@@ -18,6 +18,8 @@ import { XXLarge } from "../themes/font";
 
 const Container = styled.div`
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -27,7 +29,9 @@ const Body = styled.div`
   display: flex;
   flex-direction: column;
   width: 100vw;
-  height: 100vh;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   background: ${Black};
 `;
 

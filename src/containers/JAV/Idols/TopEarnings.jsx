@@ -55,14 +55,20 @@ const FilterIdolsContainer = styled.div`
   box-sizing: border-box;
 
   @media (max-width: 640px) {
-    flex-wrap: wrap;
-    padding: 12px 0px;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 16px;
+    flex-shrink: 0;
   }
 `;
 
 const CheckboxGroup = styled.div`
   display: flex;
   margin-left: 30px;
+
+  @media (max-width: 640px) {
+    margin-left: 8px;
+  }
 `;
 
 const Total = styled.div`
@@ -70,6 +76,11 @@ const Total = styled.div`
   color: ${White};
   font-size: ${XLarge};
   margin-right: 30px;
+
+  @media (max-width: 640px) {
+    margin-right: 0;
+    font-size: 14px;
+  }
 `;
 
 const Value = styled.span`
@@ -79,6 +90,10 @@ const Value = styled.span`
 const ListWrapper = styled.div`
   width: 100%;
   height: calc(100vh - var(--header-h) - 80px);
+
+  @media (max-width: 640px) {
+    height: calc(100vh - var(--header-h) - 48px);
+  }
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
