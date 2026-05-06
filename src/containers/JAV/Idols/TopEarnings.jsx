@@ -102,11 +102,6 @@ const FilterIdolsContainer = styled.div`
 
 const CheckboxGroup = styled.div`
   display: flex;
-  margin-left: 30px;
-
-  @media (max-width: 640px) {
-    margin-left: 0;
-  }
 `;
 
 const Total = styled.div`
@@ -232,7 +227,7 @@ function TopEarnings() {
         <MobileTotal>Total: {totalValue}</MobileTotal>
       </MobileFilterBar>
       <FilterIdolsContainer showFilter={showFilter}>
-        <div style={{ display: "flex", alignItems: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
           <CheckboxGroup>
             <Checkbox
               label={"Bonus"}
