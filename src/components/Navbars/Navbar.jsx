@@ -33,7 +33,7 @@ const Container = styled.div`
   width: min(300px, 85vw);
   height: 100vh;
   position: fixed;
-  z-index: 300;
+  z-index: 600;
   top: 0;
   left: ${(props) => (props.show ? 0 : "-100%")};
   background: ${(props) =>
