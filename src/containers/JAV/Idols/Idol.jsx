@@ -43,7 +43,7 @@ const Container = styled.div`
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  height: calc(100vh - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h));
   overflow: auto;
   padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;

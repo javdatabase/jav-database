@@ -119,7 +119,7 @@ const Result = styled.div`
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--header-h) - ${(props) => props.filterHeight}px);
+  height: calc(var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px);
   overflow: auto;
   box-sizing: border-box;
 
@@ -135,7 +135,7 @@ const Container = styled.div`
   }
 
   @media (max-width: 768px) {
-    height: calc(100vh - var(--header-h) - 48px);
+    height: calc(var(--full-h) - var(--header-h) - 48px);
   }
 `;
 
@@ -381,6 +381,8 @@ function Idols() {
             placeholder={"Select size cup..."}
             value={get(location.state, "cup", null)}
             onChange={(value) => handleChangeCup(value)}
+            menuPosition="fixed"
+            menuPortalTarget={document.body}
           />
           <SelectCustom
             isMulti={true}
@@ -392,6 +394,8 @@ function Idols() {
             placeholder={"Select model styles..."}
             value={get(location.state, "styles", null)}
             onChange={(value) => handleChangeStyles(value)}
+            menuPosition="fixed"
+            menuPortalTarget={document.body}
           />
           <CheckboxGroup>
             <Checkbox
@@ -459,9 +463,6 @@ function Idols() {
             />
           </CheckboxGroup>
         </RowFilter>
-        <Result>
-          ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
-        </Result>
       </FilterIdolsContainer>
       <Container filterHeight={filterHeight}>
         {idols.size === 0 ? (

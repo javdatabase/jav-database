@@ -1,5 +1,12 @@
 :root {
   --header-h: 100px;
+  --full-h: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --full-h: 100dvh;
+  }
 }
 
 @media (max-width: 768px) {
@@ -13,9 +20,18 @@ body,
 #root {
   height: 100%;
   overflow: hidden;
+  background: #000;
 }
 
 body {
   margin: 0;
   font-family: "Fredoka One", cursive;
+}
+
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
