@@ -218,6 +218,7 @@ function Idols() {
 
   useEffect(() => {
     const element = document.getElementById("filter-idols");
+    if (element) setFilterHeight(element.clientHeight);
     ElementResizeEvent(element, changeFilterHeight);
     return () => {
       ElementResizeEvent.unbind(element);

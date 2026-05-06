@@ -186,6 +186,7 @@ function Dvds() {
 
   useEffect(() => {
     const element = document.getElementById("filter-dvds");
+    if (element) setFilterHeight(element.clientHeight);
     ElementResizeEvent(element, changeFilterHeight);
     return () => {
       ElementResizeEvent.unbind(element);

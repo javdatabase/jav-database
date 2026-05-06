@@ -195,6 +195,7 @@ function Stars() {
 
   useEffect(() => {
     const element = document.getElementById("filter-stars");
+    if (element) setFilterHeight(element.clientHeight);
     ElementResizeEvent(element, changeFilterHeight);
     return () => {
       ElementResizeEvent.unbind(element);

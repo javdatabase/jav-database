@@ -50,8 +50,8 @@ const Container = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 
   @media (max-width: 640px) {
+    display: block;
     padding: 8px 4px;
-    align-content: flex-start;
   }
 
   &::-webkit-scrollbar {
@@ -74,8 +74,6 @@ const ProfileContainer = styled.div`
   margin: clamp(8px, 2vw, 20px);
 
   @media (max-width: 640px) {
-    min-width: 0;
-    width: 100%;
     margin: 4px 0;
   }
 `;

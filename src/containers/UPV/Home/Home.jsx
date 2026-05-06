@@ -21,6 +21,7 @@ const Container = styled.div`
   align-items: center;
   padding: 10px 0px;
   box-sizing: border-box;
+  overflow-y: auto;
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
 

@@ -33,6 +33,7 @@ import IdolEarning from "../../../components/Idols/IdolEarning";
 
 import {
   White,
+  Black,
   Orange,
   Pink,
   LightPurple,
@@ -41,7 +42,31 @@ import {
   DarkBlue,
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
-import { XLarge } from "../../../themes/font";
+import { Regular, XLarge } from "../../../themes/font";
+
+const MobileFilterBar = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    border-bottom: solid 3px ${Pink};
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+`;
+
+const FilterToggleButton = styled.div`
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: linear-gradient(to right, ${Pink}, ${Orange});
+  color: ${White};
+  cursor: pointer;
+  font-size: ${Regular};
+`;
 
 const FilterIdolsContainer = styled.div`
   position: relative;
@@ -55,10 +80,23 @@ const FilterIdolsContainer = styled.div`
   box-sizing: border-box;
 
   @media (max-width: 640px) {
-    min-height: 48px;
-    height: 48px;
-    padding: 0 16px;
-    flex-shrink: 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 520;
+    background: ${Black};
+    max-height: 80vh;
+    overflow-y: auto;
+    border-top: solid 3px ${Pink};
+    border-bottom: none;
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
+    transition: transform 0.3s ease-in-out;
   }
 `;
 
@@ -67,7 +105,7 @@ const CheckboxGroup = styled.div`
   margin-left: 30px;
 
   @media (max-width: 640px) {
-    margin-left: 8px;
+    margin-left: 0;
   }
 `;
 
@@ -78,7 +116,17 @@ const Total = styled.div`
   margin-right: 30px;
 
   @media (max-width: 640px) {
-    margin-right: 0;
+    display: none;
+  }
+`;
+
+const MobileTotal = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    align-self: center;
+    color: ${White};
     font-size: 14px;
   }
 `;
@@ -120,6 +168,11 @@ function TopEarnings() {
   const location = useLocation();
   const scrollerRef = useRef(null);
   const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
+  const [showFilter, setShowFilter] = useState(false);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const idols = useMemo(() => {
     if (get(location.state, "bonus", false)) {
@@ -157,9 +210,28 @@ function TopEarnings() {
     });
   }, [navigate, location]);
 
+  const totalValue = (
+    <Value>
+      {priceCurrency(
+        get(location.state, "original", false)
+          ? TOTAL_ORIGINAL_EARNINGS
+          : get(location.state, "bonus", false)
+          ? TOTAL_BONUS_EARNINGS
+          : TOTAL_EARNINGS
+      )}{" "}
+      ❂ / {idols.length} ❁
+    </Value>
+  );
+
   return (
     <Fragment>
-      <FilterIdolsContainer>
+      <MobileFilterBar>
+        <FilterToggleButton onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <MobileTotal>Total: {totalValue}</MobileTotal>
+      </MobileFilterBar>
+      <FilterIdolsContainer showFilter={showFilter}>
         <div style={{ display: "flex", alignItems: "center" }}>
           <CheckboxGroup>
             <Checkbox
@@ -178,19 +250,7 @@ function TopEarnings() {
             />
           </CheckboxGroup>
         </div>
-        <Total>
-          Total:{" "}
-          <Value>
-            {priceCurrency(
-              get(location.state, "original", false)
-                ? TOTAL_ORIGINAL_EARNINGS
-                : get(location.state, "bonus", false)
-                ? TOTAL_BONUS_EARNINGS
-                : TOTAL_EARNINGS
-            )}{" "}
-            ❂ / {idols.length} ❁
-          </Value>
-        </Total>
+        <Total>Total: {totalValue}</Total>
       </FilterIdolsContainer>
       <ListWrapper>
         <Virtuoso

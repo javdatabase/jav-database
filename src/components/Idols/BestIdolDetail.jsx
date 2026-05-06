@@ -17,7 +17,6 @@ import {
   White,
   Yellow,
   LightBlue,
-  Grey,
   Red,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
@@ -143,7 +142,7 @@ const DvdsSheet = styled.div`
   left: 0;
   right: 0;
   z-index: 520;
-  background: #1c1c1e;
+  background: ${(props) => props.sheetBg || `linear-gradient(to right, ${Orange}, ${Pink})`};
   max-height: 60vh;
   padding: 16px;
   border-top-left-radius: 18px;
@@ -222,7 +221,7 @@ const PosterDvd = styled(DvdPoster)`
 const CodeDvd = styled.div`
   margin-top: 5px;
   font-size: ${Regular};
-  color: ${(props) => (props.uncensored ? Grey : Black)};
+  color: ${Black};
 `;
 
 const Points = styled.div`
@@ -290,6 +289,13 @@ function BestIdolDetail({ data, active, customColor }) {
   );
 
   const color = useMemo(() => dvdPoints(data.points), [data.points]);
+
+  const sheetBg = customColor ||
+    (data.rank === 1
+      ? `linear-gradient(to right, ${Yellow}, ${Red})`
+      : data.rank === 2
+      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+      : `linear-gradient(to right, ${Orange}, ${Pink})`);
 
   const toggleModal = useCallback(() => {
     setShow(!show);
@@ -364,7 +370,7 @@ function BestIdolDetail({ data, active, customColor }) {
       {showDvds && (
         <>
           <DvdsSheetBackdrop onClick={toggleDvds} />
-          <DvdsSheet>
+          <DvdsSheet sheetBg={sheetBg}>
             {dvds.map((item) => (
               <SheetDvdItem
                 key={item.idDvd}
@@ -374,9 +380,7 @@ function BestIdolDetail({ data, active, customColor }) {
                 }}
               >
                 <SheetPosterDvd src={item.poster} />
-                <CodeDvd uncensored={item.type === "Uncensored"}>
-                  {item.code}
-                </CodeDvd>
+                <CodeDvd>{item.code}</CodeDvd>
               </SheetDvdItem>
             ))}
           </DvdsSheet>
