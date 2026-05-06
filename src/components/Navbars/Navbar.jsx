@@ -184,6 +184,11 @@ function Navbar({ show, toggleMenu }) {
               icon: LineChartIcon,
             },
             {
+              path: "/top-earnings",
+              title: "Top Earnings (All)",
+              icon: LineChartIcon,
+            },
+            {
               path: "/jav/best-idols",
               title: "Best Idols",
               icon: MedalIcon,
@@ -223,6 +228,11 @@ function Navbar({ show, toggleMenu }) {
             {
               path: "/upv/top-earnings",
               title: "Top Earnings",
+              icon: LineChartIcon,
+            },
+            {
+              path: "/top-earnings",
+              title: "Top Earnings (All)",
               icon: LineChartIcon,
             },
             {
