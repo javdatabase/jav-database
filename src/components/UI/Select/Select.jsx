@@ -19,7 +19,7 @@ const selectStyle = {
   input: (styles) => ({
     ...styles,
     fontFamily: "Fredoka One !important",
-    fontSize: Large,
+    fontSize: "16px",
     "& input": {
       font: "inherit",
     },
@@ -40,8 +40,8 @@ const selectStyle = {
   }),
 };
 
-function Selectable(props) {
-  return <Select {...props} styles={selectStyle} />;
+function Selectable({ menuPlacement = "auto", ...props }) {
+  return <Select {...props} styles={selectStyle} menuPlacement={menuPlacement} />;
 }
 
 const MemoSelectable = memo(Selectable);

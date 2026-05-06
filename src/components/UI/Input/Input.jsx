@@ -16,6 +16,10 @@ const InputCustom = styled.input`
   font-size: ${Large};
   outline: none;
 
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+
   ::placeholder {
     color: ${Grey};
   }
