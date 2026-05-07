@@ -1045,6 +1045,29 @@ const File1 = [
       },
     ],
   },
+  {
+    idStar: "ups021",
+    avatar: "https://pbs.twimg.com/media/GDjb6j9X0AAOTTQ.jpg:large",
+    name: "Anny Walker",
+    born: "02/01/2002",
+    height: "165 cm",
+    breast: "33 in",
+    cup: "C-Cup",
+    waist: "24 in",
+    hips: "34 in",
+    album: [
+      { picture: "https://pbs.twimg.com/media/F3U71vpXQAA981W.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/FP5yR3gWYAkMFij.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GItHU_bXYAAUO9e.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GBk_3v4WYAAqWDo.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/F0dQY9KWICA3rNd.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/Fp_8kenaMAED-tW.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GEDQSFxXkAA-3ks.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GEoQfO8XoAEjW4_.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GmZ9Ah9XUAAX5A-.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/FMXy8a5XIAYQcsG.jpg:large" },
+    ],
+  },
 ];
 
 export default File1;
