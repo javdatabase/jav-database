@@ -21,13 +21,6 @@ import {
   getTotalBonusEarnings,
   getTotalIdolEarnings,
 } from "../../../services/jav/idols.service";
-
-const ALL_EARNING_IDOLS = getAllEarningIdols();
-const ALL_BONUS_IDOLS = getAllBonusIdols();
-const ALL_ORIGINAL_IDOLS = getAllOriginalIdols();
-const TOTAL_ORIGINAL_EARNINGS = getTotalOriginalEarnings();
-const TOTAL_BONUS_EARNINGS = getTotalBonusEarnings();
-const TOTAL_EARNINGS = getTotalIdolEarnings();
 import Checkbox from "../../../components/UI/Checkbox/Checkbox";
 import IdolEarning from "../../../components/Idols/IdolEarning";
 
@@ -43,6 +36,8 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Regular, XLarge } from "../../../themes/font";
+
+const COOKIE_KEY = "jav-top-earnings-scroll";
 
 const MobileFilterBar = styled.div`
   display: none;
@@ -164,8 +159,15 @@ function TopEarnings() {
   const navigate = useNavigate();
   const location = useLocation();
   const scrollerRef = useRef(null);
-  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
   const [showFilter, setShowFilter] = useState(false);
+
+  const allEarningIdols = useMemo(() => getAllEarningIdols(), []);
+  const allBonusIdols = useMemo(() => getAllBonusIdols(), []);
+  const allOriginalIdols = useMemo(() => getAllOriginalIdols(), []);
+  const totalOriginalEarnings = useMemo(() => getTotalOriginalEarnings(), []);
+  const totalBonusEarnings = useMemo(() => getTotalBonusEarnings(), []);
+  const totalEarnings = useMemo(() => getTotalIdolEarnings(), []);
 
   const toggleFilter = useCallback(() => {
     setShowFilter((prev) => !prev);
@@ -173,18 +175,18 @@ function TopEarnings() {
 
   const idols = useMemo(() => {
     if (get(location.state, "bonus", false)) {
-      return ALL_BONUS_IDOLS;
+      return allBonusIdols;
     } else if (get(location.state, "original", false)) {
-      return ALL_ORIGINAL_IDOLS;
+      return allOriginalIdols;
     } else {
-      return ALL_EARNING_IDOLS;
+      return allEarningIdols;
     }
-  }, [location]);
+  }, [location.state, allBonusIdols, allOriginalIdols, allEarningIdols]);
 
   useEffect(() => {
     return () => {
       if (scrollerRef.current) {
-        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
       }
     };
   }, []);
@@ -211,10 +213,10 @@ function TopEarnings() {
     <Value>
       {priceCurrency(
         get(location.state, "original", false)
-          ? TOTAL_ORIGINAL_EARNINGS
+          ? totalOriginalEarnings
           : get(location.state, "bonus", false)
-          ? TOTAL_BONUS_EARNINGS
-          : TOTAL_EARNINGS
+          ? totalBonusEarnings
+          : totalEarnings
       )}{" "}
       ❂ / {idols.length} ❁
     </Value>

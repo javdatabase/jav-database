@@ -18,37 +18,58 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  ${center}
-  display: ${(props) => (props.show ? "flex" : "none")};
+  display: ${(props) => (props.show ? "block" : "none")};
   padding: 10px;
   border-radius: 18px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   background: linear-gradient(to right, ${Grey}, ${Blue});
   animation: ${fadeIn} 0.3s ease-in-out;
 `;
 
+const Wrapper = styled.div`
+  display: flex;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+  }
+`;
+
 const AvatarContainer = styled.div`
   position: relative;
-  width: 16vw;
-  height: 22vw;
+  width: clamp(180px, 16vw, 280px);
+  aspect-ratio: 8 / 11;
   border-radius: 18px;
   overflow: hidden;
+
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+  }
 `;
 
 const AvatarStar = styled(Image)`
-  width: 16vw;
-  height: 22vw;
+  width: 100%;
+  height: 100%;
   border-radius: 18px;
   object-fit: cover;
 `;
 
 const DetailContainer = styled.div`
-  width: 28vw;
-  height: calc(22vw + 6px);
+  width: clamp(180px, 28vw, 450px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+    padding: 10px 5px;
+    min-height: 180px;
+  }
 `;
 
 const NameStar = styled.div`
@@ -66,7 +87,7 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 16vw;
+  width: 100%;
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
@@ -109,29 +130,31 @@ function StarDetail({ show, toggleModal, data }) {
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
       <Container show={show}>
-        <AvatarContainer>
-          <AvatarStar src={get(data, "avatar", null)} />
-          <ViewProfile to={`/upv/star/${get(data, "idStar", "")}`}>
-            View
-          </ViewProfile>
-        </AvatarContainer>
-        <DetailContainer>
-          <NameStar>
-            {get(data, "name", "")}{" "}
-            {get(data, "other", "") ? `(${get(data, "other")})` : ""}
-          </NameStar>
-          <InformationStar>
-            ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-            <br />● Height: {get(data, "height", "")}
-            <br />● Breast: {get(data, "breast", "")}{" "}
-            <StarCup cup={get(data, "cup", "")}>
-              ({get(data, "cup", "")})
-            </StarCup>
-            <br />● Waist: {get(data, "waist", "")}
-            <br />● Hips: {get(data, "hips", "")}
-          </InformationStar>
-          <div style={{ height: 46 }} />
-        </DetailContainer>
+        <Wrapper>
+          <AvatarContainer>
+            <AvatarStar src={get(data, "avatar", null)} />
+            <ViewProfile to={`/upv/star/${get(data, "idStar", "")}`}>
+              View
+            </ViewProfile>
+          </AvatarContainer>
+          <DetailContainer>
+            <NameStar>
+              {get(data, "name", "")}{" "}
+              {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+            </NameStar>
+            <InformationStar>
+              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
+              <br />● Height: {get(data, "height", "")}
+              <br />● Breast: {get(data, "breast", "")}{" "}
+              <StarCup cup={get(data, "cup", "")}>
+                ({get(data, "cup", "")})
+              </StarCup>
+              <br />● Waist: {get(data, "waist", "")}
+              <br />● Hips: {get(data, "hips", "")}
+            </InformationStar>
+            <div style={{ height: 46 }} />
+          </DetailContainer>
+        </Wrapper>
       </Container>
     </Fragment>,
     document.body

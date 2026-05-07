@@ -31,6 +31,12 @@ const Container = styled.div`
   &:hover {
     transform: translateY(-20px);
   }
+
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(0);
+    }
+  }
 `;
 
 const AvatarContainer = styled.div`

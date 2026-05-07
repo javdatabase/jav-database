@@ -2,6 +2,8 @@ import React, { Suspense, lazy } from "react";
 import styled from "styled-components";
 import { Routes, Route, Navigate } from "react-router-dom";
 
+import { checkPrewarmed } from "../services/prewarm";
+
 import LoadingIcon from "../assets/images/ic_loading_jav/ic_loading_jav.svg";
 
 import { Black, White } from "../themes/colors";
@@ -111,9 +113,15 @@ const UPVStarDataTool = lazy(() =>
   componentLoader(() => import("../containers/Common/Tools/UPVStarData"))
 );
 
+function PrewarmGuard({ children }) {
+  checkPrewarmed();
+  return children;
+}
+
 function AppRoutes() {
   return (
     <Suspense fallback={<Loading />}>
+      <PrewarmGuard>
       <Routes>
         <Route path="/" element={<Navigate to="/jav" replace />} />
         <Route path="/jav/*" element={<Jav />} />
@@ -129,6 +137,7 @@ function AppRoutes() {
         <Route path="/tools/upv-star-data" element={<UPVStarDataTool />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </PrewarmGuard>
     </Suspense>
   );
 }

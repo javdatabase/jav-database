@@ -9,21 +9,35 @@ import { White, Black, Grey, Blue } from "../../themes/colors";
 import { fadeIn, center } from "../../themes/styled";
 import { XXLarge } from "../../themes/font";
 
-const AvatarStar = styled(Image)`
+const AvatarModal = styled.div`
   position: fixed;
   z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: ${(props) => (props.show === "true" ? "block" : "none")};
+  min-width: 62vh;
   height: 90vh;
-  object-fit: cover;
   border-radius: 12px;
   animation: ${fadeIn} 0.3s ease-in-out;
 
   @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
     height: 65vh;
-    max-width: 70vw;
+  }
+`;
+
+const AvatarStar = styled(Image)`
+  min-width: 62vh;
+  height: 90vh;
+  object-fit: cover;
+  border-radius: 12px;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
+    height: 65vh;
   }
 `;
 
@@ -143,7 +157,9 @@ function StarPicture({ show, toggleModal, listData, data, setData }) {
       <PrevButton show={show.toString()} onClick={prevImage}>
         {"<"}
       </PrevButton>
-      <AvatarStar show={show.toString()} src={data} />
+      <AvatarModal show={show.toString()}>
+        <AvatarStar src={data} />
+      </AvatarModal>
       <NextButton show={show.toString()} onClick={nextImage}>
         {">"}
       </NextButton>

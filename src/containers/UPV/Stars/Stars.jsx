@@ -174,7 +174,6 @@ function Stars() {
   }, []);
 
   const stars = useMemo(() => {
-    setShow(false);
     const state = location.state;
     const result = ALL_STARS_BY_PAGE(
       get(state, "name", ""),
@@ -186,6 +185,10 @@ function Stars() {
       30
     );
     return result;
+  }, [location.state]);
+
+  useEffect(() => {
+    setShow(false);
   }, [location.state]);
 
   const changeFilterHeight = useCallback(() => {
@@ -318,9 +321,6 @@ function Stars() {
             onChange={(e) => handleChangeHips(e.target.value)}
           />
         </RowFilter>
-        <Result>
-          ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
-        </Result>
       </FilterStarsContainer>
       <Container filterHeight={filterHeight}>
         {stars.size === 0 ? (

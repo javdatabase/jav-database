@@ -8,7 +8,7 @@ import { Large, XXLarge } from "../../themes/font";
 const Container = styled.div`
   width: 100%;
   height: 100%;
-  padding: 35px 320px;
+  padding: 35px clamp(16px, 10vw, 320px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 `;

@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, Fragment } from "react";
+import React, { useRef, useState, useMemo, useEffect, Fragment } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
 import { Virtuoso } from "react-virtuoso";
@@ -8,14 +8,13 @@ import {
   getAllEarningStars,
   getTotalStarEarnings,
 } from "../../../services/upv/stars.service";
-
-const ALL_EARNING_STARS = getAllEarningStars();
-const TOTAL_EARNINGS = getTotalStarEarnings();
 import StarEarning from "../../../components/Stars/StarEarning";
 
 import { Grey, Blue, White } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { XLarge } from "../../../themes/font";
+
+const COOKIE_KEY = "upv-top-earnings-scroll";
 
 const FilterStarsContainer = styled.div`
   position: relative;
@@ -82,12 +81,14 @@ const StarItem = styled.div`
 
 function TopEarnings() {
   const scrollerRef = useRef(null);
-  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+  const allEarningStars = useMemo(() => getAllEarningStars(), []);
+  const totalEarnings = useMemo(() => getTotalStarEarnings(), []);
 
   useEffect(() => {
     return () => {
       if (scrollerRef.current) {
-        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
       }
     };
   }, []);
@@ -98,14 +99,14 @@ function TopEarnings() {
         <Total>
           Total:{" "}
           <Value>
-            {priceCurrency(TOTAL_EARNINGS)} ❂ / {ALL_EARNING_STARS.length} ❁
+            {priceCurrency(totalEarnings)} ❂ / {allEarningStars.length} ❁
           </Value>
         </Total>
       </FilterStarsContainer>
       <ListWrapper>
         <Virtuoso
           style={{ height: "100%" }}
-          data={ALL_EARNING_STARS}
+          data={allEarningStars}
           initialScrollTop={initialScroll}
           scrollerRef={(ref) => {
             if (ref) scrollerRef.current = ref;

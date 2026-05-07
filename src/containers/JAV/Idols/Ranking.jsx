@@ -1,15 +1,15 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useMemo, useEffect } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
 import { Virtuoso } from "react-virtuoso";
 
 import { getAllIdolsDetail } from "../../../services/jav/idols.service";
-
-const ALL_IDOLS_DETAIL = getAllIdolsDetail();
 import IdolRanking from "../../../components/Idols/IdolRanking";
 
 import { Orange, Pink } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
+
+const COOKIE_KEY = "jav-ranking-scroll";
 
 const ListWrapper = styled.div`
   width: 100%;
@@ -37,12 +37,13 @@ const IdolItem = styled.div`
 
 function Ranking() {
   const scrollerRef = useRef(null);
-  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+  const allIdolsDetail = useMemo(() => getAllIdolsDetail(), []);
 
   useEffect(() => {
     return () => {
       if (scrollerRef.current) {
-        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
       }
     };
   }, []);
@@ -51,7 +52,7 @@ function Ranking() {
     <ListWrapper>
       <Virtuoso
         style={{ height: "100%" }}
-        data={ALL_IDOLS_DETAIL}
+        data={allIdolsDetail}
         initialScrollTop={initialScroll}
         scrollerRef={(ref) => {
           if (ref) scrollerRef.current = ref;

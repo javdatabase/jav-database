@@ -18,17 +18,14 @@ import {
   getAllEarningIdols,
   getTotalIdolEarnings,
 } from "../../services/jav/idols.service";
-
-const ALL_EARNING_STARS = getAllEarningStars();
-const STAR_TOTAL_EARNINGS = getTotalStarEarnings();
-const ALL_EARNING_IDOLS = getAllEarningIdols();
-const IDOL_TOTAL_EARNINGS = getTotalIdolEarnings();
 import StarEarning from "../../components/Stars/StarEarning";
 import IdolEarning from "../../components/Idols/IdolEarning";
 
 import { Grey, Blue, White, Pink } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
 import { XLarge } from "../../themes/font";
+
+const COOKIE_KEY = "common-top-earnings-scroll";
 
 const FilterStarsContainer = styled.div`
   position: relative;
@@ -99,23 +96,28 @@ const Item = styled.div`
 
 function TopEarnings() {
   const scrollerRef = useRef(null);
-  const [initialScroll] = useState(() => Number(Cookies.get("scroll") || 0));
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+
+  const allEarningStars = useMemo(() => getAllEarningStars(), []);
+  const allEarningIdols = useMemo(() => getAllEarningIdols(), []);
+  const starTotalEarnings = useMemo(() => getTotalStarEarnings(), []);
+  const idolTotalEarnings = useMemo(() => getTotalIdolEarnings(), []);
 
   const data = useMemo(() => {
     return []
-      .concat(ALL_EARNING_STARS, ALL_EARNING_IDOLS)
+      .concat(allEarningStars, allEarningIdols)
       .sort((a, b) => b.earnings + b.bonus * 4 - (a.earnings + a.bonus * 4))
       .map((item, index) => ({ ...item, position: index + 1 }));
-  }, []);
+  }, [allEarningStars, allEarningIdols]);
 
   const total = useMemo(() => {
-    return STAR_TOTAL_EARNINGS + IDOL_TOTAL_EARNINGS;
-  }, []);
+    return starTotalEarnings + idolTotalEarnings;
+  }, [starTotalEarnings, idolTotalEarnings]);
 
   useEffect(() => {
     return () => {
       if (scrollerRef.current) {
-        Cookies.set("scroll", String(scrollerRef.current.scrollTop || 0));
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
       }
     };
   }, []);

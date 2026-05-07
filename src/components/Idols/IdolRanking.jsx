@@ -244,6 +244,12 @@ const DvdItem = styled.div`
   &:hover {
     transform: translateY(-10px);
   }
+
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(0);
+    }
+  }
 `;
 
 const PosterDvd = styled(DvdPoster)`
