@@ -46,7 +46,7 @@ const Container = styled.div`
 const MobileTabBar = styled.div`
   display: none;
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     display: flex;
     width: 100%;
     padding: 0 8px;
@@ -92,7 +92,7 @@ const ButtonLeft = styled.div`
     color: ${Black};
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     display: none;
   }
 `;
@@ -118,7 +118,7 @@ const ButtonRight = styled.div`
     color: ${Black};
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     display: none;
   }
 `;
