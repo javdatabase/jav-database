@@ -64,7 +64,7 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
           }
           componentLoader(lazyComponent, attemptsLeft - 1).then(
             resolve,
-            reject
+            reject,
           );
         }, 500);
       });
@@ -72,51 +72,51 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
 }
 
 const Home = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Home/Home"))
+  componentLoader(() => import("../containers/JAV/Home/Home")),
 );
 
 const LuckyBox = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Home/LuckyBox"))
+  componentLoader(() => import("../containers/JAV/Home/LuckyBox")),
 );
 
 const BestIdols = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Idols/BestIdols"))
+  componentLoader(() => import("../containers/JAV/Idols/BestIdols")),
 );
 
 const TopEarnings = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Idols/TopEarnings"))
+  componentLoader(() => import("../containers/JAV/Idols/TopEarnings")),
 );
 
 const Ranking = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Idols/Ranking"))
+  componentLoader(() => import("../containers/JAV/Idols/Ranking")),
 );
 
 const Idols = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Idols/Idols"))
+  componentLoader(() => import("../containers/JAV/Idols/Idols")),
 );
 
 const Idol = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Idols/Idol"))
+  componentLoader(() => import("../containers/JAV/Idols/Idol")),
 );
 
 const Dvds = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Dvds/Dvds"))
+  componentLoader(() => import("../containers/JAV/Dvds/Dvds")),
 );
 
 const PreReleaseDvds = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Dvds/PreReleaseDvds"))
+  componentLoader(() => import("../containers/JAV/Dvds/PreReleaseDvds")),
 );
 
 const AmateurDvds = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Dvds/AmateurDvds"))
+  componentLoader(() => import("../containers/JAV/Dvds/AmateurDvds")),
 );
 
 const Videos = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Videos/Videos"))
+  componentLoader(() => import("../containers/JAV/Videos/Videos")),
 );
 
 const Video = lazy(() =>
-  componentLoader(() => import("../containers/JAV/Videos/Video"))
+  componentLoader(() => import("../containers/JAV/Videos/Video")),
 );
 
 function JRoutes() {

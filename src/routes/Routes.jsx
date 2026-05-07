@@ -1,8 +1,8 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useState, useEffect } from "react";
 import styled from "styled-components";
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import { checkPrewarmed } from "../services/prewarm";
+import { prewarm } from "../services/prewarm";
 
 import LoadingIcon from "../assets/images/ic_loading_jav/ic_loading_jav.svg";
 
@@ -66,7 +66,7 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
           }
           componentLoader(lazyComponent, attemptsLeft - 1).then(
             resolve,
-            reject
+            reject,
           );
         }, 500);
       });
@@ -78,50 +78,59 @@ const Jav = lazy(() => componentLoader(() => import("./JRoutes")));
 const Upv = lazy(() => componentLoader(() => import("./URoutes")));
 
 const Debug = lazy(() =>
-  componentLoader(() => import("../containers/Common/Debug"))
+  componentLoader(() => import("../containers/Common/Debug")),
 );
 
 const Tools = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/Tools"))
+  componentLoader(() => import("../containers/Common/Tools/Tools")),
 );
 
 const TopEarnings = lazy(() =>
-  componentLoader(() => import("../containers/Common/TopEarnings"))
+  componentLoader(() => import("../containers/Common/TopEarnings")),
 );
 
 const GetJAVDvdDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/GetJAVDvdData"))
+  componentLoader(() => import("../containers/Common/Tools/GetJAVDvdData")),
 );
 
 const JAVDvdDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/JAVDvdData"))
+  componentLoader(() => import("../containers/Common/Tools/JAVDvdData")),
 );
 
 const JAVIdolDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/JAVIdolData"))
+  componentLoader(() => import("../containers/Common/Tools/JAVIdolData")),
 );
 
 const JAVVideoDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/JAVVideoData"))
+  componentLoader(() => import("../containers/Common/Tools/JAVVideoData")),
 );
 
 const UPVVideoDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/UPVVideoData"))
+  componentLoader(() => import("../containers/Common/Tools/UPVVideoData")),
 );
 
 const UPVStarDataTool = lazy(() =>
-  componentLoader(() => import("../containers/Common/Tools/UPVStarData"))
+  componentLoader(() => import("../containers/Common/Tools/UPVStarData")),
 );
 
-function PrewarmGuard({ children }) {
-  checkPrewarmed();
-  return children;
-}
-
 function AppRoutes() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const promise = prewarm();
+    promise.then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!ready) return <Loading />;
+
   return (
     <Suspense fallback={<Loading />}>
-      <PrewarmGuard>
       <Routes>
         <Route path="/" element={<Navigate to="/jav" replace />} />
         <Route path="/jav/*" element={<Jav />} />
@@ -137,7 +146,6 @@ function AppRoutes() {
         <Route path="/tools/upv-star-data" element={<UPVStarDataTool />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      </PrewarmGuard>
     </Suspense>
   );
 }

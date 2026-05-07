@@ -64,7 +64,7 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
           }
           componentLoader(lazyComponent, attemptsLeft - 1).then(
             resolve,
-            reject
+            reject,
           );
         }, 500);
       });
@@ -72,23 +72,23 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
 }
 
 const Home = lazy(() =>
-  componentLoader(() => import("../containers/UPV/Home/Home"))
+  componentLoader(() => import("../containers/UPV/Home/Home")),
 );
 
 const LuckyBox = lazy(() =>
-  componentLoader(() => import("../containers/UPV/Home/LuckyBox"))
+  componentLoader(() => import("../containers/UPV/Home/LuckyBox")),
 );
 
 const Stars = lazy(() =>
-  componentLoader(() => import("../containers/UPV/Stars/Stars"))
+  componentLoader(() => import("../containers/UPV/Stars/Stars")),
 );
 
 const Star = lazy(() =>
-  componentLoader(() => import("../containers/UPV/Stars/Star"))
+  componentLoader(() => import("../containers/UPV/Stars/Star")),
 );
 
 const TopEarnings = lazy(() =>
-  componentLoader(() => import("../containers/UPV/Stars/TopEarnings"))
+  componentLoader(() => import("../containers/UPV/Stars/TopEarnings")),
 );
 
 function URoutes() {
