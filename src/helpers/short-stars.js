@@ -19,6 +19,7 @@ const ShortStars = [
   { idStar: "jai018", name: "Tru Kait" },
   { idStar: "jai019", name: "Sybil A Kailena" },
   { idStar: "jai020", name: "Blair Williams" },
+  { idStar: "jai021", name: "Anny Walker" },
 ];
 
 export default ShortStars;

@@ -146,6 +146,15 @@ const MobilePhotosBtn = styled.div`
   }
 `;
 
+const DesktopEmpty = styled.div`
+  height: 46px;
+
+  @media (max-width: 768px) {
+    display: none;
+    height: 0px;
+  }
+`;
+
 const PicturesContainer = styled.div`
   width: calc(25vw + 50px);
   min-width: calc(25vw + 50px);
@@ -265,7 +274,7 @@ function StarEarning({ data, overall }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
@@ -298,6 +307,7 @@ function StarEarning({ data, overall }) {
                 Photos ({Math.min(data.album.length, 10)})
               </MobilePhotosBtn>
             )}
+            <DesktopEmpty />
           </StarInformationContainer>
           <PicturesContainer>
             {data.album

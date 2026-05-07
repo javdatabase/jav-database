@@ -83,6 +83,15 @@ const InformationStar = styled.div`
   line-height: 30px;
 `;
 
+const DesktopEmpty = styled.div`
+  height: 46px;
+
+  @media (max-width: 768px) {
+    display: none;
+    height: 0px;
+  }
+`;
+
 const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
@@ -111,7 +120,7 @@ function StarDetail({ show, toggleModal, data }) {
         toggleModal();
       }
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   useEffect(() => {
@@ -152,12 +161,12 @@ function StarDetail({ show, toggleModal, data }) {
               <br />● Waist: {get(data, "waist", "")}
               <br />● Hips: {get(data, "hips", "")}
             </InformationStar>
-            <div style={{ height: 46 }} />
+            <DesktopEmpty />
           </DetailContainer>
         </Wrapper>
       </Container>
     </Fragment>,
-    document.body
+    document.body,
   );
 }
 

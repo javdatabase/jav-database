@@ -128,6 +128,15 @@ const MobilePhotosBtn = styled.div`
   }
 `;
 
+const DesktopEmpty = styled.div`
+  height: 46px;
+
+  @media (max-width: 768px) {
+    display: none;
+    height: 0px;
+  }
+`;
+
 const PicturesContainer = styled.div`
   width: calc(25vw + 50px);
   min-width: calc(25vw + 50px);
@@ -213,7 +222,7 @@ function BestStarDetail({ data, active, customColor }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
@@ -244,10 +253,13 @@ function BestStarDetail({ data, active, customColor }) {
                 <br />● Hips: {data.hips}
               </InformationStar>
               {data.album.length > 0 && (
-                <MobilePhotosBtn onClick={() => handleModal(data.album[0].picture)}>
+                <MobilePhotosBtn
+                  onClick={() => handleModal(data.album[0].picture)}
+                >
                   Photos ({Math.min(data.album.length, 10)})
                 </MobilePhotosBtn>
               )}
+              <DesktopEmpty />
             </StarInformationContainer>
             <PicturesContainer>
               {data.album
