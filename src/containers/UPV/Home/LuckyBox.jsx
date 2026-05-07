@@ -111,6 +111,12 @@ const ButtonRight = styled.div`
 
 const VideoContainer = styled.div`
   margin: 10px 0px 30px;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
 `;
 
 const Title = styled.div`
@@ -139,6 +145,13 @@ const VideoContent = styled.div`
   aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
+  overflow: hidden;
+
+  iframe {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
 `;
 
 const WaterWheelSliderContainer = styled.div`
@@ -253,7 +266,7 @@ function LuckyBox() {
           </StarsContainer>
           <VideoContent
             dangerouslySetInnerHTML={{
-              __html: get(data, "content", ""),
+              __html: get(data, "content", "").replace(/<iframe /gi, '<iframe sandbox="allow-scripts allow-same-origin allow-presentation allow-forms" '),
             }}
           />
         </VideoContainer>

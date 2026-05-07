@@ -163,7 +163,7 @@ function Home() {
         </StarsContainer>
         <VideoContent
           dangerouslySetInnerHTML={{
-            __html: get(ALL_VIDEOS[highlight], "content", ""),
+            __html: get(ALL_VIDEOS[highlight], "content", "").replace(/<iframe /gi, '<iframe sandbox="allow-scripts allow-same-origin allow-presentation allow-forms" '),
           }}
         />
       </VideoContainer>
