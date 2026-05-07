@@ -35,31 +35,8 @@ const Body = styled.div`
   background: ${Black};
 `;
 
-const ButtonLink = styled(Link)`
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 500;
-  ${center};
-  width: 50px;
-  height: 50px;
-  border-radius: 50px;
-  background: ${White};
-  box-shadow: 0px 0px 20px 0px ${Black};
-
-  &:hover {
-    box-shadow: 0px 0px 20px 0px ${Grey};
-  }
-
-  img {
-    width: 30px;
-    height: 30px;
-  }
-`;
-
 const TopEarningsLink = styled(Link)`
   position: fixed;
-  bottom: unset;
   top: 25px;
   left: 50%;
   transform: translateX(-50%);
@@ -82,6 +59,29 @@ const TopEarningsLink = styled(Link)`
     display: none;
   }
 `;
+
+const ButtonLink = styled(Link)`
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 500;
+  ${center};
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background: ${White};
+  box-shadow: 0px 0px 20px 0px ${Black};
+
+  &:hover {
+    box-shadow: 0px 0px 20px 0px ${Grey};
+  }
+
+  img {
+    width: 30px;
+    height: 30px;
+  }
+`;
+
 
 function Layout() {
   const location = useLocation();
@@ -148,9 +148,9 @@ function Layout() {
 
   return (
     <Container>
+      <TopEarningsLink to="/top-earnings">❂</TopEarningsLink>
       <Navbar show={show} toggleMenu={toggleMenu} />
       <Header title={title} toggleMenu={toggleMenu} />
-      <TopEarningsLink to={"/top-earnings"}>❂</TopEarningsLink>
       <Body>
         <ErrorBoundary>
           <Routes />

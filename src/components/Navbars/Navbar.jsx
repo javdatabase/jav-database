@@ -27,7 +27,7 @@ import SwapIcon from "../../assets/images/ic_swap/ic_swap.svg";
 
 import { Black, White, Grey, Blue, Pink, Orange } from "../../themes/colors";
 import { center } from "../../themes/styled";
-import { XLarge } from "../../themes/font";
+import { XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: min(300px, 85vw);
@@ -121,6 +121,31 @@ const ButtonSwitch = styled(Link)`
   }
 `;
 
+const TopEarningsFixed = styled(Link)`
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 601;
+  ${center};
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background: ${Black};
+  box-shadow: 0px 0px 20px 0px ${Black};
+  text-decoration: none;
+  color: ${Pink};
+  font-size: ${XXLarge};
+  display: none;
+
+  @media (max-width: 768px) {
+    display: ${(props) => (props.show ? "flex" : "none")};
+  }
+
+  &:hover {
+    box-shadow: 0px 0px 20px 0px ${Grey};
+  }
+`;
+
 const Navigate = styled(Link)`
   padding: 20px 30px;
   background: ${(props) => (props.active === 1 ? Black : "transparent")};
@@ -184,11 +209,6 @@ function Navbar({ show, toggleMenu }) {
               icon: LineChartIcon,
             },
             {
-              path: "/top-earnings",
-              title: "Top Earnings (All)",
-              icon: LineChartIcon,
-            },
-            {
               path: "/jav/best-idols",
               title: "Best Idols",
               icon: MedalIcon,
@@ -231,17 +251,12 @@ function Navbar({ show, toggleMenu }) {
               icon: LineChartIcon,
             },
             {
-              path: "/top-earnings",
-              title: "Top Earnings (All)",
-              icon: LineChartIcon,
-            },
-            {
               path: "/upv/stars",
               title: `Stars (${SIZE_STARS})`,
               icon: WomanIcon,
             },
           ],
-    [location.pathname]
+    [location.pathname],
   );
 
   const handleClickLogo = useCallback(() => {
@@ -251,6 +266,9 @@ function Navbar({ show, toggleMenu }) {
 
   return (
     <Fragment>
+      <TopEarningsFixed to="/top-earnings" show={show} onClick={toggleMenu}>
+        ❂
+      </TopEarningsFixed>
       <Backdrop show={show} hiddenModal={toggleMenu} />
       <Container show={show} main={String(!isNotMain(location.pathname))}>
         <LogoContainer onClick={handleClickLogo}>

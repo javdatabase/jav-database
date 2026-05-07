@@ -3,8 +3,6 @@ import styled from "styled-components";
 
 import { getIdolRank } from "../../../services/jav/common.service";
 import { getBestIdols } from "../../../services/jav/idols.service";
-
-const BEST_IDOLS = getBestIdols();
 import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Slider";
 import BestIdolCard from "../../../components/Idols/BestIdolCard";
 import BestIdolDetail from "../../../components/Idols/BestIdolDetail";
@@ -27,7 +25,6 @@ const Container = styled.div`
     padding: 10px 0px;
   }
 `;
-
 
 const WaterWheelSliderContainer = styled.div`
   --slide-w: 14vw;
@@ -57,20 +54,20 @@ const DetailContainer = styled.div`
 function BestIdols() {
   const [highlight, setHighlight] = useState(0);
 
-  const data = useMemo(() => {
-    return BEST_IDOLS || [];
-  }, []);
+  const data = useMemo(() => getBestIdols() || [], []);
 
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
   }, []);
 
-  const customColor =
-    getIdolRank(data[highlight].idIdol) === 1
+  const current = data[highlight];
+  const customColor = current
+    ? getIdolRank(current.idIdol) === 1
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : getIdolRank(data[highlight].idIdol) === 2
+      : getIdolRank(current.idIdol) === 2
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right,  ${Orange}, ${Pink})`;
+      : `linear-gradient(to right, ${Orange}, ${Pink})`
+    : `linear-gradient(to right, ${Orange}, ${Pink})`;
 
   return (
     <Container>

@@ -9,6 +9,12 @@ import "./index.css";
 
 prewarm();
 
+function setFullHeight() {
+  document.documentElement.style.setProperty("--full-h", `${window.innerHeight}px`);
+}
+setFullHeight();
+window.addEventListener("resize", setFullHeight);
+
 const root = createRoot(document.getElementById("root"));
 root.render(
   <StrictMode>

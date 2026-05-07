@@ -59,7 +59,7 @@ const Content = styled.div`
 
 const ButtonType = styled(Link)`
   ${center};
-  width: 150px;
+  width: 180px;
   background: ${(props) => props.background};
   padding: 10px 30px;
   border-radius: 6px;

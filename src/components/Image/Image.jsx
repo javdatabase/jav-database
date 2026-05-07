@@ -17,7 +17,7 @@ import { center } from "../../themes/styled";
 const Dummy = styled.div`
   ${center}
   border: solid 1px ${White};
-  border-radius: 18px;
+  border-radius: inherit;
   box-sizing: border-box;
 
   img {

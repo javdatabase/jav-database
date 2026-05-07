@@ -30,8 +30,8 @@ const Container = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 
   @media (max-width: 640px) {
+    display: block;
     padding: 8px 4px;
-    align-content: flex-start;
   }
 
   &::-webkit-scrollbar {
@@ -110,6 +110,10 @@ const PointsStar = styled.div`
   margin-top: 10px;
   margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
+
+  @media (max-width: 640px) {
+    margin-bottom: 8px;
+  }
   background: linear-gradient(to right, ${Grey}, ${Blue});
   color: ${Black};
   font-size: ${XLarge};

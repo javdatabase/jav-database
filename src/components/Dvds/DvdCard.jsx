@@ -18,6 +18,12 @@ const Container = styled.div`
   &:hover {
     transform: translateY(-10px);
   }
+
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(0);
+    }
+  }
 `;
 
 const PosterWrapper = styled.div`

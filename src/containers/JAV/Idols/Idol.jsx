@@ -165,6 +165,10 @@ const PointsIdol = styled.div`
   margin-top: 10px;
   margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
+
+  @media (max-width: 640px) {
+    margin-bottom: 8px;
+  }
   background: ${(props) =>
     props.queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
