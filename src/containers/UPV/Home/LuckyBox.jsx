@@ -266,7 +266,7 @@ function LuckyBox() {
           </StarsContainer>
           <VideoContent
             dangerouslySetInnerHTML={{
-              __html: get(data, "content", "").replace(/<iframe /gi, '<iframe sandbox="allow-scripts allow-same-origin allow-presentation allow-forms" '),
+              __html: get(data, "content", ""),
             }}
           />
         </VideoContainer>
