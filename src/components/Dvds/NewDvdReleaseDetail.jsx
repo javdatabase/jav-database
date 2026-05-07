@@ -144,6 +144,12 @@ const VideoButtonLink = styled(Link)`
   height: 25px;
   border-radius: 25px;
   background: ${Yellow};
+
+  @media (max-width: 640px) {
+    top: auto;
+    bottom: 0px;
+    right: 30px;
+  }
 `;
 
 const WebVideoButtonLink = styled.a`
@@ -156,6 +162,12 @@ const WebVideoButtonLink = styled.a`
   height: 25px;
   border-radius: 25px;
   background: ${Green};
+
+  @media (max-width: 640px) {
+    top: auto;
+    bottom: 0px;
+    right: 0px;
+  }
 `;
 
 const Dot = styled.span`
