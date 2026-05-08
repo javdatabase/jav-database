@@ -67,6 +67,7 @@ const AvatarContainer = styled.div`
 
   @media (max-width: 600px) {
     width: min(80vw, 280px);
+    height: calc(min(80vw, 280px) * 11 / 8);
   }
 `;
 
