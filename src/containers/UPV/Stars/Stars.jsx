@@ -19,147 +19,24 @@ import Pagination from "../../../components/UI/Pagination/Pagination";
 import StarCard from "../../../components/Stars/StarCard";
 import StarDetail from "../../../components/Stars/StarDetail";
 
-import { White, Black, Grey, Blue } from "../../../themes/colors";
-import { Regular } from "../../../themes/font";
-import { center, fadeIn } from "../../../themes/styled";
-
-const MobileFilterBar = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    height: 48px;
-    border-bottom: solid 3px ${Blue};
-    box-sizing: border-box;
-    flex-shrink: 0;
-  }
-`;
-
-const FilterToggleButton = styled.div`
-  padding: 6px 16px;
-  border-radius: 8px;
-  background: linear-gradient(to right, ${Blue}, ${Grey});
-  color: ${White};
-  cursor: pointer;
-  font-size: ${Regular};
-`;
-
-const FilterStarsContainer = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-bottom: solid 3px ${Blue};
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 520;
-    background: ${Black};
-    max-height: 80vh;
-    overflow-y: auto;
-    border-top: solid 3px ${Blue};
-    border-bottom: none;
-    padding-bottom: 20px;
-    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
-    transition: transform 0.3s ease-in-out;
-  }
-`;
-
-const RowFilter = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  min-height: 80px;
-  padding: 20px;
-  box-sizing: border-box;
-`;
+import { Grey, Blue } from "../../../themes/colors";
+import {
+  IdolStarGrid as StarGrid,
+  GridItem as StarItem,
+  PaginationContainer,
+  NotFoundMessage as NotFound,
+  FilterContainer as Container,
+  MobileFilterBar,
+  FilterToggleButton,
+  FilterColumnPanel as FilterStarsContainer,
+  RowFilter,
+  FilterResultPositioned as Result,
+} from "../../../themes/components";
 
 const SelectCustom = styled(Select)`
   width: min(300px, 80vw);
 `;
 
-const Result = styled.div`
-  position: absolute;
-  top: 50%;
-  right: 30px;
-  transform: translateY(-50%);
-  color: ${White};
-  font-size: ${Regular};
-
-  @media (max-width: 768px) {
-    position: static;
-    transform: none;
-  }
-`;
-
-const Container = styled.div`
-  position: relative;
-  width: 100%;
-  height: calc(var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px);
-  overflow: auto;
-  box-sizing: border-box;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Grey}, ${Blue});
-    border-radius: 10px;
-  }
-
-  @media (max-width: 768px) {
-    height: calc(var(--full-h) - var(--header-h) - 48px);
-  }
-`;
-
-const StarGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-  padding: 30px 20px;
-  width: 100%;
-  box-sizing: border-box;
-
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 16px 12px;
-  }
-`;
-
-const StarItem = styled.div`
-  ${center};
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
-`;
-
-const NotFound = styled.div`
-  width: 100%;
-  height: 200px;
-  color: ${White};
-  ${center};
-  font-style: italic;
-`;
 
 function Stars() {
   const navigate = useNavigate();
@@ -274,15 +151,15 @@ function Stars() {
 
   return (
     <Fragment>
-      <MobileFilterBar>
-        <FilterToggleButton onClick={toggleFilter}>
+      <MobileFilterBar borderColor={Blue}>
+        <FilterToggleButton fromColor={Blue} toColor={Grey} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
         <Result>
           ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
         </Result>
       </MobileFilterBar>
-      <FilterStarsContainer id={"filter-stars"} showFilter={showFilter}>
+      <FilterStarsContainer id={"filter-stars"} borderColor={Blue} showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}
@@ -322,7 +199,7 @@ function Stars() {
           />
         </RowFilter>
       </FilterStarsContainer>
-      <Container filterHeight={filterHeight}>
+      <Container filterHeight={filterHeight} fromColor={Grey} toColor={Blue}>
         {stars.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (

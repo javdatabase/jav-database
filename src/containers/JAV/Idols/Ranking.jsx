@@ -7,7 +7,7 @@ import { getAllIdolsDetail } from "../../../services/jav/idols.service";
 import IdolRanking from "../../../components/Idols/IdolRanking";
 
 import { Orange, Pink } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
+import { GridItemPadded as IdolItem } from "../../../themes/components";
 
 const COOKIE_KEY = "jav-ranking-scroll";
 
@@ -25,14 +25,6 @@ const ListWrapper = styled.div`
     background: linear-gradient(${Orange}, ${Pink});
     border-radius: 10px;
   }
-`;
-
-const IdolItem = styled.div`
-  ${center};
-  width: 100%;
-  padding: 0 20px;
-  box-sizing: border-box;
-  animation: ${fadeIn} 1s linear;
 `;
 
 function Ranking() {

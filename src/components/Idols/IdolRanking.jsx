@@ -18,11 +18,10 @@ import {
   Yellow,
   LightBlue,
   Red,
-  LightPurple,
-  DarkPurple,
 } from "../../themes/colors";
 import { center } from "../../themes/styled";
 import { Regular, XLarge, XXLarge } from "../../themes/font";
+import { BadgeIdol, DvdsSheetBackdrop, DvdsSheet } from "../../themes/components";
 
 const Container = styled.div`
   width: 100%;
@@ -77,21 +76,6 @@ const AvatarContainer = styled.div`
     min-width: max(22vw, 90px);
     height: max(30vw, 125px);
   }
-`;
-
-const BadgeIdol = styled(Link)`
-  position: absolute;
-  top: -4px;
-  left: -28px;
-  ${center}
-  width: 80px;
-  height: 26px;
-  background: linear-gradient(to right, ${LightPurple}, ${DarkPurple});
-  transform: rotate(135deg);
-  text-align: center;
-  text-decoration: none;
-  font-size: ${Regular};
-  color: ${White};
 `;
 
 const AvatarIdol = styled(Image)`
@@ -152,35 +136,6 @@ const MobileDvdsBtn = styled.div`
     cursor: pointer;
     margin-top: 8px;
   }
-`;
-
-const DvdsSheetBackdrop = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 510;
-  background: rgba(0, 0, 0, 0.5);
-`;
-
-const DvdsSheet = styled.div`
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 520;
-  background: ${(props) => props.sheetBg || `linear-gradient(to right, ${Orange}, ${Pink})`};
-  max-height: 60vh;
-  padding: 16px;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  border-top: solid 3px ${Pink};
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  overflow-y: auto;
 `;
 
 const SheetDvdItem = styled.div`

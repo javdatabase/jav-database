@@ -11,6 +11,7 @@ import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
 import { White, Black, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { XLarge, Large } from "../../../themes/font";
+import { PaginationContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -108,11 +109,6 @@ const VideoContent = styled.div`
     height: 100% !important;
     display: block;
   }
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
 `;
 
 function Home() {

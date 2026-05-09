@@ -21,6 +21,7 @@ import {
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
 import { Regular, XLarge, XXLarge } from "../../themes/font";
+import { DvdsSheetBackdrop, DvdsSheet } from "../../themes/components";
 
 const Container = styled.div`
   width: 100%;
@@ -143,35 +144,6 @@ const MobileDvdsBtn = styled.div`
     cursor: pointer;
     margin-top: 8px;
   }
-`;
-
-const DvdsSheetBackdrop = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 510;
-  background: rgba(0, 0, 0, 0.5);
-`;
-
-const DvdsSheet = styled.div`
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 520;
-  background: ${(props) => props.sheetBg || `linear-gradient(to right, ${Orange}, ${Pink})`};
-  max-height: 60vh;
-  padding: 16px;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  border-top: solid 3px ${Pink};
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  overflow-y: auto;
 `;
 
 const SheetDvdItem = styled.div`
