@@ -15,8 +15,9 @@ const TextareaCustom = styled.textarea`
   font-size: ${Large};
   outline: none;
 
-  ::placeholder {
+  &::placeholder {
     color: ${Grey};
+    opacity: 1;
   }
 `;
 

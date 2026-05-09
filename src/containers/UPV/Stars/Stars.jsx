@@ -28,6 +28,7 @@ import {
   FilterToggleButton,
   FilterColumnPanel as FilterStarsContainer,
   RowFilter,
+  FilterResult as ResultBar,
   FilterResultPositioned as Result,
 } from "../../../themes/components";
 
@@ -147,9 +148,9 @@ function Stars() {
         <FilterToggleButton fromColor={Blue} toColor={Grey} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
-        <Result>
+        <ResultBar>
           ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
-        </Result>
+        </ResultBar>
       </MobileFilterBar>
       <FilterStarsContainer id={"filter-stars"} borderColor={Blue} showFilter={showFilter}>
         <RowFilter>
@@ -189,6 +190,9 @@ function Stars() {
             value={location.state?.hips ?? ""}
             onChange={(e) => handleChangeHips(e.target.value)}
           />
+          <Result>
+            ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
+          </Result>
         </RowFilter>
       </FilterStarsContainer>
       <Container filterHeight={filterHeight} fromColor={Grey} toColor={Blue}>

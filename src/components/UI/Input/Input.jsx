@@ -20,8 +20,9 @@ const InputCustom = styled.input`
     font-size: 16px;
   }
 
-  ::placeholder {
+  &::placeholder {
     color: ${Grey};
+    opacity: 1;
   }
 `;
 

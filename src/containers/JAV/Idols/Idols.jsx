@@ -38,6 +38,7 @@ import {
   FilterToggleButton,
   FilterColumnPanel as FilterIdolsContainer,
   RowFilter,
+  FilterResult as ResultBar,
   FilterResultPositioned as Result,
 } from "../../../themes/components";
 
@@ -227,9 +228,9 @@ function Idols() {
         <FilterToggleButton fromColor={Pink} toColor={Orange} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
-        <Result>
+        <ResultBar>
           ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
-        </Result>
+        </ResultBar>
       </MobileFilterBar>
       <FilterIdolsContainer id={"filter-idols"} borderColor={Pink} showFilter={showFilter}>
         <RowFilter>
@@ -329,6 +330,9 @@ function Idols() {
               customColor={Grey}
             />
           </CheckboxGroup>
+          <Result>
+            ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
+          </Result>
         </RowFilter>
       </FilterIdolsContainer>
       <Container filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>

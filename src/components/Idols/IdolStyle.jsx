@@ -23,19 +23,11 @@ function IdolStyle({ tag, ...props }) {
   return (
     <Link
       style={{ textDecoration: "none", color: tag === "1000" ? White : Black }}
-      to={{
-        pathname: "/jav/idols",
-        state: {
-          ...location.state,
-          styles: [
-            {
-              label: tag,
-              value: tag,
-              color: color,
-            },
-          ],
-          page: 1,
-        },
+      to="/jav/idols"
+      state={{
+        ...location.state,
+        styles: [{ label: tag, value: tag, color: color }],
+        page: 1,
       }}
     >
       <Component color={color} {...props}>
