@@ -17,7 +17,8 @@ const SWEET_NIGHT_IDS = [
   "jai237",
   "jai237",
 ];
-const BEST_DVD_IDS = [
+const SWEET_NIGHT_SET = new Set(SWEET_NIGHT_IDS);
+const BEST_DVD_IDS = new Set([
   "jai001",
   "jai002",
   "jai016",
@@ -62,8 +63,8 @@ const BEST_DVD_IDS = [
   "jai240",
   "jai241",
   "jai242",
-];
-const BEST_IDOL_IDS = [
+]);
+const BEST_IDOL_IDS = new Set([
   "jai001",
   "jai002",
   "jai016",
@@ -111,8 +112,8 @@ const BEST_IDOL_IDS = [
   "jai240",
   "jai241",
   "jai242",
-];
-const TOP_POINT_GROWTH_IDS = [
+]);
+const TOP_POINT_GROWTH_IDS = new Set([
   "jai001",
   "jai016",
   "jai021",
@@ -136,9 +137,9 @@ const TOP_POINT_GROWTH_IDS = [
   "jai230",
   "jai231",
   "jai233",
-];
-const TOP_IDOL_IDS = ["jai227", "jai230", "jai232", "jai240"];
-const HAS_DVD_IDS = [
+]);
+const TOP_IDOL_IDS = new Set(["jai227", "jai230", "jai232", "jai240"]);
+const HAS_DVD_IDS = new Set([
   "jai001",
   "jai002",
   "jai016",
@@ -188,12 +189,12 @@ const HAS_DVD_IDS = [
   "jai240",
   "jai241",
   "jai242",
-];
-const NEWBIE_IDS = [];
+]);
+const NEWBIE_IDS = new Set();
 
 function getStableEarningIdol(id) {
-  const STABLE_IDS = [];
-  return STABLE_IDS.includes(id) ? StableEarnings : 0;
+  const STABLE_IDS = new Set();
+  return STABLE_IDS.has(id) ? StableEarnings : 0;
 }
 
 function getEarningIdol(id, rank, points, styles, uncensored, best, video) {
@@ -280,28 +281,28 @@ function getBonusEarnings(id) {
   if (STAR_IDOL_ID === id) {
     bonus = bonus + WeekEarnings.starIdol;
   }
-  if (SWEET_NIGHT_IDS.includes(id)) {
+  if (SWEET_NIGHT_SET.has(id)) {
     bonus =
       bonus +
       WeekEarnings.sweetNight *
         SWEET_NIGHT_IDS.reduce((acc, val) => (val === id ? acc + 1 : acc), 0);
   }
-  if (BEST_DVD_IDS.includes(id)) {
+  if (BEST_DVD_IDS.has(id)) {
     bonus = bonus + WeekEarnings.bestDvd;
   }
-  if (BEST_IDOL_IDS.includes(id)) {
+  if (BEST_IDOL_IDS.has(id)) {
     bonus = bonus + WeekEarnings.bestIdol;
   }
-  if (TOP_POINT_GROWTH_IDS.includes(id)) {
+  if (TOP_POINT_GROWTH_IDS.has(id)) {
     bonus = bonus + WeekEarnings.topGrowth;
   }
-  if (TOP_IDOL_IDS.includes(id)) {
+  if (TOP_IDOL_IDS.has(id)) {
     bonus = bonus + WeekEarnings.topIdol;
   }
-  if (HAS_DVD_IDS.includes(id)) {
+  if (HAS_DVD_IDS.has(id)) {
     bonus = bonus + WeekEarnings.hasDvd;
   }
-  if (NEWBIE_IDS.includes(id)) {
+  if (NEWBIE_IDS.has(id)) {
     bonus = bonus + WeekEarnings.newbie;
   }
 

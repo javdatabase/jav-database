@@ -31,11 +31,11 @@ const SWEET_STAR_POINTS_BY_IDS = {
 };
 
 function getStableEarningStar(id) {
-  const STABLE_IDS = [];
-  const NFT_IDS = ["ups002"];
+  const STABLE_IDS = new Set();
+  const NFT_IDS = new Set(["ups002"]);
   return (
-    (STABLE_IDS.includes(id) ? StableSalary : 0) +
-    (NFT_IDS.includes(id) ? NFTSalary : 0)
+    (STABLE_IDS.has(id) ? StableSalary : 0) +
+    (NFT_IDS.has(id) ? NFTSalary : 0)
   );
 }
 

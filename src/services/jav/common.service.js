@@ -8,14 +8,20 @@ import { createLazy } from "../../utils/lazy";
 
 import { SIZE_MAIN_DVDS } from "./dvds.service";
 
+const idolByIdMap = new Map(Idols.map((idol) => [idol.idIdol, idol]));
+
+const dvdsByIdolMap = MainDvds.reduce((map, dvd) => {
+  dvd.idols.forEach(({ idIdol }) => {
+    if (!map.has(idIdol)) map.set(idIdol, []);
+    map.get(idIdol).push(dvd);
+  });
+  return map;
+}, new Map());
+
+const videoCodeSet = new Set(Videos.map((v) => v.code));
+
 function findIdolById(id) {
-  let detail = undefined;
-  for (let i = 0; i < Idols.length; i++) {
-    if (Idols[i].idIdol === id) {
-      detail = Idols[i];
-    }
-  }
-  return detail;
+  return idolByIdMap.get(id);
 }
 
 function getIdolDetail(id) {
@@ -45,8 +51,7 @@ function getIdolRank(id) {
 }
 
 function checkBestIdol(id) {
-  const response = BEST_IDOL_IDS.includes(id);
-  return response;
+  return BEST_IDOL_IDS.has(id);
 }
 
 function checkUncensoredIdol(id) {
@@ -92,9 +97,7 @@ function sortIdols(idols) {
 }
 
 function getDvdsByIdol(id) {
-  const dvds = MainDvds.filter((item) =>
-    item.idols.find((idol) => idol.idIdol === id),
-  );
+  const dvds = dvdsByIdolMap.get(id) ?? [];
   return {
     size: dvds.length,
     dvds: dvds,
@@ -180,7 +183,7 @@ function sortDvds(dvds) {
 }
 
 function checkVideo(code) {
-  return !!Videos.find((item) => item.code === code);
+  return videoCodeSet.has(code);
 }
 
 export {
