@@ -28,6 +28,7 @@ import {
   FilterToggleButton,
   FilterRowPanel as FilterDvdsContainer,
   FilterResult as Result,
+  FilterResultDesktop as ResultDesktop,
 } from "../../../themes/components";
 
 const SelectCustom = styled(Select)`
@@ -159,9 +160,9 @@ function Dvds() {
             onChange={(value) => handleChangeIdols(value)}
           />
         </div>
-        <Result>
+        <ResultDesktop>
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
-        </Result>
+        </ResultDesktop>
       </FilterDvdsContainer>
       <Container filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
         {dvds.size === 0 ? (

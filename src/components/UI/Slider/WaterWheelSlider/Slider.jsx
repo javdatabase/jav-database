@@ -1,4 +1,4 @@
-import React, { memo, useState, useEffect, useMemo, useCallback } from "react";
+import React, { memo, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import styled from "styled-components";
 
 import Item from "./Item";
@@ -20,6 +20,9 @@ const SliderContainer = styled.div`
   ${center}
   position: relative;
 `;
+
+const MOBILE_DOTS_WINDOW = 9;
+const MOBILE_BREAKPOINT = 768;
 
 const Dots = styled.div`
   ${center}
@@ -52,11 +55,25 @@ function Slider({
 }) {
   const [current, setCurrent] = useState(highlight);
 
+  const isMobile = useRef(
+    typeof window !== "undefined" && window.innerWidth <= MOBILE_BREAKPOINT
+  );
+
   const dots = useMemo(() => {
     return (props.children?.length ?? null)
       ? props.children.map((item, index) => index)
       : [];
   }, [props.children]);
+
+  const visibleDots = useMemo(() => {
+    if (!isMobile.current || dots.length <= MOBILE_DOTS_WINDOW) return dots;
+    const half = Math.floor(MOBILE_DOTS_WINDOW / 2);
+    let start = current - half;
+    let end = current + half;
+    if (start < 0) { end = Math.min(dots.length - 1, end - start); start = 0; }
+    if (end >= dots.length) { start = Math.max(0, start - (end - dots.length + 1)); end = dots.length - 1; }
+    return dots.slice(start, end + 1);
+  }, [dots, current]);
 
   const changeCurrent = useCallback(
     (value) => {
@@ -100,7 +117,7 @@ function Slider({
         ))}
       </SliderContainer>
       <Dots>
-        {dots.map((item) => (
+        {visibleDots.map((item) => (
           <Dot
             key={"dot-" + item.toString()}
             active={item === current}

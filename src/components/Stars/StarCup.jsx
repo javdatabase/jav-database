@@ -19,19 +19,11 @@ function StarCup({ children, cup, ...props }) {
   return (
     <Link
       style={{ textDecoration: "none", color: Black }}
-      to={{
-        pathname: "/upv/stars",
-        state: {
-          ...location.state,
-          cup: [
-            {
-              label: cup,
-              value: cup,
-              color: color,
-            },
-          ],
-          page: 1,
-        },
+      to="/upv/stars"
+      state={{
+        ...location.state,
+        cup: [{ label: cup, value: cup, color: color }],
+        page: 1,
       }}
     >
       <Component color={color} {...props}>

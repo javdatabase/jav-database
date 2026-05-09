@@ -227,8 +227,8 @@ export const FilterRowPanel = styled.div`
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 10px;
-  justify-content: space-between;
+  column-gap: 10px;
+  row-gap: 20px;
   width: 100%;
   min-height: 80px;
   padding: 20px;
@@ -247,6 +247,7 @@ export const FilterRowPanel = styled.div`
     border-top: solid 3px ${Pink};
     border-bottom: none;
     padding-bottom: 20px;
+    row-gap: 10px;
     transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
     transition: transform 0.3s ease-in-out;
   }
@@ -254,10 +255,11 @@ export const FilterRowPanel = styled.div`
 
 // Column-layout filter panel with mobile slide-up sheet (Idols/Stars pages)
 export const FilterColumnPanel = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 10px;
   width: 100%;
+  padding: 10px 0;
   border-bottom: solid 3px ${(props) => props.borderColor};
   box-sizing: border-box;
 
@@ -272,7 +274,7 @@ export const FilterColumnPanel = styled.div`
     overflow-y: auto;
     border-top: solid 3px ${(props) => props.borderColor};
     border-bottom: none;
-    padding-bottom: 20px;
+    padding: 10px 0 20px;
     transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
     transition: transform 0.3s ease-in-out;
   }
@@ -283,31 +285,44 @@ export const RowFilter = styled.div`
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 10px;
-  min-height: 80px;
-  padding: 20px;
+  column-gap: 10px;
+  row-gap: 20px;
+  padding: 0 20px;
   box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    row-gap: 10px;
+  }
 `;
 
-// Inline result count text in filter bars (Dvds/Videos)
+// Inline result count — shown in MobileFilterBar (mobile) or any always-visible bar
 export const FilterResult = styled.div`
   align-self: center;
   color: ${White};
   font-size: ${Regular};
 `;
 
-// Absolutely positioned result count text (Idols/Stars)
-export const FilterResultPositioned = styled.div`
-  position: absolute;
-  top: 50%;
-  right: 30px;
-  transform: translateY(-50%);
+// Inline result count — desktop only, right-aligned flex item (used inside FilterRowPanel)
+export const FilterResultDesktop = styled.div`
+  margin-left: auto;
+  align-self: center;
   color: ${White};
   font-size: ${Regular};
 
   @media (max-width: 768px) {
-    position: static;
-    transform: none;
+    display: none;
+  }
+`;
+
+// Right-aligned flex result count (Idols/Stars) — desktop only, wraps with double row-gap
+export const FilterResultPositioned = styled.div`
+  margin-left: auto;
+  align-self: center;
+  color: ${White};
+  font-size: ${Regular};
+
+  @media (max-width: 768px) {
+    display: none;
   }
 `;
 

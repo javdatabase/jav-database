@@ -322,14 +322,8 @@ function IdolRanking({ data }) {
           <AvatarContainer>
             {checkBestIdol(data.idIdol) && (
               <BadgeIdol
-                to={{
-                  pathname: "/jav/idols",
-                  state: {
-                    ...location.state,
-                    best: true,
-                    page: 1,
-                  },
-                }}
+                to="/jav/idols"
+                state={{ ...location.state, best: true, page: 1 }}
               >
                 ☿
               </BadgeIdol>

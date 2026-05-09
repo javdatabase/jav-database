@@ -19,13 +19,14 @@ const selectStyle = {
   input: (styles) => ({
     ...styles,
     fontFamily: "Fredoka One",
-    fontSize: "16px",
+    fontSize: Large,
   }),
   placeholder: (styles) => ({
     ...styles,
     fontFamily: "Fredoka One",
-    fontSize: "16px",
+    fontSize: Large,
     color: Grey,
+    opacity: 1,
   }),
   singleValue: (styles) => ({ ...styles, fontSize: Large }),
   multiValue: (styles, { data }) => ({
