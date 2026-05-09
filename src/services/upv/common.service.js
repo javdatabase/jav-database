@@ -1,4 +1,4 @@
-const rand = (n) => Math.floor(Math.rand() * (n + 1));
+const rand = (n) => Math.floor(Math.random() * (n + 1));
 const uniqByKey = (arr, key) => [...new Map(arr.map((item) => [item[key], item])).values()];
 
 import Stars from "../../data/upv/stars";

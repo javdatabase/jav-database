@@ -21,7 +21,7 @@ import {
   Red,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Large, XLarge, XXLarge } from "../../themes/font";
+import { Regular, Large, XLarge, XXLarge } from "../../themes/font";
 import { BadgeIdol } from "../../themes/components";
 
 const Container = styled.div`
@@ -257,16 +257,13 @@ function IdolDetail({ show, toggleModal, data }) {
           </AvatarContainer>
           <DetailContainer>
             <NameIdol>
-              {data?.name ?? ""}{" "}
-              {data?.other ?? "" ? `(${data?.other})` : ""}
+              {data?.name ?? ""} {(data?.other ?? "") ? `(${data?.other})` : ""}
             </NameIdol>
             <InformationIdol>
               ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
               <br />● Height: {data?.height ?? ""}
               <br />● Breast: {data?.breast ?? ""}{" "}
-              <IdolCup cup={data?.cup ?? ""}>
-                ({data?.cup ?? ""})
-              </IdolCup>
+              <IdolCup cup={data?.cup ?? ""}>({data?.cup ?? ""})</IdolCup>
               <br />● Waist: {data?.waist ?? ""}
               <br />● Hips: {data?.hips ?? ""}
             </InformationIdol>
