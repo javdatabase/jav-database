@@ -1,6 +1,4 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import styled from "styled-components";
-
 import {
   ALL_DVDS_AMATEUR_BY_PAGE,
   SIZE_AMATEUR_DVDS,
@@ -9,65 +7,13 @@ import Pagination from "../../../components/UI/Pagination/Pagination";
 import DvdCard from "../../../components/Dvds/DvdCard";
 import DvdDetail from "../../../components/Dvds/DvdDetail";
 
-import { Pink, Orange, White } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
-
-const Container = styled.div`
-  position: relative;
-  width: 100%;
-  height: calc(var(--full-h) - var(--header-h));
-  overflow: auto;
-  box-sizing: border-box;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Orange}, ${Pink});
-    border-radius: 10px;
-  }
-`;
-
-const DvdGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  padding: 30px 20px;
-  width: 100%;
-  box-sizing: border-box;
-
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 16px 12px;
-  }
-`;
-
-const DvdItem = styled.div`
-  ${center}
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
-`;
-
-const NotFound = styled.div`
-  width: 100%;
-  height: 200px;
-  color: ${White};
-  ${center};
-  font-style: italic;
-`;
+import {
+  DvdGrid,
+  DvdItem,
+  PaginationContainer,
+  NotFoundMessage as NotFound,
+  SimpleContainer as Container,
+} from "../../../themes/components";
 
 function AmateurDvds() {
   const [page, setPage] = useState(1);

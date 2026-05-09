@@ -22,8 +22,11 @@ import StarEarning from "../../components/Stars/StarEarning";
 import IdolEarning from "../../components/Idols/IdolEarning";
 
 import { Grey, Blue, White, Pink } from "../../themes/colors";
-import { center, fadeIn } from "../../themes/styled";
 import { XLarge } from "../../themes/font";
+import {
+  GridItemPadded as Item,
+  VirtuosoListWrapper as ListWrapper,
+} from "../../themes/components";
 
 const COOKIE_KEY = "common-top-earnings-scroll";
 
@@ -66,34 +69,6 @@ const SubValue = styled.span`
   color: ${Pink};
 `;
 
-const ListWrapper = styled.div`
-  width: 100%;
-  height: calc(var(--full-h) - var(--header-h) - 80px);
-
-  @media (max-width: 640px) {
-    height: calc(var(--full-h) - var(--header-h) - 48px);
-  }
-
-  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Grey}, ${Blue});
-    border-radius: 10px;
-  }
-`;
-
-const Item = styled.div`
-  ${center}
-  width: 100%;
-  padding: 0 20px;
-  box-sizing: border-box;
-  animation: ${fadeIn} 1s linear;
-`;
-
 function TopEarnings() {
   const scrollerRef = useRef(null);
   const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
@@ -130,7 +105,7 @@ function TopEarnings() {
           <SubValue>/ {data.length} ❁</SubValue>
         </Total>
       </FilterStarsContainer>
-      <ListWrapper>
+      <ListWrapper fromColor={Grey} toColor={Blue}>
         <Virtuoso
           style={{ height: "100%" }}
           data={data}

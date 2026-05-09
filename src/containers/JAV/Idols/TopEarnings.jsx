@@ -34,8 +34,11 @@ import {
   LightBlue,
   DarkBlue,
 } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
 import { Regular, XLarge } from "../../../themes/font";
+import {
+  GridItemPadded as IdolItem,
+  VirtuosoListWrapper as ListWrapper,
+} from "../../../themes/components";
 
 const COOKIE_KEY = "jav-top-earnings-scroll";
 
@@ -125,34 +128,6 @@ const MobileTotal = styled.div`
 
 const Value = styled.span`
   color: ${Pink};
-`;
-
-const ListWrapper = styled.div`
-  width: 100%;
-  height: calc(var(--full-h) - var(--header-h) - 80px);
-
-  @media (max-width: 640px) {
-    height: calc(var(--full-h) - var(--header-h) - 48px);
-  }
-
-  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Orange}, ${Pink});
-    border-radius: 10px;
-  }
-`;
-
-const IdolItem = styled.div`
-  ${center};
-  width: 100%;
-  padding: 0 20px;
-  box-sizing: border-box;
-  animation: ${fadeIn} 1s linear;
 `;
 
 function TopEarnings() {
@@ -251,7 +226,7 @@ function TopEarnings() {
         </div>
         <Total>Total: {totalValue}</Total>
       </FilterIdolsContainer>
-      <ListWrapper>
+      <ListWrapper fromColor={Orange} toColor={Pink}>
         <Virtuoso
           style={{ height: "100%" }}
           data={idols}

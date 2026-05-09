@@ -20,11 +20,10 @@ import {
   Yellow,
   LightBlue,
   Red,
-  DarkPurple,
-  LightPurple,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Regular, Large, XLarge, XXLarge } from "../../themes/font";
+import { Large, XLarge, XXLarge } from "../../themes/font";
+import { BadgeIdol } from "../../themes/components";
 
 const Container = styled.div`
   position: fixed;
@@ -69,21 +68,6 @@ const AvatarContainer = styled.div`
     width: min(80vw, 280px);
     height: calc(min(80vw, 280px) * 11 / 8);
   }
-`;
-
-const BadgeIdol = styled(Link)`
-  position: absolute;
-  top: -4px;
-  left: -28px;
-  ${center}
-  width: 80px;
-  height: 26px;
-  background: linear-gradient(to right, ${LightPurple}, ${DarkPurple});
-  transform: rotate(135deg);
-  text-align: center;
-  text-decoration: none;
-  font-size: ${Regular};
-  color: ${White};
 `;
 
 const AvatarIdol = styled(Image)`
