@@ -2,11 +2,9 @@ import React, { Fragment, memo, useMemo, useCallback } from "react";
 import styled from "styled-components";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
-import {
-  SIZE_MAIN_DVDS,
-  SIZE_PRE_RELEASE_DVDS,
-  SIZE_AMATEUR_DVDS,
-} from "../../services/jav/dvds.service";
+import { SIZE_MAIN_DVDS } from "../../services/jav/dvds/main.service";
+import { SIZE_PRE_RELEASE_DVDS } from "../../services/jav/dvds/pre-release.service";
+import { SIZE_AMATEUR_DVDS } from "../../services/jav/dvds/amateur.service";
 import { SIZE_VIDEOS } from "../../services/jav/videos.service";
 import { SIZE_IDOLS } from "../../services/jav/idols.service";
 import { SIZE_STARS } from "../../services/upv/stars.service";

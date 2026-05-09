@@ -2,7 +2,7 @@ import React, { Fragment, useState, useMemo, useCallback } from "react";
 import {
   ALL_DVDS_PRE_RELEASE_BY_PAGE,
   SIZE_PRE_RELEASE_DVDS,
-} from "../../../services/jav/dvds.service";
+} from "../../../services/jav/dvds/pre-release.service";
 import Pagination from "../../../components/UI/Pagination/Pagination";
 import DvdCard from "../../../components/Dvds/DvdCard";
 import DvdDetail from "../../../components/Dvds/DvdDetail";

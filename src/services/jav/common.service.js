@@ -6,7 +6,7 @@ import Videos from "../../data/jav/videos";
 import { BEST_IDOL_IDS } from "../../helpers/best-idol-ids";
 import { createLazy } from "../../utils/lazy";
 
-import { SIZE_MAIN_DVDS } from "./dvds.service";
+import { SIZE_MAIN_DVDS } from "./dvds/main.service";
 
 const idolByIdMap = new Map(Idols.map((idol) => [idol.idIdol, idol]));
 
