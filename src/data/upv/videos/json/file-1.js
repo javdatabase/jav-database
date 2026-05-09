@@ -117,19 +117,19 @@ const File1 = [
     title: `ANGELO GODSHACK GETS THE SURPRISE OF HIS LIFE`,
     content: `<iframe src="https://xhvictory.com/videos/angelo-godshack-gets-the-surprise-of-his-life-xhfXluT" frameborder="0" allowfullscreen></iframe>`,
     type: "US/EU",
-    stars: [{ idStar: "jai018", name: "Tru Kait" }],
+    stars: [{ idStar: "ups018", name: "Tru Kait" }],
   },
   {
     title: `SEXY BRUNETTE SYBIL TAKES A BIG COCK DEEP IN HER WET PUSSY`,
     content: `<iframe src="https://xhvictory.com/videos/21-naturals-sexy-brunette-sybil-takes-a-big-cock-deep-in-her-wet-pussy-xhEKqae" frameborder="0" allowfullscreen></iframe>`,
     type: "US/EU",
-    stars: [{ idStar: "jai019", name: "Sybil A Kailena" }],
+    stars: [{ idStar: "ups019", name: "Sybil A Kailena" }],
   },
   {
     title: `MY DAUGHTER'S FRIEND IS A MASSEUSE`,
     content: `<iframe src="https://xhvictory.com/videos/my-daughters-friend-is-a-masseuse-6315407" frameborder="0" allowfullscreen></iframe>`,
     type: "US/EU",
-    stars: [{ idStar: "jai020", name: "Blair Williams" }],
+    stars: [{ idStar: "ups020", name: "Blair Williams" }],
   },
 ];
 
