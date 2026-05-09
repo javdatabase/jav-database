@@ -24,7 +24,7 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
-import { ALL_DVDS_RELEASE_BY_PAGE } from "../../../services/jav/dvds.service";
+import { ALL_DVDS_RELEASE_BY_PAGE } from "../../../services/jav/dvds/main.service";
 import { ALL_VIDEOS_BY_PAGE } from "../../../services/jav/videos.service";
 
 const Container = styled.div`

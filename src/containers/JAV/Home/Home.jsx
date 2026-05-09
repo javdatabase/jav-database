@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 
-import { NEW_DVDS_RELEASE } from "../../../services/jav/dvds.service";
+import { NEW_DVDS_RELEASE } from "../../../services/jav/dvds/main.service";
 import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Slider";
 import NewDvdReleaseCard from "../../../components/Dvds/NewDvdReleaseCard";
 import NewDvdReleaseDetail from "../../../components/Dvds/NewDvdReleaseDetail";
