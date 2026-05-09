@@ -1,4 +1,4 @@
-const rand = (n) => Math.floor(Math.rand() * (n + 1));
+const rand = (n) => Math.floor(Math.random() * (n + 1));
 
 import Idols from "../../data/jav/idols";
 import MainDvds from "../../data/jav/dvds/main";
