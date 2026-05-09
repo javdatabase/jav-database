@@ -18,7 +18,7 @@ const SIZE_IDOLS = Idols.length;
 const getAllIdolsDetail = createLazy(() => getAllIdolsDetailImpl());
 
 const getBestIdols = createLazy(() =>
-  getAllIdolsDetail().filter((item) => BEST_IDOL_IDS.includes(item.idIdol)),
+  getAllIdolsDetail().filter((item) => BEST_IDOL_IDS.has(item.idIdol)),
 );
 
 const getAllEarningIdols = createLazy(() =>
@@ -31,7 +31,7 @@ const getAllEarningIdols = createLazy(() =>
         item.points,
         item.styles,
         item.dvds.filter((d) => d.type === "Uncensored").length,
-        BEST_IDOL_IDS.includes(item.idIdol),
+        BEST_IDOL_IDS.has(item.idIdol),
         item.dvds.filter((d) => checkVideo(d.code)).length,
       ),
       bonus: getBonusEarnings(item.idIdol),
@@ -57,7 +57,7 @@ const getAllOriginalIdols = createLazy(() =>
         item.points,
         item.styles,
         item.dvds.filter((d) => d.type === "Uncensored").length,
-        BEST_IDOL_IDS.includes(item.idIdol),
+        BEST_IDOL_IDS.has(item.idIdol),
         item.dvds.filter((d) => checkVideo(d.code)).length,
       ),
       bonus: getBonusEarnings(item.idIdol),
@@ -119,10 +119,10 @@ const ALL_IDOLS_BY_PAGE = (
     });
   }
   if (best === true && normal === false) {
-    temp = temp.filter((item) => BEST_IDOL_IDS.includes(item.idIdol));
+    temp = temp.filter((item) => BEST_IDOL_IDS.has(item.idIdol));
   }
   if (best === false && normal === true) {
-    temp = temp.filter((item) => !BEST_IDOL_IDS.includes(item.idIdol));
+    temp = temp.filter((item) => !BEST_IDOL_IDS.has(item.idIdol));
   }
   if (uncensored === true && censored === false) {
     temp = temp.filter((item) => checkUncensoredIdol(item.idIdol));
