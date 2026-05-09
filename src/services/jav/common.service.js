@@ -6,7 +6,6 @@ import Videos from "../../data/jav/videos";
 import { BEST_IDOL_IDS } from "../../helpers/best-idol-ids";
 import { createLazy } from "../../utils/lazy";
 
-import { SIZE_MAIN_DVDS } from "./dvds/main.service";
 
 const idolByIdMap = new Map(Idols.map((idol) => [idol.idIdol, idol]));
 
@@ -105,7 +104,7 @@ function getDvdsByIdol(id) {
 }
 
 function getDvdsRandom() {
-  const splitSize = Math.floor(SIZE_MAIN_DVDS / 10);
+  const splitSize = Math.floor(MainDvds.length / 10);
   function generateNewDvd(index) {
     let a = MainDvds.slice(index * splitSize, splitSize * (index + 1) - 1);
     let n = rand(splitSize - 1);
