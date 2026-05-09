@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
@@ -68,7 +67,7 @@ function IdolCard({ data, click }) {
   return (
     <Container onClick={click}>
       <AvatarContainer>
-        {checkBestIdol(get(data, "idIdol", "")) && (
+        {checkBestIdol(data?.idIdol ?? "") && (
           <BadgeIdol
             to={{
               pathname: "/jav/idols",
@@ -82,12 +81,12 @@ function IdolCard({ data, click }) {
             ☿
           </BadgeIdol>
         )}
-        <AvatarIdol src={get(data, "avatar", "")} />
+        <AvatarIdol src={data?.avatar ?? ""} />
       </AvatarContainer>
       <TagIdol
-        queen={getIdolRank(get(data, "idIdol", "")) === 1}
-        runnerUp={getIdolRank(get(data, "idIdol", "")) === 2}
-        name={get(data, "name", "")}
+        queen={getIdolRank(data?.idIdol ?? "") === 1}
+        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        name={data?.name ?? ""}
       />
     </Container>
   );

@@ -1,6 +1,5 @@
 import React, { Fragment, memo, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -142,25 +141,25 @@ function StarDetail({ show, toggleModal, data }) {
       <Container show={show}>
         <Wrapper>
           <AvatarContainer>
-            <AvatarStar src={get(data, "avatar", null)} />
-            <ViewProfile to={`/upv/star/${get(data, "idStar", "")}`}>
+            <AvatarStar src={data?.avatar ?? null} />
+            <ViewProfile to={`/upv/star/${data?.idStar ?? ""}`}>
               View
             </ViewProfile>
           </AvatarContainer>
           <DetailContainer>
             <NameStar>
-              {get(data, "name", "")}{" "}
-              {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+              {data?.name ?? ""}{" "}
+              {data?.other ?? "" ? `(${data?.other})` : ""}
             </NameStar>
             <InformationStar>
-              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <StarCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
+              ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <StarCup cup={data?.cup ?? ""}>
+                ({data?.cup ?? ""})
               </StarCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </InformationStar>
             <DesktopEmpty />
           </DetailContainer>

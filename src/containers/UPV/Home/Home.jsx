@@ -1,5 +1,4 @@
 import React, { useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
@@ -116,7 +115,7 @@ function Home() {
   const location = useLocation();
 
   const highlight = useMemo(() => {
-    return get(location.state, "page", 1) - 1;
+    return (location.state?.page ?? 1) - 1;
   }, [location.state]);
 
   const handleChangePage = useCallback(
@@ -135,11 +134,11 @@ function Home() {
       </ButtonRow>
       <VideoContainer>
         <Title>
-          {get(ALL_VIDEOS[highlight], "title", "")}{" "}
-          <Type>[{get(ALL_VIDEOS[highlight], "type", "")}]</Type>
+          {ALL_VIDEOS[highlight]?.title ?? ""}{" "}
+          <Type>[{ALL_VIDEOS[highlight]?.type ?? ""}]</Type>
         </Title>
         <StarsContainer>
-          {get(ALL_VIDEOS[highlight], "stars", []).map((item) =>
+          {(ALL_VIDEOS[highlight]?.stars ?? []).map((item) =>
             item.idStar === "ups000" ? (
               <TagStar
                 key={item.idStar}
@@ -159,14 +158,14 @@ function Home() {
         </StarsContainer>
         <VideoContent
           dangerouslySetInnerHTML={{
-            __html: get(ALL_VIDEOS[highlight], "content", ""),
+            __html: ALL_VIDEOS[highlight]?.content ?? "",
           }}
         />
       </VideoContainer>
       <PaginationContainer>
         <Pagination
           count={SIZE_VIDEOS}
-          page={get(location.state, "page", 1)}
+          page={location.state?.page ?? 1}
           size={1}
           handleChangePage={handleChangePage}
         />

@@ -5,10 +5,8 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import ElementResizeEvent from "element-resize-event";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import { sizeCup } from "../../../helpers/render-color";
@@ -53,12 +51,12 @@ function Stars() {
   const stars = useMemo(() => {
     const state = location.state;
     const result = ALL_STARS_BY_PAGE(
-      get(state, "name", ""),
-      get(state, "cup", null),
-      get(state, "height", ""),
-      get(state, "breast", ""),
-      get(state, "hips", ""),
-      get(state, "page", 1),
+      state?.name ?? "",
+      state?.cup ?? null,
+      state?.height ?? "",
+      state?.breast ?? "",
+      state?.hips ?? "",
+      state?.page ?? 1,
       30
     );
     return result;
@@ -68,19 +66,13 @@ function Stars() {
     setShow(false);
   }, [location.state]);
 
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-stars");
-    setFilterHeight(element.clientHeight);
-  }, []);
-
   useEffect(() => {
     const element = document.getElementById("filter-stars");
-    if (element) setFilterHeight(element.clientHeight);
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChangeName = useCallback(
     (name) => {
@@ -163,7 +155,7 @@ function Stars() {
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={get(location.state, "name", "")}
+            value={location.state?.name ?? ""}
             onChange={(e) => handleChangeName(e.target.value)}
           />
           <SelectCustom
@@ -174,7 +166,7 @@ function Stars() {
               color: sizeCup(item),
             }))}
             placeholder={"Select size cup..."}
-            value={get(location.state, "cup", null)}
+            value={location.state?.cup ?? null}
             onChange={(value) => handleChangeCup(value)}
           />
         </RowFilter>
@@ -182,19 +174,19 @@ function Stars() {
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={get(location.state, "height", "")}
+            value={location.state?.height ?? ""}
             onChange={(e) => handleChangeHeight(e.target.value)}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={get(location.state, "breast", "")}
+            value={location.state?.breast ?? ""}
             onChange={(e) => handleChangeBreast(e.target.value)}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={get(location.state, "hips", "")}
+            value={location.state?.hips ?? ""}
             onChange={(e) => handleChangeHips(e.target.value)}
           />
         </RowFilter>
@@ -217,7 +209,7 @@ function Stars() {
         <PaginationContainer>
           <Pagination
             count={stars.size}
-            page={get(location.state, "page", 1)}
+            page={location.state?.page ?? 1}
             size={30}
             handleChangePage={handleChangePage}
           />

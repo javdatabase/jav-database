@@ -7,7 +7,6 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -186,11 +185,7 @@ function NewDvdReleaseDetail({ data, active }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(
-      VIDEO_CONTENT(get(data, "code", "")),
-      "xid",
-      "",
-    )}`;
+    return `https://vlxx.moi/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   useEffect(() => {

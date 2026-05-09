@@ -6,7 +6,6 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
 import Cookies from "js-cookie";
@@ -149,9 +148,9 @@ function TopEarnings() {
   }, []);
 
   const idols = useMemo(() => {
-    if (get(location.state, "bonus", false)) {
+    if (location.state?.bonus ?? false) {
       return allBonusIdols;
-    } else if (get(location.state, "original", false)) {
+    } else if (location.state?.original ?? false) {
       return allOriginalIdols;
     } else {
       return allEarningIdols;
@@ -170,7 +169,7 @@ function TopEarnings() {
     navigate(location.pathname, {
       state: {
         original: false,
-        bonus: !get(location.state, "bonus", false),
+        bonus: !(location.state?.bonus ?? false),
       },
     });
   }, [navigate, location]);
@@ -178,7 +177,7 @@ function TopEarnings() {
   const handleChangeOriginal = useCallback(() => {
     navigate(location.pathname, {
       state: {
-        original: !get(location.state, "original", false),
+        original: !(location.state?.original ?? false),
         bonus: false,
       },
     });
@@ -187,9 +186,9 @@ function TopEarnings() {
   const totalValue = (
     <Value>
       {priceCurrency(
-        get(location.state, "original", false)
+        (location.state?.original ?? false)
           ? totalOriginalEarnings
-          : get(location.state, "bonus", false)
+          : (location.state?.bonus ?? false)
           ? totalBonusEarnings
           : totalEarnings
       )}{" "}
@@ -210,7 +209,7 @@ function TopEarnings() {
           <CheckboxGroup>
             <Checkbox
               label={"Bonus"}
-              value={get(location.state, "bonus", false)}
+              value={location.state?.bonus ?? false}
               onChange={handleChangeBonus}
               customColor={`linear-gradient(to right, ${LightPurple}, ${DarkPurple})`}
             />
@@ -218,7 +217,7 @@ function TopEarnings() {
           <CheckboxGroup>
             <Checkbox
               label={"Original"}
-              value={get(location.state, "original", false)}
+              value={location.state?.original ?? false}
               onChange={handleChangeOriginal}
               customColor={`linear-gradient(to right, ${LightBlue}, ${DarkBlue})`}
             />

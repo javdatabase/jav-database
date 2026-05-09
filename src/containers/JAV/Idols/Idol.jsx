@@ -1,5 +1,4 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation, useParams } from "react-router-dom";
 
@@ -341,23 +340,23 @@ function Idol() {
   }, [id, sort]);
 
   const listImages = useMemo(() => {
-    return [get(data, "avatar", "")].concat(
-      get(data, "album", []).map((item) => item.picture)
+    return [data?.avatar ?? ""].concat(
+      (data?.album ?? []).map((item) => item.picture)
     );
   }, [data]);
 
   const earnings = useMemo(() => {
-    const uncensored = get(data, "dvds", []).filter(
+    const uncensored = (data?.dvds ?? []).filter(
       (item) => item.type === "Uncensored"
     );
     return getEarningIdol(
       id,
-      get(data, "rank", 1000000),
-      get(data, "points", 0),
-      get(data, "styles", []),
+      data?.rank ?? 1000000,
+      data?.points ?? 0,
+      data?.styles ?? [],
       uncensored.length,
-      checkBestIdol(get(data, "idIdol", "")),
-      get(data, "dvds", []).filter((item) => checkVideo(item.code)).length
+      checkBestIdol(data?.idIdol ?? ""),
+      (data?.dvds ?? []).filter((item) => checkVideo(item.code)).length
     );
   }, [id, data]);
 
@@ -379,8 +378,8 @@ function Idol() {
 
   const tabs = useMemo(() => {
     return [
-      `Pictures (${get(data, "album.length", 0)})`,
-      `Dvds (${get(data, "dvds.length", 0)})`,
+      `Pictures (${data?.album?.length ?? 0})`,
+      `Dvds (${data?.dvds?.length ?? 0})`,
     ];
   }, [data]);
 
@@ -433,7 +432,7 @@ function Idol() {
       case 0:
         return (
           <TabContainer>
-            {get(data, "album", []).map((item) => (
+            {(data?.album ?? []).map((item) => (
               <PictureBorder key={item.picture}>
                 <Picture
                   src={item.picture}
@@ -465,7 +464,7 @@ function Idol() {
               />
             </div>
             <TabContainer>
-              {get(data, "dvds", []).map((dvd) => (
+              {(data?.dvds ?? []).map((dvd) => (
                 <DvdItem key={dvd.idDvd} onClick={() => handleChangeDvd(dvd)}>
                   <PosterDvd src={dvd.poster} />
                   <CodeDvd uncensored={dvd.type === "Uncensored"}>
@@ -503,42 +502,42 @@ function Idol() {
                 </BadgeIdol>
               )}
               <AvatarIdol
-                src={get(data, "avatar", "")}
-                onClick={() => handleModalPicture(get(data, "avatar", ""))}
+                src={data?.avatar ?? ""}
+                onClick={() => handleModalPicture(data?.avatar ?? "")}
               />
               <RankIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                queen={(data?.rank ?? "") === 1}
+                runnerUp={(data?.rank ?? "") === 2}
               >
-                #{get(data, "rank", 0)}
+                #{data?.rank ?? 0}
               </RankIdol>
             </AvatarContainer>
             <Information>
               <NameIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                queen={(data?.rank ?? "") === 1}
+                runnerUp={(data?.rank ?? "") === 2}
               >
-                {get(data, "name", "")}{" "}
-                {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+                {data?.name ?? ""}{" "}
+                {data?.other ?? "" ? `(${data?.other})` : ""}
               </NameIdol>
               <PointsIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                queen={(data?.rank ?? "") === 1}
+                runnerUp={(data?.rank ?? "") === 2}
               >
-                {get(data, "points", 0)} points
+                {data?.points ?? 0} points
               </PointsIdol>
-              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <IdolCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
+              ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <IdolCup cup={data?.cup ?? ""}>
+                ({data?.cup ?? ""})
               </IdolCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </Information>
           </InformationContainer>
           <StylesIdolContainer>
-            {get(data, "styles", []).map((item) => (
+            {(data?.styles ?? []).map((item) => (
               <IdolStyle
                 key={item.tag}
                 tag={item.tag}

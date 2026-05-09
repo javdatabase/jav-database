@@ -5,10 +5,8 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import ElementResizeEvent from "element-resize-event";
 
 import ShortIdols from "../../../helpers/short-idols";
 import { getIdolRank } from "../../../services/jav/common.service";
@@ -52,26 +50,21 @@ function Videos() {
   const dvds = useMemo(() => {
     const state = location.state;
     const result = ALL_VIDEOS_BY_PAGE(
-      get(state, "code", ""),
-      get(state, "idols", null),
-      get(state, "page", 1),
+      state?.code ?? "",
+      state?.idols ?? null,
+      state?.page ?? 1,
       60
     );
     return result;
   }, [location.state]);
 
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-dvds");
-    setFilterHeight(element.clientHeight);
-  }, []);
-
   useEffect(() => {
     const element = document.getElementById("filter-dvds");
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChangeCode = useCallback(
     (code) => {
@@ -127,7 +120,7 @@ function Videos() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
-            value={get(location.state, "code", "")}
+            value={location.state?.code ?? ""}
             onChange={(e) => handleChangeCode(e.target.value)}
           />
           <SelectCustom
@@ -143,7 +136,7 @@ function Videos() {
                   : [Pink, Orange],
             }))}
             placeholder={"Select idols..."}
-            value={get(location.state, "idols", null)}
+            value={location.state?.idols ?? null}
             onChange={(value) => handleChangeIdols(value)}
           />
         </div>
@@ -169,7 +162,7 @@ function Videos() {
         <PaginationContainer>
           <Pagination
             count={dvds.size}
-            page={get(location.state, "page", 1)}
+            page={location.state?.page ?? 1}
             size={60}
             handleChangePage={handleChangePage}
           />

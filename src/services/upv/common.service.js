@@ -1,4 +1,5 @@
-import { get, uniqBy, random } from "lodash";
+const rand = (n) => Math.floor(Math.rand() * (n + 1));
+const uniqByKey = (arr, key) => [...new Map(arr.map((item) => [item[key], item])).values()];
 
 import Stars from "../../data/upv/stars";
 import Videos from "../../data/upv/videos";
@@ -19,12 +20,12 @@ function findStarById(id) {
 
 function getStarName(id) {
   const detail = findStarById(id);
-  return get(detail, "name", "");
+  return detail?.name ?? "";
 }
 
 function getStarRank(id) {
   const detail = findStarById(id);
-  return get(detail, "position", "");
+  return detail?.position ?? "";
 }
 
 function sortStars(stars) {
@@ -44,7 +45,7 @@ function getPicturesRandom(album, size = 10) {
       album.length >= size &&
       !!array.find((item) => item.picture === temp.picture)
     ) {
-      return generateNewPicture(array, album[random(album.length - 1)]);
+      return generateNewPicture(array, album[rand(album.length - 1)]);
     }
     return temp;
   }
@@ -54,10 +55,10 @@ function getPicturesRandom(album, size = 10) {
     for (let i = 0; i < pictures.length; i++) {
       pictures[i] = generateNewPicture(
         pictures,
-        album[random(album.length - 1)]
+        album[rand(album.length - 1)]
       );
     }
-    return uniqBy(pictures, "picture");
+    return uniqByKey(pictures, "picture");
   }
 
   return randomPictures();
@@ -66,18 +67,18 @@ function getPicturesRandom(album, size = 10) {
 function getRandomNumber(size) {
   let result = Math.abs(
     Math.floor(
-      (random(size) * random(83) - random(47) + random(13)) /
-        random(69 - size) +
-        random(size + 27)
+      (rand(size) * rand(83) - rand(47) + rand(13)) /
+        rand(69 - size) +
+        rand(size + 27)
     )
   );
 
   while (result < 0 || result > size) {
     result = Math.abs(
       Math.floor(
-        (random(size) * random(83) - random(47) + random(13)) /
-          random(69 - size) +
-          random(size + 27)
+        (rand(size) * rand(83) - rand(47) + rand(13)) /
+          rand(69 - size) +
+          rand(size + 27)
       )
     );
   }
@@ -86,7 +87,7 @@ function getRandomNumber(size) {
 
 function getVideoRandom() {
   const index = getRandomNumber(SIZE_VIDEOS - 1);
-  return Videos[random(index)];
+  return Videos[rand(index)];
 }
 
 function getStarsRandom() {

@@ -1,5 +1,4 @@
 import React, { Fragment, memo, useState, useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
@@ -403,15 +402,15 @@ function IdolEarning({ data, overall }) {
               </PriceIdol>
             ) : (
               <>
-                {!get(location.state, "bonus", false) && (
+                {!(location.state?.bonus ?? false) && (
                   <PriceIdol>
                     {priceCurrency(data.earnings)} ({priceCurrency(price)}) ❂
                   </PriceIdol>
                 )}
                 {!!data.bonus &&
-                  (!get(location.state, "original", false) ||
-                    !!get(location.state, "bonus", false)) &&
-                  (!!get(location.state, "bonus", false) ? (
+                  (!(location.state?.original ?? false) ||
+                    !!(location.state?.bonus ?? false)) &&
+                  (!!(location.state?.bonus ?? false) ? (
                     <BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol>
                   ) : (
                     <BonusContainer>

@@ -1,5 +1,4 @@
 import React, { memo, useState, useEffect, useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 
 import Item from "./Item";
@@ -54,7 +53,7 @@ function Slider({
   const [current, setCurrent] = useState(highlight);
 
   const dots = useMemo(() => {
-    return get(props.children, "length", null)
+    return (props.children?.length ?? null)
       ? props.children.map((item, index) => index)
       : [];
   }, [props.children]);
@@ -70,7 +69,7 @@ function Slider({
   );
 
   const autoNext = useCallback(() => {
-    if (current < get(props.children, "length", 1) - 1) {
+    if (current < (props.children?.length ?? 1) - 1) {
       changeCurrent(current + 1);
     } else {
       changeCurrent(0);
@@ -92,7 +91,7 @@ function Slider({
           <Item
             key={"item-" + index.toString()}
             current={current}
-            size={get(props.children, "length", 1)}
+            size={props.children?.length ?? 1}
             index={index}
             onClick={() => changeCurrent(index)}
           >

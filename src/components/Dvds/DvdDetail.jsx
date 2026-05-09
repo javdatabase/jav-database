@@ -8,7 +8,6 @@ import React, {
   useCallback,
 } from "react";
 import { createPortal } from "react-dom";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -166,11 +165,7 @@ function DvdDetail({ show, toggleModal, data }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(
-      VIDEO_CONTENT(get(data, "code", "")),
-      "xid",
-      "",
-    )}`;
+    return `https://vlxx.moi/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   const controlModal = useCallback(
@@ -199,13 +194,13 @@ function DvdDetail({ show, toggleModal, data }) {
   }, [show, controlModal]);
 
   const copyToClipboard = useCallback(() => {
-    if (get(data, "code", "") && !copied) {
+    if ((data?.code ?? "") && !copied) {
       const textarea = document.createElement("textarea");
       textarea.style.position = "fixed";
       textarea.style.left = "0";
       textarea.style.top = "0";
       textarea.style.opacity = "0";
-      textarea.value = get(data, "code", "");
+      textarea.value = data?.code ?? "";
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
@@ -226,9 +221,9 @@ function DvdDetail({ show, toggleModal, data }) {
       <Backdrop show={show} hiddenModal={toggleModal} />
       <Container
         show={show}
-        uncensored={get(data, "type", "") === "Uncensored"}
+        uncensored={(data?.type ?? "") === "Uncensored"}
       >
-        <PosterDvd src={get(data, "poster", null)} />
+        <PosterDvd src={data?.poster ?? null} />
         <DetailContainer>
           <div
             style={{
@@ -239,14 +234,14 @@ function DvdDetail({ show, toggleModal, data }) {
             }}
           >
             <CodeDvd onClick={copyToClipboard}>
-              {get(data, "code", "")}
+              {data?.code ?? ""}
               <ButtonImage
                 src={copied ? ClipboardGreenIcon : ClipboardGreyIcon}
               />
             </CodeDvd>
-            {checkVideo(get(data, "code", null)) && (
+            {checkVideo(data?.code ?? null) && (
               <Fragment>
-                <VideoButtonLink to={`/jav/video/${get(data, "code", "")}`}>
+                <VideoButtonLink to={`/jav/video/${data?.code ?? ""}`}>
                   <Dot />
                 </VideoButtonLink>
                 <WebVideoButtonLink
@@ -259,9 +254,9 @@ function DvdDetail({ show, toggleModal, data }) {
               </Fragment>
             )}
           </div>
-          <Title>{get(data, "title", "")}</Title>
+          <Title>{data?.title ?? ""}</Title>
           <IdolsContainer>
-            {get(data, "idols", []).map((item) =>
+            {(data?.idols ?? []).map((item) =>
               item.idIdol === "jai000" ? (
                 <TagIdol
                   key={item.idIdol}

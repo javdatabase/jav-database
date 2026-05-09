@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 
@@ -114,18 +113,18 @@ function Video() {
   }, [code]);
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(data, "xid", "")}`;
+    return `https://vlxx.moi/${data?.xid ?? ""}`;
   }, [data]);
 
   return (
     <Container>
       <VideoContainer>
-        <Code uncensored={get(data, "type", "") === "Uncensored"}>
-          {get(data, "code", "")}
+        <Code uncensored={(data?.type ?? "") === "Uncensored"}>
+          {data?.code ?? ""}
         </Code>
-        <Title>{get(data, "title", "")} </Title>
+        <Title>{data?.title ?? ""} </Title>
         <StarsContainer>
-          {get(data, "idols", []).map((item) =>
+          {(data?.idols ?? []).map((item) =>
             item.idIdol === "jai000" ? (
               <TagIdol
                 key={item.idIdol}
@@ -150,7 +149,7 @@ function Video() {
         </StarsContainer>
         <IframeWrapper>
           <iframe
-            title={get(data, "xid", "")}
+            title={data?.xid ?? ""}
             src={link}
             width="100%"
             height="100%"

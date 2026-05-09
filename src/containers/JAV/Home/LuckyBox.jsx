@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { get } from "lodash";
 import { useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -166,7 +165,7 @@ function LuckyBox() {
 
   const type = useMemo(() => {
     const state = location.state;
-    return get(state, "type", "dvds");
+    return state?.type ?? "dvds";
   }, [location.state]);
 
   const customColor = useMemo(() => {

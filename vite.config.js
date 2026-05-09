@@ -11,6 +11,7 @@ export default defineConfig({
   ],
   build: {
     outDir: "build",
+    chunkSizeWarningLimit: 700,
   },
   define: {
     SC_DISABLE_SPEEDY: false,

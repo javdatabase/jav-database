@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { uniqBy } from "lodash";
 import styled from "styled-components";
+
+const uniqByKey = (arr, key) => [...new Map(arr.map((item) => [item[key], item])).values()];
 
 import Textarea from "../../../components/UI/Textarea/Textarea";
 
@@ -200,7 +201,7 @@ function GetJAVDvdDataTool() {
         title: decodeHtmlEntities(title),
         poster: poster,
         type: "Censored",
-        idols: uniqBy(
+        idols: uniqByKey(
           idols
             .map((i) => ShortIdols.find((item) => item.name === i))
             .filter((item) => !!item),
@@ -213,7 +214,7 @@ function GetJAVDvdDataTool() {
           else return 0;
         }),
       };
-      setDvds((p) => uniqBy([...p, temp], "code"));
+      setDvds((p) => uniqByKey([...p, temp], "code"));
     }
   }, []);
 
