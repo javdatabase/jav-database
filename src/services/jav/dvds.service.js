@@ -1,5 +1,3 @@
-import { toUpper, trim } from "lodash";
-
 import MainDvds from "../../data/jav/dvds/main";
 import PreReleaseDvds from "../../data/jav/dvds/pre-release";
 import AmateurDvds from "../../data/jav/dvds/amateur";
@@ -30,8 +28,8 @@ const ALL_DVDS_RELEASE_BY_PAGE = (code, type, idols, page, pageSize) => {
   let temp = MainDvds;
   if (code) {
     temp = temp.filter((item) =>
-      toUpper(trim(item.code.replace("-", ""))).includes(
-        toUpper(trim(code.replace("-", "")))
+      item.code.replace("-", "").trim().toUpperCase().includes(
+        code.replace("-", "").trim().toUpperCase()
       )
     );
   }

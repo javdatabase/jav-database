@@ -1,6 +1,5 @@
 import React, { Fragment, memo, useEffect, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
@@ -227,13 +226,13 @@ function IdolDetail({ show, toggleModal, data }) {
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
       <Container
-        queen={getIdolRank(get(data, "idIdol", "")) === 1}
-        runnerUp={getIdolRank(get(data, "idIdol", "")) === 2}
+        queen={getIdolRank(data?.idIdol ?? "") === 1}
+        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
         show={show}
       >
         <Wrapper>
           <AvatarContainer>
-            {checkBestIdol(get(data, "idIdol", "")) && (
+            {checkBestIdol(data?.idIdol ?? "") && (
               <BadgeIdol
                 to={{
                   pathname: "/jav/idols",
@@ -247,32 +246,32 @@ function IdolDetail({ show, toggleModal, data }) {
                 ☿
               </BadgeIdol>
             )}
-            <AvatarIdol src={get(data, "avatar", null)} />
+            <AvatarIdol src={data?.avatar ?? null} />
             <ViewProfile
-              to={`/jav/idol/${get(data, "idIdol", "")}`}
-              queen={(getIdolRank(get(data, "idIdol", "")) === 1).toString()}
-              runner={(getIdolRank(get(data, "idIdol", "")) === 2).toString()}
+              to={`/jav/idol/${data?.idIdol ?? ""}`}
+              queen={(getIdolRank(data?.idIdol ?? "") === 1).toString()}
+              runner={(getIdolRank(data?.idIdol ?? "") === 2).toString()}
             >
               View
             </ViewProfile>
           </AvatarContainer>
           <DetailContainer>
             <NameIdol>
-              {get(data, "name", "")}{" "}
-              {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+              {data?.name ?? ""}{" "}
+              {data?.other ?? "" ? `(${data?.other})` : ""}
             </NameIdol>
             <InformationIdol>
-              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <IdolCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
+              ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <IdolCup cup={data?.cup ?? ""}>
+                ({data?.cup ?? ""})
               </IdolCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </InformationIdol>
             <StylesIdolContainer>
-              {get(data, "styles", []).map((item) => (
+              {(data?.styles ?? []).map((item) => (
                 <StyleIdol key={item.tag} tag={item.tag} />
               ))}
             </StylesIdolContainer>

@@ -1,5 +1,3 @@
-import { toUpper, trim } from "lodash";
-
 import MainDvds from "../../data/jav/dvds/main";
 import Videos from "../../data/jav/videos";
 import { createLazy } from "../../utils/lazy";
@@ -17,8 +15,8 @@ const ALL_VIDEOS_BY_PAGE = (code, idols, page, pageSize) => {
   let temp = getVideosFullDetail();
   if (code) {
     temp = temp.filter((item) =>
-      toUpper(trim(item.code.replace("-", ""))).includes(
-        toUpper(trim(code.replace("-", "")))
+      item.code.replace("-", "").trim().toUpperCase().includes(
+        code.replace("-", "").trim().toUpperCase()
       )
     );
   }

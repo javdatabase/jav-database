@@ -1,5 +1,4 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useParams } from "react-router-dom";
 
@@ -213,13 +212,13 @@ function Star() {
   }, [id]);
 
   const listImages = useMemo(() => {
-    return [get(data, "avatar", "")].concat(
-      get(data, "album", []).map((item) => item.picture)
+    return [data?.avatar ?? ""].concat(
+      (data?.album ?? []).map((item) => item.picture)
     );
   }, [data]);
 
   const earnings = useMemo(() => {
-    return getSalaryStar(id, get(data, "points", 0));
+    return getSalaryStar(id, data?.points ?? 0);
   }, [id, data]);
 
   const price = useMemo(() => {
@@ -227,7 +226,7 @@ function Star() {
   }, [earnings]);
 
   const tabs = useMemo(() => {
-    return [`Pictures (${get(data, "album.length", 0)})`];
+    return [`Pictures (${data?.album?.length ?? 0})`];
   }, [data]);
 
   const handleChangeTab = useCallback((value) => {
@@ -261,21 +260,21 @@ function Star() {
           <InformationContainer>
             <AvatarContainer>
               <AvatarStar
-                src={get(data, "avatar", "")}
-                onClick={() => handleModalPicture(get(data, "avatar", ""))}
+                src={data?.avatar ?? ""}
+                onClick={() => handleModalPicture(data?.avatar ?? "")}
               />
             </AvatarContainer>
             <Information>
-              <NameStar>{get(data, "name", "")}</NameStar>
-              <PointsStar>{get(data, "points", 0)} points</PointsStar>● Born:{" "}
-              {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <StarCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
+              <NameStar>{data?.name ?? ""}</NameStar>
+              <PointsStar>{data?.points ?? 0} points</PointsStar>● Born:{" "}
+              {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <StarCup cup={data?.cup ?? ""}>
+                ({data?.cup ?? ""})
               </StarCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </Information>
           </InformationContainer>
         </ProfileContainer>
@@ -290,7 +289,7 @@ function Star() {
             />
             <Content>
               <TabContainer>
-                {get(data, "album", []).map((item) => (
+                {(data?.album ?? []).map((item) => (
                   <PictureBorder key={item.picture}>
                     <Picture
                       src={item.picture}

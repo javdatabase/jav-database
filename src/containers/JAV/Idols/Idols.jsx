@@ -5,10 +5,8 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import ElementResizeEvent from "element-resize-event";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import ModelStyles from "../../../helpers/model-styles";
@@ -68,37 +66,31 @@ function Idols() {
     setShow(false);
     const state = location.state;
     const result = ALL_IDOLS_BY_PAGE(
-      get(state, "name", ""),
-      get(state, "cup", null),
-      get(state, "styles", null),
-      get(state, "best", false),
-      get(state, "uncensored", false),
-      get(state, "working", true),
-      get(state, "height", ""),
-      get(state, "breast", ""),
-      get(state, "hips", ""),
-      get(state, "normal", false),
-      get(state, "censored", false),
-      get(state, "retired", false),
-      get(state, "page", 1),
+      state?.name ?? "",
+      state?.cup ?? null,
+      state?.styles ?? null,
+      state?.best ?? false,
+      state?.uncensored ?? false,
+      state?.working ?? true,
+      state?.height ?? "",
+      state?.breast ?? "",
+      state?.hips ?? "",
+      state?.normal ?? false,
+      state?.censored ?? false,
+      state?.retired ?? false,
+      state?.page ?? 1,
       30
     );
     return result;
   }, [location.state]);
 
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-idols");
-    setFilterHeight(element.clientHeight);
-  }, []);
-
   useEffect(() => {
     const element = document.getElementById("filter-idols");
-    if (element) setFilterHeight(element.clientHeight);
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChangeName = useCallback(
     (name) => {
@@ -127,7 +119,7 @@ function Idols() {
   const handleChangeBest = useCallback(() => {
     const state = {
       ...location.state,
-      best: !get(location.state, "best", false),
+      best: !(location.state?.best ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -136,7 +128,7 @@ function Idols() {
   const handleChangeUncensored = useCallback(() => {
     const state = {
       ...location.state,
-      uncensored: !get(location.state, "uncensored", false),
+      uncensored: !(location.state?.uncensored ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -145,7 +137,7 @@ function Idols() {
   const handleChangeWorking = useCallback(() => {
     const state = {
       ...location.state,
-      working: !get(location.state, "working", false),
+      working: !(location.state?.working ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -178,7 +170,7 @@ function Idols() {
   const handleChangeNormal = useCallback(() => {
     const state = {
       ...location.state,
-      normal: !get(location.state, "normal", false),
+      normal: !(location.state?.normal ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -187,7 +179,7 @@ function Idols() {
   const handleChangeCensored = useCallback(() => {
     const state = {
       ...location.state,
-      censored: !get(location.state, "censored", false),
+      censored: !(location.state?.censored ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -196,7 +188,7 @@ function Idols() {
   const handleChangeRetired = useCallback(() => {
     const state = {
       ...location.state,
-      retired: !get(location.state, "retired", false),
+      retired: !(location.state?.retired ?? false),
       page: 1,
     };
     navigate(location.pathname, { state });
@@ -243,7 +235,7 @@ function Idols() {
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={get(location.state, "name", "")}
+            value={location.state?.name ?? ""}
             onChange={(e) => handleChangeName(e.target.value)}
           />
           <SelectCustom
@@ -254,7 +246,7 @@ function Idols() {
               color: sizeCup(item),
             }))}
             placeholder={"Select size cup..."}
-            value={get(location.state, "cup", null)}
+            value={location.state?.cup ?? null}
             onChange={(value) => handleChangeCup(value)}
             menuPosition="fixed"
             menuPortalTarget={document.body}
@@ -267,7 +259,7 @@ function Idols() {
               color: modelStyle(item),
             }))}
             placeholder={"Select model styles..."}
-            value={get(location.state, "styles", null)}
+            value={location.state?.styles ?? null}
             onChange={(value) => handleChangeStyles(value)}
             menuPosition="fixed"
             menuPortalTarget={document.body}
@@ -275,7 +267,7 @@ function Idols() {
           <CheckboxGroup>
             <Checkbox
               label={"The Best"}
-              value={get(location.state, "best", false)}
+              value={location.state?.best ?? false}
               onChange={handleChangeBest}
               customColor={`linear-gradient(to right, ${LightPurple}, ${DarkPurple})`}
             />
@@ -283,7 +275,7 @@ function Idols() {
           <CheckboxGroup>
             <Checkbox
               label={"Uncensored"}
-              value={get(location.state, "uncensored", false)}
+              value={location.state?.uncensored ?? false}
               onChange={handleChangeUncensored}
               customColor={`linear-gradient(to right, ${DarkBlue}, ${LightBlue})`}
             />
@@ -291,7 +283,7 @@ function Idols() {
           <CheckboxGroup>
             <Checkbox
               label={"Working"}
-              value={get(location.state, "working", true)}
+              value={location.state?.working ?? true}
               onChange={handleChangeWorking}
             />
           </CheckboxGroup>
@@ -300,39 +292,39 @@ function Idols() {
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={get(location.state, "height", "")}
+            value={location.state?.height ?? ""}
             onChange={(e) => handleChangeHeight(e.target.value)}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={get(location.state, "breast", "")}
+            value={location.state?.breast ?? ""}
             onChange={(e) => handleChangeBreast(e.target.value)}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={get(location.state, "hips", "")}
+            value={location.state?.hips ?? ""}
             onChange={(e) => handleChangeHips(e.target.value)}
           />
           <CheckboxGroup>
             <Checkbox
               label={"Normal"}
-              value={get(location.state, "normal", false)}
+              value={location.state?.normal ?? false}
               onChange={handleChangeNormal}
             />
           </CheckboxGroup>
           <CheckboxGroup>
             <Checkbox
               label={"Censored"}
-              value={get(location.state, "censored", false)}
+              value={location.state?.censored ?? false}
               onChange={handleChangeCensored}
             />
           </CheckboxGroup>
           <CheckboxGroup>
             <Checkbox
               label={"Retired"}
-              value={get(location.state, "retired", false)}
+              value={location.state?.retired ?? false}
               onChange={handleChangeRetired}
               customColor={Grey}
             />
@@ -357,7 +349,7 @@ function Idols() {
         <PaginationContainer>
           <Pagination
             count={idols.size}
-            page={get(location.state, "page", 1)}
+            page={location.state?.page ?? 1}
             size={30}
             handleChangePage={handleChangePage}
           />

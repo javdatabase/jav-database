@@ -1,5 +1,3 @@
-import { toUpper, trim } from "lodash";
-
 import Idols from "../../data/jav/idols";
 import { BEST_IDOL_IDS } from "../../helpers/best-idol-ids";
 import { createLazy } from "../../utils/lazy";
@@ -104,7 +102,7 @@ const ALL_IDOLS_BY_PAGE = (
   let temp = sortIdols(Idols);
   if (name) {
     temp = temp.filter((item) =>
-      toUpper(item.name + " " + item.other).includes(toUpper(trim(name))),
+      (item.name + " " + item.other).toUpperCase().includes(name.trim().toUpperCase()),
     );
   }
   if (cup && cup.length > 0) {

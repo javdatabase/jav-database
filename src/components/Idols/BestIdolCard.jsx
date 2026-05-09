@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 
 import { getIdolRank } from "../../services/jav/common.service";
@@ -63,15 +62,15 @@ function BestIdolCard({ data, active, customColor }) {
     <Container>
       <AvatarContainer
         active={active}
-        queen={getIdolRank(get(data, "idIdol", "")) === 1}
-        runnerUp={getIdolRank(get(data, "idIdol", "")) === 2}
+        queen={getIdolRank(data?.idIdol ?? "") === 1}
+        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
         customColor={customColor}
       >
         <AvatarIdol src={data.avatar} />
       </AvatarContainer>
       <NameIdol
-        queen={getIdolRank(get(data, "idIdol", "")) === 1}
-        runnerUp={getIdolRank(get(data, "idIdol", "")) === 2}
+        queen={getIdolRank(data?.idIdol ?? "") === 1}
+        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
         customColor={customColor}
       >
         {data.name}

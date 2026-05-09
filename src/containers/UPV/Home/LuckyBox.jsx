@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { get } from "lodash";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -188,7 +187,7 @@ function LuckyBox() {
 
   const type = useMemo(() => {
     const state = location.state;
-    return get(state, "type", "videos");
+    return state?.type ?? "videos";
   }, [location.state]);
 
   useEffect(() => {
@@ -243,10 +242,10 @@ function LuckyBox() {
       {type === "videos" ? (
         <VideoContainer>
           <Title>
-            {get(data, "title", "")} <Type>[{get(data, "type", "")}]</Type>
+            {data?.title ?? ""} <Type>[{data?.type ?? ""}]</Type>
           </Title>
           <StarsContainer>
-            {get(data, "stars", []).map((item) =>
+            {(data?.stars ?? []).map((item) =>
               item.idStar === "ups000" ? (
                 <TagStar
                   key={item.idStar}
@@ -266,7 +265,7 @@ function LuckyBox() {
           </StarsContainer>
           <VideoContent
             dangerouslySetInnerHTML={{
-              __html: get(data, "content", ""),
+              __html: data?.content ?? "",
             }}
           />
         </VideoContainer>

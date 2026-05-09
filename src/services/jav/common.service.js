@@ -1,4 +1,4 @@
-import { get, omit, random } from "lodash";
+const rand = (n) => Math.floor(Math.rand() * (n + 1));
 
 import Idols from "../../data/jav/idols";
 import MainDvds from "../../data/jav/dvds/main";
@@ -19,13 +19,13 @@ function findIdolById(id) {
 }
 
 function getIdolDetail(id) {
-  const detail = findIdolById(id);
-  return omit(detail, ["album"]);
+  const { album: _album, ...rest } = findIdolById(id);
+  return rest;
 }
 
 function getIdolName(id) {
   const detail = findIdolById(id);
-  return get(detail, "name", "");
+  return detail?.name ?? "";
 }
 
 function findIdolDetail(id) {
@@ -41,7 +41,7 @@ function findIdolDetail(id) {
 
 function getIdolRank(id) {
   const detail = findIdolDetail(id);
-  return get(detail, "rank", "");
+  return detail?.rank ?? "";
 }
 
 function checkBestIdol(id) {
@@ -105,9 +105,9 @@ function getDvdsRandom() {
   const splitSize = Math.floor(SIZE_MAIN_DVDS / 10);
   function generateNewDvd(index) {
     let a = MainDvds.slice(index * splitSize, splitSize * (index + 1) - 1);
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }
@@ -127,9 +127,9 @@ function getVideosRandom() {
 
   function generateNewVideo(index) {
     let a = videos.slice(index * splitSize, splitSize * (index + 1) - 1);
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }
@@ -152,9 +152,9 @@ function getIdolsRandom() {
       index * splitSize,
       splitSize * (index + 1) - 1,
     );
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }

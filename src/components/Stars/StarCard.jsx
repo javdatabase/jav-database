@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 
 import Image from "../Image/Image";
@@ -49,9 +48,9 @@ function StarCard({ data, click }) {
   return (
     <Container onClick={click}>
       <AvatarContainer>
-        <AvatarStar src={get(data, "avatar", "")} />
+        <AvatarStar src={data?.avatar ?? ""} />
       </AvatarContainer>
-      <TagStar name={get(data, "name", "")} />
+      <TagStar name={data?.name ?? ""} />
     </Container>
   );
 }

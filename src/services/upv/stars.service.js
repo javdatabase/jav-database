@@ -1,5 +1,3 @@
-import { toUpper, trim } from "lodash";
-
 import Stars from "../../data/upv/stars";
 import { createLazy } from "../../utils/lazy";
 import { sortStars, getPicturesRandom } from "./common.service";
@@ -11,7 +9,7 @@ const ALL_STARS_BY_PAGE = (name, cup, height, breast, hips, page, pageSize) => {
   let temp = sortStars(Stars);
   if (name) {
     temp = temp.filter((item) =>
-      toUpper(item.name + " " + item.other).includes(toUpper(trim(name)))
+      (item.name + " " + item.other).toUpperCase().includes(name.trim().toUpperCase())
     );
   }
   if (cup && cup.length > 0) {
