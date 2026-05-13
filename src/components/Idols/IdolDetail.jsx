@@ -83,6 +83,7 @@ const DetailContainer = styled.div`
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+  gap: 10px;
 
   @media (max-width: 600px) {
     width: min(80vw, 280px);

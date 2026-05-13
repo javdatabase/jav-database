@@ -40,9 +40,8 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  ${center}
   display: ${(props) => (props.show ? "flex" : "none")};
-  flex-wrap: wrap;
+  flex-direction: row;
   align-items: flex-start;
   padding: 10px;
   max-width: 95vw;
@@ -79,6 +78,7 @@ const DetailContainer = styled.div`
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+  gap: 10px;
 
   @media (max-width: 600px) {
     width: 100%;
@@ -219,10 +219,7 @@ function DvdDetail({ show, toggleModal, data }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <Container
-        show={show}
-        uncensored={(data?.type ?? "") === "Uncensored"}
-      >
+      <Container show={show} uncensored={(data?.type ?? "") === "Uncensored"}>
         <PosterDvd src={data?.poster ?? null} />
         <DetailContainer>
           <div

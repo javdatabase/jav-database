@@ -44,8 +44,8 @@ const Container = styled.div`
 
 const PosterDvdContainer = styled.div`
   ${center}
-  width: calc(min(30vw, 200px) + 6px);
-  height: calc(min(20vw, 133px) + 6px);
+  width: calc(clamp(200px, 36vw, 520px) + 6px);
+  height: calc(clamp(133px, 24vw, 347px) + 6px);
   flex-shrink: 0;
   background: ${(props) =>
     props.uncensored
@@ -59,8 +59,9 @@ const PosterDvdContainer = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: min(30vw, 200px);
-  height: min(20vw, 133px);
+  width: clamp(200px, 36vw, 520px);
+  aspect-ratio: 3 / 2;
+  height: auto;
 
   @media (max-width: 640px) {
     width: min(40vw, 160px);
@@ -76,7 +77,8 @@ const DetailContainer = styled.div`
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
-  height: calc(min(20vw, 133px) + 6px);
+  height: calc(clamp(133px, 24vw, 347px) + 6px);
+  gap: 10px;
 
   @media (max-width: 640px) {
     padding: 10px;

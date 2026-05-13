@@ -34,8 +34,8 @@ const Container = styled.div`
     (props.queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : props.runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -110,6 +110,7 @@ const IdolInformationContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameIdol = styled.div`
@@ -175,7 +176,7 @@ const StyleIdol = styled(IdolStyle)`
 const DvdsContainer = styled.div`
   flex: 1;
   min-width: 0;
-  height: calc(2 * (5vw + 10px));
+  height: calc(2 * (5vw + 32px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -258,8 +259,8 @@ const ViewProfile = styled(Link)`
     (props.queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : props.runner === "true"
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   text-decoration: none;
   color: ${Black};
   font-size: ${Regular};
@@ -287,17 +288,18 @@ function BestIdolDetail({ data, active, customColor }) {
       data.dvds
         .filter((item, index) => index > data.dvds.length - 13)
         .reverse(),
-    [data.dvds]
+    [data.dvds],
   );
 
   const color = useMemo(() => dvdPoints(data.points), [data.points]);
 
-  const sheetBg = customColor ||
+  const sheetBg =
+    customColor ||
     (data.rank === 1
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : data.rank === 2
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`);
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`);
 
   const toggleModal = useCallback(() => {
     setShow(!show);
@@ -312,7 +314,7 @@ function BestIdolDetail({ data, active, customColor }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
@@ -353,7 +355,9 @@ function BestIdolDetail({ data, active, customColor }) {
                   <StyleIdol key={item.tag} tag={item.tag} />
                 ))}
               </StylesIdolContainer>
-              <MobileDvdsBtn onClick={toggleDvds}>DVDs ({dvds.length})</MobileDvdsBtn>
+              <MobileDvdsBtn onClick={toggleDvds}>
+                DVDs ({dvds.length})
+              </MobileDvdsBtn>
             </IdolInformationContainer>
             <DvdsContainer>
               {dvds.map((item) => (

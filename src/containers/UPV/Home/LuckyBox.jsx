@@ -15,6 +15,7 @@ import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
 import { Black, White, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large, XLarge } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -109,13 +110,11 @@ const ButtonRight = styled.div`
 `;
 
 const VideoContainer = styled.div`
+  width: 100%;
+  max-width: 943px;
   margin: 10px 0px 30px;
-
-  @media (max-width: 640px) {
-    width: 100%;
-    padding: 0 16px;
-    box-sizing: border-box;
-  }
+  padding: 0 16px;
+  box-sizing: border-box;
 `;
 
 const Title = styled.div`
@@ -166,18 +165,6 @@ const WaterWheelSliderContainer = styled.div`
   }
 `;
 
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: calc(100vw - 40px);
-
-  @media (max-width: 640px) {
-    width: 100%;
-    padding: 0;
-    margin-top: 10px;
-  }
-`;
-
 function LuckyBox() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -214,7 +201,7 @@ function LuckyBox() {
       }
       navigate(location.pathname, { state: { type: value } });
     },
-    [navigate, location.pathname]
+    [navigate, location.pathname],
   );
 
   const endLoop = useCallback(() => {
@@ -224,8 +211,18 @@ function LuckyBox() {
   return (
     <Container>
       <MobileTabBar>
-        <TabButton active={type === "videos"} onClick={() => changeType("videos")}>VIDEOS</TabButton>
-        <TabButton active={type === "stars"} onClick={() => changeType("stars")}>STARS</TabButton>
+        <TabButton
+          active={type === "videos"}
+          onClick={() => changeType("videos")}
+        >
+          VIDEOS
+        </TabButton>
+        <TabButton
+          active={type === "stars"}
+          onClick={() => changeType("stars")}
+        >
+          STARS
+        </TabButton>
       </MobileTabBar>
       <ButtonLeft
         active={type === "videos"}
@@ -260,7 +257,7 @@ function LuckyBox() {
                 >
                   <TagStar name={item.name} />
                 </Link>
-              )
+              ),
             )}
           </StarsContainer>
           <VideoContent
@@ -287,7 +284,7 @@ function LuckyBox() {
               ))}
             </WaterWheelSlider>
           </WaterWheelSliderContainer>
-          <DetailContainer>
+          <SliderDetailContainer>
             {data.map((item, index) => (
               <BestStarDetail
                 key={item.idStar}
@@ -295,7 +292,7 @@ function LuckyBox() {
                 active={index === highlight}
               />
             ))}
-          </DetailContainer>
+          </SliderDetailContainer>
         </>
       )}
     </Container>
