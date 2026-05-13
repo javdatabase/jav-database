@@ -29,6 +29,7 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -39,6 +40,7 @@ const Container = styled.div`
   align-items: center;
   padding: 20px 0px;
   box-sizing: border-box;
+  overflow-y: auto;
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
 
@@ -129,7 +131,7 @@ const WaterWheelSliderContainer = styled.div`
     props.type === "dvds" || props.type === "videos"
       ? "calc(14vw + 40px)"
       : "calc(19.25vw + 40px)"};
-  width: min(calc(var(--slide-w) + 800px), 100%);
+  width: 100%;
   height: calc(var(--slide-h) + 60px);
   overflow: hidden;
   position: relative;
@@ -141,18 +143,6 @@ const WaterWheelSliderContainer = styled.div`
       props.type === "dvds" || props.type === "videos"
         ? "calc(28vw + 40px)"
         : "calc(48.125vw + 40px)"};
-  }
-`;
-
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: calc(100vw - 40px);
-
-  @media (max-width: 640px) {
-    width: 100%;
-    padding: 0;
-    margin-top: 10px;
   }
 `;
 
@@ -178,10 +168,10 @@ function LuckyBox() {
         return getIdolRank(data[highlight].idIdol) === 1
           ? `linear-gradient(to right, ${Yellow}, ${Red})`
           : getIdolRank(data[highlight].idIdol) === 2
-          ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-          : checkBestIdol(data[highlight].idIdol)
-          ? `linear-gradient(to right,  ${DarkPurple}, ${LightPurple})`
-          : `linear-gradient(to right,  ${Orange}, ${Pink})`;
+            ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+            : checkBestIdol(data[highlight].idIdol)
+              ? `linear-gradient(to right,  ${DarkPurple}, ${LightPurple})`
+              : `linear-gradient(to right,  ${Orange}, ${Pink})`;
       }
     } else {
       return null;
@@ -216,7 +206,7 @@ function LuckyBox() {
       }
       navigate(location.pathname, { state: { type: value } });
     },
-    [navigate, location.pathname]
+    [navigate, location.pathname],
   );
 
   const endLoop = useCallback(() => {
@@ -232,9 +222,21 @@ function LuckyBox() {
   return (
     <Container>
       <MobileTabBar>
-        <TabButton active={type === "dvds"} onClick={() => changeType("dvds")}>DVDS</TabButton>
-        <TabButton active={type === "videos"} onClick={() => changeType("videos")}>VIDEOS</TabButton>
-        <TabButton active={type === "idols"} onClick={() => changeType("idols")}>IDOLS</TabButton>
+        <TabButton active={type === "dvds"} onClick={() => changeType("dvds")}>
+          DVDS
+        </TabButton>
+        <TabButton
+          active={type === "videos"}
+          onClick={() => changeType("videos")}
+        >
+          VIDEOS
+        </TabButton>
+        <TabButton
+          active={type === "idols"}
+          onClick={() => changeType("idols")}
+        >
+          IDOLS
+        </TabButton>
       </MobileTabBar>
       <WaterWheelSliderContainer type={type}>
         <ButtonLeft active={type === "dvds"} onClick={() => changeType("dvds")}>
@@ -278,11 +280,11 @@ function LuckyBox() {
                     : null
                 }
               />
-            )
+            ),
           )}
         </WaterWheelSlider>
       </WaterWheelSliderContainer>
-      <DetailContainer>
+      <SliderDetailContainer>
         {data.map((item, index) =>
           type === "dvds" || type === "videos" ? (
             <NewDvdReleaseDetail
@@ -302,9 +304,9 @@ function LuckyBox() {
                   : null
               }
             />
-          )
+          ),
         )}
-      </DetailContainer>
+      </SliderDetailContainer>
     </Container>
   );
 }

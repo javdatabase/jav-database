@@ -64,6 +64,7 @@ const DetailContainer = styled.div`
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+  gap: 10px;
 
   @media (max-width: 600px) {
     width: min(80vw, 280px);
@@ -148,16 +149,13 @@ function StarDetail({ show, toggleModal, data }) {
           </AvatarContainer>
           <DetailContainer>
             <NameStar>
-              {data?.name ?? ""}{" "}
-              {data?.other ?? "" ? `(${data?.other})` : ""}
+              {data?.name ?? ""} {(data?.other ?? "") ? `(${data?.other})` : ""}
             </NameStar>
             <InformationStar>
               ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
               <br />● Height: {data?.height ?? ""}
               <br />● Breast: {data?.breast ?? ""}{" "}
-              <StarCup cup={data?.cup ?? ""}>
-                ({data?.cup ?? ""})
-              </StarCup>
+              <StarCup cup={data?.cup ?? ""}>({data?.cup ?? ""})</StarCup>
               <br />● Waist: {data?.waist ?? ""}
               <br />● Hips: {data?.hips ?? ""}
             </InformationStar>

@@ -139,7 +139,8 @@ export const DvdsSheet = styled.div`
   left: 0;
   right: 0;
   z-index: 520;
-  background: ${(props) => props.sheetBg || `linear-gradient(to right, ${Orange}, ${Pink})`};
+  background: ${(props) =>
+    props.sheetBg || `linear-gradient(to right, ${Orange}, ${Pink})`};
   max-height: 60vh;
   padding: 16px;
   border-top-left-radius: 18px;
@@ -176,7 +177,9 @@ export const SimpleContainer = styled.div`
 export const FilterContainer = styled.div`
   position: relative;
   width: 100%;
-  height: calc(var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px);
+  height: calc(
+    var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px
+  );
   overflow: auto;
   box-sizing: border-box;
 
@@ -187,7 +190,10 @@ export const FilterContainer = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${(props) => props.fromColor}, ${(props) => props.toColor});
+    background: linear-gradient(
+      ${(props) => props.fromColor},
+      ${(props) => props.toColor}
+    );
     border-radius: 10px;
   }
 
@@ -216,7 +222,11 @@ export const MobileFilterBar = styled.div`
 export const FilterToggleButton = styled.div`
   padding: 6px 16px;
   border-radius: 8px;
-  background: linear-gradient(to right, ${(props) => props.fromColor}, ${(props) => props.toColor});
+  background: linear-gradient(
+    to right,
+    ${(props) => props.fromColor},
+    ${(props) => props.toColor}
+  );
   color: ${White};
   cursor: pointer;
   font-size: ${Regular};
@@ -326,6 +336,18 @@ export const FilterResultPositioned = styled.div`
   }
 `;
 
+// Detail section below WaterWheelSlider — matches slider width, full-width on mobile
+export const SliderDetailContainer = styled.div`
+  ${center}
+  margin-top: 20px;
+  width: 100%;
+  padding: 0 16px;
+
+  @media (max-width: 640px) {
+    width: calc(100% - 32px);
+  }
+`;
+
 // Virtuoso list wrapper with scrollbar for earnings/ranking pages
 export const VirtuosoListWrapper = styled.div`
   width: 100%;
@@ -342,7 +364,10 @@ export const VirtuosoListWrapper = styled.div`
   }
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
-    background: linear-gradient(${(props) => props.fromColor}, ${(props) => props.toColor});
+    background: linear-gradient(
+      ${(props) => props.fromColor},
+      ${(props) => props.toColor}
+    );
     border-radius: 10px;
   }
 `;

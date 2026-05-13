@@ -174,7 +174,7 @@ const InfoWrapper = styled.div`
 const DvdsContainer = styled.div`
   flex: 1;
   min-width: 0;
-  height: calc(2 * (5vw + 10px));
+  height: calc(2 * (5vw + 32px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;

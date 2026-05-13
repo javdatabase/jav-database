@@ -92,6 +92,7 @@ const StarInformationContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameStar = styled.div`

@@ -17,6 +17,7 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -100,19 +101,6 @@ const WaterWheelSliderContainer = styled.div`
   }
 `;
 
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: min(calc(60vw + 50px), 100%);
-  padding: 0 16px;
-  box-sizing: border-box;
-
-  @media (max-width: 640px) {
-    width: 100%;
-    padding: 0;
-  }
-`;
-
 function Home() {
   const [highlight, setHighlight] = useState(0);
 
@@ -146,8 +134,7 @@ function Home() {
           ))}
         </WaterWheelSlider>
       </WaterWheelSliderContainer>
-
-      <DetailContainer>
+      <SliderDetailContainer>
         {NEW_DVDS_RELEASE.map((item, index) => (
           <NewDvdReleaseDetail
             key={item.idDvd}
@@ -155,7 +142,7 @@ function Home() {
             active={index === highlight}
           />
         ))}
-      </DetailContainer>
+      </SliderDetailContainer>
     </Container>
   );
 }

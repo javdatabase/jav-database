@@ -127,6 +127,7 @@ const IdolInformationContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameIdol = styled.div`
@@ -331,7 +332,7 @@ function IdolEarning({ data, overall }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
