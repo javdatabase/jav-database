@@ -340,11 +340,12 @@ export const FilterResultPositioned = styled.div`
 export const SliderDetailContainer = styled.div`
   ${center}
   margin-top: 20px;
-  width: 100%;
-  padding: 0 16px;
+  width: calc(100% - 90px);
+  padding: 0 45px;
 
   @media (max-width: 640px) {
     width: calc(100% - 32px);
+    padding: 0 16px;
   }
 `;
 

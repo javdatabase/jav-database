@@ -8,7 +8,7 @@ import {
 
 const SWEET_STAR_POINTS_BY_IDS = {
   ups001: 35,
-  ups002: 310,
+  ups002: 314,
   ups003: 12,
   ups004: 11,
   ups005: 15,
@@ -34,8 +34,7 @@ function getStableEarningStar(id) {
   const STABLE_IDS = new Set();
   const NFT_IDS = new Set(["ups002"]);
   return (
-    (STABLE_IDS.has(id) ? StableSalary : 0) +
-    (NFT_IDS.has(id) ? NFTSalary : 0)
+    (STABLE_IDS.has(id) ? StableSalary : 0) + (NFT_IDS.has(id) ? NFTSalary : 0)
   );
 }
 
