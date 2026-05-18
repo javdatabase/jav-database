@@ -8,7 +8,18 @@ import {
 } from "../../helpers/earning-values";
 
 const STAR_IDOL_ID = "";
-const SWEET_NIGHT_IDS = ["jai041", "jai158", "jai158", "jai237"];
+const SWEET_NIGHT_IDS = [
+  "jai041",
+  "jai078",
+  "jai078",
+  "jai078",
+  "jai158",
+  "jai158",
+  "jai158",
+  "jai158",
+  "jai212",
+  "jai237",
+];
 const BEST_DVD_IDS = new Set([
   "jai001",
   "jai002",
@@ -35,6 +46,7 @@ const BEST_IDOL_IDS = new Set([
   "jai002",
   "jai009",
   "jai016",
+  "jai026",
   "jai034",
   "jai041",
   "jai048",
@@ -72,6 +84,7 @@ const HAS_DVD_IDS = new Set([
   "jai002",
   "jai009",
   "jai016",
+  "jai026",
   "jai034",
   "jai041",
   "jai048",
