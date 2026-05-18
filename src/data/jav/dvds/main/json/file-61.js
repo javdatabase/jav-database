@@ -2418,6 +2418,21 @@ const File61 = [
     type: "Censored",
     idols: [{ idIdol: "jai144", name: "Kanna Misaki" }],
   },
+  {
+    code: "JERA-033",
+    title: `I DON'T WANT TO SQUIRT AT HOME, SO I WANT TO SQUIRT TO MY HEART'S CONTENT AT A LOVE HOTEL! A TWO-DAY, ONE-NIGHT AFFAIR DATE WITH MARRIED SEX FRIEND TOMODA SAYAKA, FROM NIGHT TO MORNING.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1jera033/1jera033pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai026", name: "Ayaka Tomoda" }],
+  },
+  {
+    code: "DANDYA-026",
+    title: `"THIS IS OUR LITTLE SECRET..." A SLUTTY HOUSEKEEPER SEDUCES THE ENTIRE FAMILY OF A SINGLE-PARENT FAMILY WITH HER BIG ASS! SHE EXTRACTS SEMEN FROM THEIR VAGINAS WHILE THEY ARE UNABLE TO MAKE A SOUND.`,
+    poster:
+      "https://pics.dmm.co.jp/mono/movie/adult/1dandya026/1dandya026pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai219", name: "Akari Niimura" }],
+  },
 ];
 
 export default File61;
