@@ -32,6 +32,7 @@ import * as nene_misumi from "../images/nene-misumi";
 import * as ako_kimura from "../images/ako-kimura";
 import * as yuuka_niizuma from "../images/yuuka-niizuma";
 import * as unpai from "../images/unpai";
+import * as kanna_seto from "../images/kanna-seto";
 
 const File4 = [
   {
@@ -1281,7 +1282,7 @@ const File4 = [
   },
   {
     idIdol: "jai213",
-    avatar: saika_kawakita.saika_kawakita_2,
+    avatar: saika_kawakita.saika_kawakita_1,
     name: "Saika Kawakita",
     other: "",
     born: "30/11/1999",
@@ -1293,15 +1294,7 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/r18/saika-kawakita/oae00214/saika-kawakita-1.jpg",
-      },
-      {
-        picture: saika_kawakita.saika_kawakita_1,
-      },
-      {
-        picture:
-          "https://japanesebeauties.one/r18/saika-kawakita/ofje00186/saika-kawakita-10.jpg",
+        picture: saika_kawakita.saika_kawakita_2,
       },
       {
         picture: saika_kawakita.saika_kawakita_3,
@@ -1323,6 +1316,12 @@ const File4 = [
       },
       {
         picture: saika_kawakita.saika_kawakita_9,
+      },
+      {
+        picture: saika_kawakita.saika_kawakita_10,
+      },
+      {
+        picture: saika_kawakita.saika_kawakita_11,
       },
     ],
   },
@@ -2150,7 +2149,7 @@ const File4 = [
     cup: "H-Cup",
     waist: "56 cm",
     hips: "86 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Pretty" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       { picture: nene_misumi.nene_misumi_2 },
       { picture: nene_misumi.nene_misumi_3 },
@@ -2417,6 +2416,36 @@ const File4 = [
       {
         picture: unpai.unpai_11,
       },
+    ],
+  },
+  {
+    idIdol: "jai243",
+    avatar: kanna_seto.kanna_seto_8,
+    name: "Kanna Seto",
+    other: "",
+    born: "10/05/2004",
+    height: "170 cm",
+    breast: "101 cm",
+    cup: "J-Cup",
+    waist: "59 cm",
+    hips: "91 cm",
+    styles: [
+      { tag: "Beautiful Breasts" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: kanna_seto.kanna_seto_2 },
+      { picture: kanna_seto.kanna_seto_3 },
+      { picture: kanna_seto.kanna_seto_4 },
+      { picture: kanna_seto.kanna_seto_5 },
+      { picture: kanna_seto.kanna_seto_6 },
+      { picture: kanna_seto.kanna_seto_7 },
+      { picture: kanna_seto.kanna_seto_1 },
+      { picture: kanna_seto.kanna_seto_9 },
+      { picture: kanna_seto.kanna_seto_10 },
+      { picture: kanna_seto.kanna_seto_11 },
     ],
   },
 ];

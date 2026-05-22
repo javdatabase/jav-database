@@ -28,6 +28,7 @@ const SWEET_STAR_POINTS_BY_IDS = {
   ups019: 21,
   ups020: 8,
   ups021: 50,
+  ups022: 3,
 };
 
 function getStableEarningStar(id) {

@@ -230,7 +230,7 @@ function UPVStarDataTool() {
     if (!name) {
       return "";
     }
-    return `{ idStar: "jai${Array(3 - String(SIZE_STARS + 1).length)
+    return `{ idStar: "ups${Array(3 - String(SIZE_STARS + 1).length)
       .fill("0")
       .join("")}${SIZE_STARS + 1}", name: "${name}" },`;
   }, [name]);
@@ -366,8 +366,8 @@ function UPVStarDataTool() {
                 onChange={(e) =>
                   setAlbum((prev) =>
                     prev.map((i, n) =>
-                      n === index ? e.target.value.trim() : i
-                    )
+                      n === index ? e.target.value.trim() : i,
+                    ),
                   )
                 }
               />

@@ -131,6 +131,12 @@ const File1 = [
     type: "US/EU",
     stars: [{ idStar: "ups020", name: "Blair Williams" }],
   },
+  {
+    title: `PRETTY AND PETITE ANGELIQUE LAPIEDRA`,
+    content: `<iframe src="https://xhvictory.com/videos/pretty-and-petite-angelique-lapiedra-xhiz4w0" frameborder="0" allowfullscreen></iframe>`,
+    type: "US/EU",
+    stars: [{ idStar: "ups022", name: "Angelique Lapiedra" }],
+  },
 ];
 
 export default File1;

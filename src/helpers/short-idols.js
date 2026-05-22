@@ -241,6 +241,7 @@ const ShortIdols = [
   { idIdol: "jai240", name: "Ako Kimura" },
   { idIdol: "jai241", name: "Yuuka Niizuma" },
   { idIdol: "jai242", name: "Unpai" },
+  { idIdol: "jai243", name: "Kanna Seto" },
 ];
 
 export default ShortIdols;
