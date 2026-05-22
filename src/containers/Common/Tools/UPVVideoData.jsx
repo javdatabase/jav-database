@@ -148,12 +148,12 @@ function UPVVideoDataTool() {
     }
     return `{
         title: \`${title}\`,
-        content: \`<iframe width="943" height="530" src="${content}" frameborder="0" allowfullscreen></iframe>\`,
+        content: \`<iframe src="${content}" frameborder="0" allowfullscreen></iframe>\`,
         type: "US/EU",
         stars: [${
           stars
             ?.map(
-              (item) => `{ idStar: "${item.value}", name: "${item.label}" }`
+              (item) => `{ idStar: "${item.value}", name: "${item.label}" }`,
             )
             .join(", ") || ""
         }],

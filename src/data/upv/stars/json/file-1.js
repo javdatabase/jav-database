@@ -1068,6 +1068,44 @@ const File1 = [
       { picture: "https://pbs.twimg.com/media/FMXy8a5XIAYQcsG.jpg:large" },
     ],
   },
+  {
+    idStar: "ups022",
+    avatar:
+      "https://cdni.pornpics.com/1280/7/844/45743546/45743546_030_1192.jpg",
+    name: "Angelique Lapiedra",
+    born: "10/06/2002",
+    height: "175 cm",
+    breast: "34 in",
+    cup: "B-Cup",
+    waist: "25 in",
+    hips: "35 in",
+    album: [
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/687/93934096/93934096_026_53f9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/637/62240462/62240462_012_d8d0.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/684/88165015/88165015_054_d64f.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/388/32899544/32899544_007_51b9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/394/24099994/24099994_002_8070.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/688/64802944/64802944_060_e02f.jpg",
+      },
+    ],
+  },
 ];
 
 export default File1;
