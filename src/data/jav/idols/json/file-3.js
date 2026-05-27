@@ -25,6 +25,9 @@ import * as yuria_kanae from "../images/yuria-kanae";
 import * as haru_kawamura from "../images/haru-kawamura";
 import * as miku_akari from "../images/miku-akari";
 import * as rola_takizawa from "../images/rola-takizawa";
+import * as nao_jinguji from "../images/nao-jinguji";
+import * as kaho_imai from "../images/kaho-imai";
+import * as suzume_mino from "../images/suzume-mino";
 
 const File3 = [
   {
@@ -2057,8 +2060,7 @@ const File3 = [
   },
   {
     idIdol: "jai157",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/50000/50210/large/wapdb-suzume-mino-pornostar-asiatique.warashi-asian-pornstars.fr-50210-001.jpg",
+    avatar: suzume_mino.suzume_mino_3,
     name: "Suzume Mino",
     other: "",
     born: "10/05/1996",
@@ -2067,26 +2069,44 @@ const File3 = [
     cup: "G-Cup",
     waist: "60 cm",
     hips: "89 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }],
+    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/50000/50210/large/wapdb-suzume-mino-pornostar-asiatique.warashi-asian-pornstars.fr-50210-002.jpg",
+        picture: suzume_mino.suzume_mino_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/50000/50210/large/wapdb-suzume-mino-pornostar-asiatique.warashi-asian-pornstars.fr-50210-003.jpg",
+        picture: suzume_mino.suzume_mino_1,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/50000/50213/large/wapdb-suzume-mino-pornostar-asiatique.warashi-asian-pornstars.fr-50213-001.jpg",
+        picture: suzume_mino.suzume_mino_4,
+      },
+      {
+        picture: suzume_mino.suzume_mino_5,
+      },
+      {
+        picture: suzume_mino.suzume_mino_6,
+      },
+      {
+        picture: suzume_mino.suzume_mino_7,
+      },
+      {
+        picture: suzume_mino.suzume_mino_8,
+      },
+      {
+        picture: suzume_mino.suzume_mino_9,
+      },
+      {
+        picture: suzume_mino.suzume_mino_10,
+      },
+      {
+        picture: suzume_mino.suzume_mino_11,
       },
     ],
   },
   {
     idIdol: "jai158",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42232/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42232-001.jpg",
+    avatar: nao_jinguji.nao_jinguji_5,
+
     name: "Nao Jinguji",
     other: "Mei Matsuoka",
     born: "30/03/1997",
@@ -2111,8 +2131,7 @@ const File3 = [
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42235/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42235-017.jpg",
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42235/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42235-016.jpg",
+        picture: nao_jinguji.nao_jinguji_2,
       },
       {
         picture:
@@ -2123,24 +2142,20 @@ const File3 = [
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45255/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45255-005.jpg",
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45255/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45255-003.jpg",
+        picture: nao_jinguji.nao_jinguji_6,
       },
       {
         picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45255/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45255-001.jpg",
+          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42232/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42232-001.jpg",
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45255/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45255-002.jpg",
+        picture: nao_jinguji.nao_jinguji_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/43000/43696/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-43696-001.jpg",
+        picture: nao_jinguji.nao_jinguji_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42234/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42234-009.jpg",
+        picture: nao_jinguji.nao_jinguji_1,
       },
     ],
   },
@@ -2505,7 +2520,7 @@ const File3 = [
   },
   {
     idIdol: "jai170",
-    avatar: riri_nanatsumori.riri_nanatsumori_5,
+    avatar: riri_nanatsumori.riri_nanatsumori_8,
     name: "Riri Nanatsumori",
     other: "",
     born: "11/11/1995",
@@ -2522,6 +2537,7 @@ const File3 = [
       { tag: "Mixed-Race" },
       { tag: "Former TV Actress" },
       { tag: "Former Gravure Model" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -2543,7 +2559,7 @@ const File3 = [
         picture: riri_nanatsumori.riri_nanatsumori_7,
       },
       {
-        picture: riri_nanatsumori.riri_nanatsumori_8,
+        picture: riri_nanatsumori.riri_nanatsumori_5,
       },
       {
         picture: riri_nanatsumori.riri_nanatsumori_9,
@@ -2944,6 +2960,9 @@ const File3 = [
       {
         picture:
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49352/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-49352-016.jpg",
+      },
+      {
+        picture: kaho_imai.kaho_imai_1,
       },
     ],
   },
