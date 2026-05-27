@@ -219,13 +219,14 @@ const TabContainer = styled.div`
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
+  gap: clamp(8px, 1.5vw, 16px);
   padding: 15px 0px;
 
   @media (max-width: 640px) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     padding: 8px 0;
-    gap: 4px;
+    gap: 8px;
   }
 `;
 
@@ -239,10 +240,6 @@ const DvdItem = styled.div`
 
   &:hover {
     transform: translateY(-10px);
-  }
-
-  @media (max-width: 640px) {
-    padding: 2px;
   }
 `;
 
