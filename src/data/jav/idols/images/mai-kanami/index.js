@@ -1,14 +1,14 @@
-import mai_kanami_1 from "./mai_kanami_1.jpeg";
-import mai_kanami_2 from "./mai_kanami_2.jpeg";
-import mai_kanami_3 from "./mai_kanami_3.jpeg";
-import mai_kanami_4 from "./mai_kanami_4.jpeg";
-import mai_kanami_5 from "./mai_kanami_5.jpeg";
-import mai_kanami_6 from "./mai_kanami_6.jpeg";
-import mai_kanami_7 from "./mai_kanami_7.jpeg";
-import mai_kanami_8 from "./mai_kanami_8.jpeg";
-import mai_kanami_9 from "./mai_kanami_9.jpeg";
-import mai_kanami_10 from "./mai_kanami_10.jpeg";
-import mai_kanami_11 from "./mai_kanami_11.jpeg";
+import mai_kanami_1 from "./mai-kanami-1.jpg";
+import mai_kanami_2 from "./mai-kanami-2.jpg";
+import mai_kanami_3 from "./mai-kanami-3.jpg";
+import mai_kanami_4 from "./mai-kanami-4.jpg";
+import mai_kanami_5 from "./mai-kanami-5.jpg";
+import mai_kanami_6 from "./mai-kanami-6.jpg";
+import mai_kanami_7 from "./mai-kanami-7.jpg";
+import mai_kanami_8 from "./mai-kanami-8.jpg";
+import mai_kanami_9 from "./mai-kanami-9.jpg";
+import mai_kanami_10 from "./mai-kanami-10.jpg";
+import mai_kanami_11 from "./mai-kanami-11.jpg";
 
 export {
   mai_kanami_1,

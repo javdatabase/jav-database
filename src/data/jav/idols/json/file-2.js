@@ -10,6 +10,7 @@ import * as nana_minami from "../images/nana-minami";
 import * as reona from "../images/reona";
 import * as minami_aizawa from "../images/minami-aizawa";
 import * as mika_sumire from "../images/mika-sumire";
+import * as maria_ozawa from "../images/maria-ozawa";
 
 const File2 = [
   {
@@ -2514,6 +2515,7 @@ const File2 = [
       { tag: "Beautiful Breasts" },
       { tag: "Long Legs" },
       { tag: "Mixed-Race" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -2544,6 +2546,9 @@ const File2 = [
         picture:
           "https://www.japanesebeauties.net/japanese/maria-ozawa/1/maria-ozawa-12.jpg",
       },
+      { picture: maria_ozawa.maria_ozawa_1 },
+      { picture: maria_ozawa.maria_ozawa_2 },
+      { picture: maria_ozawa.maria_ozawa_3 },
     ],
   },
   {

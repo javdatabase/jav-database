@@ -604,7 +604,8 @@ const File3 = [
   {
     idIdol: "jai125",
     avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancompr/yukina-saeki/070315_266/yukina-saeki-9.jpg",
+      "https://www.japanesebeauties.net/hardcore/caribbeancompr/yukina-saeki/051415_207/yukina-saeki-10.jpg",
+
     name: "Yukina Saeki",
     other: "",
     born: "24/08/1993",
@@ -617,7 +618,7 @@ const File3 = [
     album: [
       {
         picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/yukina-saeki/051415_207/yukina-saeki-10.jpg",
+          "https://www.japanesebeauties.net/hardcore/caribbeancompr/yukina-saeki/070315_266/yukina-saeki-9.jpg",
       },
       {
         picture:
@@ -634,10 +635,6 @@ const File3 = [
       {
         picture:
           "https://www.japanesebeauties.net/hardcore/heyzo/yukina-saeki/0827/yukina-saeki-3.jpg",
-      },
-      {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/heyzo/yukina-saeki/0827/yukina-saeki-4.jpg",
       },
       {
         picture:
@@ -2378,7 +2375,7 @@ const File3 = [
   },
   {
     idIdol: "jai166",
-    avatar: rikka_ono.rikka_ono_2,
+    avatar: rikka_ono.rikka_ono_7,
     name: "Rikka Ono",
     other: "",
     born: "30/01/2002",
@@ -2387,7 +2384,7 @@ const File3 = [
     cup: "C-Cup",
     waist: "58 cm",
     hips: "82 cm",
-    styles: [{ tag: "Beautiful Breasts" }, { tag: "Slender" }],
+    styles: [{ tag: "Beautiful Breasts" }, { tag: "Slender" }, { tag: "NFT" }],
     album: [
       {
         picture: rikka_ono.rikka_ono_1,
@@ -2405,7 +2402,7 @@ const File3 = [
         picture: rikka_ono.rikka_ono_6,
       },
       {
-        picture: rikka_ono.rikka_ono_7,
+        picture: rikka_ono.rikka_ono_2,
       },
       {
         picture: rikka_ono.rikka_ono_8,
@@ -2574,7 +2571,7 @@ const File3 = [
   },
   {
     idIdol: "jai171",
-    avatar: aka_asuka.aka_asuka_1,
+    avatar: aka_asuka.aka_asuka_10,
     name: "Aka Asuka",
     other: "Hikaru Nagi",
     born: "17/02/1998",
@@ -2588,6 +2585,7 @@ const File3 = [
       { tag: "Retired" },
       { tag: "Killer Tits" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -2597,7 +2595,7 @@ const File3 = [
         picture: aka_asuka.aka_asuka_3,
       },
       {
-        picture: aka_asuka.aka_asuka_4,
+        picture: aka_asuka.aka_asuka_1,
       },
       {
         picture: aka_asuka.aka_asuka_5,
@@ -2610,6 +2608,15 @@ const File3 = [
       },
       {
         picture: aka_asuka.aka_asuka_8,
+      },
+      {
+        picture: aka_asuka.aka_asuka_9,
+      },
+      {
+        picture: aka_asuka.aka_asuka_4,
+      },
+      {
+        picture: aka_asuka.aka_asuka_11,
       },
     ],
   },
