@@ -4,6 +4,8 @@ import * as hikari_anzai from "../images/hikari-anzai";
 import * as nao_tachibana from "../images/nao-tachibana";
 import * as kirari_hoshizora from "../images/kirari-hoshizora";
 import * as yuka_tachibana from "../images/yuka-tachibana";
+import * as kanako_iioka from "../images/kanako-iioka";
+import * as shou_nishino from "../images/shou-nishino";
 
 const File1 = [
   {
@@ -870,8 +872,7 @@ const File1 = [
   },
   {
     idIdol: "jai016",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/1pondo/kanako-iioka/011013_511/kanako-iioka-1.jpg",
+    avatar: kanako_iioka.kanako_iioka_2,
     name: "Kanako Iioka",
     other: "Kana Morisawa",
     born: "09/05/1992",
@@ -882,6 +883,11 @@ const File1 = [
     hips: "86 cm",
     styles: [{ tag: "Pretty" }, { tag: "Cute" }, { tag: "Slender" }],
     album: [
+      { picture: kanako_iioka.kanako_iioka_1 },
+      {
+        picture:
+          "https://www.japanesebeauties.net/hardcore/1pondo/kanako-iioka/011013_511/kanako-iioka-1.jpg",
+      },
       {
         picture:
           "https://www.japanesebeauties.net/hardcore/1pondo/kanako-iioka/112312_478/kanako-iioka-6.jpg",
@@ -1300,7 +1306,12 @@ const File1 = [
     cup: "C-Cup",
     waist: "57 cm",
     hips: "83 cm",
-    styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [
+      { tag: "Retired" },
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "NFT" },
+    ],
     album: [
       {
         picture:
@@ -1322,6 +1333,13 @@ const File1 = [
         picture:
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/7000/7384/large/wapdb-sho-nishino-pornostar-asiatique.warashi-asian-pornstars.fr-7384-008.jpg",
       },
+      {
+        picture: shou_nishino.shou_nishino_1,
+      },
+      {
+        picture: shou_nishino.shou_nishino_2,
+      },
+      { picture: shou_nishino.shou_nishino_3 },
     ],
   },
   {

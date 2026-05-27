@@ -9,7 +9,7 @@ import * as mina_kitano from "../images/mina-kitano";
 import * as wan_horikita from "../images/wan-horikita";
 import * as nao_yuri from "../images/nao-yuri";
 import * as kaname_momojiri from "../images/kaname_momojiri";
-import * as mai_kanami from "../images/mai_kanami";
+import * as mai_kanami from "../images/mai-kanami";
 import * as karen_yuzuriha from "../images/karen-yuzuriha";
 import * as ren_usui from "../images/ren-usui";
 import * as saika_kawakita from "../images/saika-kawakita";
@@ -33,6 +33,7 @@ import * as ako_kimura from "../images/ako-kimura";
 import * as yuuka_niizuma from "../images/yuuka-niizuma";
 import * as unpai from "../images/unpai";
 import * as kanna_seto from "../images/kanna-seto";
+import * as aika_yamagishi from "../images/aika-yamagishi";
 
 const File4 = [
   {
@@ -880,8 +881,7 @@ const File4 = [
   },
   {
     idIdol: "jai204",
-    avatar:
-      "https://japanesebeauties.net/japanese/aika-yamagishi/5/aika-yamagishi-9.jpg",
+    avatar: aika_yamagishi.aika_yamagishi_5,
     name: "Aika Yamagishi",
     other: "",
     born: "30/11/1992",
@@ -893,28 +893,34 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Small Tits" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/6/aika-yamagishi-6.jpg",
+        picture: aika_yamagishi.aika_yamagishi_6,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/10/aika-yamagishi-12.jpg",
+        picture: aika_yamagishi.aika_yamagishi_10,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/10/aika-yamagishi-2.jpg",
+        picture: aika_yamagishi.aika_yamagishi_11,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/4/aika-yamagishi-2.jpg",
+        picture: aika_yamagishi.aika_yamagishi_4,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/3/aika-yamagishi-4.jpg",
+        picture: aika_yamagishi.aika_yamagishi_3,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/8/aika-yamagishi-9.jpg",
+        picture: aika_yamagishi.aika_yamagishi_8,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_9,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_1,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_2,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_7,
       },
     ],
   },
@@ -1282,7 +1288,7 @@ const File4 = [
   },
   {
     idIdol: "jai213",
-    avatar: saika_kawakita.saika_kawakita_1,
+    avatar: saika_kawakita.saika_kawakita_4,
     name: "Saika Kawakita",
     other: "",
     born: "30/11/1999",
@@ -1297,10 +1303,10 @@ const File4 = [
         picture: saika_kawakita.saika_kawakita_2,
       },
       {
-        picture: saika_kawakita.saika_kawakita_3,
+        picture: saika_kawakita.saika_kawakita_1,
       },
       {
-        picture: saika_kawakita.saika_kawakita_4,
+        picture: saika_kawakita.saika_kawakita_3,
       },
       {
         picture: saika_kawakita.saika_kawakita_5,
@@ -2420,7 +2426,7 @@ const File4 = [
   },
   {
     idIdol: "jai243",
-    avatar: kanna_seto.kanna_seto_8,
+    avatar: kanna_seto.kanna_seto_2,
     name: "Kanna Seto",
     other: "",
     born: "10/05/2004",
@@ -2436,7 +2442,7 @@ const File4 = [
       { tag: "NFT" },
     ],
     album: [
-      { picture: kanna_seto.kanna_seto_2 },
+      { picture: kanna_seto.kanna_seto_8 },
       { picture: kanna_seto.kanna_seto_3 },
       { picture: kanna_seto.kanna_seto_4 },
       { picture: kanna_seto.kanna_seto_5 },

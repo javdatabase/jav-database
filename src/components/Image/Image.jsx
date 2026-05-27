@@ -29,12 +29,17 @@ function Avatar({ src, lazy, ...props }) {
   const [source, setSource] = useState(src || SexyShadowImage);
   const [dummy, setDummy] = useState(true);
   const [reload, setReload] = useState(false);
+  const [loadKey, setLoadKey] = useState(0);
   const timer = useRef();
 
   useEffect(() => {
     setDummy(true);
+    setReload(false);
     timer.current = setTimeout(() => {
       setSource(src || SexyShadowImage);
+      // Increment key to force <img> remount even if src hasn't changed,
+      // so onLoad always fires and dummy never gets stuck.
+      setLoadKey((k) => k + 1);
     }, 500);
 
     return () => {
@@ -68,6 +73,7 @@ function Avatar({ src, lazy, ...props }) {
         </Dummy>
       )}
       <img
+        key={loadKey}
         src={source}
         alt={"error"}
         onLoad={handleLoad}
