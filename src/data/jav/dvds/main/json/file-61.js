@@ -2838,6 +2838,78 @@ const File61 = [
     type: "Censored",
     idols: [{ idIdol: "jai001", name: "Yui Hatano" }],
   },
+  {
+    code: "WAAA-650",
+    title: `"IS IT OKAY WITH SOMEONE THIS MUCH OLDER...?" A BEAUTIFUL WIFE WHO HAD LOST HER CONFIDENCE AS A WOMAN BECAME ADDICTED TO HAVING AN AFFAIR AND UNPROTECTED SEX WITH A DEVOTED PART-TIME WORKER. - HIBIKI OTSUKI`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/waaa650/waaa650pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai002", name: "Hibiki Otsuki" }],
+  },
+  {
+    code: "NACT-138",
+    title: `YUI HATANO GETS TRICKED BY A CUSTOMER AT A PRIVATE PHOTO SHOOT - FROM APHRODISIAC MASSAGE TO TENTACLE PLAY, RESULTING IN A SERIES OF ECSTATIC FACIAL EXPRESSIONS.`,
+    poster:
+      "https://pics.dmm.co.jp/mono/movie/adult/h_237nact138/h_237nact138pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai001", name: "Yui Hatano" }],
+  },
+  {
+    code: "NGOD-343",
+    title: `GRADUATION FROM THE DOMINATION OF THAT GIANT PENIS—THE DAY OF GRADUATION FINALLY ARRIVES FOR THE FEMALE TEACHER WIFE WHO WAS DOMINATED BY HER STUDENT'S HUGE COCK...`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/ngod343/ngod343pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai001", name: "Yui Hatano" }],
+  },
+  {
+    code: "JUR-732",
+    title: `ONLY I, THE CLASS REPRESENTATIVE, KNOW THE HIDDEN SIDE OF STUDENT GUIDANCE COUNSELOR MEGURI-SENSEI. AFTER SCHOOL, I SPEND MY DAYS ENGAGING IN EXHIBITIONISM ON SCHOOL GROUNDS WITH THE SCHOOL'S MOST SERIOUS FEMALE TEACHER.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/jur732/jur732pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai076", name: "Megu Fujiura" }],
+  },
+  {
+    code: "MBDD-2178",
+    title: `AMRITA ~A WORLD WITH NENE~/MISUMI NENE`,
+    poster:
+      "https://pics.dmm.co.jp/mono/movie/adult/n_707mbdd2178/n_707mbdd2178pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai237", name: "Nene Misumi" }],
+  },
+  {
+    code: "DVMM-403",
+    title: `BEAUTIFUL BODY SEXAROID MINA TYPE1. ONE DAY, AN AI LOVE DOLL SPONTANEOUSLY LEARNS "ROMANTIC FEELINGS," AND YOU EXPERIENCE A SINGULAR COHABITATION LIFE WHERE SHE KISSES YOU REPEATEDLY WITH A LOVING EMBRACE AND DEMANDS TO BE REPEATEDLY PENETRATED. KITANO MINA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/dvmm403/dvmm403pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai196", name: "Mina Kitano" }],
+  },
+  {
+    code: "XVSR-881",
+    title: `I GOT SO EXCITED BY THE SADISTIC SLUTTY OLDER SISTER WEARING SWEATY PANTYHOSE THAT I EJACULATED REPEATEDLY. - KITANO MINA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/xvsr881/xvsr881pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai196", name: "Mina Kitano" }],
+  },
+  {
+    code: "KTRA-783",
+    title: `BEST OF SEXY BOOBS AND BUTTS: 4 HOURS`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/ktra783/ktra783pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai158", name: "Nao Jinguji" }],
+  },
+  {
+    code: "ATID-679",
+    title: `OUR MARRIED HOUSEKEEPERS WILL SERVE YOU COURTEOUSLY AND WITHOUT COMPLAINT, FULFILLING EVEN THE MOST LEWD REQUESTS.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/atid679/atid679pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai187", name: "Tsubaki Sannomiya" }],
+  },
+  {
+    code: "DLDSS-492",
+    title: `FEMALE BOSS, OBSESSED WITH SEDUCING MEN, GETS FUCKED IN HER APARTMENT - MINO SUZUME`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1dldss492/1dldss492pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai157", name: "Suzume Mino" }],
+  },
 ];
 
 export default File61;
