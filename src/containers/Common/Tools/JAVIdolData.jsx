@@ -16,6 +16,7 @@ import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
 import ClipboardPurpleIcon from "../../../assets/images/ic_clipboard_purple/ic_clipboard_purple.svg";
 import ClipboardGreenIcon from "../../../assets/images/ic_clipboard_green/ic_clipboard_green.svg";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -184,20 +185,55 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-jav-idol-data";
+
 function JAVIdolDataTool() {
-  const [avatar, setAvatar] = useState("");
-  const [name, setName] = useState("");
-  const [other, setOther] = useState("");
-  const [born, setBorn] = useState("");
-  const [height, setHeight] = useState("");
-  const [breast, setBreast] = useState("");
-  const [cup, setCup] = useState(null);
-  const [waist, setWaist] = useState("");
-  const [hips, setHips] = useState("");
-  const [styles, setStyles] = useState(null);
-  const [album, setAlbum] = useState([""]);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [avatar, setAvatar] = useState(cache.avatar ?? "");
+  const [name, setName] = useState(cache.name ?? "");
+  const [other, setOther] = useState(cache.other ?? "");
+  const [born, setBorn] = useState(cache.born ?? "");
+  const [height, setHeight] = useState(cache.height ?? "");
+  const [breast, setBreast] = useState(cache.breast ?? "");
+  const [cup, setCup] = useState(cache.cup ?? null);
+  const [waist, setWaist] = useState(cache.waist ?? "");
+  const [hips, setHips] = useState(cache.hips ?? "");
+  const [styles, setStyles] = useState(cache.styles ?? null);
+  const [album, setAlbum] = useState(cache.album?.length ? cache.album : [""]);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        avatar,
+        name,
+        other,
+        born,
+        height,
+        breast,
+        cup,
+        waist,
+        hips,
+        styles,
+        album,
+      }),
+    );
+  }, [
+    avatar,
+    name,
+    other,
+    born,
+    height,
+    breast,
+    cup,
+    waist,
+    hips,
+    styles,
+    album,
+  ]);
 
   const result = useMemo(() => {
     if (
@@ -282,6 +318,7 @@ function JAVIdolDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -290,7 +327,7 @@ function JAVIdolDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   const shortToClipboard = useCallback(() => {
     if (shortResult && !copied) {
@@ -305,6 +342,7 @@ function JAVIdolDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -313,7 +351,7 @@ function JAVIdolDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [shortResult, copied]);
+  }, [shortResult, copied, markCopied]);
 
   return (
     <Container>
@@ -412,8 +450,8 @@ function JAVIdolDataTool() {
                 onChange={(e) =>
                   setAlbum((prev) =>
                     prev.map((i, n) =>
-                      n === index ? e.target.value.trim() : i
-                    )
+                      n === index ? e.target.value.trim() : i,
+                    ),
                   )
                 }
               />
@@ -467,6 +505,7 @@ function JAVIdolDataTool() {
             disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setAvatar("");
               setName("");
               setOther("");

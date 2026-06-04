@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styled from "styled-components";
 
-const uniqByKey = (arr, key) => [...new Map(arr.map((item) => [item[key], item])).values()];
+const uniqByKey = (arr, key) => [
+  ...new Map(arr.map((item) => [item[key], item])).values(),
+];
 
 import Textarea from "../../../components/UI/Textarea/Textarea";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import ShortIdols from "../../../helpers/short-idols";
 import {
@@ -142,11 +145,19 @@ const convertWrongName = (str) => {
   return WRONG_NAMES[str] || str;
 };
 
+const STORAGE_KEY = "tool-get-jav-dvd-data";
+
 function GetJAVDvdDataTool() {
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
   const [sources, setSources] = useState("");
-  const [dvds, setDvds] = useState([]);
+  const [dvds, setDvds] = useState(cache.dvds ?? []);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ dvds }));
+  }, [dvds]);
 
   const parseSourceToDvd = useCallback((html) => {
     const extract = (pattern) => {
@@ -160,7 +171,7 @@ function GetJAVDvdDataTool() {
     };
 
     const code = extract(
-      /<td class="header">ID:<\/td>\s*<td class="text">([^<]+)<\/td>/i
+      /<td class="header">ID:<\/td>\s*<td class="text">([^<]+)<\/td>/i,
     );
 
     let rawTitle = extract(/<title>(.*?)<\/title>/i);
@@ -191,7 +202,7 @@ function GetJAVDvdDataTool() {
         convertWrongName(item),
         convertWrongName(item.split(" ").reverse().join(" ")),
       ],
-      []
+      [],
     );
 
     let temp;
@@ -205,7 +216,7 @@ function GetJAVDvdDataTool() {
           idols
             .map((i) => ShortIdols.find((item) => item.name === i))
             .filter((item) => !!item),
-          "idIdol"
+          "idIdol",
         ).sort((a, b) => {
           let x = a.idIdol.toUpperCase();
           let y = b.idIdol.toUpperCase();
@@ -238,11 +249,12 @@ function GetJAVDvdDataTool() {
             idols: [${
               item.idols
                 ?.map(
-                  (item) => `{ idIdol: "${item.idIdol}", name: "${item.name}" }`
+                  (item) =>
+                    `{ idIdol: "${item.idIdol}", name: "${item.name}" }`,
                 )
                 .join(", ") || ""
             }],
-}`
+}`,
         )
         .join(",")}`;
     }
@@ -276,6 +288,7 @@ function GetJAVDvdDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -284,7 +297,7 @@ function GetJAVDvdDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -324,6 +337,7 @@ function GetJAVDvdDataTool() {
             disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setSources("");
               setDvds([]);
             }}
