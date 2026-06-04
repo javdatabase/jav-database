@@ -14,6 +14,7 @@ import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
 import ClipboardPurpleIcon from "../../../assets/images/ic_clipboard_purple/ic_clipboard_purple.svg";
 import ClipboardGreenIcon from "../../../assets/images/ic_clipboard_green/ic_clipboard_green.svg";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -178,18 +179,39 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-upv-star-data";
+
 function UPVStarDataTool() {
-  const [avatar, setAvatar] = useState("");
-  const [name, setName] = useState("");
-  const [born, setBorn] = useState("");
-  const [height, setHeight] = useState("");
-  const [breast, setBreast] = useState("");
-  const [cup, setCup] = useState(null);
-  const [waist, setWaist] = useState("");
-  const [hips, setHips] = useState("");
-  const [album, setAlbum] = useState([""]);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [avatar, setAvatar] = useState(cache.avatar ?? "");
+  const [name, setName] = useState(cache.name ?? "");
+  const [born, setBorn] = useState(cache.born ?? "");
+  const [height, setHeight] = useState(cache.height ?? "");
+  const [breast, setBreast] = useState(cache.breast ?? "");
+  const [cup, setCup] = useState(cache.cup ?? null);
+  const [waist, setWaist] = useState(cache.waist ?? "");
+  const [hips, setHips] = useState(cache.hips ?? "");
+  const [album, setAlbum] = useState(cache.album?.length ? cache.album : [""]);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        avatar,
+        name,
+        born,
+        height,
+        breast,
+        cup,
+        waist,
+        hips,
+        album,
+      }),
+    );
+  }, [avatar, name, born, height, breast, cup, waist, hips, album]);
 
   const result = useMemo(() => {
     if (
@@ -256,6 +278,7 @@ function UPVStarDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -264,7 +287,7 @@ function UPVStarDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   const shortToClipboard = useCallback(() => {
     if (shortResult && !copied) {
@@ -279,6 +302,7 @@ function UPVStarDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -287,7 +311,7 @@ function UPVStarDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [shortResult, copied]);
+  }, [shortResult, copied, markCopied]);
 
   return (
     <Container>
@@ -421,6 +445,7 @@ function UPVStarDataTool() {
             disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setAvatar("");
               setName("");
               setBorn("");

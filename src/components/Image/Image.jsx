@@ -14,6 +14,9 @@ import SexyShadowImage from "../../assets/images/img_sexy_shadow/img_sexy_shadow
 import { White } from "../../themes/colors";
 import { center } from "../../themes/styled";
 
+// URLs that loaded successfully this session — skip spinner on remount.
+const imageCache = new Set();
+
 const Dummy = styled.div`
   ${center}
   border: solid 1px ${White};
@@ -26,19 +29,28 @@ const Dummy = styled.div`
 `;
 
 function Avatar({ src, lazy, ...props }) {
-  const [source, setSource] = useState(src || SexyShadowImage);
-  const [dummy, setDummy] = useState(true);
+  const resolvedSrc = src || SexyShadowImage;
+  const [source, setSource] = useState(resolvedSrc);
+  const [dummy, setDummy] = useState(() => !imageCache.has(resolvedSrc));
   const [reload, setReload] = useState(false);
   const [loadKey, setLoadKey] = useState(0);
   const timer = useRef();
 
   useEffect(() => {
+    const newSource = src || SexyShadowImage;
+
+    // Already cached this session — show immediately, no spinner.
+    if (imageCache.has(newSource)) {
+      setSource(newSource);
+      setDummy(false);
+      return;
+    }
+
     setDummy(true);
     setReload(false);
     timer.current = setTimeout(() => {
-      setSource(src || SexyShadowImage);
-      // Increment key to force <img> remount even if src hasn't changed,
-      // so onLoad always fires and dummy never gets stuck.
+      setSource(newSource);
+      // Force <img> remount so onLoad always fires even when src is unchanged.
       setLoadKey((k) => k + 1);
     }, 500);
 
@@ -48,12 +60,16 @@ function Avatar({ src, lazy, ...props }) {
   }, [src]);
 
   const handleLoad = useCallback(() => {
+    // Cancel any pending remount timer — image already loaded.
+    timer.current && clearTimeout(timer.current);
+    if (source) imageCache.add(source);
     setDummy(false);
-  }, []);
+  }, [source]);
 
   const handleError = useCallback(() => {
     if (reload) {
       setSource(SexyShadowImage);
+      setLoadKey((k) => k + 1);
     } else {
       timer.current && clearTimeout(timer.current);
       setSource("");
@@ -61,6 +77,7 @@ function Avatar({ src, lazy, ...props }) {
       setReload(true);
       timer.current = setTimeout(() => {
         setSource(src || SexyShadowImage);
+        setLoadKey((k) => k + 1);
       }, 500);
     }
   }, [reload, src]);

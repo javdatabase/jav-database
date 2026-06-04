@@ -12,6 +12,7 @@ import { getIdolRank } from "../../../services/jav/common.service";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -137,14 +138,25 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-jav-dvd-data";
+
 function JAVDvdDataTool() {
-  const [code, setCode] = useState("");
-  const [title, setTitle] = useState("");
-  const [poster, setPoster] = useState("");
-  const [type, setType] = useState(null);
-  const [idols, setIdols] = useState(null);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [code, setCode] = useState(cache.code ?? "");
+  const [title, setTitle] = useState(cache.title ?? "");
+  const [poster, setPoster] = useState(cache.poster ?? "");
+  const [type, setType] = useState(cache.type ?? null);
+  const [idols, setIdols] = useState(cache.idols ?? null);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ code, title, poster, type, idols }),
+    );
+  }, [code, title, poster, type, idols]);
 
   const result = useMemo(() => {
     if (!code && !title && !poster && !type && (!idols || !idols.length)) {
@@ -184,6 +196,7 @@ function JAVDvdDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -192,7 +205,7 @@ function JAVDvdDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -243,8 +256,8 @@ function JAVDvdDataTool() {
                   getIdolRank(item.idIdol) === 1
                     ? [Yellow, Red]
                     : getIdolRank(item.idIdol) === 2
-                    ? [LightBlue, Pink]
-                    : [Pink, Orange],
+                      ? [LightBlue, Pink]
+                      : [Pink, Orange],
               }))}
               placeholder={"Idols..."}
               value={idols}
@@ -274,6 +287,7 @@ function JAVDvdDataTool() {
             disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setCode("");
               setTitle("");
               setPoster("");

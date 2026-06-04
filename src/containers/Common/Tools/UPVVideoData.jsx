@@ -11,6 +11,7 @@ import ShortStars from "../../../helpers/short-stars";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -135,12 +136,23 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-upv-video-data";
+
 function UPVVideoDataTool() {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [stars, setStars] = useState(null);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [title, setTitle] = useState(cache.title ?? "");
+  const [content, setContent] = useState(cache.content ?? "");
+  const [stars, setStars] = useState(cache.stars ?? null);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ title, content, stars }),
+    );
+  }, [title, content, stars]);
 
   const result = useMemo(() => {
     if (!title && !content && (!stars || !stars.length)) {
@@ -181,6 +193,7 @@ function UPVVideoDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -189,7 +202,7 @@ function UPVVideoDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -248,6 +261,7 @@ function UPVVideoDataTool() {
             disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setTitle("");
               setContent("");
               setStars(null);

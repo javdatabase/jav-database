@@ -2509,6 +2509,67 @@ const File4 = [
       { picture: kanna_seto.kanna_seto_11 },
     ],
   },
+  {
+    idIdol: "jai244",
+    avatar:
+      "https://japanesebeauties.one/japanese/yuma-asami/81/yuma-asami-9.jpg",
+    name: "Yuma Asami",
+    other: "",
+    born: "24/03/1987",
+    height: "158 cm",
+    breast: "96 cm",
+    cup: "H-Cup",
+    waist: "58 cm",
+    hips: "88 cm",
+    styles: [
+      { tag: "Retired" },
+      { tag: "6 Stars JAV" },
+      { tag: "Cute" },
+      { tag: "Killer Tits" },
+    ],
+    album: [
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/50/yuma-asami-9.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/69/yuma-asami-5.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/167/yuma-asami-12.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/82/yuma-asami-12.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/77/yuma-asami-9.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/51/yuma-asami-10.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/66/yuma-asami-8.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/20/yuma-asami-3.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/18/yuma-asami-6.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/yuma-asami/178/yuma-asami-5.jpg",
+      },
+    ],
+  },
 ];
 
 export default File4;

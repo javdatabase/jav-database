@@ -1349,6 +1349,7 @@ const File6 = [
     idols: [
       { idIdol: "jai060", name: "Akiho Yoshizawa" },
       { idIdol: "jai075", name: "Minori Hatsune" },
+      { idIdol: "jai244", name: "Yuma Asami" },
     ],
   },
   {
@@ -1401,6 +1402,7 @@ const File6 = [
     idols: [
       { idIdol: "jai060", name: "Akiho Yoshizawa" },
       { idIdol: "jai075", name: "Minori Hatsune" },
+      { idIdol: "jai244", name: "Yuma Asami" },
     ],
   },
   {
@@ -1461,6 +1463,7 @@ const File6 = [
       { idIdol: "jai060", name: "Akiho Yoshizawa" },
       { idIdol: "jai076", name: "Megu Fujiura" },
       { idIdol: "jai077", name: "Erika Kirihara" },
+      { idIdol: "jai244", name: "Yuma Asami" },
     ],
   },
   {
@@ -1493,6 +1496,7 @@ const File6 = [
       { idIdol: "jai060", name: "Akiho Yoshizawa" },
       { idIdol: "jai076", name: "Megu Fujiura" },
       { idIdol: "jai077", name: "Erika Kirihara" },
+      { idIdol: "jai244", name: "Yuma Asami" },
     ],
   },
   {
@@ -1535,7 +1539,10 @@ const File6 = [
     title: `AKIHO YOSHIZAWA KISS AND FUCK YUMA ASAMI BEAUTIFUL SLUT OF W`,
     poster: `http://pics.dmm.co.jp/mono/movie/adult/soe491/soe491pl.jpg`,
     type: `Censored`,
-    idols: [{ idIdol: "jai060", name: "Akiho Yoshizawa" }],
+    idols: [
+      { idIdol: "jai060", name: "Akiho Yoshizawa" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: `SOE-505`,
@@ -1661,7 +1668,10 @@ const File6 = [
     title: `YUMA ASAMI AKIHO YOSHIZAWA - YOUNG WIFE WHO WAS VIOLATED IN FRONT OF HER HUSBAND'S W`,
     poster: `http://pics.dmm.co.jp/mono/movie/adult/soe695/soe695pl.jpg`,
     type: `Censored`,
-    idols: [{ idIdol: "jai060", name: "Akiho Yoshizawa" }],
+    idols: [
+      { idIdol: "jai060", name: "Akiho Yoshizawa" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: `SOE-708`,
@@ -1745,7 +1755,10 @@ const File6 = [
     title: `AKIHO YOSHIZAWA YUMA ASAMI BEAUTIFUL ASSASSIN W`,
     poster: `http://pics.dmm.co.jp/mono/movie/adult/soe878/soe878pl.jpg`,
     type: `Censored`,
-    idols: [{ idIdol: "jai060", name: "Akiho Yoshizawa" }],
+    idols: [
+      { idIdol: "jai060", name: "Akiho Yoshizawa" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: `SOE-888`,
