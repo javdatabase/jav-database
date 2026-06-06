@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 
-import { debugDvds, debugIdols, debugVideos } from "../../utils/debug-data";
+import {
+  debugDvds,
+  debugIdols,
+  debugVideos,
+  debugIdolsLowPictures,
+  debugIdolsIncompleteInfo,
+} from "../../utils/debug-data";
 
-import { White, Orange, Pink, Yellow } from "../../themes/colors";
+import { White, Orange, Pink, Yellow, Green } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Large, XXLarge } from "../../themes/font";
+import { Regular, Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -34,25 +40,99 @@ const Title = styled.div`
   font-size: ${XXLarge};
   font-weight: bold;
   color: ${Yellow};
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 `;
 
-const Content = styled.div`
+const Section = styled.div`
   display: flex;
-  align-items: center;
-  margin-bottom: 20px;
+  flex-direction: column;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 
 const Label = styled.div`
   font-size: ${Large};
+  font-weight: bold;
   color: ${White};
-  margin-right: 10px;
+  margin-bottom: 10px;
+  white-space: nowrap;
 `;
 
-const Description = styled.div`
+const TagList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const Tag = styled.div`
+  font-size: ${Regular};
+  color: ${({ $copied }) => ($copied ? Green : Orange)};
+  background: ${({ $copied }) =>
+    $copied ? "rgba(23, 191, 68, 0.15)" : "rgba(252, 103, 103, 0.1)"};
+  border: 1px solid
+    ${({ $copied }) =>
+      $copied ? "rgba(23, 191, 68, 0.5)" : "rgba(252, 103, 103, 0.35)"};
+  padding: 4px 12px;
+  border-radius: 20px;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    background: ${({ $copied }) =>
+      $copied ? "rgba(23, 191, 68, 0.25)" : "rgba(252, 103, 103, 0.25)"};
+    border-color: ${({ $copied }) => ($copied ? Green : Orange)};
+  }
+
+  &:active {
+    background: ${({ $copied }) =>
+      $copied ? "rgba(23, 191, 68, 0.4)" : "rgba(252, 103, 103, 0.45)"};
+  }
+`;
+
+const None = styled.div`
   font-size: ${Large};
   color: ${Orange};
+  font-style: italic;
 `;
+
+function DebugRow({ label, data }) {
+  const [copied, setCopied] = useState(null);
+  const isEmpty = typeof data === "string";
+
+  function handleCopy(text, i) {
+    navigator.clipboard.writeText(text);
+    setCopied(i);
+    setTimeout(() => setCopied(null), 1500);
+  }
+
+  return (
+    <Section>
+      <Label>● {label}</Label>
+      {isEmpty ? (
+        <None>{data}</None>
+      ) : (
+        <TagList>
+          {data.map((item, i) => (
+            <Tag key={i} $copied={copied === i} onClick={() => handleCopy(item, i)}>
+              {item}
+            </Tag>
+          ))}
+        </TagList>
+      )}
+    </Section>
+  );
+}
 
 function Debug() {
   const [alreadyExistDvds, setAlreadyExistDvds] = useState("");
@@ -61,6 +141,8 @@ function Debug() {
   const [alreadyExistIdIdols, setAlreadyExistIdIdols] = useState("");
   const [alreadyExistVideos, setAlreadyExistVideos] = useState("");
   const [videoIsFalsy, setVideoIsFalsy] = useState("");
+  const [lowPictures, setLowPictures] = useState("");
+  const [incompleteInfo, setIncompleteInfo] = useState("");
 
   useEffect(() => {
     setTimeout(() => {
@@ -73,60 +155,22 @@ function Debug() {
       const videos = debugVideos();
       setAlreadyExistVideos(videos.alreadyExistVideo);
       setVideoIsFalsy(videos.videoIsFalsy);
+      setLowPictures(debugIdolsLowPictures());
+      setIncompleteInfo(debugIdolsIncompleteInfo());
     }, 0);
   }, []);
 
   return (
     <Container>
       <Title>WARNING DATA</Title>
-      <Content>
-        <Label>● Dvds Already Exists: </Label>
-        <Description>
-          {typeof alreadyExistDvds === "string"
-            ? alreadyExistDvds
-            : alreadyExistDvds.join(", ")}
-        </Description>
-      </Content>
-      <Content>
-        <Label>● Poster Already Exists: </Label>
-        <Description>
-          {typeof alreadyExistPoster === "string"
-            ? alreadyExistPoster
-            : alreadyExistPoster.join(", ")}
-        </Description>
-      </Content>
-      <Content>
-        <Label>● Poster Error: </Label>
-        <Description>
-          {typeof posterIsFalsy === "string"
-            ? posterIsFalsy
-            : posterIsFalsy.join(", ")}
-        </Description>
-      </Content>
-      <Content>
-        <Label>● ID Idols Already Exists: </Label>
-        <Description>
-          {typeof alreadyExistIdIdols === "string"
-            ? alreadyExistIdIdols
-            : alreadyExistIdIdols.join(", ")}
-        </Description>
-      </Content>
-      <Content>
-        <Label>● Videos Already Exists: </Label>
-        <Description>
-          {typeof alreadyExistVideos === "string"
-            ? alreadyExistVideos
-            : alreadyExistVideos.join(", ")}
-        </Description>
-      </Content>
-      <Content>
-        <Label>● Videos Error: </Label>
-        <Description>
-          {typeof videoIsFalsy === "string"
-            ? videoIsFalsy
-            : videoIsFalsy.join(", ")}
-        </Description>
-      </Content>
+      <DebugRow label="Dvds Already Exists" data={alreadyExistDvds} />
+      <DebugRow label="Poster Already Exists" data={alreadyExistPoster} />
+      <DebugRow label="Poster Error" data={posterIsFalsy} />
+      <DebugRow label="ID Idols Already Exists" data={alreadyExistIdIdols} />
+      <DebugRow label="Videos Already Exists" data={alreadyExistVideos} />
+      <DebugRow label="Videos Error" data={videoIsFalsy} />
+      <DebugRow label="Idols/Stars Low Pictures" data={lowPictures} />
+      <DebugRow label="Idols/Stars Incomplete Info" data={incompleteInfo} />
     </Container>
   );
 }

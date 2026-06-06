@@ -65,6 +65,34 @@ function debugIdols() {
   }
 }
 
+function debugIdolsLowPictures() {
+  const response = [];
+  for (const item of IdolsStars) {
+    const count = item.album ? item.album.length : 0;
+    if (count < 10) {
+      response.push(item.name);
+    }
+  }
+  return response.length !== 0 ? response : "* none *";
+}
+
+function debugIdolsIncompleteInfo() {
+  const response = [];
+  const placeholder = (val) => !val || val === "--/--/----" || val === "" || val === "??" || val === "-- cm" || val === "-- in";
+  for (const item of IdolsStars) {
+    const missing = [];
+    if (placeholder(item.born)) missing.push("dob");
+    if (placeholder(item.breast)) missing.push("breast");
+    if (placeholder(item.hips)) missing.push("hips");
+    if (placeholder(item.waist)) missing.push("waist");
+    if (placeholder(item.height)) missing.push("height");
+    if (missing.length > 0) {
+      response.push(item.name);
+    }
+  }
+  return response.length !== 0 ? response : "* none *";
+}
+
 function debugVideos() {
   const response = {
     alreadyExistVideo: [],
@@ -92,4 +120,4 @@ function debugVideos() {
   return response;
 }
 
-export { debugDvds, debugIdols, debugVideos };
+export { debugDvds, debugIdols, debugVideos, debugIdolsLowPictures, debugIdolsIncompleteInfo };
