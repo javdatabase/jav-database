@@ -1474,14 +1474,6 @@ const File62 = [
     type: "Censored",
     idols: [{ idIdol: "jai233", name: "Himari" }],
   },
-  {
-    code: "MARR-004",
-    title: `SWAYING DREAM/NAO JINGUJI`,
-    poster:
-      "https://pics.dmm.co.jp/mono/movie/adult/n_1064marr003/n_1064marr003pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai158", name: "Nao Jinguji" }],
-  },
 ];
 
 export default File62;
