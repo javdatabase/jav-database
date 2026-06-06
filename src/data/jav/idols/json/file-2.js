@@ -2134,7 +2134,7 @@ const File2 = [
   },
   {
     idIdol: "jai097",
-    avatar: yui_kasumi.yui_kasumi_3,
+    avatar: yui_kasumi.yui_kasumi_11,
     name: "Yui Kasumi",
     other: "",
     born: "13/04/1997",
@@ -2149,16 +2149,17 @@ const File2 = [
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
         picture: yui_kasumi.yui_kasumi_1,
       },
       {
-        picture: yui_kasumi.yui_kasumi_2,
+        picture: yui_kasumi.yui_kasumi_4,
       },
       {
-        picture: yui_kasumi.yui_kasumi_4,
+        picture: yui_kasumi.yui_kasumi_3,
       },
       {
         picture: yui_kasumi.yui_kasumi_5,
@@ -2179,7 +2180,7 @@ const File2 = [
         picture: yui_kasumi.yui_kasumi_10,
       },
       {
-        picture: yui_kasumi.yui_kasumi_11,
+        picture: yui_kasumi.yui_kasumi_2,
       },
     ],
   },
