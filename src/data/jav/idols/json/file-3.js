@@ -28,6 +28,7 @@ import * as rola_takizawa from "../images/rola-takizawa";
 import * as nao_jinguji from "../images/nao-jinguji";
 import * as kaho_imai from "../images/kaho-imai";
 import * as suzume_mino from "../images/suzume-mino";
+import * as nozomi_arimura from "../images/nozomi-arimura";
 
 const File3 = [
   {
@@ -1719,8 +1720,7 @@ const File3 = [
   },
   {
     idIdol: "jai148",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42854/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42854-001.jpg",
+    avatar: nozomi_arimura.nozomi_arimura_11,
     name: "Nozomi Arimura",
     other: "",
     born: "14/02/1996",
@@ -1729,47 +1729,42 @@ const File3 = [
     cup: "C-Cup",
     waist: "57 cm",
     hips: "88 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "Slender" }],
+    styles: [
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45189/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-45189-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45739/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-45739-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42855/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42855-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45142/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-45142-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45186/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-45186-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_6,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45187/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-45187-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42853/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42853-002.jpg",
+        picture: nozomi_arimura.nozomi_arimura_8,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42852/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42852-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_9,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42853/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42853-001.jpg",
+        picture: nozomi_arimura.nozomi_arimura_10,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42853/large/wapdb-nozomi-arimura-pornostar-asiatique.warashi-asian-pornstars.fr-42853-003.jpg",
+        picture: nozomi_arimura.nozomi_arimura_1,
       },
     ],
   },

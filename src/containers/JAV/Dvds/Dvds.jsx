@@ -1,5 +1,6 @@
 import React, {
   Fragment,
+  forwardRef,
   useState,
   useMemo,
   useEffect,
@@ -7,6 +8,8 @@ import React, {
 } from "react";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
+import { VirtuosoGrid } from "react-virtuoso";
+import { useDebouncedCallback } from "use-debounce";
 
 import ShortIdols from "../../../helpers/short-idols";
 import { getIdolRank } from "../../../services/jav/common.service";
@@ -35,6 +38,27 @@ const SelectCustom = styled(Select)`
   width: min(300px, 80vw);
 `;
 
+// VirtuosoGrid components defined at module level to avoid recreation on each render
+const DvdListWrapper = styled(DvdGrid)`
+  padding-top: 0;
+  padding-bottom: 0;
+`;
+
+const DvdListComp = forwardRef(({ style, children }, ref) => (
+  <DvdListWrapper ref={ref} style={style}>{children}</DvdListWrapper>
+));
+
+const DvdItemComp = ({ children, ...props }) => <DvdItem {...props}>{children}</DvdItem>;
+const DvdGridHeader = () => <div style={{ height: 30 }} />;
+const DvdGridFooter = () => <div style={{ height: 30 }} />;
+
+const dvdGridComponents = {
+  List: DvdListComp,
+  Item: DvdItemComp,
+  Header: DvdGridHeader,
+  Footer: DvdGridFooter,
+};
+
 
 function Dvds() {
   const navigate = useNavigate();
@@ -43,6 +67,13 @@ function Dvds() {
   const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+  const [scrollParent, setScrollParent] = useState(null);
+  const [localCode, setLocalCode] = useState(location.state?.code ?? "");
+
+  // Sync local text state when location.state changes externally (e.g. back navigation)
+  useEffect(() => {
+    setLocalCode(location.state?.code ?? "");
+  }, [location.state?.code]);
 
   const toggleFilter = useCallback(() => {
     setShowFilter((prev) => !prev);
@@ -50,14 +81,13 @@ function Dvds() {
 
   const dvds = useMemo(() => {
     const state = location.state;
-    const result = ALL_DVDS_RELEASE_BY_PAGE(
+    return ALL_DVDS_RELEASE_BY_PAGE(
       state?.code ?? "",
       state?.type ?? null,
       state?.idols ?? null,
       state?.page ?? 1,
       60
     );
-    return result;
   }, [location.state]);
 
   useEffect(() => {
@@ -68,52 +98,49 @@ function Dvds() {
     return () => observer.disconnect();
   }, []);
 
-  const handleChangeCode = useCallback(
-    (code) => {
-      const state = { ...location.state, code: code, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
+  const debouncedCode = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, code: value, page: 1 } });
+  }, 300);
 
   const handleChangeType = useCallback(
     (type) => {
-      const state = { ...location.state, type: type, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, type, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangeIdols = useCallback(
     (idols) => {
-      const state = { ...location.state, idols: idols, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, idols, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangePage = useCallback(
     (page) => {
-      const state = { ...location.state, page: page };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, page } });
     },
     [navigate, location]
   );
 
   const toggleModal = useCallback(() => {
-    setShow(!show);
-  }, [show]);
+    setShow((prev) => !prev);
+  }, []);
 
   const handleChangeData = useCallback(
     (value) => {
-      if (value) {
-        setData(value);
-      } else {
-        setData(null);
-      }
+      setData(value || null);
       toggleModal();
     },
     [toggleModal]
+  );
+
+  const dvdItemContent = useCallback(
+    (index) => {
+      const dvd = dvds.data[index];
+      return <DvdCard data={dvd} click={() => handleChangeData(dvd)} />;
+    },
+    [dvds.data, handleChangeData]
   );
 
   return (
@@ -130,8 +157,12 @@ function Dvds() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
-            value={location.state?.code ?? ""}
-            onChange={(e) => handleChangeCode(e.target.value)}
+            value={localCode}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalCode(v);
+              debouncedCode(v);
+            }}
           />
           <SelectCustom
             options={[
@@ -141,7 +172,7 @@ function Dvds() {
             placeholder={"Select type..."}
             isClearable={true}
             value={location.state?.type ?? null}
-            onChange={(value) => handleChangeType(value)}
+            onChange={handleChangeType}
           />
           <SelectCustom
             isMulti={true}
@@ -157,28 +188,25 @@ function Dvds() {
             }))}
             placeholder={"Select idols..."}
             value={location.state?.idols ?? null}
-            onChange={(value) => handleChangeIdols(value)}
+            onChange={handleChangeIdols}
           />
         </div>
         <ResultDesktop>
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
         </ResultDesktop>
       </FilterDvdsContainer>
-      <Container filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
+      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
         {dvds.size === 0 ? (
           <NotFound>Not Found</NotFound>
-        ) : (
-          <DvdGrid>
-            {dvds.data.map((dvd) => (
-              <DvdItem key={dvd.code}>
-                <DvdCard
-                  data={dvd}
-                  click={() => handleChangeData(dvd)}
-                />
-              </DvdItem>
-            ))}
-          </DvdGrid>
-        )}
+        ) : scrollParent ? (
+          <VirtuosoGrid
+            customScrollParent={scrollParent}
+            overscan={300}
+            totalCount={dvds.data.length}
+            components={dvdGridComponents}
+            itemContent={dvdItemContent}
+          />
+        ) : null}
         <PaginationContainer>
           <Pagination
             count={dvds.size}

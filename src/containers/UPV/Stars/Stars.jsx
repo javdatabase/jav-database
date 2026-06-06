@@ -1,5 +1,6 @@
 import React, {
   Fragment,
+  forwardRef,
   useState,
   useMemo,
   useEffect,
@@ -7,6 +8,8 @@ import React, {
 } from "react";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
+import { VirtuosoGrid } from "react-virtuoso";
+import { useDebouncedCallback } from "use-debounce";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import { sizeCup } from "../../../helpers/render-color";
@@ -36,6 +39,27 @@ const SelectCustom = styled(Select)`
   width: min(300px, 80vw);
 `;
 
+// VirtuosoGrid components defined at module level to avoid recreation on each render
+const StarListWrapper = styled(StarGrid)`
+  padding-top: 0;
+  padding-bottom: 0;
+`;
+
+const StarListComp = forwardRef(({ style, children }, ref) => (
+  <StarListWrapper ref={ref} style={style}>{children}</StarListWrapper>
+));
+
+const StarItemComp = ({ children, ...props }) => <StarItem {...props}>{children}</StarItem>;
+const StarGridHeader = () => <div style={{ height: 30 }} />;
+const StarGridFooter = () => <div style={{ height: 30 }} />;
+
+const starGridComponents = {
+  List: StarListComp,
+  Item: StarItemComp,
+  Header: StarGridHeader,
+  Footer: StarGridFooter,
+};
+
 
 function Stars() {
   const navigate = useNavigate();
@@ -44,6 +68,19 @@ function Stars() {
   const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+  const [scrollParent, setScrollParent] = useState(null);
+  const [localName, setLocalName] = useState(location.state?.name ?? "");
+  const [localHeight, setLocalHeight] = useState(location.state?.height ?? "");
+  const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
+  const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
+
+  // Sync local text states when location.state changes externally (e.g. back navigation)
+  useEffect(() => {
+    setLocalName(location.state?.name ?? "");
+    setLocalHeight(location.state?.height ?? "");
+    setLocalBreast(location.state?.breast ?? "");
+    setLocalHips(location.state?.hips ?? "");
+  }, [location.state?.name, location.state?.height, location.state?.breast, location.state?.hips]);
 
   const toggleFilter = useCallback(() => {
     setShowFilter((prev) => !prev);
@@ -51,7 +88,7 @@ function Stars() {
 
   const stars = useMemo(() => {
     const state = location.state;
-    const result = ALL_STARS_BY_PAGE(
+    return ALL_STARS_BY_PAGE(
       state?.name ?? "",
       state?.cup ?? null,
       state?.height ?? "",
@@ -60,7 +97,6 @@ function Stars() {
       state?.page ?? 1,
       30
     );
-    return result;
   }, [location.state]);
 
   useEffect(() => {
@@ -75,71 +111,54 @@ function Stars() {
     return () => observer.disconnect();
   }, []);
 
-  const handleChangeName = useCallback(
-    (name) => {
-      const state = { ...location.state, name: name, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
+  const debouncedName = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, name: value, page: 1 } });
+  }, 300);
+
+  const debouncedHeight = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, height: value, page: 1 } });
+  }, 300);
+
+  const debouncedBreast = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, breast: value, page: 1 } });
+  }, 300);
+
+  const debouncedHips = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, hips: value, page: 1 } });
+  }, 300);
 
   const handleChangeCup = useCallback(
     (cup) => {
-      const state = { ...location.state, cup: cup, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHeight = useCallback(
-    (height) => {
-      const state = { ...location.state, height: height, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeBreast = useCallback(
-    (breast) => {
-      const state = { ...location.state, breast: breast, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHips = useCallback(
-    (hips) => {
-      const state = { ...location.state, hips: hips, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, cup, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangePage = useCallback(
     (page) => {
-      const state = {
-        ...location.state,
-        page: page,
-      };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, page } });
     },
     [navigate, location]
   );
 
   const toggleModal = useCallback(() => {
-    setShow(!show);
-  }, [show]);
+    setShow((prev) => !prev);
+  }, []);
 
   const handleChangeData = useCallback(
     (value) => {
-      if (value) {
-        setData(value);
-      } else {
-        setData(null);
-      }
+      setData(value || null);
       toggleModal();
     },
     [toggleModal]
+  );
+
+  const starItemContent = useCallback(
+    (index) => {
+      const star = stars.data[index];
+      return <StarCard data={star} click={() => handleChangeData(star)} />;
+    },
+    [stars.data, handleChangeData]
   );
 
   return (
@@ -156,8 +175,12 @@ function Stars() {
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={location.state?.name ?? ""}
-            onChange={(e) => handleChangeName(e.target.value)}
+            value={localName}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalName(v);
+              debouncedName(v);
+            }}
           />
           <SelectCustom
             isMulti={true}
@@ -168,48 +191,57 @@ function Stars() {
             }))}
             placeholder={"Select size cup..."}
             value={location.state?.cup ?? null}
-            onChange={(value) => handleChangeCup(value)}
+            onChange={handleChangeCup}
           />
         </RowFilter>
         <RowFilter>
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={location.state?.height ?? ""}
-            onChange={(e) => handleChangeHeight(e.target.value)}
+            value={localHeight}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHeight(v);
+              debouncedHeight(v);
+            }}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={location.state?.breast ?? ""}
-            onChange={(e) => handleChangeBreast(e.target.value)}
+            value={localBreast}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalBreast(v);
+              debouncedBreast(v);
+            }}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={location.state?.hips ?? ""}
-            onChange={(e) => handleChangeHips(e.target.value)}
+            value={localHips}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHips(v);
+              debouncedHips(v);
+            }}
           />
           <Result>
             ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
           </Result>
         </RowFilter>
       </FilterStarsContainer>
-      <Container filterHeight={filterHeight} fromColor={Grey} toColor={Blue}>
+      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Grey} toColor={Blue}>
         {stars.size === 0 ? (
           <NotFound>Not Found</NotFound>
-        ) : (
-          <StarGrid>
-            {stars.data.map((star) => (
-              <StarItem key={star.idStar}>
-                <StarCard
-                  data={star}
-                  click={() => handleChangeData(star)}
-                />
-              </StarItem>
-            ))}
-          </StarGrid>
-        )}
+        ) : scrollParent ? (
+          <VirtuosoGrid
+            customScrollParent={scrollParent}
+            overscan={300}
+            totalCount={stars.data.length}
+            components={starGridComponents}
+            itemContent={starItemContent}
+          />
+        ) : null}
         <PaginationContainer>
           <Pagination
             count={stars.size}

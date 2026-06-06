@@ -61,10 +61,27 @@ function TopEarnings() {
   const totalEarnings = useMemo(() => getTotalStarEarnings(), []);
 
   useEffect(() => {
-    return () => {
+    const saveScroll = () => {
       if (scrollerRef.current) {
         Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
       }
+    };
+
+    let raf;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(saveScroll);
+    };
+
+    const scroller = scrollerRef.current;
+    scroller?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("beforeunload", saveScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("beforeunload", saveScroll);
+      saveScroll();
     };
   }, []);
 
