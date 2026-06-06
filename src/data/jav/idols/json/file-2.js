@@ -11,6 +11,7 @@ import * as reona from "../images/reona";
 import * as minami_aizawa from "../images/minami-aizawa";
 import * as mika_sumire from "../images/mika-sumire";
 import * as maria_ozawa from "../images/maria-ozawa";
+import * as rina_ishihara from "../images/rina-ishihara";
 
 const File2 = [
   {
@@ -2954,6 +2955,7 @@ const File2 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -2987,6 +2989,12 @@ const File2 = [
       {
         picture:
           "https://www.japanesebeauties.net/japanese/rina-ishihara/2/rina-ishihara-11.jpg",
+      },
+      {
+        picture: rina_ishihara.rina_ishihara_1,
+      },
+      {
+        picture: rina_ishihara.rina_ishihara_2,
       },
     ],
   },

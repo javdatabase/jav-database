@@ -6,6 +6,7 @@ import * as kirari_hoshizora from "../images/kirari-hoshizora";
 import * as yuka_tachibana from "../images/yuka-tachibana";
 import * as kanako_iioka from "../images/kanako-iioka";
 import * as shou_nishino from "../images/shou-nishino";
+import * as marina_yuzuki from "../images/marina-yuzuki";
 
 const File1 = [
   {
@@ -881,7 +882,12 @@ const File1 = [
     cup: "C-Cup",
     waist: "60 cm",
     hips: "86 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Cute" }, { tag: "Slender" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Cute" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
     album: [
       { picture: kanako_iioka.kanako_iioka_1 },
       {
@@ -908,6 +914,9 @@ const File1 = [
         picture:
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/32000/32652/large/wapdb-kanako-iioka-pornostar-asiatique.warashi-asian-pornstars.fr-32652-001.jpg",
       },
+      { picture: kanako_iioka.kanako_iioka_3 },
+      { picture: kanako_iioka.kanako_iioka_4 },
+      { picture: kanako_iioka.kanako_iioka_5 },
     ],
   },
   {
@@ -2806,7 +2815,7 @@ const File1 = [
     cup: "K-Cup",
     waist: "58 cm",
     hips: "85 cm",
-    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }],
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
     album: [
       {
         picture:
@@ -2835,6 +2844,15 @@ const File1 = [
       {
         picture:
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42449/large/wapdb-marina-yuzuki-pornostar-asiatique.warashi-asian-pornstars.fr-42449-001.jpg",
+      },
+      {
+        picture: marina_yuzuki.marina_yuzuki_1,
+      },
+      {
+        picture: marina_yuzuki.marina_yuzuki_2,
+      },
+      {
+        picture: marina_yuzuki.marina_yuzuki_3,
       },
     ],
   },

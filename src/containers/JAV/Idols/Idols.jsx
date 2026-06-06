@@ -1,5 +1,6 @@
 import React, {
   Fragment,
+  forwardRef,
   useState,
   useMemo,
   useEffect,
@@ -7,6 +8,8 @@ import React, {
 } from "react";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
+import { VirtuosoGrid } from "react-virtuoso";
+import { useDebouncedCallback } from "use-debounce";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import ModelStyles from "../../../helpers/model-styles";
@@ -50,6 +53,27 @@ const CheckboxGroup = styled.div`
   display: flex;
 `;
 
+// VirtuosoGrid components defined at module level to avoid recreation on each render
+const IdolListWrapper = styled(IdolGrid)`
+  padding-top: 0;
+  padding-bottom: 0;
+`;
+
+const IdolListComp = forwardRef(({ style, children }, ref) => (
+  <IdolListWrapper ref={ref} style={style}>{children}</IdolListWrapper>
+));
+
+const IdolItemComp = ({ children, ...props }) => <IdolItem {...props}>{children}</IdolItem>;
+const IdolGridHeader = () => <div style={{ height: 30 }} />;
+const IdolGridFooter = () => <div style={{ height: 30 }} />;
+
+const idolGridComponents = {
+  List: IdolListComp,
+  Item: IdolItemComp,
+  Header: IdolGridHeader,
+  Footer: IdolGridFooter,
+};
+
 
 function Idols() {
   const navigate = useNavigate();
@@ -58,6 +82,19 @@ function Idols() {
   const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+  const [scrollParent, setScrollParent] = useState(null);
+  const [localName, setLocalName] = useState(location.state?.name ?? "");
+  const [localHeight, setLocalHeight] = useState(location.state?.height ?? "");
+  const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
+  const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
+
+  // Sync local text states when location.state changes externally (e.g. back navigation)
+  useEffect(() => {
+    setLocalName(location.state?.name ?? "");
+    setLocalHeight(location.state?.height ?? "");
+    setLocalBreast(location.state?.breast ?? "");
+    setLocalHips(location.state?.hips ?? "");
+  }, [location.state?.name, location.state?.height, location.state?.breast, location.state?.hips]);
 
   const toggleFilter = useCallback(() => {
     setShowFilter((prev) => !prev);
@@ -66,7 +103,7 @@ function Idols() {
   const idols = useMemo(() => {
     setShow(false);
     const state = location.state;
-    const result = ALL_IDOLS_BY_PAGE(
+    return ALL_IDOLS_BY_PAGE(
       state?.name ?? "",
       state?.cup ?? null,
       state?.styles ?? null,
@@ -82,7 +119,6 @@ function Idols() {
       state?.page ?? 1,
       30
     );
-    return result;
   }, [location.state]);
 
   useEffect(() => {
@@ -93,133 +129,97 @@ function Idols() {
     return () => observer.disconnect();
   }, []);
 
-  const handleChangeName = useCallback(
-    (name) => {
-      const state = { ...location.state, name: name, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
+  const debouncedName = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, name: value, page: 1 } });
+  }, 300);
+
+  const debouncedHeight = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, height: value, page: 1 } });
+  }, 300);
+
+  const debouncedBreast = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, breast: value, page: 1 } });
+  }, 300);
+
+  const debouncedHips = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, hips: value, page: 1 } });
+  }, 300);
 
   const handleChangeCup = useCallback(
     (cup) => {
-      const state = { ...location.state, cup: cup, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, cup, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangeStyles = useCallback(
     (styles) => {
-      const state = { ...location.state, styles: styles, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, styles, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangeBest = useCallback(() => {
-    const state = {
-      ...location.state,
-      best: !(location.state?.best ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, best: !(location.state?.best ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeUncensored = useCallback(() => {
-    const state = {
-      ...location.state,
-      uncensored: !(location.state?.uncensored ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, uncensored: !(location.state?.uncensored ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeWorking = useCallback(() => {
-    const state = {
-      ...location.state,
-      working: !(location.state?.working ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, working: !(location.state?.working ?? true), page: 1 },
+    });
   }, [navigate, location]);
 
-  const handleChangeHeight = useCallback(
-    (height) => {
-      const state = { ...location.state, height: height, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeBreast = useCallback(
-    (breast) => {
-      const state = { ...location.state, breast: breast, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHips = useCallback(
-    (hips) => {
-      const state = { ...location.state, hips: hips, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
   const handleChangeNormal = useCallback(() => {
-    const state = {
-      ...location.state,
-      normal: !(location.state?.normal ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, normal: !(location.state?.normal ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeCensored = useCallback(() => {
-    const state = {
-      ...location.state,
-      censored: !(location.state?.censored ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, censored: !(location.state?.censored ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeRetired = useCallback(() => {
-    const state = {
-      ...location.state,
-      retired: !(location.state?.retired ?? false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, retired: !(location.state?.retired ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangePage = useCallback(
     (page) => {
-      const state = {
-        ...location.state,
-        page: page,
-      };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, page } });
     },
     [navigate, location]
   );
 
   const toggleModal = useCallback(() => {
-    setShow(!show);
-  }, [show]);
+    setShow((prev) => !prev);
+  }, []);
 
   const handleChangeData = useCallback(
     (value) => {
-      if (value) {
-        setData(value);
-      } else {
-        setData(null);
-      }
+      setData(value || null);
       toggleModal();
     },
     [toggleModal]
+  );
+
+  const idolItemContent = useCallback(
+    (index) => {
+      const idol = idols.data[index];
+      return <IdolCard data={idol} click={() => handleChangeData(idol)} />;
+    },
+    [idols.data, handleChangeData]
   );
 
   return (
@@ -236,8 +236,12 @@ function Idols() {
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={location.state?.name ?? ""}
-            onChange={(e) => handleChangeName(e.target.value)}
+            value={localName}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalName(v);
+              debouncedName(v);
+            }}
           />
           <SelectCustom
             isMulti={true}
@@ -248,7 +252,7 @@ function Idols() {
             }))}
             placeholder={"Select size cup..."}
             value={location.state?.cup ?? null}
-            onChange={(value) => handleChangeCup(value)}
+            onChange={handleChangeCup}
             menuPosition="fixed"
             menuPortalTarget={document.body}
           />
@@ -261,7 +265,7 @@ function Idols() {
             }))}
             placeholder={"Select model styles..."}
             value={location.state?.styles ?? null}
-            onChange={(value) => handleChangeStyles(value)}
+            onChange={handleChangeStyles}
             menuPosition="fixed"
             menuPortalTarget={document.body}
           />
@@ -293,20 +297,32 @@ function Idols() {
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={location.state?.height ?? ""}
-            onChange={(e) => handleChangeHeight(e.target.value)}
+            value={localHeight}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHeight(v);
+              debouncedHeight(v);
+            }}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={location.state?.breast ?? ""}
-            onChange={(e) => handleChangeBreast(e.target.value)}
+            value={localBreast}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalBreast(v);
+              debouncedBreast(v);
+            }}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={location.state?.hips ?? ""}
-            onChange={(e) => handleChangeHips(e.target.value)}
+            value={localHips}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHips(v);
+              debouncedHips(v);
+            }}
           />
           <CheckboxGroup>
             <Checkbox
@@ -335,21 +351,18 @@ function Idols() {
           </Result>
         </RowFilter>
       </FilterIdolsContainer>
-      <Container filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
+      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
         {idols.size === 0 ? (
           <NotFound>Not Found</NotFound>
-        ) : (
-          <IdolGrid>
-            {idols.data.map((idol) => (
-              <IdolItem key={idol.idIdol}>
-                <IdolCard
-                  data={idol}
-                  click={() => handleChangeData(idol)}
-                />
-              </IdolItem>
-            ))}
-          </IdolGrid>
-        )}
+        ) : scrollParent ? (
+          <VirtuosoGrid
+            customScrollParent={scrollParent}
+            overscan={300}
+            totalCount={idols.data.length}
+            components={idolGridComponents}
+            itemContent={idolItemContent}
+          />
+        ) : null}
         <PaginationContainer>
           <Pagination
             count={idols.size}
