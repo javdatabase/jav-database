@@ -27,7 +27,7 @@ const Tab = styled.div`
 const Bar = styled.div`
   position: absolute;
   bottom: -4px;
-  left: ${(props) => `calc(100% * ${props.active} / ${props.size})`};
+  left: ${(props) => `calc(100% * ${props.$active} / ${props.size})`};
   width: calc(100% / ${(props) => props.size});
   height: 5px;
   background: ${(props) =>
@@ -40,7 +40,7 @@ function Tabs({ data, active, onChange, tabColor, barColor }) {
 
   return (
     <Container>
-      <Bar size={size} active={active} barColor={barColor} />
+      <Bar size={size} $active={active} barColor={barColor} />
       {data.map((item, index) => (
         <Tab
           key={`tab-${index}`}

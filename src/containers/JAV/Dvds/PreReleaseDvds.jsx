@@ -62,15 +62,15 @@ function PreReleaseDvds() {
             ))}
           </DvdGrid>
         )}
-        <PaginationContainer>
-          <Pagination
-            count={SIZE_PRE_RELEASE_DVDS}
-            page={page}
-            size={60}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={SIZE_PRE_RELEASE_DVDS}
+          page={page}
+          size={60}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <DvdDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

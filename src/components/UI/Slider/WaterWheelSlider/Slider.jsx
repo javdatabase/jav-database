@@ -31,12 +31,12 @@ const Dots = styled.div`
 `;
 
 const Dot = styled.div`
-  width: ${(props) => (props.active ? "12px" : "8px")};
-  height: ${(props) => (props.active ? "12px" : "8px")};
+  width: ${(props) => (props.$active ? "12px" : "8px")};
+  height: ${(props) => (props.$active ? "12px" : "8px")};
   background: ${(props) =>
-    props.active
-      ? props.customColor
-        ? props.customColor
+    props.$active
+      ? props.$customColor
+        ? props.$customColor
         : `linear-gradient(to right, ${Pink}, ${Orange})`
       : White};
   border-radius: 100%;
@@ -120,9 +120,9 @@ function Slider({
         {visibleDots.map((item) => (
           <Dot
             key={"dot-" + item.toString()}
-            active={item === current}
+            $active={item === current}
             onClick={() => changeCurrent(item)}
-            customColor={customColor}
+            $customColor={customColor}
           />
         ))}
       </Dots>

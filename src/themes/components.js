@@ -157,7 +157,7 @@ export const DvdsSheet = styled.div`
 export const SimpleContainer = styled.div`
   position: relative;
   width: 100%;
-  height: calc(var(--full-h) - var(--header-h));
+  height: calc(var(--full-h) - var(--header-h) - 50px);
   overflow: auto;
   box-sizing: border-box;
 
@@ -178,7 +178,7 @@ export const FilterContainer = styled.div`
   position: relative;
   width: 100%;
   height: calc(
-    var(--full-h) - var(--header-h) - ${(props) => props.filterHeight}px
+    var(--full-h) - var(--header-h) - ${(props) => props.$filterHeight}px - 50px
   );
   overflow: auto;
   box-sizing: border-box;
@@ -191,14 +191,14 @@ export const FilterContainer = styled.div`
 
   &::-webkit-scrollbar-thumb {
     background: linear-gradient(
-      ${(props) => props.fromColor},
-      ${(props) => props.toColor}
+      ${(props) => props.$fromColor},
+      ${(props) => props.$toColor}
     );
     border-radius: 10px;
   }
 
   @media (max-width: 768px) {
-    height: calc(var(--full-h) - var(--header-h) - 48px);
+    height: calc(var(--full-h) - var(--header-h) - 48px - 50px);
   }
 `;
 
@@ -212,7 +212,7 @@ export const MobileFilterBar = styled.div`
     justify-content: space-between;
     padding: 0 16px;
     height: 48px;
-    border-bottom: solid 3px ${(props) => props.borderColor};
+    border-bottom: solid 3px ${(props) => props.$borderColor};
     box-sizing: border-box;
     flex-shrink: 0;
   }
@@ -224,8 +224,8 @@ export const FilterToggleButton = styled.div`
   border-radius: 8px;
   background: linear-gradient(
     to right,
-    ${(props) => props.fromColor},
-    ${(props) => props.toColor}
+    ${(props) => props.$fromColor},
+    ${(props) => props.$toColor}
   );
   color: ${White};
   cursor: pointer;
@@ -258,7 +258,7 @@ export const FilterRowPanel = styled.div`
     border-bottom: none;
     padding-bottom: 20px;
     row-gap: 10px;
-    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
+    transform: translateY(${(props) => (props.$showFilter ? "0" : "100%")});
     transition: transform 0.3s ease-in-out;
   }
 `;
@@ -270,7 +270,7 @@ export const FilterColumnPanel = styled.div`
   gap: 10px;
   width: 100%;
   padding: 10px 0;
-  border-bottom: solid 3px ${(props) => props.borderColor};
+  border-bottom: solid 3px ${(props) => props.$borderColor};
   box-sizing: border-box;
 
   @media (max-width: 768px) {
@@ -282,10 +282,10 @@ export const FilterColumnPanel = styled.div`
     background: ${Black};
     max-height: 80vh;
     overflow-y: auto;
-    border-top: solid 3px ${(props) => props.borderColor};
+    border-top: solid 3px ${(props) => props.$borderColor};
     border-bottom: none;
     padding: 10px 0 20px;
-    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
+    transform: translateY(${(props) => (props.$showFilter ? "0" : "100%")});
     transition: transform 0.3s ease-in-out;
   }
 `;
@@ -366,8 +366,8 @@ export const VirtuosoListWrapper = styled.div`
 
   [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
     background: linear-gradient(
-      ${(props) => props.fromColor},
-      ${(props) => props.toColor}
+      ${(props) => props.$fromColor},
+      ${(props) => props.$toColor}
     );
     border-radius: 10px;
   }

@@ -122,7 +122,7 @@ function TopEarnings() {
           <SubValue>/ {data.length} ❁</SubValue>
         </Total>
       </FilterStarsContainer>
-      <ListWrapper fromColor={Grey} toColor={Blue}>
+      <ListWrapper $fromColor={Grey} $toColor={Blue}>
         <Virtuoso
           style={{ height: "100%" }}
           data={data}

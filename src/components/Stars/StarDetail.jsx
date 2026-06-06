@@ -17,7 +17,7 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: ${(props) => (props.show ? "block" : "none")};
+  display: ${(props) => (props.$show ? "block" : "none")};
   padding: 10px;
   border-radius: 18px;
   max-width: 95vw;
@@ -139,7 +139,7 @@ function StarDetail({ show, toggleModal, data }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <Container show={show}>
+      <Container $show={show}>
         <Wrapper>
           <AvatarContainer>
             <AvatarStar src={data?.avatar ?? null} />

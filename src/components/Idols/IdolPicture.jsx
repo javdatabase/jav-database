@@ -15,7 +15,7 @@ const AvatarModal = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: ${(props) => (props.show === "true" ? "block" : "none")};
+  display: ${(props) => (props.$show === "true" ? "block" : "none")};
   min-width: 62vh;
   height: 90vh;
   border-radius: 12px;
@@ -48,7 +48,7 @@ const PrevButton = styled.div`
   left: 28%;
   transform: translateY(-50%);
   ${center}
-  display: ${(props) => (props.show === "true" ? "flex" : "none")};
+  display: ${(props) => (props.$show === "true" ? "flex" : "none")};
   width: 40px;
   height: 40px;
   background: ${Orange};
@@ -79,7 +79,7 @@ const NextButton = styled.div`
   right: 28%;
   transform: translateY(-50%);
   ${center}
-  display: ${(props) => (props.show === "true" ? "flex" : "none")};
+  display: ${(props) => (props.$show === "true" ? "flex" : "none")};
   width: 40px;
   height: 40px;
   background: ${Orange};
@@ -154,13 +154,13 @@ function IdolPicture({ show, toggleModal, listData, data, setData }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <PrevButton show={show.toString()} onClick={prevImage}>
+      <PrevButton $show={show.toString()} onClick={prevImage}>
         {"<"}
       </PrevButton>
-      <AvatarModal show={show.toString()}>
+      <AvatarModal $show={show.toString()}>
         <AvatarIdol src={data} />
       </AvatarModal>
-      <NextButton show={show.toString()} onClick={nextImage}>
+      <NextButton $show={show.toString()} onClick={nextImage}>
         {">"}
       </NextButton>
     </Fragment>,

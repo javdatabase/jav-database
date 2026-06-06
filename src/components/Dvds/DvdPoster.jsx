@@ -62,9 +62,9 @@ function DvdPoster({ src, ...props }) {
   const handleLoad = useCallback(() => {
     // Cancel any pending remount timer — image already loaded.
     timer.current && clearTimeout(timer.current);
-    if (source) imageCache.add(source);
+    if (source && source === (src || SexyShadowBackground)) imageCache.add(source);
     setDummy(false);
-  }, [source]);
+  }, [source, src]);
 
   const handleError = useCallback(() => {
     if (reload) {

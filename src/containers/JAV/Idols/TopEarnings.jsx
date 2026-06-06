@@ -92,7 +92,7 @@ const FilterIdolsContainer = styled.div`
     align-items: flex-start;
     justify-content: flex-start;
     gap: 12px;
-    transform: translateY(${(props) => (props.showFilter ? "0" : "100%")});
+    transform: translateY(${(props) => (props.$showFilter ? "0" : "100%")});
     transition: transform 0.3s ease-in-out;
   }
 `;
@@ -221,7 +221,7 @@ function TopEarnings() {
         </FilterToggleButton>
         <MobileTotal>Total: {totalValue}</MobileTotal>
       </MobileFilterBar>
-      <FilterIdolsContainer showFilter={showFilter}>
+      <FilterIdolsContainer $showFilter={showFilter}>
         <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
           <CheckboxGroup>
             <Checkbox
@@ -242,7 +242,7 @@ function TopEarnings() {
         </div>
         <Total>Total: {totalValue}</Total>
       </FilterIdolsContainer>
-      <ListWrapper fromColor={Orange} toColor={Pink}>
+      <ListWrapper $fromColor={Orange} $toColor={Pink}>
         <Virtuoso
           style={{ height: "100%" }}
           data={idols}

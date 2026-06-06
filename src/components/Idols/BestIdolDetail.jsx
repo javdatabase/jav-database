@@ -30,10 +30,10 @@ const Container = styled.div`
   padding: 10px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor ||
-    (props.queen
+    props.$customColor ||
+    (props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   animation: ${fadeIn} 1s linear;
@@ -255,10 +255,10 @@ const ViewProfile = styled(Link)`
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor ||
-    (props.queen === "true"
+    props.$customColor ||
+    (props.$queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runner === "true"
+      : props.$runner === "true"
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   text-decoration: none;
@@ -321,9 +321,9 @@ function BestIdolDetail({ data, active, customColor }) {
     <Fragment>
       {active && (
         <Container
-          queen={data.rank === 1}
-          runnerUp={data.rank === 2}
-          customColor={customColor}
+          $queen={data.rank === 1}
+          $runnerUp={data.rank === 2}
+          $customColor={customColor}
         >
           <RankingIdol>{data.rank}</RankingIdol>
           <InfoWrapper>
@@ -331,9 +331,9 @@ function BestIdolDetail({ data, active, customColor }) {
               <AvatarIdol src={data.avatar} />
               <ViewProfile
                 to={`/jav/idol/${data.idIdol}`}
-                queen={(getIdolRank(data.idIdol) === 1).toString()}
-                runner={(getIdolRank(data.idIdol) === 2).toString()}
-                customColor={customColor}
+                $queen={(getIdolRank(data.idIdol) === 1).toString()}
+                $runner={(getIdolRank(data.idIdol) === 2).toString()}
+                $customColor={customColor}
               >
                 View
               </ViewProfile>
@@ -363,7 +363,7 @@ function BestIdolDetail({ data, active, customColor }) {
               {dvds.map((item) => (
                 <DvdItem key={item.idDvd} onClick={() => handleChangeDvd(item)}>
                   <PosterDvd src={item.poster} />
-                  <CodeDvd uncensored={item.type === "Uncensored"}>
+                  <CodeDvd $uncensored={item.type === "Uncensored"}>
                     {item.code}
                   </CodeDvd>
                 </DvdItem>

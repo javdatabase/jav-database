@@ -17,7 +17,7 @@ const Container = styled.div`
   padding: 10px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
+    props.$customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -186,7 +186,7 @@ const ViewProfile = styled(Link)`
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
+    props.$customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
   text-decoration: none;
   color: ${Black};
   font-size: ${Regular};
@@ -229,14 +229,14 @@ function BestStarDetail({ data, active, customColor }) {
   return (
     <Fragment>
       {active && (
-        <Container customColor={customColor}>
+        <Container $customColor={customColor}>
           <PositionStar>{data.position}</PositionStar>
           <InfoWrapper>
             <AvatarContainer>
               <AvatarStar src={data.avatar} />
               <ViewProfile
                 to={`/upv/star/${data.idStar}`}
-                customColor={customColor}
+                $customColor={customColor}
               >
                 View
               </ViewProfile>

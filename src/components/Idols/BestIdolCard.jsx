@@ -23,12 +23,12 @@ const AvatarContainer = styled.div`
   width: calc(var(--slide-w, 14vw) + 6px);
   height: calc(var(--slide-w, 14vw) * 11 / 8 + 6px);
   background: ${(props) =>
-    props.active
-      ? props.customColor
-        ? props.customColor
-        : props.queen
+    props.$active
+      ? props.$customColor
+        ? props.$customColor
+        : props.$queen
         ? `linear-gradient(to right, ${Yellow}, ${Red})`
-        : props.runnerUp
+        : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`
       : "transparent"};
@@ -46,11 +46,11 @@ const NameIdol = styled.div`
   margin-top: 10px;
   font-size: ${Large};
   background: ${(props) =>
-    props.customColor
-      ? props.customColor
-      : props.queen
+    props.$customColor
+      ? props.$customColor
+      : props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   -webkit-background-clip: text;
@@ -61,17 +61,17 @@ function BestIdolCard({ data, active, customColor }) {
   return (
     <Container>
       <AvatarContainer
-        active={active}
-        queen={getIdolRank(data?.idIdol ?? "") === 1}
-        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
-        customColor={customColor}
+        $active={active}
+        $queen={getIdolRank(data?.idIdol ?? "") === 1}
+        $runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        $customColor={customColor}
       >
         <AvatarIdol src={data.avatar} />
       </AvatarContainer>
       <NameIdol
-        queen={getIdolRank(data?.idIdol ?? "") === 1}
-        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
-        customColor={customColor}
+        $queen={getIdolRank(data?.idIdol ?? "") === 1}
+        $runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        $customColor={customColor}
       >
         {data.name}
       </NameIdol>

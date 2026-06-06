@@ -127,9 +127,9 @@ const RankIdol = styled.div`
   height: 50px;
   border-radius: 0px 0px 12px 12px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
@@ -149,9 +149,9 @@ const Information = styled.div`
 const NameIdol = styled.div`
   font-size: ${XXLarge};
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right, ${Orange}, ${Pink})`};
   -webkit-background-clip: text;
@@ -169,9 +169,9 @@ const PointsIdol = styled.div`
     margin-bottom: 8px;
   }
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
@@ -259,7 +259,7 @@ const CodeDvd = styled.div`
   margin-top: 5px;
   font-size: ${Large};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -464,7 +464,7 @@ function Idol() {
               {(data?.dvds ?? []).map((dvd) => (
                 <DvdItem key={dvd.idDvd} onClick={() => handleChangeDvd(dvd)}>
                   <PosterDvd src={dvd.poster} />
-                  <CodeDvd uncensored={dvd.type === "Uncensored"}>
+                  <CodeDvd $uncensored={dvd.type === "Uncensored"}>
                     {dvd.code}
                   </CodeDvd>
                 </DvdItem>
@@ -497,23 +497,23 @@ function Idol() {
                 onClick={() => handleModalPicture(data?.avatar ?? "")}
               />
               <RankIdol
-                queen={(data?.rank ?? "") === 1}
-                runnerUp={(data?.rank ?? "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
                 #{data?.rank ?? 0}
               </RankIdol>
             </AvatarContainer>
             <Information>
               <NameIdol
-                queen={(data?.rank ?? "") === 1}
-                runnerUp={(data?.rank ?? "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
                 {data?.name ?? ""}{" "}
                 {data?.other ?? "" ? `(${data?.other})` : ""}
               </NameIdol>
               <PointsIdol
-                queen={(data?.rank ?? "") === 1}
-                runnerUp={(data?.rank ?? "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
                 {data?.points ?? 0} points
               </PointsIdol>

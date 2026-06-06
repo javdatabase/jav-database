@@ -31,9 +31,9 @@ const Container = styled.div`
   margin: 20px 0px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -253,9 +253,9 @@ const ViewProfile = styled(Link)`
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.queen === "true"
+    props.$queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runner === "true"
+      : props.$runner === "true"
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   text-decoration: none;
@@ -316,7 +316,7 @@ function IdolRanking({ data }) {
 
   return (
     <Fragment>
-      <Container queen={data.rank === 1} runnerUp={data.rank === 2}>
+      <Container $queen={data.rank === 1} $runnerUp={data.rank === 2}>
         <RankingIdol>{data.rank}</RankingIdol>
         <InfoWrapper>
           <AvatarContainer>
@@ -331,8 +331,8 @@ function IdolRanking({ data }) {
             <AvatarIdol src={data.avatar} />
             <ViewProfile
               to={`/jav/idol/${data.idIdol}`}
-              queen={(data.rank === 1).toString()}
-              runner={(data.rank === 2).toString()}
+              $queen={(data.rank === 1).toString()}
+              $runner={(data.rank === 2).toString()}
             >
               View
             </ViewProfile>
@@ -360,7 +360,7 @@ function IdolRanking({ data }) {
             {dvds.map((item) => (
               <DvdItem key={item.idDvd} onClick={() => handleChangeDvd(item)}>
                 <PosterDvd src={item.poster} />
-                <CodeDvd uncensored={item.type === "Uncensored"}>
+                <CodeDvd $uncensored={item.type === "Uncensored"}>
                   {item.code}
                 </CodeDvd>
               </DvdItem>

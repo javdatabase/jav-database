@@ -48,13 +48,13 @@ const TabButton = styled.div`
   padding: 6px 4px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
-  border: solid 1px ${(props) => (props.active ? "transparent" : White)};
+  border: solid 1px ${(props) => (props.$active ? "transparent" : White)};
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 `;
 
 const ButtonLeft = styled.div`
@@ -62,7 +62,7 @@ const ButtonLeft = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
   position: absolute;
@@ -71,7 +71,7 @@ const ButtonLeft = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Blue}, ${Grey});
@@ -88,7 +88,7 @@ const ButtonRight = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
   position: absolute;
@@ -97,7 +97,7 @@ const ButtonRight = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Blue}, ${Grey});
@@ -212,26 +212,26 @@ function LuckyBox() {
     <Container>
       <MobileTabBar>
         <TabButton
-          active={type === "videos"}
+          $active={type === "videos"}
           onClick={() => changeType("videos")}
         >
           VIDEOS
         </TabButton>
         <TabButton
-          active={type === "stars"}
+          $active={type === "stars"}
           onClick={() => changeType("stars")}
         >
           STARS
         </TabButton>
       </MobileTabBar>
       <ButtonLeft
-        active={type === "videos"}
+        $active={type === "videos"}
         onClick={() => changeType("videos")}
       >
         VIDEOS
       </ButtonLeft>
       <ButtonRight
-        active={type === "stars"}
+        $active={type === "stars"}
         onClick={() => changeType("stars")}
       >
         STARS
@@ -279,7 +279,7 @@ function LuckyBox() {
                 <BestStarCard
                   key={item.idStar}
                   data={item}
-                  active={index === highlight}
+                  $active={index === highlight}
                 />
               ))}
             </WaterWheelSlider>
@@ -289,7 +289,7 @@ function LuckyBox() {
               <BestStarDetail
                 key={item.idStar}
                 data={item}
-                active={index === highlight}
+                $active={index === highlight}
               />
             ))}
           </SliderDetailContainer>

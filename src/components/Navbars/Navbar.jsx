@@ -33,9 +33,9 @@ const Container = styled.div`
   position: fixed;
   z-index: 600;
   top: 0;
-  left: ${(props) => (props.show ? 0 : "-100%")};
+  left: ${(props) => (props.$show ? 0 : "-100%")};
   background: ${(props) =>
-    props.main === "true"
+    props.$main === "true"
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : `linear-gradient(to right, ${Blue}, ${Grey})`};
   overflow-y: auto;
@@ -94,7 +94,7 @@ const ButtonSwitch = styled(Link)`
   ${center};
   width: 150px;
   background: ${(props) =>
-    props.main === "true"
+    props.$main === "true"
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   padding: 10px 30px;
@@ -136,7 +136,7 @@ const TopEarningsFixed = styled(Link)`
   display: none;
 
   @media (max-width: 768px) {
-    display: ${(props) => (props.show ? "flex" : "none")};
+    display: ${(props) => (props.$show ? "flex" : "none")};
   }
 
   &:hover {
@@ -146,7 +146,7 @@ const TopEarningsFixed = styled(Link)`
 
 const Navigate = styled(Link)`
   padding: 20px 30px;
-  background: ${(props) => (props.active === 1 ? Black : "transparent")};
+  background: ${(props) => (props.$active === 1 ? Black : "transparent")};
   text-decoration: none;
   color: ${White};
   border-bottom: solid 1px ${White};
@@ -264,11 +264,11 @@ function Navbar({ show, toggleMenu }) {
 
   return (
     <Fragment>
-      <TopEarningsFixed to="/top-earnings" show={show} onClick={toggleMenu}>
+      <TopEarningsFixed to="/top-earnings" $show={show} onClick={toggleMenu}>
         ❂
       </TopEarningsFixed>
       <Backdrop show={show} hiddenModal={toggleMenu} />
-      <Container show={show} main={String(!isNotMain(location.pathname))}>
+      <Container $show={show} $main={String(!isNotMain(location.pathname))}>
         <LogoContainer onClick={handleClickLogo}>
           <ImageLogo src={DvdsIcon} alt={""} />
           <CompanyName>
@@ -278,7 +278,7 @@ function Navbar({ show, toggleMenu }) {
         <ButtonContainer>
           <ButtonSwitch
             to={isNotMain(location.pathname) ? "/jav" : "/upv"}
-            main={String(!isNotMain(location.pathname))}
+            $main={String(!isNotMain(location.pathname))}
             onClick={toggleMenu}
           >
             <img src={SwapIcon} alt={""} /> Switch to{" "}
@@ -289,7 +289,7 @@ function Navbar({ show, toggleMenu }) {
         {navItems.map((item, index) => (
           <Navigate
             key={item.path}
-            active={location.pathname === item.path ? 1 : 0}
+            $active={location.pathname === item.path ? 1 : 0}
             to={item.path}
             onClick={toggleMenu}
             style={{

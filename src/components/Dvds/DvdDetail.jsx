@@ -40,7 +40,7 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: ${(props) => (props.show ? "flex" : "none")};
+  display: ${(props) => (props.$show ? "flex" : "none")};
   flex-direction: row;
   align-items: flex-start;
   padding: 10px;
@@ -54,7 +54,7 @@ const Container = styled.div`
     align-items: center;
   }
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   animation: ${fadeIn} 0.3s ease-in-out;
@@ -120,9 +120,9 @@ const TagIdol = styled(IdolTag)`
   border: solid 2px ${Black};
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -219,7 +219,7 @@ function DvdDetail({ show, toggleModal, data }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <Container show={show} uncensored={(data?.type ?? "") === "Uncensored"}>
+      <Container $show={show} $uncensored={(data?.type ?? "") === "Uncensored"}>
         <PosterDvd src={data?.poster ?? null} />
         <DetailContainer>
           <div
@@ -268,8 +268,8 @@ function DvdDetail({ show, toggleModal, data }) {
                 >
                   <TagIdol
                     key={item.idIdol}
-                    queen={getIdolRank(item.idIdol) === 1}
-                    runnerUp={getIdolRank(item.idIdol) === 2}
+                    $queen={getIdolRank(item.idIdol) === 1}
+                    $runnerUp={getIdolRank(item.idIdol) === 2}
                     name={item.name}
                   />
                 </Link>

@@ -54,9 +54,9 @@ const AvatarIdol = styled(Image)`
 const TagIdol = styled(IdolTag)`
   margin-top: 15px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
       ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
       : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -78,8 +78,8 @@ function IdolCard({ data, click }) {
         <AvatarIdol src={data?.avatar ?? ""} />
       </AvatarContainer>
       <TagIdol
-        queen={getIdolRank(data?.idIdol ?? "") === 1}
-        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        $queen={getIdolRank(data?.idIdol ?? "") === 1}
+        $runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
         name={data?.name ?? ""}
       />
     </Container>

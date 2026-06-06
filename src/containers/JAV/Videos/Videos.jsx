@@ -109,15 +109,15 @@ function Videos() {
 
   return (
     <Fragment>
-      <MobileFilterBar borderColor={Pink}>
-        <FilterToggleButton fromColor={Pink} toColor={Orange} onClick={toggleFilter}>
+      <MobileFilterBar $borderColor={Pink}>
+        <FilterToggleButton $fromColor={Pink} $toColor={Orange} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
         <Result>
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
         </Result>
       </MobileFilterBar>
-      <FilterDvdContainer id={"filter-dvds"} showFilter={showFilter}>
+      <FilterDvdContainer id={"filter-dvds"} $showFilter={showFilter}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
@@ -145,7 +145,7 @@ function Videos() {
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
         </ResultDesktop>
       </FilterDvdContainer>
-      <Container filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
+      <Container $filterHeight={filterHeight} $fromColor={Orange} $toColor={Pink}>
         {dvds.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (
@@ -160,15 +160,15 @@ function Videos() {
             ))}
           </DvdGrid>
         )}
-        <PaginationContainer>
-          <Pagination
-            count={dvds.size}
-            page={location.state?.page ?? 1}
-            size={60}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={dvds.size}
+          page={location.state?.page ?? 1}
+          size={60}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <DvdDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

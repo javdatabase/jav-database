@@ -151,14 +151,14 @@ const ButtonImage = styled.img`
   bottom: 10px;
   width: 20px;
   height: 20px;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
-  opacity: ${(props) => (props.disabled ? 0.6 : 1)};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
+  opacity: ${(props) => (props.$disabled ? 0.6 : 1)};
 `;
 
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? Green : Yellow};
+    props.$disabled ? Grey : props.$active ? Green : Yellow};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -166,12 +166,12 @@ const ButtonCopy = styled.div`
   color: ${Black};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : Red};
+      props.$disabled ? Grey : props.$active ? Green : Red};
   }
 `;
 
@@ -488,21 +488,21 @@ function JAVIdolDataTool() {
               value={shortResult}
             />
             <ButtonImage
-              disabled={!shortResult}
+              $disabled={!shortResult}
               src={copied ? ClipboardGreenIcon : ClipboardPurpleIcon}
               onClick={shortToClipboard}
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
               clearStorage();

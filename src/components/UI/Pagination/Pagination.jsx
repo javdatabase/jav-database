@@ -32,7 +32,7 @@ const PageContainer = styled.div`
 
   &::-webkit-scrollbar-thumb {
     background: ${(props) =>
-      props.main === "true"
+      props.$main === "true"
         ? `linear-gradient(to right, ${Pink}, ${Orange})`
         : `linear-gradient(to right, ${Blue}, ${Grey})`};
     border-radius: 10px;
@@ -46,10 +46,10 @@ const PageItem = styled.div`
   height: 30px;
   border-radius: 30px;
   margin: 5px 2.5px;
-  cursor: ${(props) => (props.active ? "default" : "pointer")};
+  cursor: ${(props) => (props.$active ? "default" : "pointer")};
   background: ${(props) =>
-    props.active
-      ? props.main === "true"
+    props.$active
+      ? props.$main === "true"
         ? `linear-gradient(to right, ${Pink}, ${Orange})`
         : `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
@@ -58,12 +58,12 @@ const PageItem = styled.div`
   font-weight: 500;
 
   ${(props) =>
-    props.active
+    props.$active
       ? ""
       : `&:hover {
     background: 
        ${
-         props.main === "true"
+         props.$main === "true"
            ? `linear-gradient(to right, ${Pink}, ${Orange})`
            : `linear-gradient(to right, ${Blue}, ${Grey})`
        };
@@ -106,22 +106,22 @@ function Pagination({ count, page, size, handleChangePage }) {
   return (
     <Container>
       <PageOtherItem
-        main={String(!isNotMain(location.pathname))}
+        $main={String(!isNotMain(location.pathname))}
         onClick={() => handleChange(1)}
       >{`<<`}</PageOtherItem>
       <PageOtherItem
-        main={String(!isNotMain(location.pathname))}
+        $main={String(!isNotMain(location.pathname))}
         onClick={() => handleChange(page - 1)}
       >{`<`}</PageOtherItem>
       <PageContainer
         ref={pageContainerRef}
-        main={String(!isNotMain(location.pathname))}
+        $main={String(!isNotMain(location.pathname))}
       >
         {pages.map((item) => (
           <PageItem
             key={`page-${item}`}
-            main={String(!isNotMain(location.pathname))}
-            active={item === page}
+            $main={String(!isNotMain(location.pathname))}
+            $active={item === page}
             onClick={() => handleChange(item)}
           >
             {item}
@@ -129,11 +129,11 @@ function Pagination({ count, page, size, handleChangePage }) {
         ))}
       </PageContainer>
       <PageOtherItem
-        main={String(!isNotMain(location.pathname))}
+        $main={String(!isNotMain(location.pathname))}
         onClick={() => handleChange(page + 1)}
       >{`>`}</PageOtherItem>
       <PageOtherItem
-        main={String(!isNotMain(location.pathname))}
+        $main={String(!isNotMain(location.pathname))}
         onClick={() => handleChange(pages.length)}
       >{`>>`}</PageOtherItem>
     </Container>

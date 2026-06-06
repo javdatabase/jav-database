@@ -22,8 +22,8 @@ const PosterDvdContainer = styled.div`
   width: calc(var(--slide-w, 21vw) + 6px);
   height: calc(var(--slide-w, 21vw) * 2 / 3 + 6px);
   background: ${(props) =>
-    props.active
-      ? props.uncensored
+    props.$active
+      ? props.$uncensored
         ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
         : `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
@@ -38,7 +38,7 @@ const CodeDvd = styled.div`
   margin-top: 10px;
   font-size: ${Large};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -49,12 +49,12 @@ function NewDvdReleaseCard({ data, active }) {
   return (
     <Container>
       <PosterDvdContainer
-        active={active}
-        uncensored={data.type === "Uncensored"}
+        $active={active}
+        $uncensored={data.type === "Uncensored"}
       >
         <PosterDvd src={data.poster} />
       </PosterDvdContainer>
-      <CodeDvd uncensored={data.type === "Uncensored"}>{data.code}</CodeDvd>
+      <CodeDvd $uncensored={data.type === "Uncensored"}>{data.code}</CodeDvd>
     </Container>
   );
 }

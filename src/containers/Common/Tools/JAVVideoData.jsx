@@ -113,7 +113,7 @@ const InputCustom = styled(Input)`
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? DarkBlue : LightBlue};
+    props.$disabled ? Grey : props.$active ? DarkBlue : LightBlue};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -121,12 +121,12 @@ const ButtonCopy = styled.div`
   color: ${White};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : LightBlue};
+      props.$disabled ? Grey : props.$active ? Green : LightBlue};
   }
 `;
 
@@ -244,15 +244,15 @@ function JAVVideoDataTool() {
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
               clearStorage();
