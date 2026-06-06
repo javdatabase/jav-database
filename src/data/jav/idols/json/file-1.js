@@ -8,6 +8,7 @@ import * as kanako_iioka from "../images/kanako-iioka";
 import * as shou_nishino from "../images/shou-nishino";
 import * as marina_yuzuki from "../images/marina-yuzuki";
 import * as ria_kashii from "../images/ria-kashii";
+import * as aki_sasaki from "../images/aki-sasaki";
 
 const File1 = [
   {
@@ -1116,7 +1117,12 @@ const File1 = [
     cup: "C-Cup",
     waist: "58 cm",
     hips: "86 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Cute" }, { tag: "Slender" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Cute" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
     album: [
       {
         picture:
@@ -1146,6 +1152,9 @@ const File1 = [
         picture:
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/40000/40114/large/wapdb-aki-sasaki-pornostar-asiatique.warashi-asian-pornstars.fr-40114-005.jpg",
       },
+      { picture: aki_sasaki.aki_sasaki_1 },
+      { picture: aki_sasaki.aki_sasaki_2 },
+      { picture: aki_sasaki.aki_sasaki_3 },
     ],
   },
   {
