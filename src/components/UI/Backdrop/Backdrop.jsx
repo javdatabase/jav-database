@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { Black } from "../../../themes/colors";
 
 const Component = styled.div`
-  display: ${(props) => (props.show ? "block" : "none")};
+  display: ${(props) => (props.$show ? "block" : "none")};
   width: 100vw;
   height: 100vh;
   position: fixed;
@@ -17,7 +17,7 @@ const Component = styled.div`
 `;
 
 function Backdrop({ show, hiddenModal, ...props }) {
-  return <Component {...props} show={show} onClick={hiddenModal} />;
+  return <Component {...props} $show={show} onClick={hiddenModal} />;
 }
 
 const MemoBackdrop = memo(Backdrop);

@@ -63,13 +63,13 @@ const TabButton = styled.div`
   padding: 6px 4px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
-  border: solid 1px ${(props) => (props.active ? "transparent" : White)};
+  border: solid 1px ${(props) => (props.$active ? "transparent" : White)};
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 `;
 
 const ButtonLeft = styled.div`
@@ -77,7 +77,7 @@ const ButtonLeft = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
   position: absolute;
@@ -86,7 +86,7 @@ const ButtonLeft = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
@@ -103,7 +103,7 @@ const ButtonRight = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
   position: absolute;
@@ -112,7 +112,7 @@ const ButtonRight = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
@@ -222,35 +222,35 @@ function LuckyBox() {
   return (
     <Container>
       <MobileTabBar>
-        <TabButton active={type === "dvds"} onClick={() => changeType("dvds")}>
+        <TabButton $active={type === "dvds"} onClick={() => changeType("dvds")}>
           DVDS
         </TabButton>
         <TabButton
-          active={type === "videos"}
+          $active={type === "videos"}
           onClick={() => changeType("videos")}
         >
           VIDEOS
         </TabButton>
         <TabButton
-          active={type === "idols"}
+          $active={type === "idols"}
           onClick={() => changeType("idols")}
         >
           IDOLS
         </TabButton>
       </MobileTabBar>
       <WaterWheelSliderContainer type={type}>
-        <ButtonLeft active={type === "dvds"} onClick={() => changeType("dvds")}>
+        <ButtonLeft $active={type === "dvds"} onClick={() => changeType("dvds")}>
           DVDS
         </ButtonLeft>
         <ButtonLeft
           style={{ left: "125px" }}
-          active={type === "videos"}
+          $active={type === "videos"}
           onClick={() => changeType("videos")}
         >
           VIDEOS
         </ButtonLeft>
         <ButtonRight
-          active={type === "idols"}
+          $active={type === "idols"}
           onClick={() => changeType("idols")}
         >
           IDOLS
@@ -266,13 +266,13 @@ function LuckyBox() {
               <NewDvdReleaseCard
                 key={item.idDvd}
                 data={item}
-                active={index === highlight}
+                $active={index === highlight}
               />
             ) : (
               <BestIdolCard
                 key={item.idIdol}
                 data={item}
-                active={index === highlight}
+                $active={index === highlight}
                 customColor={
                   checkBestIdol(data[highlight].idIdol) &&
                   getIdolRank(data[highlight].idIdol) > 2
@@ -290,13 +290,13 @@ function LuckyBox() {
             <NewDvdReleaseDetail
               key={item.idDvd}
               data={item}
-              active={index === highlight}
+              $active={index === highlight}
             />
           ) : (
             <BestIdolDetail
               key={item.idIdol}
               data={item}
-              active={index === highlight}
+              $active={index === highlight}
               customColor={
                 checkBestIdol(data[highlight].idIdol) &&
                 getIdolRank(data[highlight].idIdol) > 2

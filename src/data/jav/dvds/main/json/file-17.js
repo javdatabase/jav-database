@@ -2251,7 +2251,10 @@ const File17 = [
     title: `YUMA ASAMI YUMA AND MINORI HATSUNE MINORI × HYPER - BARELY THERE MOSAIC`,
     poster: "http://pics.dmm.co.jp/mono/movie/adult/oned961/oned961pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai075", name: "Minori Hatsune" }],
+    idols: [
+      { idIdol: "jai075", name: "Minori Hatsune" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: "EBOD-150",

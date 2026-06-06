@@ -58,7 +58,7 @@ const IframeWrapper = styled.div`
 const Code = styled.div`
   font-size: ${XXLarge};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -82,9 +82,9 @@ const TagIdol = styled(IdolTag)`
   border: solid 2px ${Black};
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -119,7 +119,7 @@ function Video() {
   return (
     <Container>
       <VideoContainer>
-        <Code uncensored={(data?.type ?? "") === "Uncensored"}>
+        <Code $uncensored={(data?.type ?? "") === "Uncensored"}>
           {data?.code ?? ""}
         </Code>
         <Title>{data?.title ?? ""} </Title>
@@ -139,8 +139,8 @@ function Video() {
               >
                 <TagIdol
                   key={item.idIdol}
-                  queen={getIdolRank(item.idIdol) === 1}
-                  runnerUp={getIdolRank(item.idIdol) === 2}
+                  $queen={getIdolRank(item.idIdol) === 1}
+                  $runnerUp={getIdolRank(item.idIdol) === 2}
                   name={item.name}
                 />
               </Link>

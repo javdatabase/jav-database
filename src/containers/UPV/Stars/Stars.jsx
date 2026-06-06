@@ -49,7 +49,7 @@ const StarListComp = forwardRef(({ style, children }, ref) => (
   <StarListWrapper ref={ref} style={style}>{children}</StarListWrapper>
 ));
 
-const StarItemComp = ({ children, ...props }) => <StarItem {...props}>{children}</StarItem>;
+const StarItemComp = ({ children, context, ...props }) => <StarItem {...props}>{children}</StarItem>;
 const StarGridHeader = () => <div style={{ height: 30 }} />;
 const StarGridFooter = () => <div style={{ height: 30 }} />;
 
@@ -163,15 +163,15 @@ function Stars() {
 
   return (
     <Fragment>
-      <MobileFilterBar borderColor={Blue}>
-        <FilterToggleButton fromColor={Blue} toColor={Grey} onClick={toggleFilter}>
+      <MobileFilterBar $borderColor={Blue}>
+        <FilterToggleButton $fromColor={Blue} $toColor={Grey} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
         <ResultBar>
           ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
         </ResultBar>
       </MobileFilterBar>
-      <FilterStarsContainer id={"filter-stars"} borderColor={Blue} showFilter={showFilter}>
+      <FilterStarsContainer id={"filter-stars"} $borderColor={Blue} $showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}
@@ -230,7 +230,7 @@ function Stars() {
           </Result>
         </RowFilter>
       </FilterStarsContainer>
-      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Grey} toColor={Blue}>
+      <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Grey} $toColor={Blue}>
         {stars.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : scrollParent ? (
@@ -242,15 +242,15 @@ function Stars() {
             itemContent={starItemContent}
           />
         ) : null}
-        <PaginationContainer>
-          <Pagination
-            count={stars.size}
-            page={location.state?.page ?? 1}
-            size={30}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={stars.size}
+          page={location.state?.page ?? 1}
+          size={30}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <StarDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

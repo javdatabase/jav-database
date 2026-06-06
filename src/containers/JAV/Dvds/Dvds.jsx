@@ -48,7 +48,7 @@ const DvdListComp = forwardRef(({ style, children }, ref) => (
   <DvdListWrapper ref={ref} style={style}>{children}</DvdListWrapper>
 ));
 
-const DvdItemComp = ({ children, ...props }) => <DvdItem {...props}>{children}</DvdItem>;
+const DvdItemComp = ({ children, context, ...props }) => <DvdItem {...props}>{children}</DvdItem>;
 const DvdGridHeader = () => <div style={{ height: 30 }} />;
 const DvdGridFooter = () => <div style={{ height: 30 }} />;
 
@@ -145,15 +145,15 @@ function Dvds() {
 
   return (
     <Fragment>
-      <MobileFilterBar borderColor={Pink}>
-        <FilterToggleButton fromColor={Pink} toColor={Orange} onClick={toggleFilter}>
+      <MobileFilterBar $borderColor={Pink}>
+        <FilterToggleButton $fromColor={Pink} $toColor={Orange} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
         <Result>
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
         </Result>
       </MobileFilterBar>
-      <FilterDvdsContainer id={"filter-dvds"} showFilter={showFilter}>
+      <FilterDvdsContainer id={"filter-dvds"} $showFilter={showFilter}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
@@ -195,7 +195,7 @@ function Dvds() {
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
         </ResultDesktop>
       </FilterDvdsContainer>
-      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
+      <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Orange} $toColor={Pink}>
         {dvds.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : scrollParent ? (
@@ -207,15 +207,15 @@ function Dvds() {
             itemContent={dvdItemContent}
           />
         ) : null}
-        <PaginationContainer>
-          <Pagination
-            count={dvds.size}
-            page={location.state?.page ?? 1}
-            size={60}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={dvds.size}
+          page={location.state?.page ?? 1}
+          size={60}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <DvdDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

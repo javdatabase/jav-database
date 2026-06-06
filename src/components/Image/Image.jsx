@@ -95,9 +95,9 @@ function Avatar({ src, lazy, ...props }) {
   const handleLoad = useCallback(() => {
     timer.current && clearTimeout(timer.current);
     timer.current = null;
-    if (source) imageCache.add(source);
+    if (source && source === (src || SexyShadowImage)) imageCache.add(source);
     setDummy(false);
-  }, [source]);
+  }, [source, src]);
 
   const handleError = useCallback(() => {
     if (reload) {

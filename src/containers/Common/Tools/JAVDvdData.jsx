@@ -111,7 +111,7 @@ const SelectCustom = styled(Select)`
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? Green : Pink};
+    props.$disabled ? Grey : props.$active ? Green : Pink};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -119,12 +119,12 @@ const ButtonCopy = styled.div`
   color: ${White};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : Orange};
+      props.$disabled ? Grey : props.$active ? Green : Orange};
   }
 `;
 
@@ -276,15 +276,15 @@ function JAVDvdDataTool() {
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
               clearStorage();

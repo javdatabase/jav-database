@@ -48,7 +48,7 @@ const PosterDvdContainer = styled.div`
   height: calc(clamp(133px, 24vw, 347px) + 6px);
   flex-shrink: 0;
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
 
@@ -99,7 +99,7 @@ const CodeDvdContainer = styled.div`
 const CodeDvd = styled.p`
   font-size: ${XLarge};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -128,9 +128,9 @@ const TagIdol = styled(IdolTag)`
   cursor: pointer;
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -242,7 +242,7 @@ function NewDvdReleaseDetail({ data, active }) {
     <Fragment>
       {active && (
         <Container>
-          <PosterDvdContainer uncensored={data.type === "Uncensored"}>
+          <PosterDvdContainer $uncensored={data.type === "Uncensored"}>
             <PosterDvd src={data.poster} />
           </PosterDvdContainer>
           <DetailContainer>
@@ -255,7 +255,7 @@ function NewDvdReleaseDetail({ data, active }) {
               }}
             >
               <CodeDvdContainer onClick={copyToClipboard}>
-                <CodeDvd uncensored={data.type === "Uncensored"}>
+                <CodeDvd $uncensored={data.type === "Uncensored"}>
                   {data.code}
                 </CodeDvd>
                 <ButtonImage
@@ -282,8 +282,8 @@ function NewDvdReleaseDetail({ data, active }) {
               {data.idols.map((item) => (
                 <TagIdol
                   key={item.idIdol}
-                  queen={getIdolRank(item.idIdol) === 1}
-                  runnerUp={getIdolRank(item.idIdol) === 2}
+                  $queen={getIdolRank(item.idIdol) === 1}
+                  $runnerUp={getIdolRank(item.idIdol) === 2}
                   name={item.name}
                   onClick={() => handleChangeIdol(item)}
                 />

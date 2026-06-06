@@ -63,7 +63,7 @@ const IdolListComp = forwardRef(({ style, children }, ref) => (
   <IdolListWrapper ref={ref} style={style}>{children}</IdolListWrapper>
 ));
 
-const IdolItemComp = ({ children, ...props }) => <IdolItem {...props}>{children}</IdolItem>;
+const IdolItemComp = ({ children, context, ...props }) => <IdolItem {...props}>{children}</IdolItem>;
 const IdolGridHeader = () => <div style={{ height: 30 }} />;
 const IdolGridFooter = () => <div style={{ height: 30 }} />;
 
@@ -224,15 +224,15 @@ function Idols() {
 
   return (
     <Fragment>
-      <MobileFilterBar borderColor={Pink}>
-        <FilterToggleButton fromColor={Pink} toColor={Orange} onClick={toggleFilter}>
+      <MobileFilterBar $borderColor={Pink}>
+        <FilterToggleButton $fromColor={Pink} $toColor={Orange} onClick={toggleFilter}>
           {showFilter ? "Close" : "Filter"}
         </FilterToggleButton>
         <ResultBar>
           ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
         </ResultBar>
       </MobileFilterBar>
-      <FilterIdolsContainer id={"filter-idols"} borderColor={Pink} showFilter={showFilter}>
+      <FilterIdolsContainer id={"filter-idols"} $borderColor={Pink} $showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}
@@ -351,7 +351,7 @@ function Idols() {
           </Result>
         </RowFilter>
       </FilterIdolsContainer>
-      <Container ref={setScrollParent} filterHeight={filterHeight} fromColor={Orange} toColor={Pink}>
+      <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Orange} $toColor={Pink}>
         {idols.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : scrollParent ? (
@@ -363,15 +363,15 @@ function Idols() {
             itemContent={idolItemContent}
           />
         ) : null}
-        <PaginationContainer>
-          <Pagination
-            count={idols.size}
-            page={location.state?.page ?? 1}
-            size={30}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={idols.size}
+          page={location.state?.page ?? 1}
+          size={30}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <IdolDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

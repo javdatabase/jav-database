@@ -30,7 +30,7 @@ const Container = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: ${(props) => (props.show ? "block" : "none")};
+  display: ${(props) => (props.$show ? "block" : "none")};
   padding: 10px;
   border-radius: 18px;
   max-width: 95vw;
@@ -38,9 +38,9 @@ const Container = styled.div`
   overflow-y: auto;
   box-sizing: border-box;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   animation: ${fadeIn} 0.3s ease-in-out;
@@ -159,9 +159,9 @@ const ViewProfile = styled(Link)`
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.queen === "true"
+    props.$queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runner === "true"
+      : props.$runner === "true"
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   text-decoration: none;
@@ -227,9 +227,9 @@ function IdolDetail({ show, toggleModal, data }) {
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
       <Container
-        queen={getIdolRank(data?.idIdol ?? "") === 1}
-        runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
-        show={show}
+        $queen={getIdolRank(data?.idIdol ?? "") === 1}
+        $runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        $show={show}
       >
         <Wrapper>
           <AvatarContainer>
@@ -244,8 +244,8 @@ function IdolDetail({ show, toggleModal, data }) {
             <AvatarIdol src={data?.avatar ?? null} />
             <ViewProfile
               to={`/jav/idol/${data?.idIdol ?? ""}`}
-              queen={(getIdolRank(data?.idIdol ?? "") === 1).toString()}
-              runner={(getIdolRank(data?.idIdol ?? "") === 2).toString()}
+              $queen={(getIdolRank(data?.idIdol ?? "") === 1).toString()}
+              $runner={(getIdolRank(data?.idIdol ?? "") === 2).toString()}
             >
               View
             </ViewProfile>
