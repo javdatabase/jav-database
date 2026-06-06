@@ -38,6 +38,7 @@ import * as hikari_azusa from "../images/hikari-azusa";
 import * as konan_koyoi from "../images/konan-koyoi";
 import * as rio_kuriyama from "../images/rio-kuriyama";
 import * as miu_shiromine from "../images/miu-shiromine";
+import * as nanami_misaki from "../images/nanami-misaki";
 
 const File4 = [
   {
@@ -469,7 +470,7 @@ const File4 = [
     cup: "E-Cup",
     waist: "63 cm",
     hips: "92 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
         picture: rin_natsuki.rin_natsuki_2,
@@ -1866,6 +1867,7 @@ const File4 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -1892,6 +1894,10 @@ const File4 = [
         picture:
           "https://japanesebeauties.one/japanese/nanami-misaki/8/nanami-misaki-5.jpg",
       },
+      { picture: nanami_misaki.nanami_misaki_1 },
+      { picture: nanami_misaki.nanami_misaki_2 },
+      { picture: nanami_misaki.nanami_misaki_3 },
+      { picture: nanami_misaki.nanami_misaki_4 },
     ],
   },
   {
@@ -1970,7 +1976,7 @@ const File4 = [
   },
   {
     idIdol: "jai226",
-    avatar: aoi_ichino.aoi_ichino_5,
+    avatar: aoi_ichino.aoi_ichino_1,
     name: "Aoi Ichino",
     other: "",
     born: "15/09/1989",
@@ -1979,12 +1985,18 @@ const File4 = [
     cup: "G-Cup",
     waist: "59 cm",
     hips: "90 cm",
-    styles: [{ tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
-      { picture: aoi_ichino.aoi_ichino_1 },
+      { picture: aoi_ichino.aoi_ichino_5 },
       { picture: aoi_ichino.aoi_ichino_2 },
       { picture: aoi_ichino.aoi_ichino_3 },
       { picture: aoi_ichino.aoi_ichino_4 },
+      { picture: aoi_ichino.aoi_ichino_6 },
+      { picture: aoi_ichino.aoi_ichino_7 },
+      { picture: aoi_ichino.aoi_ichino_8 },
+      { picture: aoi_ichino.aoi_ichino_9 },
+      { picture: aoi_ichino.aoi_ichino_10 },
+      { picture: aoi_ichino.aoi_ichino_11 },
     ],
   },
   {
@@ -2127,6 +2139,7 @@ const File4 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Killer Tits" },
+      { tag: "NFT" },
     ],
     album: [
       { picture: kiho_kanematsu.kiho_kanematsu_10 },
@@ -2435,7 +2448,7 @@ const File4 = [
   },
   {
     idIdol: "jai241",
-    avatar: yuuka_niizuma.yuuka_niizuma_2,
+    avatar: yuuka_niizuma.yuuka_niizuma_6,
     name: "Yuuka Niizuma",
     other: "",
     born: "03/12/1993",
@@ -2444,7 +2457,7 @@ const File4 = [
     cup: "H-Cup",
     waist: "60 cm",
     hips: "88 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
         picture: yuuka_niizuma.yuuka_niizuma_1,
@@ -2459,7 +2472,7 @@ const File4 = [
         picture: yuuka_niizuma.yuuka_niizuma_5,
       },
       {
-        picture: yuuka_niizuma.yuuka_niizuma_6,
+        picture: yuuka_niizuma.yuuka_niizuma_2,
       },
       {
         picture: yuuka_niizuma.yuuka_niizuma_7,

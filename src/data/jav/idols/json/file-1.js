@@ -7,6 +7,7 @@ import * as yuka_tachibana from "../images/yuka-tachibana";
 import * as kanako_iioka from "../images/kanako-iioka";
 import * as shou_nishino from "../images/shou-nishino";
 import * as marina_yuzuki from "../images/marina-yuzuki";
+import * as ria_kashii from "../images/ria-kashii";
 
 const File1 = [
   {
@@ -936,6 +937,7 @@ const File1 = [
       { tag: "6 Stars JAV" },
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -951,9 +953,22 @@ const File1 = [
           "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39622/large/wapdb-sayaka-miyabi-pornostar-asiatique.warashi-asian-pornstars.fr-39622-001.jpg",
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39563/large/wapdb-sayaka-miyabi-pornostar-asiatique.warashi-asian-pornstars.fr-39563-001.jpg",
+        picture: ria_kashii.ria_kashii_1,
       },
+      {
+        picture: ria_kashii.ria_kashii_2,
+      },
+      {
+        picture: ria_kashii.ria_kashii_3,
+      },
+      {
+        picture: ria_kashii.ria_kashii_4,
+      },
+      {
+        picture: ria_kashii.ria_kashii_5,
+      },
+      { picture: ria_kashii.ria_kashii_6 },
+      { picture: ria_kashii.ria_kashii_7 },
     ],
   },
   {

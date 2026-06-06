@@ -29,6 +29,7 @@ import * as nao_jinguji from "../images/nao-jinguji";
 import * as kaho_imai from "../images/kaho-imai";
 import * as suzume_mino from "../images/suzume-mino";
 import * as nozomi_arimura from "../images/nozomi-arimura";
+import * as moe_arihana from "../images/moe-arihana";
 
 const File3 = [
   {
@@ -1174,7 +1175,7 @@ const File3 = [
   },
   {
     idIdol: "jai136",
-    avatar: hinata_koizumi.hinata_koizumi_3,
+    avatar: hinata_koizumi.hinata_koizumi_1,
     name: "Hinata Koizumi",
     other: "",
     born: "16/05/1999",
@@ -1189,10 +1190,19 @@ const File3 = [
       { tag: "6 Stars JAV" },
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
+      { tag: "NFT" },
     ],
     album: [
-      { picture: hinata_koizumi.hinata_koizumi_1 },
+      { picture: hinata_koizumi.hinata_koizumi_3 },
       { picture: hinata_koizumi.hinata_koizumi_2 },
+      { picture: hinata_koizumi.hinata_koizumi_4 },
+      { picture: hinata_koizumi.hinata_koizumi_5 },
+      { picture: hinata_koizumi.hinata_koizumi_6 },
+      { picture: hinata_koizumi.hinata_koizumi_7 },
+      { picture: hinata_koizumi.hinata_koizumi_8 },
+      { picture: hinata_koizumi.hinata_koizumi_9 },
+      { picture: hinata_koizumi.hinata_koizumi_10 },
+      { picture: hinata_koizumi.hinata_koizumi_11 },
     ],
   },
   {
@@ -2725,7 +2735,7 @@ const File3 = [
   },
   {
     idIdol: "jai175",
-    avatar: konomi_yoshinaga.konomi_yoshinaga_6,
+    avatar: konomi_yoshinaga.konomi_yoshinaga_9,
     name: "Konomi Yoshinaga",
     other: "",
     born: "13/04/1995",
@@ -2739,10 +2749,11 @@ const File3 = [
       { tag: "Retired" },
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture: konomi_yoshinaga.konomi_yoshinaga_9,
+        picture: konomi_yoshinaga.konomi_yoshinaga_6,
       },
       {
         picture: konomi_yoshinaga.konomi_yoshinaga_10,
@@ -2768,6 +2779,7 @@ const File3 = [
       {
         picture: konomi_yoshinaga.konomi_yoshinaga_1,
       },
+      { picture: konomi_yoshinaga.konomi_yoshinaga_11 },
     ],
   },
   {
@@ -3042,8 +3054,7 @@ const File3 = [
   },
   {
     idIdol: "jai183",
-    avatar:
-      "https://www.japanesebeauties.net/r18/moe-arihana/apkh00125/moe-arihana-7.jpg",
+    avatar: moe_arihana.moe_arihana_10,
     name: "Moe Arihana",
     other: "",
     born: "30/07/1998",
@@ -3057,19 +3068,38 @@ const File3 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38266/large/wapdb-moe-arihana-pornostar-asiatique.warashi-asian-pornstars.fr-38266-009.jpg",
+        picture: moe_arihana.moe_arihana_1,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38265/large/wapdb-moe-arihana-pornostar-asiatique.warashi-asian-pornstars.fr-38265-004.jpg",
+        picture: moe_arihana.moe_arihana_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38265/large/wapdb-moe-arihana-pornostar-asiatique.warashi-asian-pornstars.fr-38265-005.jpg",
+        picture: moe_arihana.moe_arihana_3,
+      },
+      {
+        picture: moe_arihana.moe_arihana_4,
+      },
+      {
+        picture: moe_arihana.moe_arihana_5,
+      },
+      {
+        picture: moe_arihana.moe_arihana_6,
+      },
+      {
+        picture: moe_arihana.moe_arihana_8,
+      },
+      {
+        picture: moe_arihana.moe_arihana_9,
+      },
+      {
+        picture: moe_arihana.moe_arihana_7,
+      },
+      {
+        picture: moe_arihana.moe_arihana_11,
       },
     ],
   },
