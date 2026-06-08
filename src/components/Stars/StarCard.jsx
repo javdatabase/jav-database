@@ -41,8 +41,10 @@ const AvatarStar = styled(Image)`
 
   @media (max-width: 640px) {
     div& {
-      width: calc(100% - 1px);
-      height: calc(100% - 1px);
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
     }
   }
 `;
