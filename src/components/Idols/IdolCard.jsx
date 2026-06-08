@@ -50,13 +50,11 @@ const AvatarIdol = styled(Image)`
   border-radius: 18px;
   object-fit: cover;
 
-  @media (max-width: 640px) {
-    div& {
-      position: absolute;
-      inset: 0;
-      width: auto;
-      height: auto;
-    }
+  div& {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
   }
 `;
 
