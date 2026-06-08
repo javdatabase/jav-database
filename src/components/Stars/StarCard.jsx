@@ -38,6 +38,13 @@ const AvatarStar = styled(Image)`
   height: 100%;
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    div& {
+      width: calc(100% - 1px);
+      height: calc(100% - 1px);
+    }
+  }
 `;
 
 const TagStar = styled(StarTag)`
