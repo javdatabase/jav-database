@@ -1329,8 +1329,7 @@ const File1 = [
   },
   {
     idIdol: "jai025",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/shou-nishino/18/shou-nishino-3.jpg",
+    avatar: shou_nishino.shou_nishino_4,
     name: "Shou Nishino",
     other: "",
     born: "29/06/1985",
@@ -1373,6 +1372,11 @@ const File1 = [
         picture: shou_nishino.shou_nishino_2,
       },
       { picture: shou_nishino.shou_nishino_3 },
+      {
+        picture:
+          "https://www.japanesebeauties.net/japanese/shou-nishino/18/shou-nishino-3.jpg",
+      },
+      { picture: shou_nishino.shou_nishino_5 },
     ],
   },
   {
