@@ -2497,7 +2497,7 @@ const File4 = [
   },
   {
     idIdol: "jai242",
-    avatar: unpai.unpai_4,
+    avatar: unpai.unpai_5,
     name: "Unpai",
     other: "Sayaka Ito",
     born: "17/07/1995",
@@ -2522,7 +2522,7 @@ const File4 = [
         picture: unpai.unpai_1,
       },
       {
-        picture: unpai.unpai_5,
+        picture: unpai.unpai_4,
       },
       {
         picture: unpai.unpai_6,
