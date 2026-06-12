@@ -98,6 +98,7 @@ const BEST_IDOL_IDS = new Set([
   "jai239",
   "jai240",
   "jai241",
+  "jai245",
 ]);
 
 export { BEST_IDOL_IDS };

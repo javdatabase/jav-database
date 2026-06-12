@@ -1578,6 +1578,7 @@ const File61 = [
     idols: [
       { idIdol: "jai001", name: "Yui Hatano" },
       { idIdol: "jai021", name: "Aki Sasaki" },
+      { idIdol: "jai246", name: "Nao Satsuki" },
     ],
   },
   {
