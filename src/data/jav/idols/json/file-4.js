@@ -39,6 +39,8 @@ import * as konan_koyoi from "../images/konan-koyoi";
 import * as rio_kuriyama from "../images/rio-kuriyama";
 import * as miu_shiromine from "../images/miu-shiromine";
 import * as nanami_misaki from "../images/nanami-misaki";
+import * as mika_azuma from "../images/mika-azuma";
+import * as nao_satsuki from "../images/nao-satsuki";
 
 const File4 = [
   {
@@ -2633,6 +2635,56 @@ const File4 = [
         picture:
           "https://japanesebeauties.one/japanese/yuma-asami/178/yuma-asami-5.jpg",
       },
+    ],
+  },
+  {
+    idIdol: "jai245",
+    avatar: mika_azuma.mika_azuma_1,
+    name: "Mika Azuma",
+    other: "",
+    born: "15/10/2000",
+    height: "167 cm",
+    breast: "103 cm",
+    cup: "I-Cup",
+    waist: "67 cm",
+    hips: "108 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: mika_azuma.mika_azuma_2 },
+      { picture: mika_azuma.mika_azuma_3 },
+      { picture: mika_azuma.mika_azuma_4 },
+      { picture: mika_azuma.mika_azuma_5 },
+      { picture: mika_azuma.mika_azuma_6 },
+      { picture: mika_azuma.mika_azuma_7 },
+      { picture: mika_azuma.mika_azuma_8 },
+      { picture: mika_azuma.mika_azuma_9 },
+      { picture: mika_azuma.mika_azuma_10 },
+      { picture: mika_azuma.mika_azuma_11 },
+    ],
+  },
+  {
+    idIdol: "jai246",
+    avatar: nao_satsuki.nao_satsuki_5,
+    name: "Nao Satsuki",
+    other: "",
+    born: "16/06/2002",
+    height: "164 cm",
+    breast: "92 cm",
+    cup: "H-Cup",
+    waist: "59 cm",
+    hips: "84 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: nao_satsuki.nao_satsuki_2 },
+      { picture: nao_satsuki.nao_satsuki_3 },
+      { picture: nao_satsuki.nao_satsuki_4 },
+      { picture: nao_satsuki.nao_satsuki_1 },
+      { picture: nao_satsuki.nao_satsuki_6 },
+      { picture: nao_satsuki.nao_satsuki_7 },
+      { picture: nao_satsuki.nao_satsuki_8 },
+      { picture: nao_satsuki.nao_satsuki_9 },
+      { picture: nao_satsuki.nao_satsuki_10 },
+      { picture: nao_satsuki.nao_satsuki_11 },
     ],
   },
 ];
