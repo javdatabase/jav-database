@@ -2267,7 +2267,7 @@ const File4 = [
   },
   {
     idIdol: "jai237",
-    avatar: nene_misumi.nene_misumi_1,
+    avatar: nene_misumi.nene_misumi_4,
     name: "Nene Misumi",
     other: "",
     born: "17/06/2001",
@@ -2280,7 +2280,7 @@ const File4 = [
     album: [
       { picture: nene_misumi.nene_misumi_2 },
       { picture: nene_misumi.nene_misumi_3 },
-      { picture: nene_misumi.nene_misumi_4 },
+      { picture: nene_misumi.nene_misumi_1 },
       { picture: nene_misumi.nene_misumi_5 },
       { picture: nene_misumi.nene_misumi_6 },
       { picture: nene_misumi.nene_misumi_7 },

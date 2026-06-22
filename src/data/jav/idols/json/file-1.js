@@ -2,7 +2,6 @@ import * as honoka_tsuji from "../images/honoka-tsuji";
 import * as hina_kinami from "../images/hina-kinami";
 import * as hikari_anzai from "../images/hikari-anzai";
 import * as nao_tachibana from "../images/nao-tachibana";
-import * as kirari_hoshizora from "../images/kirari-hoshizora";
 import * as yuka_tachibana from "../images/yuka-tachibana";
 import * as kanako_iioka from "../images/kanako-iioka";
 import * as shou_nishino from "../images/shou-nishino";
@@ -1081,7 +1080,8 @@ const File1 = [
   },
   {
     idIdol: "jai020",
-    avatar: kirari_hoshizora.kirari_hoshizora_3,
+    avatar:
+      "https://japanesebeauties.one/japanese/mashiro-yuna/1/mashiro-yuna-8.jpg",
     name: "Kirari Hoshizora",
     other: "Mashiro Yuuna",
     born: "27/10/1994",
@@ -1098,10 +1098,44 @@ const File1 = [
     ],
     album: [
       {
-        picture: kirari_hoshizora.kirari_hoshizora_1,
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/15/mashiro-yuna-7.jpg",
       },
       {
-        picture: kirari_hoshizora.kirari_hoshizora_2,
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/13/mashiro-yuna-11.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/15/mashiro-yuna-1.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/21/mashiro-yuna-11.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/21/mashiro-yuna-12.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/6/mashiro-yuna-1.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/14/mashiro-yuna-6.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/14/mashiro-yuna-4.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/20/mashiro-yuna-10.jpg",
+      },
+      {
+        picture:
+          "https://japanesebeauties.one/japanese/mashiro-yuna/19/mashiro-yuna-6.jpg",
       },
     ],
   },
