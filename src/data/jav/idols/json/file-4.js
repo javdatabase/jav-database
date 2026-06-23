@@ -2103,7 +2103,7 @@ const File4 = [
   },
   {
     idIdol: "jai231",
-    avatar: marin_mita.marin_mita_2,
+    avatar: marin_mita.marin_mita_10,
     name: "Marin Mita",
     other: "",
     born: "28/06/2002",
@@ -2121,7 +2121,7 @@ const File4 = [
       { picture: marin_mita.marin_mita_7 },
       { picture: marin_mita.marin_mita_8 },
       { picture: marin_mita.marin_mita_9 },
-      { picture: marin_mita.marin_mita_10 },
+      { picture: marin_mita.marin_mita_2 },
       { picture: marin_mita.marin_mita_1 },
       { picture: marin_mita.marin_mita_11 },
     ],
