@@ -130,8 +130,8 @@ const RankIdol = styled.div`
     props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : props.$runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
   font-size: ${XLarge};
 `;
@@ -152,8 +152,8 @@ const NameIdol = styled.div`
     props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : props.$runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 `;
@@ -172,8 +172,8 @@ const PointsIdol = styled.div`
     props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
       : props.$runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
   font-size: ${XLarge};
 `;
@@ -293,6 +293,7 @@ const EarningContainer = styled.div`
   bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
+  margin-bottom: 0px;
 
   @media (max-width: 640px) {
     position: static;
@@ -300,6 +301,7 @@ const EarningContainer = styled.div`
     padding: 8px 4px;
     box-sizing: border-box;
     margin-top: 8px;
+    margin-bottom: 80px;
   }
 `;
 
@@ -338,13 +340,13 @@ function Idol() {
 
   const listImages = useMemo(() => {
     return [data?.avatar ?? ""].concat(
-      (data?.album ?? []).map((item) => item.picture)
+      (data?.album ?? []).map((item) => item.picture),
     );
   }, [data]);
 
   const earnings = useMemo(() => {
     const uncensored = (data?.dvds ?? []).filter(
-      (item) => item.type === "Uncensored"
+      (item) => item.type === "Uncensored",
     );
     return getEarningIdol(
       id,
@@ -353,7 +355,7 @@ function Idol() {
       data?.styles ?? [],
       uncensored.length,
       checkBestIdol(data?.idIdol ?? ""),
-      (data?.dvds ?? []).filter((item) => checkVideo(item.code)).length
+      (data?.dvds ?? []).filter((item) => checkVideo(item.code)).length,
     );
   }, [id, data]);
 
@@ -397,7 +399,7 @@ function Idol() {
       }
       toggleModalDvd();
     },
-    [toggleModalDvd]
+    [toggleModalDvd],
   );
 
   const toggleModalPicture = useCallback(() => {
@@ -417,7 +419,7 @@ function Idol() {
       }
       toggleModalPicture();
     },
-    [toggleModalPicture]
+    [toggleModalPicture],
   );
 
   const handleChangeSort = useCallback(() => {
@@ -509,7 +511,7 @@ function Idol() {
                 $runnerUp={(data?.rank ?? "") === 2}
               >
                 {data?.name ?? ""}{" "}
-                {data?.other ?? "" ? `(${data?.other})` : ""}
+                {(data?.other ?? "") ? `(${data?.other})` : ""}
               </NameIdol>
               <PointsIdol
                 $queen={(data?.rank ?? "") === 1}
@@ -520,9 +522,7 @@ function Idol() {
               ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
               <br />● Height: {data?.height ?? ""}
               <br />● Breast: {data?.breast ?? ""}{" "}
-              <IdolCup cup={data?.cup ?? ""}>
-                ({data?.cup ?? ""})
-              </IdolCup>
+              <IdolCup cup={data?.cup ?? ""}>({data?.cup ?? ""})</IdolCup>
               <br />● Waist: {data?.waist ?? ""}
               <br />● Hips: {data?.hips ?? ""}
             </Information>
