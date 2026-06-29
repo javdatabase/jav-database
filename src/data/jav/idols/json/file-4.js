@@ -2639,7 +2639,7 @@ const File4 = [
   },
   {
     idIdol: "jai245",
-    avatar: mika_azuma.mika_azuma_1,
+    avatar: mika_azuma.mika_azuma_2,
     name: "Mika Azuma",
     other: "",
     born: "15/10/2000",
@@ -2650,7 +2650,7 @@ const File4 = [
     hips: "108 cm",
     styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
     album: [
-      { picture: mika_azuma.mika_azuma_2 },
+      { picture: mika_azuma.mika_azuma_1 },
       { picture: mika_azuma.mika_azuma_3 },
       { picture: mika_azuma.mika_azuma_4 },
       { picture: mika_azuma.mika_azuma_5 },
