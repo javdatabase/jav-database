@@ -2219,6 +2219,14 @@ const File62 = [
     type: "Censored",
     idols: [{ idIdol: "jai057", name: "Yumi Maeda" }],
   },
+  {
+    code: "KV-323",
+    title: `PACIFIER ACADEMY PIN SALON DEPARTMENT 16: KANA KUSUNOKI, MEGURI MINOSHIMA`,
+    poster:
+      "https://pics.dmm.co.jp/mono/movie/adult/h_955kv323/h_955kv323pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai227", name: "Meguri Minoshima" }],
+  },
 ];
 
 export default File62;
