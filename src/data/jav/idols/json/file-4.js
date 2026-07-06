@@ -41,6 +41,8 @@ import * as miu_shiromine from "../images/miu-shiromine";
 import * as nanami_misaki from "../images/nanami-misaki";
 import * as mika_azuma from "../images/mika-azuma";
 import * as nao_satsuki from "../images/nao-satsuki";
+import * as rin_hachimitsu from "../images/rin-hachimitsu";
+import * as uta_miyoshi from "../images/uta-miyoshi";
 
 const File4 = [
   {
@@ -2251,7 +2253,7 @@ const File4 = [
     cup: "J-Cup",
     waist: "58 cm",
     hips: "92 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }],
+    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }, { tag: "NFT" }],
     album: [
       { picture: shio_asami.shio_asami_2 },
       { picture: shio_asami.shio_asami_3 },
@@ -2685,6 +2687,56 @@ const File4 = [
       { picture: nao_satsuki.nao_satsuki_9 },
       { picture: nao_satsuki.nao_satsuki_10 },
       { picture: nao_satsuki.nao_satsuki_11 },
+    ],
+  },
+  {
+    idIdol: "jai247",
+    avatar: rin_hachimitsu.rin_hachimitsu_8,
+    name: "Rin Hachimitsu",
+    other: "",
+    born: "08/01/2000",
+    height: "166 cm",
+    breast: "95 cm",
+    cup: "H-Cup",
+    waist: "55 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
+    album: [
+      { picture: rin_hachimitsu.rin_hachimitsu_2 },
+      { picture: rin_hachimitsu.rin_hachimitsu_3 },
+      { picture: rin_hachimitsu.rin_hachimitsu_4 },
+      { picture: rin_hachimitsu.rin_hachimitsu_5 },
+      { picture: rin_hachimitsu.rin_hachimitsu_6 },
+      { picture: rin_hachimitsu.rin_hachimitsu_7 },
+      { picture: rin_hachimitsu.rin_hachimitsu_1 },
+      { picture: rin_hachimitsu.rin_hachimitsu_9 },
+      { picture: rin_hachimitsu.rin_hachimitsu_10 },
+      { picture: rin_hachimitsu.rin_hachimitsu_11 },
+    ],
+  },
+  {
+    idIdol: "jai248",
+    avatar: uta_miyoshi.uta_miyoshi_1,
+    name: "Uta Miyoshi",
+    other: "",
+    born: "09/06/2002",
+    height: "165 cm",
+    breast: "85 cm",
+    cup: "F-Cup",
+    waist: "55 cm",
+    hips: "87 cm",
+    styles: [{ tag: "Cute" }, { tag: "Slender" }],
+    album: [
+      { picture: uta_miyoshi.uta_miyoshi_2 },
+      { picture: uta_miyoshi.uta_miyoshi_3 },
+      { picture: uta_miyoshi.uta_miyoshi_4 },
+      { picture: uta_miyoshi.uta_miyoshi_5 },
+      { picture: uta_miyoshi.uta_miyoshi_6 },
+      { picture: uta_miyoshi.uta_miyoshi_7 },
+      { picture: uta_miyoshi.uta_miyoshi_8 },
+      { picture: uta_miyoshi.uta_miyoshi_9 },
+      { picture: uta_miyoshi.uta_miyoshi_10 },
+      { picture: uta_miyoshi.uta_miyoshi_11 },
     ],
   },
 ];
