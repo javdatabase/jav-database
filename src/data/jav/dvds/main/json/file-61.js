@@ -1579,6 +1579,7 @@ const File61 = [
       { idIdol: "jai001", name: "Yui Hatano" },
       { idIdol: "jai021", name: "Aki Sasaki" },
       { idIdol: "jai246", name: "Nao Satsuki" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
     ],
   },
   {
@@ -2425,7 +2426,10 @@ const File61 = [
     title: `A BEAUTIFUL LIBRARIAN WHO LIKES YOUNGER MEN SECRETLY GIVES A YOUNG MAN A HANDJOB THROUGH A BOOKSHELF, MAKING HIM EJACULATE, AND THEN HAS SEX WITH HIM WHILE HE TRIES TO SUPPRESS HIS MOANS, EVEN LETTING HIM CUM INSIDE HER.`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/1nhdtc202/1nhdtc202pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai016", name: "Kanako Iioka" }],
+    idols: [
+      { idIdol: "jai016", name: "Kanako Iioka" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
+    ],
   },
   {
     code: "START-562",
@@ -2931,7 +2935,10 @@ const File61 = [
     poster:
       "https://pics.dmm.co.jp/mono/movie/adult/125umd1007/125umd1007pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai144", name: "Kanna Misaki" }],
+    idols: [
+      { idIdol: "jai144", name: "Kanna Misaki" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
+    ],
   },
   {
     code: "XVSR-878",

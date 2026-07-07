@@ -19,7 +19,10 @@ const File58 = [
     title: `"IT'S OKAY TO KISS," "IT'S MY FIRST TIME KISSING," "EH, MAYBE YOU'RE A VIRGIN...?!" AN OLDER SISTER AND YOUNGER BROTHER EXPERIENCE A SHY, SUPER INTENSE FRENCH KISS UNDER THE BLUE SKY. THE OLDER SISTER WHO STOLE HER VIRGIN BROTHER'S FIRST KISS BECOMES MIRACULOUSLY AROUSED BY THE PASSIONATE KISS. EVEN THOUGH SHE HAS A BOYFRIEND, SHE GIVES HER YOUNGER BROTHER A RAW, CREAMPIED FIRST TIME WITH A VIVID KISS...`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/dveh058/dveh058pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai144", name: "Kanna Misaki" }],
+    idols: [
+      { idIdol: "jai144", name: "Kanna Misaki" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
+    ],
   },
   {
     code: "MANX-017",
@@ -1009,7 +1012,10 @@ const File58 = [
     poster:
       "https://pics.dmm.co.jp/mono/movie/adult/h_1711docd068/h_1711docd068pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai143", name: "Kana Yume" }],
+    idols: [
+      { idIdol: "jai143", name: "Kana Yume" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
+    ],
   },
   {
     code: "UFD-078",
@@ -1924,7 +1930,10 @@ const File58 = [
     title: `THE GIRL WHO TREATED ME TO A REJUVENATING MASSAGE WAS SOMEONE I KNEW! SHE SAID, "PLEASE KEEP THIS A SECRET," SO I ASKED HER TO GIVE ME A BLOWJOB INSTEAD, AND THEN I ASKED HER TO HAVE REAL RAW SEX WITH ME.`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/125umd985/125umd985pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai196", name: "Mina Kitano" }],
+    idols: [
+      { idIdol: "jai196", name: "Mina Kitano" },
+      { idIdol: "jai249", name: "Yuika Onosaka" },
+    ],
   },
   {
     code: "DOCZ-005",
