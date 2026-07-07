@@ -43,6 +43,7 @@ import * as mika_azuma from "../images/mika-azuma";
 import * as nao_satsuki from "../images/nao-satsuki";
 import * as rin_hachimitsu from "../images/rin-hachimitsu";
 import * as uta_miyoshi from "../images/uta-miyoshi";
+import * as yuika_onosaka from "../images/yuika-onosaka";
 
 const File4 = [
   {
@@ -2737,6 +2738,36 @@ const File4 = [
       { picture: uta_miyoshi.uta_miyoshi_9 },
       { picture: uta_miyoshi.uta_miyoshi_10 },
       { picture: uta_miyoshi.uta_miyoshi_11 },
+    ],
+  },
+  {
+    idIdol: "jai249",
+    avatar: yuika_onosaka.yuika_onosaka_9,
+    name: "Yuika Onosaka",
+    other: "",
+    born: "09/02/2002",
+    height: "164 cm",
+    breast: "97 cm",
+    cup: "H-Cup",
+    waist: "62 cm",
+    hips: "100 cm",
+    styles: [
+      { tag: "Cute" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: yuika_onosaka.yuika_onosaka_2 },
+      { picture: yuika_onosaka.yuika_onosaka_3 },
+      { picture: yuika_onosaka.yuika_onosaka_4 },
+      { picture: yuika_onosaka.yuika_onosaka_5 },
+      { picture: yuika_onosaka.yuika_onosaka_6 },
+      { picture: yuika_onosaka.yuika_onosaka_7 },
+      { picture: yuika_onosaka.yuika_onosaka_8 },
+      { picture: yuika_onosaka.yuika_onosaka_1 },
+      { picture: yuika_onosaka.yuika_onosaka_10 },
+      { picture: yuika_onosaka.yuika_onosaka_11 },
     ],
   },
 ];

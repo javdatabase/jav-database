@@ -8,7 +8,7 @@ import {
 
 const SWEET_STAR_POINTS_BY_IDS = {
   ups001: 35,
-  ups002: 315,
+  ups002: 318,
   ups003: 12,
   ups004: 11,
   ups005: 15,

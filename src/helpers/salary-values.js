@@ -1,8 +1,8 @@
-const MonthSalary = 823599200 * 25;
+const MonthSalary = 823599200 * 25 * 5;
 
-const StableSalary = 946785280;
+const StableSalary = 946785280 * 3;
 
-const NFTSalary = 3066400000;
+const NFTSalary = 3066400000 * 2;
 
 const OneNightRatio = 6.2;
 
