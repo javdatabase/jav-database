@@ -1106,6 +1106,60 @@ const File1 = [
       },
     ],
   },
+  {
+    idStar: "ups023",
+    avatar:
+      "https://cdni.pornpics.com/1280/1/394/62340563/62340563_008_8814.jpg",
+    name: "Vixi Rafi",
+    born: "22/06/2006",
+    height: "172 cm",
+    breast: "35 in",
+    cup: "A-Cup",
+    waist: "25 in",
+    hips: "36 in",
+    album: [
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/397/38584571/38584571_007_b8f9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/811/62109362/62109362_035_0ddc.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/795/52115193/52115193_042_d7ff.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/389/17374760/17374760_010_d402.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/745/94963403/94963403_052_df8d.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/395/62146013/62146013_006_a7c1.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/389/97029558/97029558_010_a5e9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/772/52093192/52093192_090_3b27.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/393/99129061/99129061_005_9f23.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/388/56563509/56563509_009_02b1.jpg",
+      },
+    ],
+  },
 ];
 
 export default File1;

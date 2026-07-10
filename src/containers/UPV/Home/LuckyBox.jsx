@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -165,10 +165,13 @@ const WaterWheelSliderContainer = styled.div`
   }
 `;
 
+function getRandomDataForType(type) {
+  return type === "videos" ? getVideoRandom() : getStarsRandom();
+}
+
 function LuckyBox() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [first, setFirst] = useState(true);
   const [highlight, setHighlight] = useState(0);
   const [data, setData] = useState([]);
 
@@ -177,16 +180,12 @@ function LuckyBox() {
     return state?.type ?? "videos";
   }, [location.state]);
 
-  useEffect(() => {
-    if (first) {
-      if (type === "videos") {
-        setData(getVideoRandom());
-      } else {
-        setData(getStarsRandom());
-      }
-      setFirst(false);
-    }
-  }, [first, type]);
+  const [dataType, setDataType] = useState(null);
+  if (dataType !== type) {
+    setDataType(type);
+    setData(getRandomDataForType(type));
+    setHighlight(0);
+  }
 
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
@@ -194,11 +193,6 @@ function LuckyBox() {
 
   const changeType = useCallback(
     (value) => {
-      if (value === "videos") {
-        setData(getVideoRandom());
-      } else {
-        setData(getStarsRandom());
-      }
       navigate(location.pathname, { state: { type: value } });
     },
     [navigate, location.pathname],
@@ -279,7 +273,7 @@ function LuckyBox() {
                 <BestStarCard
                   key={item.idStar}
                   data={item}
-                  $active={index === highlight}
+                  active={index === highlight}
                 />
               ))}
             </WaterWheelSlider>
@@ -289,7 +283,7 @@ function LuckyBox() {
               <BestStarDetail
                 key={item.idStar}
                 data={item}
-                $active={index === highlight}
+                active={index === highlight}
               />
             ))}
           </SliderDetailContainer>

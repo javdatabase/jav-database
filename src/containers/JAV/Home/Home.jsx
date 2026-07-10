@@ -127,7 +127,7 @@ function Home() {
         >
           {NEW_DVDS_RELEASE.map((item, index) => (
             <NewDvdReleaseCard
-              key={item.idDvd}
+              key={item.code}
               data={item}
               active={index === highlight}
             />
@@ -137,7 +137,7 @@ function Home() {
       <SliderDetailContainer>
         {NEW_DVDS_RELEASE.map((item, index) => (
           <NewDvdReleaseDetail
-            key={item.idDvd}
+            key={item.code}
             data={item}
             active={index === highlight}
           />

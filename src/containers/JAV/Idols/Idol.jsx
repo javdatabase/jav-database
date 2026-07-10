@@ -464,7 +464,7 @@ function Idol() {
             </div>
             <TabContainer>
               {(data?.dvds ?? []).map((dvd) => (
-                <DvdItem key={dvd.idDvd} onClick={() => handleChangeDvd(dvd)}>
+                <DvdItem key={dvd.code} onClick={() => handleChangeDvd(dvd)}>
                   <PosterDvd src={dvd.poster} />
                   <CodeDvd $uncensored={dvd.type === "Uncensored"}>
                     {dvd.code}
