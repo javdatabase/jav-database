@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -146,10 +146,15 @@ const WaterWheelSliderContainer = styled.div`
   }
 `;
 
+function getRandomDataForType(type) {
+  if (type === "dvds") return getDvdsRandom();
+  if (type === "videos") return getVideosRandom();
+  return getIdolsRandom();
+}
+
 function LuckyBox() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [first, setFirst] = useState(true);
   const [highlight, setHighlight] = useState(0);
   const [data, setData] = useState([]);
 
@@ -157,6 +162,13 @@ function LuckyBox() {
     const state = location.state;
     return state?.type ?? "dvds";
   }, [location.state]);
+
+  const [dataType, setDataType] = useState(null);
+  if (dataType !== type) {
+    setDataType(type);
+    setData(getRandomDataForType(type));
+    setHighlight(0);
+  }
 
   const customColor = useMemo(() => {
     if (data.length) {
@@ -178,45 +190,19 @@ function LuckyBox() {
     }
   }, [type, data, highlight]);
 
-  useEffect(() => {
-    if (first) {
-      if (type === "dvds") {
-        setData(getDvdsRandom());
-      } else if (type === "videos") {
-        setData(getVideosRandom());
-      } else {
-        setData(getIdolsRandom());
-      }
-      setFirst(false);
-    }
-  }, [first, type]);
-
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
   }, []);
 
   const changeType = useCallback(
     (value) => {
-      if (value === "dvds") {
-        setData(getDvdsRandom());
-      } else if (value === "videos") {
-        setData(getVideosRandom());
-      } else {
-        setData(getIdolsRandom());
-      }
       navigate(location.pathname, { state: { type: value } });
     },
     [navigate, location.pathname],
   );
 
   const endLoop = useCallback(() => {
-    if (type === "dvds") {
-      setData(getDvdsRandom());
-    } else if (type === "videos") {
-      setData(getVideosRandom());
-    } else {
-      setData(getIdolsRandom());
-    }
+    setData(getRandomDataForType(type));
   }, [type]);
 
   return (
@@ -264,15 +250,15 @@ function LuckyBox() {
           {data.map((item, index) =>
             type === "dvds" || type === "videos" ? (
               <NewDvdReleaseCard
-                key={item.idDvd}
+                key={item.code}
                 data={item}
-                $active={index === highlight}
+                active={index === highlight}
               />
             ) : (
               <BestIdolCard
                 key={item.idIdol}
                 data={item}
-                $active={index === highlight}
+                active={index === highlight}
                 customColor={
                   checkBestIdol(data[highlight].idIdol) &&
                   getIdolRank(data[highlight].idIdol) > 2
@@ -288,15 +274,15 @@ function LuckyBox() {
         {data.map((item, index) =>
           type === "dvds" || type === "videos" ? (
             <NewDvdReleaseDetail
-              key={item.idDvd}
+              key={item.code}
               data={item}
-              $active={index === highlight}
+              active={index === highlight}
             />
           ) : (
             <BestIdolDetail
               key={item.idIdol}
               data={item}
-              $active={index === highlight}
+              active={index === highlight}
               customColor={
                 checkBestIdol(data[highlight].idIdol) &&
                 getIdolRank(data[highlight].idIdol) > 2

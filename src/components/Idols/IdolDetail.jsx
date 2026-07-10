@@ -271,7 +271,7 @@ function IdolDetail({ show, toggleModal, data }) {
         </Wrapper>
         <DvdWrapper>
           {dvds.map((item) => (
-            <DvdItem key={item.idDvd}>
+            <DvdItem key={item.code}>
               <PosterDvd src={item.poster} />
               <CodeDvd onClick={() => copyToClipboard(item.code)}>
                 {item.code}
