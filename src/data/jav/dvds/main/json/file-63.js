@@ -1572,6 +1572,13 @@ const File63 = [
     type: "Censored",
     idols: [{ idIdol: "jai213", name: "Saika Kawakita" }],
   },
+  {
+    code: "BLK-693",
+    title: `AN INCREDIBLY VULGAR WOMAN. I FOUND A CRAZY, BUSTY, SLENDER BITCH ON A BACK STREET IN KAMEIDO AND SPENT THE WHOLE DAY HOLED UP IN A LOVE HOTEL HAVING UNPROTECTED SEX AND CUMMING INSIDE HER.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/blk693/blk693pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai196", name: "Mina Kitano" }],
+  },
 ];
 
 export default File63;
