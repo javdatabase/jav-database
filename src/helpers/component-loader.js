@@ -1,5 +1,3 @@
-import { recoverFromChunkError } from "./chunk-error-recovery";
-
 function componentLoader(lazyComponent, attemptsLeft = 3) {
   return new Promise((resolve, reject) => {
     lazyComponent()
@@ -7,7 +5,6 @@ function componentLoader(lazyComponent, attemptsLeft = 3) {
       .catch((error) => {
         setTimeout(() => {
           if (attemptsLeft === 1) {
-            recoverFromChunkError();
             reject(error);
             return;
           }
