@@ -1,5 +1,14 @@
 const RELOAD_FLAG = "chunkReloadAttempted";
 const SW_UPDATE_TIMEOUT_MS = 2000;
+const CHUNK_ERROR_PATTERN =
+  /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|loading chunk \d+ failed|chunkloaderror/i;
+
+export function isChunkLoadError(error) {
+  const message = `${error?.message || error || ""}`;
+  return (
+    error?.name === "ChunkLoadError" || CHUNK_ERROR_PATTERN.test(message)
+  );
+}
 
 function reload() {
   window.location.reload();
