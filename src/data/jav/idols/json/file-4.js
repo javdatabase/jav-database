@@ -44,6 +44,7 @@ import * as nao_satsuki from "../images/nao-satsuki";
 import * as rin_hachimitsu from "../images/rin-hachimitsu";
 import * as uta_miyoshi from "../images/uta-miyoshi";
 import * as yuika_onosaka from "../images/yuika-onosaka";
+import * as jun_megami from "../images/jun-megami";
 
 const File4 = [
   {
@@ -1346,7 +1347,7 @@ const File4 = [
   },
   {
     idIdol: "jai213",
-    avatar: saika_kawakita.saika_kawakita_4,
+    avatar: saika_kawakita.saika_kawakita_6,
     name: "Saika Kawakita",
     other: "",
     born: "30/11/1999",
@@ -1370,7 +1371,7 @@ const File4 = [
         picture: saika_kawakita.saika_kawakita_5,
       },
       {
-        picture: saika_kawakita.saika_kawakita_6,
+        picture: saika_kawakita.saika_kawakita_4,
       },
       {
         picture: saika_kawakita.saika_kawakita_7,
@@ -2768,6 +2769,36 @@ const File4 = [
       { picture: yuika_onosaka.yuika_onosaka_1 },
       { picture: yuika_onosaka.yuika_onosaka_10 },
       { picture: yuika_onosaka.yuika_onosaka_11 },
+    ],
+  },
+  {
+    idIdol: "jai250",
+    avatar: jun_megami.jun_megami_4,
+    name: "Jun Megami",
+    other: "",
+    born: "08/01/1999",
+    height: "154 cm",
+    breast: "88 cm",
+    cup: "G-Cup",
+    waist: "54 cm",
+    hips: "86 cm",
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: jun_megami.jun_megami_2 },
+      { picture: jun_megami.jun_megami_3 },
+      { picture: jun_megami.jun_megami_1 },
+      { picture: jun_megami.jun_megami_5 },
+      { picture: jun_megami.jun_megami_6 },
+      { picture: jun_megami.jun_megami_7 },
+      { picture: jun_megami.jun_megami_8 },
+      { picture: jun_megami.jun_megami_9 },
+      { picture: jun_megami.jun_megami_10 },
+      { picture: jun_megami.jun_megami_11 },
     ],
   },
 ];

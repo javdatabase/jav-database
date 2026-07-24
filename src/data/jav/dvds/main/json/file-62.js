@@ -2622,7 +2622,10 @@ const File62 = [
     title: `"THERE ARE NO MORE TRAINS, SO WE'RE COMING TO YOUR PLACE!" TWO BUSTY BOSSES FORCE THEIR WAY INTO MY HOUSE AFTER A DRINKING PARTY AND WE HAVE A CLOSE-CONTACT SANDWICH SEX SESSION UNTIL MORNING. HACHIMITSU RIN, GODDESS JUN`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/1fns211/1fns211pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai247", name: "Rin Hachimitsu" }],
+    idols: [
+      { idIdol: "jai247", name: "Rin Hachimitsu" },
+      { idIdol: "jai250", name: "Jun Megami" },
+    ],
   },
   {
     code: "FNS-190",
