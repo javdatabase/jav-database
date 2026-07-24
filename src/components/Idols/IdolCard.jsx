@@ -15,7 +15,7 @@ import {
   White,
 } from "../../themes/colors";
 import { center } from "../../themes/styled";
-import { BadgeIdol } from "../../themes/components";
+import { BadgeIdol, SortBadge } from "../../themes/components";
 
 const Container = styled.div`
   ${center}
@@ -68,7 +68,7 @@ const TagIdol = styled(IdolTag)`
       : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
 
-function IdolCard({ data, click }) {
+function IdolCard({ data, click, sortField }) {
   const location = useLocation();
 
   return (
@@ -81,6 +81,11 @@ function IdolCard({ data, click }) {
           >
             ☿
           </BadgeIdol>
+        )}
+        {sortField && sortField !== "name" && (
+          <SortBadge $background={Pink} $color={White}>
+            {data?.[sortField] ?? ""}
+          </SortBadge>
         )}
         <AvatarIdol src={data?.avatar ?? ""} />
       </AvatarContainer>

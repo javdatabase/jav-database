@@ -96,10 +96,11 @@ const ALL_IDOLS_BY_PAGE = (
   normal,
   censored,
   retired,
+  sortBy,
   page,
   pageSize,
 ) => {
-  let temp = sortIdols(Idols);
+  let temp = sortIdols(Idols, sortBy);
   if (name) {
     temp = temp.filter((item) =>
       (item.name + " " + item.other).toUpperCase().includes(name.trim().toUpperCase()),

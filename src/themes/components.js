@@ -336,6 +336,61 @@ export const FilterResultPositioned = styled.div`
   }
 `;
 
+// Compact sort toolbar, visually distinct from the filter panel (Idols/Stars pages)
+export const SortBar = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px 4px;
+  border-top: dashed 1px ${(props) => props.$borderColor};
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 14px 16px 4px;
+  }
+`;
+
+export const SortLabel = styled.span`
+  color: ${White};
+  font-size: ${Regular};
+  opacity: 0.6;
+`;
+
+// Pill-shaped clickable sort field; $active toggles the gradient fill
+export const SortChip = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: ${Regular};
+  cursor: pointer;
+  user-select: none;
+  color: ${White};
+  box-sizing: border-box;
+  border: solid 1px
+    ${(props) => (props.$active ? "transparent" : props.$fromColor)};
+  background: ${(props) =>
+    props.$active
+      ? `linear-gradient(to right, ${props.$fromColor}, ${props.$toColor})`
+      : "transparent"};
+`;
+
+// Corner badge showing the active sort value on a grid card (Idols/Stars pages)
+export const SortBadge = styled.div`
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: ${Regular};
+  font-weight: bold;
+  white-space: nowrap;
+  background: ${(props) => props.$background};
+  color: ${(props) => props.$color};
+`;
+
 // Detail section below WaterWheelSlider — matches slider width, full-width on mobile
 export const SliderDetailContainer = styled.div`
   ${center}

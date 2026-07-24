@@ -5,8 +5,8 @@ import { getSalaryStar, SWEET_STAR_POINTS_BY_IDS } from "./salary.service";
 
 const SIZE_STARS = Stars.length;
 
-const ALL_STARS_BY_PAGE = (name, cup, height, breast, hips, page, pageSize) => {
-  let temp = sortStars(Stars);
+const ALL_STARS_BY_PAGE = (name, cup, height, breast, hips, sortBy, page, pageSize) => {
+  let temp = sortStars(Stars, sortBy);
   if (name) {
     temp = temp.filter((item) =>
       (item.name + " " + item.other).toUpperCase().includes(name.trim().toUpperCase())

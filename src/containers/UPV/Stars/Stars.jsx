@@ -31,6 +31,9 @@ import {
   FilterToggleButton,
   FilterColumnPanel as FilterStarsContainer,
   RowFilter,
+  SortBar,
+  SortLabel,
+  SortChip,
   FilterResult as ResultBar,
   FilterResultPositioned as Result,
 } from "../../../themes/components";
@@ -38,6 +41,14 @@ import {
 const SelectCustom = styled(Select)`
   width: min(300px, 80vw);
 `;
+
+const SORT_FIELDS = [
+  { field: "name", label: "Name" },
+  { field: "age", label: "Age" },
+  { field: "height", label: "Height" },
+  { field: "breast", label: "Breast" },
+  { field: "hips", label: "Hips" },
+];
 
 // VirtuosoGrid components defined at module level to avoid recreation on each render
 const StarListWrapper = styled(StarGrid)`
@@ -94,6 +105,7 @@ function Stars() {
       state?.height ?? "",
       state?.breast ?? "",
       state?.hips ?? "",
+      state?.sort ?? "name_asc",
       state?.page ?? 1,
       30
     );
@@ -141,6 +153,19 @@ function Stars() {
     [navigate, location]
   );
 
+  const [sortField, sortOrder] = (location.state?.sort ?? "name_asc").split("_");
+
+  const handleChangeSort = useCallback(
+    (field) => {
+      const [currentField, currentOrder] = (location.state?.sort ?? "name_asc").split("_");
+      const nextOrder = currentField === field && currentOrder === "asc" ? "desc" : "asc";
+      navigate(location.pathname, {
+        state: { ...location.state, sort: `${field}_${nextOrder}`, page: 1 },
+      });
+    },
+    [navigate, location]
+  );
+
   const toggleModal = useCallback(() => {
     setShow((prev) => !prev);
   }, []);
@@ -156,9 +181,15 @@ function Stars() {
   const starItemContent = useCallback(
     (index) => {
       const star = stars.data[index];
-      return <StarCard data={star} click={() => handleChangeData(star)} />;
+      return (
+        <StarCard
+          data={star}
+          click={() => handleChangeData(star)}
+          sortField={sortField}
+        />
+      );
     },
-    [stars.data, handleChangeData]
+    [stars.data, handleChangeData, sortField]
   );
 
   return (
@@ -229,6 +260,21 @@ function Stars() {
             ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
           </Result>
         </RowFilter>
+        <SortBar $borderColor={Blue}>
+          <SortLabel>Sort by</SortLabel>
+          {SORT_FIELDS.map(({ field, label }) => (
+            <SortChip
+              key={field}
+              $active={sortField === field}
+              $fromColor={Blue}
+              $toColor={Grey}
+              onClick={() => handleChangeSort(field)}
+            >
+              {label}
+              {sortField === field ? (sortOrder === "asc" ? " ↑" : " ↓") : ""}
+            </SortChip>
+          ))}
+        </SortBar>
       </FilterStarsContainer>
       <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Grey} $toColor={Blue}>
         {stars.size === 0 ? (

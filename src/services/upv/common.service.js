@@ -28,15 +28,24 @@ function getStarRank(id) {
   return detail?.position ?? "";
 }
 
-function sortStars(stars) {
+function getStarSortValue(item, field) {
+  if (field === "age") return item.age === "??" ? -1 : item.age;
+  if (field === "height") return Number(item.height.replace(" cm", ""));
+  if (field === "breast") return Number(item.breast.replace(" in", ""));
+  if (field === "hips") return Number(item.hips.replace(" in", ""));
+  return item.name.toUpperCase();
+}
+
+function sortStars(stars, sortBy = "name_asc") {
+  const [field, order] = sortBy.split("_");
   const response = [...stars].sort((a, b) => {
-    let x = a.name.toUpperCase();
-    let y = b.name.toUpperCase();
+    let x = getStarSortValue(a, field);
+    let y = getStarSortValue(b, field);
     if (x < y) return -1;
     else if (x > y) return 1;
     else return 0;
   });
-  return response.reverse();
+  return order === "asc" ? response.reverse() : response;
 }
 
 function getPicturesRandom(album, size = 10) {
