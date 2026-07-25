@@ -340,6 +340,7 @@ export const FilterResultPositioned = styled.div`
 export const SortBar = styled.div`
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 14px 20px 4px;
@@ -347,19 +348,23 @@ export const SortBar = styled.div`
   box-sizing: border-box;
 
   @media (max-width: 768px) {
-    padding: 14px 16px 4px;
+    gap: 6px;
+    padding: 12px 16px 4px;
   }
 `;
 
 export const SortLabel = styled.span`
+  flex-shrink: 0;
   color: ${White};
   font-size: ${Regular};
   opacity: 0.6;
+  white-space: nowrap;
 `;
 
 // Pill-shaped clickable sort field; $active toggles the gradient fill
 export const SortChip = styled.div`
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 4px;
   padding: 4px 12px;
@@ -369,12 +374,17 @@ export const SortChip = styled.div`
   user-select: none;
   color: ${White};
   box-sizing: border-box;
+  white-space: nowrap;
   border: solid 1px
     ${(props) => (props.$active ? "transparent" : props.$fromColor)};
   background: ${(props) =>
     props.$active
       ? `linear-gradient(to right, ${props.$fromColor}, ${props.$toColor})`
       : "transparent"};
+
+  @media (max-width: 768px) {
+    padding: 4px 10px;
+  }
 `;
 
 // Corner badge showing the active sort value on a grid card (Idols/Stars pages)
