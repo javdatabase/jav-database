@@ -15,6 +15,11 @@ const SWEET_NIGHT_IDS = [
   "jai250",
   "jai250",
   "jai250",
+  "jai251",
+  "jai251",
+  "jai252",
+  "jai252",
+  "jai253",
 ];
 const BEST_DVD_IDS = new Set([
   "jai001",
@@ -38,6 +43,9 @@ const BEST_DVD_IDS = new Set([
   "jai232",
   "jai249",
   "jai250",
+  "jai251",
+  "jai252",
+  "jai253",
 ]);
 const BEST_IDOL_IDS = new Set([
   "jai001",
@@ -61,6 +69,9 @@ const BEST_IDOL_IDS = new Set([
   "jai232",
   "jai249",
   "jai250",
+  "jai251",
+  "jai252",
+  "jai253",
 ]);
 const TOP_POINT_GROWTH_IDS = new Set([
   "jai001",
@@ -68,6 +79,9 @@ const TOP_POINT_GROWTH_IDS = new Set([
   "jai148",
   "jai196",
   "jai250",
+  "jai251",
+  "jai252",
+  "jai253",
 ]);
 const TOP_IDOL_IDS = new Set([
   "jai243",
@@ -76,6 +90,9 @@ const TOP_IDOL_IDS = new Set([
   "jai248",
   "jai249",
   "jai250",
+  "jai251",
+  "jai252",
+  "jai253",
 ]);
 const HAS_DVD_IDS = new Set([
   "jai001",
@@ -99,8 +116,11 @@ const HAS_DVD_IDS = new Set([
   "jai232",
   "jai249",
   "jai250",
+  "jai251",
+  "jai252",
+  "jai253",
 ]);
-const NEWBIE_IDS = new Set(["jai250"]);
+const NEWBIE_IDS = new Set(["jai250", "jai251", "jai252", "jai253"]);
 
 function getStableEarningIdol(id) {
   const STABLE_IDS = new Set();

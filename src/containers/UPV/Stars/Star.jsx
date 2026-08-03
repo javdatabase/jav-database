@@ -149,10 +149,10 @@ const Content = styled.div`
 `;
 
 const TabContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, clamp(120px, 18vw, 260px));
   justify-content: center;
+  align-content: flex-start;
   padding: 15px 0px;
 `;
 
