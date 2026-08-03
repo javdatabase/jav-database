@@ -45,6 +45,9 @@ import * as rin_hachimitsu from "../images/rin-hachimitsu";
 import * as uta_miyoshi from "../images/uta-miyoshi";
 import * as yuika_onosaka from "../images/yuika-onosaka";
 import * as jun_megami from "../images/jun-megami";
+import * as mitsu_konoha from "../images/mitsu-konoha";
+import * as ichika from "../images/ichika";
+import * as riho_agatsuma from "../images/riho-agatsuma";
 
 const File4 = [
   {
@@ -2799,6 +2802,93 @@ const File4 = [
       { picture: jun_megami.jun_megami_9 },
       { picture: jun_megami.jun_megami_10 },
       { picture: jun_megami.jun_megami_11 },
+    ],
+  },
+  {
+    idIdol: "jai251",
+    avatar: mitsu_konoha.mitsu_konoha_3,
+    name: "Mitsu Konoha",
+    other: "",
+    born: "22/01/2006",
+    height: "168 cm",
+    breast: "93 cm",
+    cup: "H-Cup",
+    waist: "56 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Teens" }, { tag: "Killer Tits" }, { tag: "Slender" }],
+    album: [
+      {
+        picture: mitsu_konoha.mitsu_konoha_2,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_1,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_4,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_5,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_6,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_7,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_8,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_9,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_10,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_11,
+      },
+    ],
+  },
+  {
+    idIdol: "jai252",
+    avatar: ichika.ichika_6,
+    name: "Ichika",
+    other: "",
+    born: "18/08/1995",
+    height: "162 cm",
+    breast: "92 cm",
+    cup: "H-Cup",
+    waist: "57 cm",
+    hips: "87 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "Mature" }],
+    album: [
+      { picture: ichika.ichika_2 },
+      { picture: ichika.ichika_3 },
+      { picture: ichika.ichika_4 },
+      { picture: ichika.ichika_5 },
+      { picture: ichika.ichika_1 },
+      { picture: ichika.ichika_7 },
+      { picture: ichika.ichika_8 },
+      { picture: ichika.ichika_9 },
+      { picture: ichika.ichika_10 },
+      { picture: ichika.ichika_11 },
+    ],
+  },
+  {
+    idIdol: "jai253",
+    avatar: riho_agatsuma.riho_agatsuma_3,
+    name: "Riho Agatsuma",
+    other: "",
+    born: "01/08/1989",
+    height: "154 cm",
+    breast: "90 cm",
+    cup: "G-Cup",
+    waist: "55 cm",
+    hips: "86 cm",
+    styles: [{ tag: "Retired" }, { tag: "Killer Tits" }, { tag: "Mature" }],
+    album: [
+      { picture: riho_agatsuma.riho_agatsuma_2 },
+      { picture: riho_agatsuma.riho_agatsuma_1 },
     ],
   },
 ];

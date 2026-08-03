@@ -215,15 +215,18 @@ const TabContent = styled.div`
 
 const TabContainer = styled.div`
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    ${(props) =>
+      props.$dvd ? "clamp(80px, 12vw, 180px)" : "clamp(120px, 18vw, 260px)"}
+  );
   justify-content: center;
+  align-content: flex-start;
   gap: clamp(8px, 1.5vw, 16px);
   padding: 15px 0px;
 
   @media (max-width: 640px) {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
     padding: 8px 0;
     gap: 8px;
@@ -462,7 +465,7 @@ function Idol() {
                 onChange={handleChangeSort}
               />
             </div>
-            <TabContainer>
+            <TabContainer $dvd>
               {(data?.dvds ?? []).map((dvd) => (
                 <DvdItem key={dvd.code} onClick={() => handleChangeDvd(dvd)}>
                   <PosterDvd src={dvd.poster} />
