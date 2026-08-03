@@ -1921,6 +1921,13 @@ const File63 = [
     type: "Censored",
     idols: [{ idIdol: "jai002", name: "Hibiki Otsuki" }],
   },
+  {
+    code: "JERA-046",
+    title: `MY CO-WORKER, A JUNIOR COLLEAGUE, INVITED ME FOR A DRIVE TO MINOSHIMA MEGURI, AND WE WENT TO A LOVE HOTEL. SHE DIDN'T WANT HER NEW BOYFRIEND TO THINK SHE WAS A PERVERT, SO OUT OF CURIOSITY, SHE TRIED DRINKING SEMEN FOR THE FIRST TIME. SHE GOT EXCITED BY THE TASTE OF THE SEMEN AND SWALLOWED IT MULTIPLE TIMES, AND HE EJACULATED INSIDE HER, THROUGHOUT THE NIGHT.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1jera046/1jera046pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai227", name: "Meguri Minoshima" }],
+  },
 ];
 
 export default File63;
