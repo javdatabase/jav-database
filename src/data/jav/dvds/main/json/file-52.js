@@ -573,7 +573,10 @@ const File52 = [
     title: `I UNEXPECTEDLY ENDED UP SHARING A ROOM WITH MY TWO BEAUTIFUL BOSSES AT A HOTEL ON A BUSINESS TRIP ... A MIRACULOUS NIGHT WHERE I HAD DOUBLE J-CUP BREASTS SQUEEZED BETWEEN MY LEGS UNTIL THE MORNING , MEI WASHIO , HIKARU NAGI`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/ssis950/ssis950pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai171", name: "Aka Asuka" }],
+    idols: [
+      { idIdol: "jai171", name: "Aka Asuka" },
+      { idIdol: "jai254", name: "Mei Washio" },
+    ],
   },
   {
     code: "SSIS-951",

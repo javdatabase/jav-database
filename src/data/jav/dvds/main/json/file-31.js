@@ -1258,6 +1258,7 @@ const File31 = [
       { idIdol: "jai070", name: "Yua Mikami" },
       { idIdol: "jai207", name: "Miru Sakamichi" },
       { idIdol: "jai222", name: "Moe Amatsuka" },
+      { idIdol: "jai254", name: "Mei Washio" },
     ],
   },
   {
