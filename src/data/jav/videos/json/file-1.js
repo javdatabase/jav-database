@@ -1163,6 +1163,13 @@ const File1 = [
   { code: "MIDA-461", xid: "3194" },
   { code: "JUR-750", xid: "3195" },
   { code: "JUR-091", xid: "3196" },
+  { code: "JUR-769", xid: "3197" },
+  { code: "SSNI-574", xid: "1444" },
+  { code: "SSNI-871", xid: "1772" },
+  { code: "SSIS-983", xid: "2587" },
+  { code: "SONE-070", xid: "2638" },
+  { code: "SONE-542", xid: "2834" },
+  { code: "OFES-046", xid: "3183" },
 ];
 
 export default File1;

@@ -48,6 +48,7 @@ import * as jun_megami from "../images/jun-megami";
 import * as mitsu_konoha from "../images/mitsu-konoha";
 import * as ichika from "../images/ichika";
 import * as riho_agatsuma from "../images/riho-agatsuma";
+import * as mei_washio from "../images/mei-washio";
 
 const File4 = [
   {
@@ -2889,6 +2890,31 @@ const File4 = [
     album: [
       { picture: riho_agatsuma.riho_agatsuma_2 },
       { picture: riho_agatsuma.riho_agatsuma_1 },
+    ],
+  },
+  {
+    idIdol: "jai254",
+    avatar: mei_washio.mei_washio_6,
+    name: "Mei Washio",
+    other: "Jun Kakei",
+    born: "20/10/1997",
+    height: "165 cm",
+    breast: "104 cm",
+    cup: "J-Cup",
+    waist: "59 cm",
+    hips: "89 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
+    album: [
+      { picture: mei_washio.mei_washio_2 },
+      { picture: mei_washio.mei_washio_3 },
+      { picture: mei_washio.mei_washio_4 },
+      { picture: mei_washio.mei_washio_5 },
+      { picture: mei_washio.mei_washio_1 },
+      { picture: mei_washio.mei_washio_7 },
+      { picture: mei_washio.mei_washio_8 },
+      { picture: mei_washio.mei_washio_9 },
+      { picture: mei_washio.mei_washio_10 },
+      { picture: mei_washio.mei_washio_11 },
     ],
   },
 ];
