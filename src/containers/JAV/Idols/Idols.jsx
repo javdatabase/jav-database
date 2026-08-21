@@ -62,6 +62,7 @@ const SORT_FIELDS = [
   { field: "height", label: "Height" },
   { field: "breast", label: "Breast" },
   { field: "hips", label: "Hips" },
+  { field: "idIdol", label: "Newest", activeLabels: { asc: "Oldest", desc: "Newest" } },
 ];
 
 // VirtuosoGrid components defined at module level to avoid recreation on each render
@@ -383,7 +384,7 @@ function Idols() {
         </RowFilter>
         <SortBar $borderColor={Pink}>
           <SortLabel>Sort by</SortLabel>
-          {SORT_FIELDS.map(({ field, label }) => (
+          {SORT_FIELDS.map(({ field, label, activeLabels }) => (
             <SortChip
               key={field}
               $active={sortField === field}
@@ -391,7 +392,7 @@ function Idols() {
               $toColor={Orange}
               onClick={() => handleChangeSort(field)}
             >
-              {label}
+              {sortField === field && activeLabels ? activeLabels[sortOrder] : label}
               {sortField === field ? (sortOrder === "asc" ? " ↑" : " ↓") : ""}
             </SortChip>
           ))}

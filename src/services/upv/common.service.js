@@ -33,6 +33,7 @@ function getStarSortValue(item, field) {
   if (field === "height") return Number(item.height.replace(" cm", ""));
   if (field === "breast") return Number(item.breast.replace(" in", ""));
   if (field === "hips") return Number(item.hips.replace(" in", ""));
+  if (field === "idStar") return item.idStar;
   return item.name.toUpperCase();
 }
 
