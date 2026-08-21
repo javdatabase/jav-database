@@ -89,6 +89,7 @@ function getIdolSortValue(item, field) {
   if (field === "height") return Number(item.height.replace(" cm", ""));
   if (field === "breast") return Number(item.breast.replace(" cm", ""));
   if (field === "hips") return Number(item.hips.replace(" cm", ""));
+  if (field === "idIdol") return item.idIdol;
   return item.name.toUpperCase();
 }
 
