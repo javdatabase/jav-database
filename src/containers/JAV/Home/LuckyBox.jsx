@@ -124,11 +124,13 @@ const ButtonRight = styled.div`
   }
 `;
 
+const MEDIA_TYPES = ["dvds", "videos"];
+
 const WaterWheelSliderContainer = styled.div`
   --slide-w: ${(props) =>
-    props.type === "dvds" || props.type === "videos" ? "21vw" : "14vw"};
+    MEDIA_TYPES.includes(props.type) ? "21vw" : "14vw"};
   --slide-h: ${(props) =>
-    props.type === "dvds" || props.type === "videos"
+    MEDIA_TYPES.includes(props.type)
       ? "calc(14vw + 40px)"
       : "calc(19.25vw + 40px)"};
   width: 100%;
@@ -138,9 +140,9 @@ const WaterWheelSliderContainer = styled.div`
 
   @media (max-width: 768px) {
     --slide-w: ${(props) =>
-      props.type === "dvds" || props.type === "videos" ? "42vw" : "35vw"};
+      MEDIA_TYPES.includes(props.type) ? "42vw" : "35vw"};
     --slide-h: ${(props) =>
-      props.type === "dvds" || props.type === "videos"
+      MEDIA_TYPES.includes(props.type)
         ? "calc(28vw + 40px)"
         : "calc(48.125vw + 40px)"};
   }
@@ -248,7 +250,7 @@ function LuckyBox() {
           customColor={customColor}
         >
           {data.map((item, index) =>
-            type === "dvds" || type === "videos" ? (
+            MEDIA_TYPES.includes(type) ? (
               <NewDvdReleaseCard
                 key={item.code}
                 data={item}
@@ -272,7 +274,7 @@ function LuckyBox() {
       </WaterWheelSliderContainer>
       <SliderDetailContainer>
         {data.map((item, index) =>
-          type === "dvds" || type === "videos" ? (
+          MEDIA_TYPES.includes(type) ? (
             <NewDvdReleaseDetail
               key={item.code}
               data={item}

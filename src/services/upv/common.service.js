@@ -37,7 +37,7 @@ function getStarSortValue(item, field) {
   return item.name.toUpperCase();
 }
 
-function sortStars(stars, sortBy = "name_asc") {
+function sortStars(stars, sortBy = "idStar_desc") {
   const [field, order] = sortBy.split("_");
   const response = [...stars].sort((a, b) => {
     let x = getStarSortValue(a, field);

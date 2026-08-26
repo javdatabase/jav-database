@@ -82,7 +82,7 @@ function IdolCard({ data, click, sortField }) {
             ☿
           </BadgeIdol>
         )}
-        {sortField && sortField !== "name" && (
+        {sortField && !["name", "idIdol"].includes(sortField) && (
           <SortBadge $background={Pink} $color={White}>
             {data?.[sortField] ?? ""}
           </SortBadge>

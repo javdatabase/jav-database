@@ -93,7 +93,7 @@ function getIdolSortValue(item, field) {
   return item.name.toUpperCase();
 }
 
-function sortIdols(idols, sortBy = "name_asc") {
+function sortIdols(idols, sortBy = "idIdol_desc") {
   const [field, order] = sortBy.split("_");
   const response = [...idols].sort((a, b) => {
     let x = getIdolSortValue(a, field);

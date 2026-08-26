@@ -57,7 +57,7 @@ function StarCard({ data, click, sortField }) {
   return (
     <Container onClick={click}>
       <AvatarContainer>
-        {sortField && sortField !== "name" && (
+        {sortField && !["name", "idStar"].includes(sortField) && (
           <SortBadge $background={Blue} $color={Black}>
             {data?.[sortField] ?? ""}
           </SortBadge>

@@ -126,10 +126,10 @@ function IdolPicture({ show, toggleModal, listData, data, setData }) {
 
   const controlModal = useCallback(
     (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      if (["ArrowLeft", "ArrowUp"].includes(event.key)) {
         prevImage();
       }
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      if (["ArrowRight", "ArrowDown"].includes(event.key)) {
         nextImage();
       }
       if (event.key === "Escape") {

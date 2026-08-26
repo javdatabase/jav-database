@@ -78,7 +78,8 @@ function debugIdolsLowPictures() {
 
 function debugIdolsIncompleteInfo() {
   const response = [];
-  const placeholder = (val) => !val || val === "--/--/----" || val === "" || val === "??" || val === "-- cm" || val === "-- in";
+  const PLACEHOLDER_VALUES = ["--/--/----", "", "??", "-- cm", "-- in"];
+  const placeholder = (val) => !val || PLACEHOLDER_VALUES.includes(val);
   for (const item of IdolsStars) {
     const missing = [];
     if (placeholder(item.born)) missing.push("dob");
