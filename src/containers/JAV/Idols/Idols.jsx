@@ -128,7 +128,7 @@ function Idols() {
       state?.normal ?? false,
       state?.censored ?? false,
       state?.retired ?? false,
-      state?.sort ?? "name_asc",
+      state?.sort ?? "idIdol_desc",
       state?.page ?? 1,
       30
     );
@@ -215,11 +215,11 @@ function Idols() {
     [navigate, location]
   );
 
-  const [sortField, sortOrder] = (location.state?.sort ?? "name_asc").split("_");
+  const [sortField, sortOrder] = (location.state?.sort ?? "idIdol_desc").split("_");
 
   const handleChangeSort = useCallback(
     (field) => {
-      const [currentField, currentOrder] = (location.state?.sort ?? "name_asc").split("_");
+      const [currentField, currentOrder] = (location.state?.sort ?? "idIdol_desc").split("_");
       const nextOrder = currentField === field && currentOrder === "asc" ? "desc" : "asc";
       navigate(location.pathname, {
         state: { ...location.state, sort: `${field}_${nextOrder}`, page: 1 },

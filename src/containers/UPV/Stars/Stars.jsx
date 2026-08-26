@@ -106,7 +106,7 @@ function Stars() {
       state?.height ?? "",
       state?.breast ?? "",
       state?.hips ?? "",
-      state?.sort ?? "name_asc",
+      state?.sort ?? "idStar_desc",
       state?.page ?? 1,
       30
     );
@@ -154,11 +154,11 @@ function Stars() {
     [navigate, location]
   );
 
-  const [sortField, sortOrder] = (location.state?.sort ?? "name_asc").split("_");
+  const [sortField, sortOrder] = (location.state?.sort ?? "idStar_desc").split("_");
 
   const handleChangeSort = useCallback(
     (field) => {
-      const [currentField, currentOrder] = (location.state?.sort ?? "name_asc").split("_");
+      const [currentField, currentOrder] = (location.state?.sort ?? "idStar_desc").split("_");
       const nextOrder = currentField === field && currentOrder === "asc" ? "desc" : "asc";
       navigate(location.pathname, {
         state: { ...location.state, sort: `${field}_${nextOrder}`, page: 1 },
