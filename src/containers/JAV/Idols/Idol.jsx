@@ -2,6 +2,7 @@ import React, { Fragment, useState, useMemo, useCallback } from "react";
 import styled from "styled-components";
 import { Link, useLocation, useParams } from "react-router-dom";
 
+import { BonusRatio } from "../../../helpers/earning-values";
 import { priceCurrency } from "../../../helpers/render-price";
 import {
   checkBestIdol,
@@ -367,7 +368,7 @@ function Idol() {
   }, [earnings]);
 
   const bonus = useMemo(() => {
-    return getBonusEarnings(id) * 4;
+    return getBonusEarnings(id) * BonusRatio;
   }, [id]);
 
   const total = useMemo(() => {

@@ -40,6 +40,8 @@ const WeekEarnings = {
 
 const TokenRate = 8;
 
+const BonusRatio = 3.6;
+
 export {
   MonthEarnings,
   StableEarnings,
@@ -47,4 +49,5 @@ export {
   OneNightRatio,
   WeekEarnings,
   TokenRate,
+  BonusRatio,
 };
