@@ -1,14 +1,9 @@
-import React, {
-  useRef,
-  useState,
-  useMemo,
-  useEffect,
-  Fragment,
-} from "react";
+import React, { useRef, useState, useMemo, useEffect, Fragment } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
 import { Virtuoso } from "react-virtuoso";
 
+import { BonusRatio } from "../../helpers/earning-values";
 import { priceCurrency } from "../../helpers/render-price";
 import {
   getAllEarningStars,
@@ -81,7 +76,12 @@ function TopEarnings() {
   const data = useMemo(() => {
     return []
       .concat(allEarningStars, allEarningIdols)
-      .sort((a, b) => b.earnings + b.bonus * 4 - (a.earnings + a.bonus * 4))
+      .sort(
+        (a, b) =>
+          b.earnings +
+          b.bonus * BonusRatio -
+          (a.earnings + a.bonus * BonusRatio),
+      )
       .map((item, index) => ({ ...item, position: index + 1 }));
   }, [allEarningStars, allEarningIdols]);
 
