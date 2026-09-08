@@ -71,6 +71,7 @@ const BEST_IDOL_IDS = new Set([
 const TOP_POINT_GROWTH_IDS = new Set([
   "jai001",
   "jai016",
+  "jai021",
   "jai026",
   "jai144",
   "jai157",

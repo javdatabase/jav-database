@@ -498,6 +498,7 @@ const File59 = [
       { idIdol: "jai213", name: "Saika Kawakita" },
       { idIdol: "jai231", name: "Marin Mita" },
       { idIdol: "jai232", name: "Kiho Kanematsu" },
+      { idIdol: "jai255", name: "Kokoro Asano" },
     ],
   },
   {
@@ -2268,7 +2269,10 @@ const File59 = [
     title: `S1 20TH ANNIVERSARY SPECIAL: THE STRONGEST TAG TEAM IN THE HISTORY OF THE AV INDUSTRY 1X18. I'M A NEW AD WORKING FOR THE AV MAKER S1, AND I'M GETTING JACKED OFF, SCREWED, AND INVOLVED IN EROTIC THINGS BY THE HOTTEST SEXY ACTRESSES IN THIS LUCKY AV WORKPLACE SEX.`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/sone566/sone566pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai234", name: "Yuka Murakami" }],
+    idols: [
+      { idIdol: "jai234", name: "Yuka Murakami" },
+      { idIdol: "jai255", name: "Kokoro Asano" },
+    ],
   },
   {
     code: "SONE-801",
