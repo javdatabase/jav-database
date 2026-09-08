@@ -49,6 +49,7 @@ import * as mitsu_konoha from "../images/mitsu-konoha";
 import * as ichika from "../images/ichika";
 import * as riho_agatsuma from "../images/riho-agatsuma";
 import * as mei_washio from "../images/mei-washio";
+import * as kokoro_asano from "../images/kokoro-asano";
 
 const File4 = [
   {
@@ -2915,6 +2916,31 @@ const File4 = [
       { picture: mei_washio.mei_washio_9 },
       { picture: mei_washio.mei_washio_10 },
       { picture: mei_washio.mei_washio_11 },
+    ],
+  },
+  {
+    idIdol: "jai255",
+    avatar: kokoro_asano.kokoro_asano_2,
+    name: "Kokoro Asano",
+    other: "Kokoro Utano",
+    born: "11/06/2002",
+    height: "156 cm",
+    breast: "83 cm",
+    cup: "E-Cup",
+    waist: "56 cm",
+    hips: "85 cm",
+    styles: [{ tag: "Cute" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: kokoro_asano.kokoro_asano_3 },
+      { picture: kokoro_asano.kokoro_asano_1 },
+      { picture: kokoro_asano.kokoro_asano_4 },
+      { picture: kokoro_asano.kokoro_asano_5 },
+      { picture: kokoro_asano.kokoro_asano_6 },
+      { picture: kokoro_asano.kokoro_asano_7 },
+      { picture: kokoro_asano.kokoro_asano_8 },
+      { picture: kokoro_asano.kokoro_asano_9 },
+      { picture: kokoro_asano.kokoro_asano_10 },
+      { picture: kokoro_asano.kokoro_asano_11 },
     ],
   },
 ];
