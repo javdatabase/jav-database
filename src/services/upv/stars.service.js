@@ -1,30 +1,42 @@
 import Stars from "../../data/upv/stars";
+import { BonusRatio } from "../../helpers/earning-values";
 import { createLazy } from "../../utils/lazy";
 import { sortStars, getPicturesRandom } from "./common.service";
 import { getSalaryStar, SWEET_STAR_POINTS_BY_IDS } from "./salary.service";
 
 const SIZE_STARS = Stars.length;
 
-const ALL_STARS_BY_PAGE = (name, cup, height, breast, hips, sortBy, page, pageSize) => {
+const ALL_STARS_BY_PAGE = (
+  name,
+  cup,
+  height,
+  breast,
+  hips,
+  sortBy,
+  page,
+  pageSize,
+) => {
   let temp = sortStars(Stars, sortBy);
   if (name) {
     temp = temp.filter((item) =>
-      (item.name + " " + item.other).toUpperCase().includes(name.trim().toUpperCase())
+      (item.name + " " + item.other)
+        .toUpperCase()
+        .includes(name.trim().toUpperCase()),
     );
   }
   if (cup && cup.length > 0) {
     temp = temp.filter(
-      (item) => !!cup.find((filter) => filter.value === item.cup)
+      (item) => !!cup.find((filter) => filter.value === item.cup),
     );
   }
   if (height) {
     temp = temp.filter(
-      (item) => Number(item.height.replace(" cm", "")) >= height
+      (item) => Number(item.height.replace(" cm", "")) >= height,
     );
   }
   if (breast) {
     temp = temp.filter(
-      (item) => Number(item.breast.replace(" in", "")) >= breast
+      (item) => Number(item.breast.replace(" in", "")) >= breast,
     );
   }
   if (hips) {
@@ -56,7 +68,7 @@ const getAllEarningStars = createLazy(() =>
     ...item,
     earnings: getSalaryStar(
       item.idStar,
-      SWEET_STAR_POINTS_BY_IDS[item.idStar] || 0
+      SWEET_STAR_POINTS_BY_IDS[item.idStar] || 0,
     ),
     bonus: 0,
   }))
@@ -65,14 +77,14 @@ const getAllEarningStars = createLazy(() =>
       ...item,
       album: getPicturesRandom(item.album),
       position: index + 1,
-    }))
+    })),
 );
 
 const getTotalStarEarnings = createLazy(() =>
   getAllEarningStars().reduce(
-    (acc, item) => acc + item.earnings + (item.bonus || 0) * 4,
-    0
-  )
+    (acc, item) => acc + item.earnings + (item.bonus || 0) * BonusRatio,
+    0,
+  ),
 );
 
 export {
