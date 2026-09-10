@@ -410,8 +410,8 @@ function IdolEarning({ data, overall }) {
                     <BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol>
                   ) : (
                     <BonusContainer>
-                      +<BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol> * 4
-                      =
+                      +<BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol> *{" "}
+                      {BonusRatio} =
                       <TotalIdol>
                         {priceCurrency(total)} ({priceCurrency(fee)}) ❂
                       </TotalIdol>
