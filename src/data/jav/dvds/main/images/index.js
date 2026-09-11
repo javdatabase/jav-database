@@ -380,6 +380,7 @@ import MMDV151 from "./MMDV-151.webp";
 import SSDV152 from "./SSDV-152.webp";
 import GSDV001 from "./GSDV-001.jpeg";
 import GMX003 from "./GMX-003.jpeg";
+import GMX005 from "./GMX-005.png";
 
 export {
   CWP49,
@@ -764,4 +765,5 @@ export {
   SSDV152,
   GSDV001,
   GMX003,
+  GMX005,
 };
