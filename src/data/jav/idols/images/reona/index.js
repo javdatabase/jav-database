@@ -1,14 +1,14 @@
-import reona_1 from "./reona-1.jpg";
-import reona_2 from "./reona-2.jpg";
-import reona_3 from "./reona-3.jpg";
-import reona_4 from "./reona-4.jpg";
-import reona_5 from "./reona-5.jpg";
-import reona_6 from "./reona-6.jpg";
-import reona_7 from "./reona-7.jpg";
-import reona_8 from "./reona-8.jpg";
-import reona_9 from "./reona-9.jpg";
-import reona_10 from "./reona-10.jpg";
-import reona_11 from "./reona-11.jpg";
+const reona_1 = "/data/jav/idols/images/reona/reona-1.jpg";
+const reona_2 = "/data/jav/idols/images/reona/reona-2.jpg";
+const reona_3 = "/data/jav/idols/images/reona/reona-3.jpg";
+const reona_4 = "/data/jav/idols/images/reona/reona-4.jpg";
+const reona_5 = "/data/jav/idols/images/reona/reona-5.jpg";
+const reona_6 = "/data/jav/idols/images/reona/reona-6.jpg";
+const reona_7 = "/data/jav/idols/images/reona/reona-7.jpg";
+const reona_8 = "/data/jav/idols/images/reona/reona-8.jpg";
+const reona_9 = "/data/jav/idols/images/reona/reona-9.jpg";
+const reona_10 = "/data/jav/idols/images/reona/reona-10.jpg";
+const reona_11 = "/data/jav/idols/images/reona/reona-11.jpg";
 
 export {
   reona_1,

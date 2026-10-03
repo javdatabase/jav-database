@@ -1,14 +1,14 @@
-import mei_washio_1 from "./mei-washio-1.jpg";
-import mei_washio_2 from "./mei-washio-2.jpg";
-import mei_washio_3 from "./mei-washio-3.jpg";
-import mei_washio_4 from "./mei-washio-4.jpg";
-import mei_washio_5 from "./mei-washio-5.jpg";
-import mei_washio_6 from "./mei-washio-6.jpg";
-import mei_washio_7 from "./mei-washio-7.jpg";
-import mei_washio_8 from "./mei-washio-8.jpg";
-import mei_washio_9 from "./mei-washio-9.jpg";
-import mei_washio_10 from "./mei-washio-10.jpg";
-import mei_washio_11 from "./mei-washio-11.jpg";
+const mei_washio_1 = "/data/jav/idols/images/mei-washio/mei-washio-1.jpg";
+const mei_washio_2 = "/data/jav/idols/images/mei-washio/mei-washio-2.jpg";
+const mei_washio_3 = "/data/jav/idols/images/mei-washio/mei-washio-3.jpg";
+const mei_washio_4 = "/data/jav/idols/images/mei-washio/mei-washio-4.jpg";
+const mei_washio_5 = "/data/jav/idols/images/mei-washio/mei-washio-5.jpg";
+const mei_washio_6 = "/data/jav/idols/images/mei-washio/mei-washio-6.jpg";
+const mei_washio_7 = "/data/jav/idols/images/mei-washio/mei-washio-7.jpg";
+const mei_washio_8 = "/data/jav/idols/images/mei-washio/mei-washio-8.jpg";
+const mei_washio_9 = "/data/jav/idols/images/mei-washio/mei-washio-9.jpg";
+const mei_washio_10 = "/data/jav/idols/images/mei-washio/mei-washio-10.jpg";
+const mei_washio_11 = "/data/jav/idols/images/mei-washio/mei-washio-11.jpg";
 
 export {
   mei_washio_1,

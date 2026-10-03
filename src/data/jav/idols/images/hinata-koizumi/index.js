@@ -1,14 +1,14 @@
-import hinata_koizumi_1 from "./hinata-koizumi-1.jpg";
-import hinata_koizumi_2 from "./hinata-koizumi-2.jpg";
-import hinata_koizumi_3 from "./hinata-koizumi-3.jpg";
-import hinata_koizumi_4 from "./hinata-koizumi-4.jpg";
-import hinata_koizumi_5 from "./hinata-koizumi-5.jpg";
-import hinata_koizumi_6 from "./hinata-koizumi-6.jpg";
-import hinata_koizumi_7 from "./hinata-koizumi-7.jpg";
-import hinata_koizumi_8 from "./hinata-koizumi-8.jpg";
-import hinata_koizumi_9 from "./hinata-koizumi-9.jpg";
-import hinata_koizumi_10 from "./hinata-koizumi-10.jpg";
-import hinata_koizumi_11 from "./hinata-koizumi-11.jpg";
+const hinata_koizumi_1 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-1.jpg";
+const hinata_koizumi_2 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-2.jpg";
+const hinata_koizumi_3 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-3.jpg";
+const hinata_koizumi_4 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-4.jpg";
+const hinata_koizumi_5 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-5.jpg";
+const hinata_koizumi_6 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-6.jpg";
+const hinata_koizumi_7 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-7.jpg";
+const hinata_koizumi_8 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-8.jpg";
+const hinata_koizumi_9 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-9.jpg";
+const hinata_koizumi_10 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-10.jpg";
+const hinata_koizumi_11 = "/data/jav/idols/images/hinata-koizumi/hinata-koizumi-11.jpg";
 
 export {
   hinata_koizumi_1,

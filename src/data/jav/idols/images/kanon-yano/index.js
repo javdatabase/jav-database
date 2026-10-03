@@ -1,9 +1,9 @@
-import kanon_yano_1 from "./kanon-yano-1.jpg";
-import kanon_yano_2 from "./kanon-yano-2.jpg";
-import kanon_yano_3 from "./kanon-yano-3.jpg";
-import kanon_yano_4 from "./kanon-yano-4.jpg";
-import kanon_yano_5 from "./kanon-yano-5.jpg";
-import kanon_yano_6 from "./kanon-yano-6.jpg";
+const kanon_yano_1 = "/data/jav/idols/images/kanon-yano/kanon-yano-1.jpg";
+const kanon_yano_2 = "/data/jav/idols/images/kanon-yano/kanon-yano-2.jpg";
+const kanon_yano_3 = "/data/jav/idols/images/kanon-yano/kanon-yano-3.jpg";
+const kanon_yano_4 = "/data/jav/idols/images/kanon-yano/kanon-yano-4.jpg";
+const kanon_yano_5 = "/data/jav/idols/images/kanon-yano/kanon-yano-5.jpg";
+const kanon_yano_6 = "/data/jav/idols/images/kanon-yano/kanon-yano-6.jpg";
 
 export {
   kanon_yano_1,

@@ -1,10 +1,10 @@
-import nozomi_takei_1 from "./nozomi-takei-1.jpeg";
-import nozomi_takei_2 from "./nozomi-takei-2.jpeg";
-import nozomi_takei_3 from "./nozomi-takei-3.jpeg";
-import nozomi_takei_4 from "./nozomi-takei-4.jpeg";
-import nozomi_takei_5 from "./nozomi-takei-5.jpeg";
-import nozomi_takei_6 from "./nozomi-takei-6.jpeg";
-import nozomi_takei_7 from "./nozomi-takei-7.jpeg";
+const nozomi_takei_1 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-1.jpeg";
+const nozomi_takei_2 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-2.jpeg";
+const nozomi_takei_3 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-3.jpeg";
+const nozomi_takei_4 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-4.jpeg";
+const nozomi_takei_5 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-5.jpeg";
+const nozomi_takei_6 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-6.jpeg";
+const nozomi_takei_7 = "/data/jav/idols/images/nozomi-takei/nozomi-takei-7.jpeg";
 
 export {
   nozomi_takei_1,

@@ -1,11 +1,11 @@
-import mugi_kobato_1 from "./mugi-kobato-1.jpeg";
-import mugi_kobato_2 from "./mugi-kobato-2.jpeg";
-import mugi_kobato_3 from "./mugi-kobato-3.jpeg";
-import mugi_kobato_4 from "./mugi-kobato-4.jpeg";
-import mugi_kobato_5 from "./mugi-kobato-5.jpeg";
-import mugi_kobato_6 from "./mugi-kobato-6.jpeg";
-import mugi_kobato_7 from "./mugi-kobato-7.jpeg";
-import mugi_kobato_8 from "./mugi-kobato-8.jpeg";
+const mugi_kobato_1 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-1.jpeg";
+const mugi_kobato_2 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-2.jpeg";
+const mugi_kobato_3 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-3.jpeg";
+const mugi_kobato_4 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-4.jpeg";
+const mugi_kobato_5 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-5.jpeg";
+const mugi_kobato_6 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-6.jpeg";
+const mugi_kobato_7 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-7.jpeg";
+const mugi_kobato_8 = "/data/jav/idols/images/mugi-kobato/mugi-kobato-8.jpeg";
 
 export {
   mugi_kobato_1,

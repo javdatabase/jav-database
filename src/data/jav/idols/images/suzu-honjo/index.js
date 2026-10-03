@@ -1,13 +1,13 @@
-import suzu_honjo_1 from "./suzu-honjo-1.jpg";
-import suzu_honjo_2 from "./suzu-honjo-2.jpg";
-import suzu_honjo_3 from "./suzu-honjo-3.jpg";
-import suzu_honjo_4 from "./suzu-honjo-4.jpg";
-import suzu_honjo_5 from "./suzu-honjo-5.jpg";
-import suzu_honjo_6 from "./suzu-honjo-6.jpg";
-import suzu_honjo_7 from "./suzu-honjo-7.jpg";
-import suzu_honjo_8 from "./suzu-honjo-8.jpg";
-import suzu_honjo_9 from "./suzu-honjo-9.jpg";
-import suzu_honjo_10 from "./suzu-honjo-10.jpg";
+const suzu_honjo_1 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-1.jpg";
+const suzu_honjo_2 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-2.jpg";
+const suzu_honjo_3 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-3.jpg";
+const suzu_honjo_4 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-4.jpg";
+const suzu_honjo_5 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-5.jpg";
+const suzu_honjo_6 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-6.jpg";
+const suzu_honjo_7 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-7.jpg";
+const suzu_honjo_8 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-8.jpg";
+const suzu_honjo_9 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-9.jpg";
+const suzu_honjo_10 = "/data/jav/idols/images/suzu-honjo/suzu-honjo-10.jpg";
 
 export {
   suzu_honjo_1,

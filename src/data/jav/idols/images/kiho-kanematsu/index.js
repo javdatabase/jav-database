@@ -1,14 +1,14 @@
-import kiho_kanematsu_1 from "./kiho-kanematsu-1.jpg";
-import kiho_kanematsu_2 from "./kiho-kanematsu-2.jpg";
-import kiho_kanematsu_3 from "./kiho-kanematsu-3.jpg";
-import kiho_kanematsu_4 from "./kiho-kanematsu-4.jpeg";
-import kiho_kanematsu_5 from "./kiho-kanematsu-5.jpeg";
-import kiho_kanematsu_6 from "./kiho-kanematsu-6.jpeg";
-import kiho_kanematsu_7 from "./kiho-kanematsu-7.jpg";
-import kiho_kanematsu_8 from "./kiho-kanematsu-8.jpg";
-import kiho_kanematsu_9 from "./kiho-kanematsu-9.jpg";
-import kiho_kanematsu_10 from "./kiho-kanematsu-10.jpg";
-import kiho_kanematsu_11 from "./kiho-kanematsu-11.jpg";
+const kiho_kanematsu_1 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-1.jpg";
+const kiho_kanematsu_2 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-2.jpg";
+const kiho_kanematsu_3 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-3.jpg";
+const kiho_kanematsu_4 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-4.jpeg";
+const kiho_kanematsu_5 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-5.jpeg";
+const kiho_kanematsu_6 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-6.jpeg";
+const kiho_kanematsu_7 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-7.jpg";
+const kiho_kanematsu_8 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-8.jpg";
+const kiho_kanematsu_9 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-9.jpg";
+const kiho_kanematsu_10 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-10.jpg";
+const kiho_kanematsu_11 = "/data/jav/idols/images/kiho-kanematsu/kiho-kanematsu-11.jpg";
 
 export {
   kiho_kanematsu_1,

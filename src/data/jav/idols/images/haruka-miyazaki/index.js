@@ -1,9 +1,9 @@
-import haruka_miyazaki_1 from "./haruka-miyazaki-1.jpeg";
-import haruka_miyazaki_2 from "./haruka-miyazaki-2.jpeg";
-import haruka_miyazaki_3 from "./haruka-miyazaki-3.jpeg";
-import haruka_miyazaki_4 from "./haruka-miyazaki-4.jpeg";
-import haruka_miyazaki_5 from "./haruka-miyazaki-5.jpeg";
-import haruka_miyazaki_6 from "./haruka-miyazaki-6.jpeg";
+const haruka_miyazaki_1 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-1.jpeg";
+const haruka_miyazaki_2 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-2.jpeg";
+const haruka_miyazaki_3 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-3.jpeg";
+const haruka_miyazaki_4 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-4.jpeg";
+const haruka_miyazaki_5 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-5.jpeg";
+const haruka_miyazaki_6 = "/data/jav/idols/images/haruka-miyazaki/haruka-miyazaki-6.jpeg";
 
 export {
   haruka_miyazaki_1,

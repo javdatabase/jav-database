@@ -1,14 +1,14 @@
-import ichika_1 from "./ichika-1.jpeg";
-import ichika_2 from "./ichika-2.jpeg";
-import ichika_3 from "./ichika-3.jpeg";
-import ichika_4 from "./ichika-4.jpeg";
-import ichika_5 from "./ichika-5.jpeg";
-import ichika_6 from "./ichika-6.jpeg";
-import ichika_7 from "./ichika-7.jpeg";
-import ichika_8 from "./ichika-8.jpeg";
-import ichika_9 from "./ichika-9.jpeg";
-import ichika_10 from "./ichika-10.jpeg";
-import ichika_11 from "./ichika-11.jpeg";
+const ichika_1 = "/data/jav/idols/images/ichika/ichika-1.jpeg";
+const ichika_2 = "/data/jav/idols/images/ichika/ichika-2.jpeg";
+const ichika_3 = "/data/jav/idols/images/ichika/ichika-3.jpeg";
+const ichika_4 = "/data/jav/idols/images/ichika/ichika-4.jpeg";
+const ichika_5 = "/data/jav/idols/images/ichika/ichika-5.jpeg";
+const ichika_6 = "/data/jav/idols/images/ichika/ichika-6.jpeg";
+const ichika_7 = "/data/jav/idols/images/ichika/ichika-7.jpeg";
+const ichika_8 = "/data/jav/idols/images/ichika/ichika-8.jpeg";
+const ichika_9 = "/data/jav/idols/images/ichika/ichika-9.jpeg";
+const ichika_10 = "/data/jav/idols/images/ichika/ichika-10.jpeg";
+const ichika_11 = "/data/jav/idols/images/ichika/ichika-11.jpeg";
 
 export {
   ichika_1,

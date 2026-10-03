@@ -1,14 +1,14 @@
-import riri_nanatsumori_1 from "./riri-nanatsumori-1.jpg";
-import riri_nanatsumori_2 from "./riri-nanatsumori-2.jpg";
-import riri_nanatsumori_3 from "./riri-nanatsumori-3.jpg";
-import riri_nanatsumori_4 from "./riri-nanatsumori-4.jpg";
-import riri_nanatsumori_5 from "./riri-nanatsumori-5.jpg";
-import riri_nanatsumori_6 from "./riri-nanatsumori-6.jpg";
-import riri_nanatsumori_7 from "./riri-nanatsumori-7.jpg";
-import riri_nanatsumori_8 from "./riri-nanatsumori-8.jpg";
-import riri_nanatsumori_9 from "./riri-nanatsumori-9.jpg";
-import riri_nanatsumori_10 from "./riri-nanatsumori-10.jpg";
-import riri_nanatsumori_11 from "./riri-nanatsumori-11.jpg";
+const riri_nanatsumori_1 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-1.jpg";
+const riri_nanatsumori_2 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-2.jpg";
+const riri_nanatsumori_3 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-3.jpg";
+const riri_nanatsumori_4 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-4.jpg";
+const riri_nanatsumori_5 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-5.jpg";
+const riri_nanatsumori_6 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-6.jpg";
+const riri_nanatsumori_7 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-7.jpg";
+const riri_nanatsumori_8 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-8.jpg";
+const riri_nanatsumori_9 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-9.jpg";
+const riri_nanatsumori_10 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-10.jpg";
+const riri_nanatsumori_11 = "/data/jav/idols/images/riri-nanatsumori/riri-nanatsumori-11.jpg";
 
 export {
   riri_nanatsumori_1,

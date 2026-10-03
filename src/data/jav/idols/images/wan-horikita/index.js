@@ -1,9 +1,9 @@
-import wan_horikita_1 from "./wan-horikita-1.jpeg";
-import wan_horikita_2 from "./wan-horikita-2.jpeg";
-import wan_horikita_3 from "./wan-horikita-3.jpeg";
-import wan_horikita_4 from "./wan-horikita-4.jpeg";
-import wan_horikita_5 from "./wan-horikita-5.jpeg";
-import wan_horikita_6 from "./wan-horikita-6.jpeg";
+const wan_horikita_1 = "/data/jav/idols/images/wan-horikita/wan-horikita-1.jpeg";
+const wan_horikita_2 = "/data/jav/idols/images/wan-horikita/wan-horikita-2.jpeg";
+const wan_horikita_3 = "/data/jav/idols/images/wan-horikita/wan-horikita-3.jpeg";
+const wan_horikita_4 = "/data/jav/idols/images/wan-horikita/wan-horikita-4.jpeg";
+const wan_horikita_5 = "/data/jav/idols/images/wan-horikita/wan-horikita-5.jpeg";
+const wan_horikita_6 = "/data/jav/idols/images/wan-horikita/wan-horikita-6.jpeg";
 
 export {
   wan_horikita_1,
