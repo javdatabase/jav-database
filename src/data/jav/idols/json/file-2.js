@@ -1179,17 +1179,12 @@ const File2 = [
     name: "Mitsuki Akai",
     other: "Honoka Orihara",
     born: "22/09/1992",
-    height: "153 cm",
-    breast: "92 cm",
+    height: "155 cm",
+    breast: "98 cm",
     cup: "H-Cup",
-    waist: "58 cm",
-    hips: "84 cm",
-    styles: [
-      { tag: "Retired" },
-      { tag: "Pretty" },
-      { tag: "Killer Tits" },
-      { tag: "Slender" },
-    ],
+    waist: "56 cm",
+    hips: "86 cm",
+    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }, { tag: "Slender" }],
     album: [
       {
         picture:
