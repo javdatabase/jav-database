@@ -1,14 +1,14 @@
-import suzume_mino_1 from "./suzume-mino-1.jpg";
-import suzume_mino_2 from "./suzume-mino-2.jpg";
-import suzume_mino_3 from "./suzume-mino-3.jpg";
-import suzume_mino_4 from "./suzume-mino-4.jpg";
-import suzume_mino_5 from "./suzume-mino-5.jpg";
-import suzume_mino_6 from "./suzume-mino-6.jpg";
-import suzume_mino_7 from "./suzume-mino-7.jpg";
-import suzume_mino_8 from "./suzume-mino-8.jpg";
-import suzume_mino_9 from "./suzume-mino-9.jpg";
-import suzume_mino_10 from "./suzume-mino-10.jpg";
-import suzume_mino_11 from "./suzume-mino-11.jpg";
+const suzume_mino_1 = "/data/jav/idols/images/suzume-mino/suzume-mino-1.jpg";
+const suzume_mino_2 = "/data/jav/idols/images/suzume-mino/suzume-mino-2.jpg";
+const suzume_mino_3 = "/data/jav/idols/images/suzume-mino/suzume-mino-3.jpg";
+const suzume_mino_4 = "/data/jav/idols/images/suzume-mino/suzume-mino-4.jpg";
+const suzume_mino_5 = "/data/jav/idols/images/suzume-mino/suzume-mino-5.jpg";
+const suzume_mino_6 = "/data/jav/idols/images/suzume-mino/suzume-mino-6.jpg";
+const suzume_mino_7 = "/data/jav/idols/images/suzume-mino/suzume-mino-7.jpg";
+const suzume_mino_8 = "/data/jav/idols/images/suzume-mino/suzume-mino-8.jpg";
+const suzume_mino_9 = "/data/jav/idols/images/suzume-mino/suzume-mino-9.jpg";
+const suzume_mino_10 = "/data/jav/idols/images/suzume-mino/suzume-mino-10.jpg";
+const suzume_mino_11 = "/data/jav/idols/images/suzume-mino/suzume-mino-11.jpg";
 
 export {
   suzume_mino_1,

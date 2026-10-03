@@ -1,14 +1,14 @@
-import karen_kaede_1 from "./karen-kaede-1.jpg";
-import karen_kaede_2 from "./karen-kaede-2.jpg";
-import karen_kaede_3 from "./karen-kaede-3.jpg";
-import karen_kaede_4 from "./karen-kaede-4.jpg";
-import karen_kaede_5 from "./karen-kaede-5.jpg";
-import karen_kaede_6 from "./karen-kaede-6.jpg";
-import karen_kaede_7 from "./karen-kaede-7.jpg";
-import karen_kaede_8 from "./karen-kaede-8.jpg";
-import karen_kaede_9 from "./karen-kaede-9.jpg";
-import karen_kaede_10 from "./karen-kaede-10.jpg";
-import karen_kaede_11 from "./karen-kaede-11.jpg";
+const karen_kaede_1 = "/data/jav/idols/images/karen-kaede/karen-kaede-1.jpg";
+const karen_kaede_2 = "/data/jav/idols/images/karen-kaede/karen-kaede-2.jpg";
+const karen_kaede_3 = "/data/jav/idols/images/karen-kaede/karen-kaede-3.jpg";
+const karen_kaede_4 = "/data/jav/idols/images/karen-kaede/karen-kaede-4.jpg";
+const karen_kaede_5 = "/data/jav/idols/images/karen-kaede/karen-kaede-5.jpg";
+const karen_kaede_6 = "/data/jav/idols/images/karen-kaede/karen-kaede-6.jpg";
+const karen_kaede_7 = "/data/jav/idols/images/karen-kaede/karen-kaede-7.jpg";
+const karen_kaede_8 = "/data/jav/idols/images/karen-kaede/karen-kaede-8.jpg";
+const karen_kaede_9 = "/data/jav/idols/images/karen-kaede/karen-kaede-9.jpg";
+const karen_kaede_10 = "/data/jav/idols/images/karen-kaede/karen-kaede-10.jpg";
+const karen_kaede_11 = "/data/jav/idols/images/karen-kaede/karen-kaede-11.jpg";
 
 export {
   karen_kaede_1,

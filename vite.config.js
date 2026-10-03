@@ -1,20 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { compression } from "vite-plugin-compression2";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   plugins: [
-    react({
-      babel: {
-        plugins: ["babel-plugin-styled-components"],
-      },
-    }),
-    compression({
-      algorithm: "brotliCompress",
-      exclude: [/\.(br|gz|png|jpe?g|gif|svg|ico|woff2?)$/],
-      compressionOptions: { params: { [require("zlib").constants.BROTLI_PARAM_QUALITY]: 11 } },
-    }),
+    react(),
     VitePWA({
       registerType: "autoUpdate",
       manifest: false, // use existing public/manifest.json
@@ -22,8 +12,10 @@ export default defineConfig({
         // Precache only small static assets; large JS data chunks (some > 6 MB) are
         // excluded here and handled at runtime to avoid Workbox's 2 MiB precache limit.
         globPatterns: ["**/*.{css,html,ico,png,svg}"],
+        // Data images (public/data) are served directly, never precached
+        globIgnores: ["data/**"],
         navigateFallback: "index.html",
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/data\//],
         runtimeCaching: [
           {
             // JS chunks: serve from cache, refresh in background on each visit

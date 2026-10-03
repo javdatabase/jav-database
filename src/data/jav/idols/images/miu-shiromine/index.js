@@ -1,14 +1,14 @@
-import miu_shiromine_1 from "./miu-shiromine-1.jpeg";
-import miu_shiromine_2 from "./miu-shiromine-2.jpeg";
-import miu_shiromine_3 from "./miu-shiromine-3.jpg";
-import miu_shiromine_4 from "./miu-shiromine-4.jpg";
-import miu_shiromine_5 from "./miu-shiromine-5.jpg";
-import miu_shiromine_6 from "./miu-shiromine-6.jpg";
-import miu_shiromine_7 from "./miu-shiromine-7.jpeg";
-import miu_shiromine_8 from "./miu-shiromine-8.jpg";
-import miu_shiromine_9 from "./miu-shiromine-9.jpg";
-import miu_shiromine_10 from "./miu-shiromine-10.jpg";
-import miu_shiromine_11 from "./miu-shiromine-11.jpeg";
+const miu_shiromine_1 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-1.jpeg";
+const miu_shiromine_2 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-2.jpeg";
+const miu_shiromine_3 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-3.jpg";
+const miu_shiromine_4 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-4.jpg";
+const miu_shiromine_5 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-5.jpg";
+const miu_shiromine_6 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-6.jpg";
+const miu_shiromine_7 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-7.jpeg";
+const miu_shiromine_8 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-8.jpg";
+const miu_shiromine_9 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-9.jpg";
+const miu_shiromine_10 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-10.jpg";
+const miu_shiromine_11 = "/data/jav/idols/images/miu-shiromine/miu-shiromine-11.jpeg";
 
 export {
   miu_shiromine_1,

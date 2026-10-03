@@ -1,14 +1,14 @@
-import himari_1 from "./himari-1.jpg";
-import himari_2 from "./himari-2.jpg";
-import himari_3 from "./himari-3.jpg";
-import himari_4 from "./himari-4.jpg";
-import himari_5 from "./himari-5.jpg";
-import himari_6 from "./himari-6.jpg";
-import himari_7 from "./himari-7.jpg";
-import himari_8 from "./himari-8.jpg";
-import himari_9 from "./himari-9.jpg";
-import himari_10 from "./himari-10.jpg";
-import himari_11 from "./himari-11.jpg";
+const himari_1 = "/data/jav/idols/images/himari/himari-1.jpg";
+const himari_2 = "/data/jav/idols/images/himari/himari-2.jpg";
+const himari_3 = "/data/jav/idols/images/himari/himari-3.jpg";
+const himari_4 = "/data/jav/idols/images/himari/himari-4.jpg";
+const himari_5 = "/data/jav/idols/images/himari/himari-5.jpg";
+const himari_6 = "/data/jav/idols/images/himari/himari-6.jpg";
+const himari_7 = "/data/jav/idols/images/himari/himari-7.jpg";
+const himari_8 = "/data/jav/idols/images/himari/himari-8.jpg";
+const himari_9 = "/data/jav/idols/images/himari/himari-9.jpg";
+const himari_10 = "/data/jav/idols/images/himari/himari-10.jpg";
+const himari_11 = "/data/jav/idols/images/himari/himari-11.jpg";
 
 export {
   himari_1,

@@ -1,14 +1,14 @@
-import kaname_momojiri_1 from "./kaname-momojiri-1.jpg";
-import kaname_momojiri_2 from "./kaname-momojiri-2.jpg";
-import kaname_momojiri_3 from "./kaname-momojiri-3.jpg";
-import kaname_momojiri_4 from "./kaname-momojiri-4.jpg";
-import kaname_momojiri_5 from "./kaname-momojiri-5.jpg";
-import kaname_momojiri_6 from "./kaname-momojiri-6.jpg";
-import kaname_momojiri_7 from "./kaname-momojiri-7.jpg";
-import kaname_momojiri_8 from "./kaname-momojiri-8.jpg";
-import kaname_momojiri_9 from "./kaname-momojiri-9.jpg";
-import kaname_momojiri_10 from "./kaname-momojiri-10.jpg";
-import kaname_momojiri_11 from "./kaname-momojiri-11.jpg";
+const kaname_momojiri_1 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-1.jpg";
+const kaname_momojiri_2 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-2.jpg";
+const kaname_momojiri_3 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-3.jpg";
+const kaname_momojiri_4 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-4.jpg";
+const kaname_momojiri_5 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-5.jpg";
+const kaname_momojiri_6 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-6.jpg";
+const kaname_momojiri_7 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-7.jpg";
+const kaname_momojiri_8 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-8.jpg";
+const kaname_momojiri_9 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-9.jpg";
+const kaname_momojiri_10 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-10.jpg";
+const kaname_momojiri_11 = "/data/jav/idols/images/kaname-momojiri/kaname-momojiri-11.jpg";
 
 export {
   kaname_momojiri_1,

@@ -1,8 +1,8 @@
-import haruka_hakii_1 from "./haruka-hakii-1.jpg";
-import haruka_hakii_2 from "./haruka-hakii-2.jpg";
-import haruka_hakii_3 from "./haruka-hakii-3.jpg";
-import haruka_hakii_4 from "./haruka-hakii-4.jpg";
-import haruka_hakii_5 from "./haruka-hakii-5.jpg";
+const haruka_hakii_1 = "/data/jav/idols/images/haruka-hakii/haruka-hakii-1.jpg";
+const haruka_hakii_2 = "/data/jav/idols/images/haruka-hakii/haruka-hakii-2.jpg";
+const haruka_hakii_3 = "/data/jav/idols/images/haruka-hakii/haruka-hakii-3.jpg";
+const haruka_hakii_4 = "/data/jav/idols/images/haruka-hakii/haruka-hakii-4.jpg";
+const haruka_hakii_5 = "/data/jav/idols/images/haruka-hakii/haruka-hakii-5.jpg";
 
 export {
   haruka_hakii_1,

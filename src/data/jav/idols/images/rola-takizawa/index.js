@@ -1,11 +1,11 @@
-import rola_takizawa_1 from "./rola-takizawa-1.jpg";
-import rola_takizawa_2 from "./rola-takizawa-2.jpg";
-import rola_takizawa_3 from "./rola-takizawa-3.jpg";
-import rola_takizawa_4 from "./rola-takizawa-4.jpg";
-import rola_takizawa_5 from "./rola-takizawa-5.jpeg";
-import rola_takizawa_6 from "./rola-takizawa-6.jpg";
-import rola_takizawa_7 from "./rola-takizawa-7.jpg";
-import rola_takizawa_8 from "./rola-takizawa-8.jpeg";
+const rola_takizawa_1 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-1.jpg";
+const rola_takizawa_2 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-2.jpg";
+const rola_takizawa_3 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-3.jpg";
+const rola_takizawa_4 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-4.jpg";
+const rola_takizawa_5 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-5.jpeg";
+const rola_takizawa_6 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-6.jpg";
+const rola_takizawa_7 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-7.jpg";
+const rola_takizawa_8 = "/data/jav/idols/images/rola-takizawa/rola-takizawa-8.jpeg";
 
 export {
   rola_takizawa_1,

@@ -1,14 +1,14 @@
-import mai_kanami_1 from "./mai-kanami-1.jpg";
-import mai_kanami_2 from "./mai-kanami-2.jpg";
-import mai_kanami_3 from "./mai-kanami-3.jpg";
-import mai_kanami_4 from "./mai-kanami-4.jpg";
-import mai_kanami_5 from "./mai-kanami-5.jpg";
-import mai_kanami_6 from "./mai-kanami-6.jpg";
-import mai_kanami_7 from "./mai-kanami-7.jpg";
-import mai_kanami_8 from "./mai-kanami-8.jpg";
-import mai_kanami_9 from "./mai-kanami-9.jpg";
-import mai_kanami_10 from "./mai-kanami-10.jpg";
-import mai_kanami_11 from "./mai-kanami-11.jpg";
+const mai_kanami_1 = "/data/jav/idols/images/mai-kanami/mai-kanami-1.jpg";
+const mai_kanami_2 = "/data/jav/idols/images/mai-kanami/mai-kanami-2.jpg";
+const mai_kanami_3 = "/data/jav/idols/images/mai-kanami/mai-kanami-3.jpg";
+const mai_kanami_4 = "/data/jav/idols/images/mai-kanami/mai-kanami-4.jpg";
+const mai_kanami_5 = "/data/jav/idols/images/mai-kanami/mai-kanami-5.jpg";
+const mai_kanami_6 = "/data/jav/idols/images/mai-kanami/mai-kanami-6.jpg";
+const mai_kanami_7 = "/data/jav/idols/images/mai-kanami/mai-kanami-7.jpg";
+const mai_kanami_8 = "/data/jav/idols/images/mai-kanami/mai-kanami-8.jpg";
+const mai_kanami_9 = "/data/jav/idols/images/mai-kanami/mai-kanami-9.jpg";
+const mai_kanami_10 = "/data/jav/idols/images/mai-kanami/mai-kanami-10.jpg";
+const mai_kanami_11 = "/data/jav/idols/images/mai-kanami/mai-kanami-11.jpg";
 
 export {
   mai_kanami_1,

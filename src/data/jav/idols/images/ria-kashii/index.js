@@ -1,10 +1,10 @@
-import ria_kashii_1 from "./ria-kashii-1.jpg";
-import ria_kashii_2 from "./ria-kashii-2.jpg";
-import ria_kashii_3 from "./ria-kashii-3.jpg";
-import ria_kashii_4 from "./ria-kashii-4.jpg";
-import ria_kashii_5 from "./ria-kashii-5.jpg";
-import ria_kashii_6 from "./ria-kashii-6.jpg";
-import ria_kashii_7 from "./ria-kashii-7.jpg";
+const ria_kashii_1 = "/data/jav/idols/images/ria-kashii/ria-kashii-1.jpg";
+const ria_kashii_2 = "/data/jav/idols/images/ria-kashii/ria-kashii-2.jpg";
+const ria_kashii_3 = "/data/jav/idols/images/ria-kashii/ria-kashii-3.jpg";
+const ria_kashii_4 = "/data/jav/idols/images/ria-kashii/ria-kashii-4.jpg";
+const ria_kashii_5 = "/data/jav/idols/images/ria-kashii/ria-kashii-5.jpg";
+const ria_kashii_6 = "/data/jav/idols/images/ria-kashii/ria-kashii-6.jpg";
+const ria_kashii_7 = "/data/jav/idols/images/ria-kashii/ria-kashii-7.jpg";
 
 export {
   ria_kashii_1,

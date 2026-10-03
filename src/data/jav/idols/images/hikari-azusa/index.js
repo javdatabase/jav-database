@@ -1,14 +1,14 @@
-import hikari_azusa_1 from "./hikari-azusa-1.jpg";
-import hikari_azusa_2 from "./hikari-azusa-2.jpg";
-import hikari_azusa_3 from "./hikari-azusa-3.jpg";
-import hikari_azusa_4 from "./hikari-azusa-4.jpg";
-import hikari_azusa_5 from "./hikari-azusa-5.jpg";
-import hikari_azusa_6 from "./hikari-azusa-6.jpg";
-import hikari_azusa_7 from "./hikari-azusa-7.jpg";
-import hikari_azusa_8 from "./hikari-azusa-8.jpg";
-import hikari_azusa_9 from "./hikari-azusa-9.jpeg";
-import hikari_azusa_10 from "./hikari-azusa-10.jpeg";
-import hikari_azusa_11 from "./hikari-azusa-11.jpeg";
+const hikari_azusa_1 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-1.jpg";
+const hikari_azusa_2 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-2.jpg";
+const hikari_azusa_3 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-3.jpg";
+const hikari_azusa_4 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-4.jpg";
+const hikari_azusa_5 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-5.jpg";
+const hikari_azusa_6 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-6.jpg";
+const hikari_azusa_7 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-7.jpg";
+const hikari_azusa_8 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-8.jpg";
+const hikari_azusa_9 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-9.jpeg";
+const hikari_azusa_10 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-10.jpeg";
+const hikari_azusa_11 = "/data/jav/idols/images/hikari-azusa/hikari-azusa-11.jpeg";
 
 export {
   hikari_azusa_1,

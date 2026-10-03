@@ -1,14 +1,14 @@
-import momoko_maeda_1 from "./momoko-maeda-1.png";
-import momoko_maeda_2 from "./momoko-maeda-2.png";
-import momoko_maeda_3 from "./momoko-maeda-3.png";
-import momoko_maeda_4 from "./momoko-maeda-4.png";
-import momoko_maeda_5 from "./momoko-maeda-5.png";
-import momoko_maeda_6 from "./momoko-maeda-6.png";
-import momoko_maeda_7 from "./momoko-maeda-7.png";
-import momoko_maeda_8 from "./momoko-maeda-8.png";
-import momoko_maeda_9 from "./momoko-maeda-9.png";
-import momoko_maeda_10 from "./momoko-maeda-10.png";
-import momoko_maeda_11 from "./momoko-maeda-11.png";
+const momoko_maeda_1 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-1.png";
+const momoko_maeda_2 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-2.png";
+const momoko_maeda_3 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-3.png";
+const momoko_maeda_4 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-4.png";
+const momoko_maeda_5 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-5.png";
+const momoko_maeda_6 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-6.png";
+const momoko_maeda_7 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-7.png";
+const momoko_maeda_8 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-8.png";
+const momoko_maeda_9 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-9.png";
+const momoko_maeda_10 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-10.png";
+const momoko_maeda_11 = "/data/jav/idols/images/momoko-maeda/momoko-maeda-11.png";
 
 export {
   momoko_maeda_1,
