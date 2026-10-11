@@ -50,6 +50,7 @@ import * as ichika from "../images/ichika";
 import * as riho_agatsuma from "../images/riho-agatsuma";
 import * as mei_washio from "../images/mei-washio";
 import * as kokoro_asano from "../images/kokoro-asano";
+import * as miyu_sakuraka from "../images/miyu-sakuraka";
 
 const File4 = [
   {
@@ -2941,6 +2942,31 @@ const File4 = [
       { picture: kokoro_asano.kokoro_asano_9 },
       { picture: kokoro_asano.kokoro_asano_10 },
       { picture: kokoro_asano.kokoro_asano_11 },
+    ],
+  },
+  {
+    idIdol: "jai256",
+    avatar: miyu_sakuraka.miyu_sakuraka_7,
+    name: "Miyu Sakuraka",
+    other: "Rina Kashino",
+    born: "29/03/2001",
+    height: "166 cm",
+    breast: "88 cm",
+    cup: "D-Cup",
+    waist: "56 cm",
+    hips: "86 cm",
+    styles: [{ tag: "Retired" }, { tag: "Small Tits" }, { tag: "Slender" }],
+    album: [
+      { picture: miyu_sakuraka.miyu_sakuraka_2 },
+      { picture: miyu_sakuraka.miyu_sakuraka_1 },
+      { picture: miyu_sakuraka.miyu_sakuraka_4 },
+      { picture: miyu_sakuraka.miyu_sakuraka_5 },
+      { picture: miyu_sakuraka.miyu_sakuraka_6 },
+      { picture: miyu_sakuraka.miyu_sakuraka_3 },
+      { picture: miyu_sakuraka.miyu_sakuraka_8 },
+      { picture: miyu_sakuraka.miyu_sakuraka_9 },
+      { picture: miyu_sakuraka.miyu_sakuraka_10 },
+      { picture: miyu_sakuraka.miyu_sakuraka_11 },
     ],
   },
 ];

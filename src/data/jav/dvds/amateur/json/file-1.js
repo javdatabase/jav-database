@@ -1,5 +1,3 @@
-import { CCDV130, SSDV124 } from "../../main/images";
-
 const File1 = [
   {
     code: `CHRV-102`,
@@ -14,41 +12,6 @@ const File1 = [
     poster: `http://pics.dmm.co.jp/mono/movie/adult/opkt027/opkt027pl.jpg`,
     type: `Censored`,
     idols: [{ idIdol: "jai000", name: "Hikari Imai" }],
-  },
-  {
-    code: "BLK-514",
-    title: `MY CHIKUBI LICKING HANDJOB ... I'LL FLY ! LONG-LEGGED SLENDER GAL AV DEBUT WHO LONGS FOR A SLUT MIYU SAKURAKA`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/blk514/blk514pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "BLK-518",
-    title: `IF YOU OPEN THE FRONT DOOR , YOU'LL BE LEFT WITH A SLUT ! WE WILL DISPATCH A RUSHING GAL DELI TO M MAN KUN'S HOME! MIYU SAKURAKA`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/blk518/blk518pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "BLK-524",
-    title: `TOKYO GAL CUSTOMS CENTER MIYU SAKURAKA`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/blk524/blk524pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "BAB-036",
-    title: `FIRST SHOT SHY GAP MOE SAKURAKA MIYU`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/bab036/bab036pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "XRLE-024",
-    title: `TATTOOED GAL BITCH GIRLS ○ RAW BURI BURI MA ○ SEMEN IS PUT OUT UNTIL YOU GET TIRED OF THIS AND IT BECOMES A MEAT URINAL MIYU SAKURAKA`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/xrle024so/xrle024sopl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
   },
   {
     code: "MIFD-175",
@@ -144,28 +107,6 @@ const File1 = [
     idols: [{ idIdol: "jai000", name: "Mirai Yagami" }],
   },
   {
-    code: "GZAP-064",
-    title: `CLOSED ROOM KARAOKE APHRODISIAC MOLESTER GALS WHO CONTINUED TO BE FUCKED WHILE SHAKING IN SHAME IN FRONT OF THEIR FRIENDS ...`,
-    poster: "https://img66.pixhost.to/images/106/257981854_1658481l.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "HONB-232",
-    title: `NAIVE`,
-    poster:
-      "https://pics.dmm.co.jp/mono/movie/adult/h_1133honb232/h_1133honb232pl.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "GNAB-079",
-    title: `WHEN I ASKED THE DEFENSELESS GIRLS WHO CAME TO WASH WITH NO BRA TO SHOW ME THE GAME UNDERWEAR ... WILL YOU FORGIVE ME FROM THE HAPPENING SHAME PLAY OF BREAD STAINS TO VAGINAL CUM SHOT ? CREAMPIE VERIFICATION SP`,
-    poster: "https://img65.pixhost.to/images/87/252716258_1653786l.jpg",
-    type: "Censored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
     code: "JUL-931",
     title: `LOOKS GRACEFUL ... BIG BREASTS I-CUP X BIG BUTT 100CM SUPER SELFISH BODY HOUSEWIFE MAYU HASEGAWA 30 YEARS OLD AV DEBUT`,
     poster: "https://pics.dmm.co.jp/mono/movie/adult/jul931/jul931pl.jpg",
@@ -178,20 +119,6 @@ const File1 = [
     poster: "https://pics.dmm.co.jp/mono/movie/adult/vec530/vec530pl.jpg",
     type: "Censored",
     idols: [{ idIdol: "jai000", name: "Mayu Hasegawa" }],
-  },
-  {
-    code: "CCDV-130",
-    title: `CATWALK POISON CCDV 130 BUNNY COSPLAY SCHOOL`,
-    poster: CCDV130,
-    type: "Uncensored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
-  },
-  {
-    code: "SSDV-124",
-    title: `S MODEL SSDV 124 MY CHILDHOOD FRIEND'S GAL COMFORTED ME WITH A NAUGHTY LESSON`,
-    poster: SSDV124,
-    type: "Uncensored",
-    idols: [{ idIdol: "jai000", name: "Miyu Sakuraka" }],
   },
   {
     code: "SGA-157",
