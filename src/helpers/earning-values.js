@@ -31,7 +31,7 @@ const WeekEarnings = {
   starIdol: 9528944000 * 19.2,
   bestDvd: 350560000 * 19.2,
   bestIdol: 224436000 * 19.2,
-  sweetNight: 1290000000 * 19.2,
+  sweetNight: 1290000000 * 19.2 * 0.65,
   topGrowth: 204360000 * 19.2,
   topIdol: 224360000 * 19.2,
   hasDvd: 39780000 * 19.2,
