@@ -1995,6 +1995,20 @@ const File64 = [
     type: "Uncensored",
     idols: [{ idIdol: "jai256", name: "Miyu Sakuraka" }],
   },
+  {
+    code: "CJOD-535",
+    title: `FILMING SEX IN A HOT SPRING: A LEWD TRIP WITH UNPROTECTED SEX. AYATSUKI NANAO`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/cjod535/cjod535pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai246", name: "Nao Satsuki" }],
+  },
+  {
+    code: "CJOD-539",
+    title: `[LONG TAKE] [MASTURBATION FOCUSED] YUI HATANO'S EXTREMELY VULGAR AND SLUTTY CUMSHOT SEX WITH EXTREME ANGLES YUI HATANO`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/cjod539/cjod539pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai001", name: "Yui Hatano" }],
+  },
 ];
 
 export default File64;
