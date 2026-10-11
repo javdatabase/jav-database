@@ -128,7 +128,14 @@ const TOP_POINT_GROWTH_IDS = new Set([
   "jai249",
   "jai256",
 ]);
-const TOP_IDOL_IDS = new Set(["jai256"]);
+const TOP_IDOL_IDS = new Set([
+  "jai230",
+  "jai237",
+  "jai243",
+  "jai246",
+  "jai251",
+  "jai256",
+]);
 const HAS_DVD_IDS = new Set([
   "jai001",
   "jai009",
