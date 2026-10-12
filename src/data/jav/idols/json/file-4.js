@@ -2286,7 +2286,14 @@ const File4 = [
     cup: "H-Cup",
     waist: "56 cm",
     hips: "86 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
     album: [
       { picture: nene_misumi.nene_misumi_2 },
       { picture: nene_misumi.nene_misumi_3 },
