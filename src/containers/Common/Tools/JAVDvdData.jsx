@@ -9,6 +9,7 @@ import styled from "styled-components";
 
 import ShortIdols from "../../../helpers/short-idols";
 import { getIdolRank } from "../../../services/jav/common.service";
+import { IS_DVD_CODE_EXIST } from "../../../services/jav/dvds/common.service";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
@@ -27,7 +28,7 @@ import {
   Green,
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
-import { Large, XLarge, XXLarge } from "../../../themes/font";
+import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -96,6 +97,13 @@ const Label = styled.div`
   margin-bottom: 20px;
 `;
 
+const Error = styled.div`
+  color: ${Red};
+  font-size: ${Regular};
+  font-weight: bold;
+  margin-top: 10px;
+`;
+
 const TextareaCustom = styled(Textarea)`
   width: 100%;
 `;
@@ -150,6 +158,8 @@ function JAVDvdDataTool() {
   const [idols, setIdols] = useState(cache.idols ?? null);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  const isCodeExist = useMemo(() => IS_DVD_CODE_EXIST(code), [code]);
 
   useEffect(() => {
     sessionStorage.setItem(
@@ -219,6 +229,7 @@ function JAVDvdDataTool() {
               value={code}
               onChange={(e) => setCode(e.target.value.trim().toUpperCase())}
             />
+            {isCodeExist && <Error>Code is exist</Error>}
           </Content>
           <Content>
             <TextareaCustom

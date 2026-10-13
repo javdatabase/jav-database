@@ -11,6 +11,7 @@ import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import ShortIdols from "../../../helpers/short-idols";
 import { getIdolRank } from "../../../services/jav/common.service";
+import { IS_DVD_CODE_EXIST } from "../../../services/jav/dvds/common.service";
 import {
   Black,
   Green,
@@ -23,7 +24,7 @@ import {
   White,
   Yellow,
 } from "../../../themes/colors";
-import { Large, XLarge, XXLarge } from "../../../themes/font";
+import { Large, Regular, XLarge, XXLarge } from "../../../themes/font";
 import { center, fadeIn } from "../../../themes/styled";
 
 const Container = styled.div`
@@ -91,6 +92,13 @@ const Label = styled.div`
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
+`;
+
+const Error = styled.div`
+  color: ${Red};
+  font-size: ${Regular};
+  font-weight: bold;
+  margin-top: 10px;
 `;
 
 const TextareaCustom = styled(Textarea)`
@@ -169,6 +177,7 @@ function GetJAVDvdDataTool() {
   const [sources, setSources] = useState("");
   const [dvds, setDvds] = useState(cache.dvds ?? []);
   const [idols, setIdols] = useState(null);
+  const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const timer = useRef();
 
@@ -222,6 +231,12 @@ function GetJAVDvdDataTool() {
       [],
     );
 
+    if (IS_DVD_CODE_EXIST(code)) {
+      setError(`Code ${code.toUpperCase()} is exist`);
+      return;
+    }
+    setError("");
+
     let temp;
     if (code && title && poster) {
       temp = {
@@ -251,6 +266,8 @@ function GetJAVDvdDataTool() {
   useEffect(() => {
     if (sources.trim()) {
       parseSourceToDvd(sources);
+    } else {
+      setError("");
     }
   }, [sources, parseSourceToDvd]);
 
@@ -362,6 +379,7 @@ function GetJAVDvdDataTool() {
               value={sources}
               onChange={(e) => setSources(e.target.value)}
             />
+            {error && <Error>{error}</Error>}
           </Content>
           <SelectCustom
             isMulti={true}
