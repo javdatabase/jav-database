@@ -51,6 +51,7 @@ import * as riho_agatsuma from "../images/riho-agatsuma";
 import * as mei_washio from "../images/mei-washio";
 import * as kokoro_asano from "../images/kokoro-asano";
 import * as miyu_sakuraka from "../images/miyu-sakuraka";
+import * as sora_komatsu from "../images/sora-komatsu";
 
 const File4 = [
   {
@@ -2974,6 +2975,31 @@ const File4 = [
       { picture: miyu_sakuraka.miyu_sakuraka_9 },
       { picture: miyu_sakuraka.miyu_sakuraka_10 },
       { picture: miyu_sakuraka.miyu_sakuraka_11 },
+    ],
+  },
+  {
+    idIdol: "jai257",
+    avatar: sora_komatsu.sora_komatsu_1,
+    name: "Sora Komatsu",
+    other: "",
+    born: "02/05/2001",
+    height: "160 cm",
+    breast: "88 cm",
+    cup: "G-Cup",
+    waist: "55 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Teens" }, { tag: "Killer Tits" }, { tag: "Slender" }],
+    album: [
+      { picture: sora_komatsu.sora_komatsu_2 },
+      { picture: sora_komatsu.sora_komatsu_3 },
+      { picture: sora_komatsu.sora_komatsu_4 },
+      { picture: sora_komatsu.sora_komatsu_5 },
+      { picture: sora_komatsu.sora_komatsu_6 },
+      { picture: sora_komatsu.sora_komatsu_7 },
+      { picture: sora_komatsu.sora_komatsu_8 },
+      { picture: sora_komatsu.sora_komatsu_9 },
+      { picture: sora_komatsu.sora_komatsu_10 },
+      { picture: sora_komatsu.sora_komatsu_11 },
     ],
   },
 ];

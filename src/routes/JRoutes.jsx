@@ -36,6 +36,10 @@ const LuckyBox = lazy(() =>
   componentLoader(() => import("../containers/JAV/Home/LuckyBox")),
 );
 
+const Spin = lazy(() =>
+  componentLoader(() => import("../containers/JAV/Home/Spin")),
+);
+
 const BestIdols = lazy(() =>
   componentLoader(() => import("../containers/JAV/Idols/BestIdols")),
 );
@@ -83,6 +87,7 @@ function JRoutes() {
         <Route index element={<Navigate to="/jav/home" replace />} />
         <Route path="home" element={<Home />} />
         <Route path="lucky-box" element={<LuckyBox />} />
+        <Route path="spin" element={<Spin />} />
         <Route path="best-idols" element={<BestIdols />} />
         <Route path="top-earnings" element={<TopEarnings />} />
         <Route path="ranking" element={<Ranking />} />

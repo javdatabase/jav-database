@@ -94,6 +94,11 @@ function Layout() {
       return "Home";
     } else if (matchPath({ path: "/jav/lucky-box" }, path)) {
       return "Lucky Box";
+    } else if (
+      matchPath({ path: "/jav/spin" }, path) ||
+      matchPath({ path: "/upv/spin" }, path)
+    ) {
+      return "Spin";
     } else if (matchPath({ path: "/jav/best-idols" }, path)) {
       return `${BEST_IDOL_IDS.size} Best Idols`;
     } else if (matchPath({ path: "/jav/ranking" }, path)) {

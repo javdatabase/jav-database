@@ -22,6 +22,7 @@ import OnlineVideoIcon from "../../assets/images/ic_online_video/ic_online_video
 import MedalIcon from "../../assets/images/ic_medal/ic_medal.svg";
 import NextIcon from "../../assets/images/ic_next/ic_next.svg";
 import SwapIcon from "../../assets/images/ic_swap/ic_swap.svg";
+import WheelIcon from "../../assets/images/ic_wheel/ic_wheel.svg";
 
 import { Black, White, Grey, Blue, Pink, Orange } from "../../themes/colors";
 import { center } from "../../themes/styled";
@@ -197,6 +198,11 @@ function Navbar({ show, toggleMenu }) {
               icon: HomeIcon,
             },
             {
+              path: "/jav/spin",
+              title: "Spin",
+              icon: WheelIcon,
+            },
+            {
               path: "/jav/ranking",
               title: "Ranking",
               icon: RankingIcon,
@@ -242,6 +248,11 @@ function Navbar({ show, toggleMenu }) {
               path: "/upv/home",
               title: `Home`,
               icon: HomeIcon,
+            },
+            {
+              path: "/upv/spin",
+              title: "Spin",
+              icon: WheelIcon,
             },
             {
               path: "/upv/top-earnings",

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import { Black, White, LightPurple, DarkPurple, Pink, Orange } from "./colors";
 import { center, fadeIn } from "./styled";
-import { Regular, XXLarge } from "./font";
+import { Regular, XLarge, XXLarge } from "./font";
 
 // Route-level full-screen loading overlay
 export const ContainerLoading = styled.div`
@@ -435,5 +435,68 @@ export const VirtuosoListWrapper = styled.div`
       ${(props) => props.$toColor}
     );
     border-radius: 10px;
+  }
+`;
+
+export const SpinControlBar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  animation: ${fadeIn} 0.8s ease-in-out;
+
+  @media (max-width: 640px) {
+    padding: 0 16px;
+  }
+`;
+
+export const SpinLastPick = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: ${White};
+  font-size: ${Regular};
+`;
+
+export const SpinLastPickName = styled.span`
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: ${White};
+  background: ${(props) => props.$color};
+`;
+
+export const SpinButton = styled.button`
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: Fredoka One;
+  font-size: ${Regular};
+  color: ${White};
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    ${(props) => props.$fromColor},
+    ${(props) => props.$toColor}
+  );
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+`;
+
+export const SpinPoolTitle = styled.div`
+  padding: 30px 20px 0;
+  color: ${White};
+  font-size: ${XLarge};
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    padding: 16px 12px 0;
   }
 `;

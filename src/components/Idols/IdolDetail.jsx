@@ -3,7 +3,11 @@ import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
-import { getIdolRank, checkBestIdol } from "../../services/jav/common.service";
+import {
+  getIdolRank,
+  checkBestIdol,
+  checkVideo,
+} from "../../services/jav/common.service";
 import { IDOL_PROFILE } from "../../services/jav/idols.service";
 import Backdrop from "../UI/Backdrop/Backdrop";
 import Image from "../Image/Image";
@@ -132,6 +136,34 @@ const DvdItem = styled.div`
   flex-direction: column;
 `;
 
+const PosterContainer = styled.div`
+  position: relative;
+
+  @media (max-width: 600px) {
+    width: 100%;
+  }
+`;
+
+const VideoButtonLink = styled(Link)`
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  ${center};
+  width: 25px;
+  height: 25px;
+  border-radius: 25px;
+  background: ${Yellow};
+`;
+
+const Dot = styled.span`
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 10px solid ${Black};
+  margin-left: 3px;
+`;
+
 const PosterDvd = styled(DvdPoster)`
   width: clamp(60px, 7.5vw, 120px);
   aspect-ratio: 3 / 2;
@@ -175,18 +207,18 @@ const ViewProfile = styled(Link)`
   }
 `;
 
-function IdolDetail({ show, toggleModal, data }) {
+function IdolDetail({ show, toggleModal, data, showVideos = false }) {
   const location = useLocation();
 
-  const dvds = useMemo(
-    () =>
-      data
-        ? IDOL_PROFILE(data.idIdol, false).dvds.filter(
-            (_item, index) => index < 6,
-          )
-        : [],
-    [data],
-  );
+  const { dvds, videos } = useMemo(() => {
+    if (!data) return { dvds: [], videos: [] };
+    const all = IDOL_PROFILE(data.idIdol, false).dvds;
+    if (!showVideos) return { dvds: all.slice(0, 6), videos: [] };
+    return {
+      dvds: all.filter((item) => !checkVideo(item.code)).slice(0, 6),
+      videos: all.filter((item) => checkVideo(item.code)).slice(0, 6),
+    };
+  }, [data, showVideos]);
 
   const controlModal = useCallback(
     (event) => {
@@ -279,6 +311,23 @@ function IdolDetail({ show, toggleModal, data }) {
             </DvdItem>
           ))}
         </DvdWrapper>
+        {videos.length > 0 && (
+          <DvdWrapper>
+            {videos.map((item) => (
+              <DvdItem key={item.code}>
+                <PosterContainer>
+                  <PosterDvd src={item.poster} />
+                  <VideoButtonLink to={`/jav/video/${item.code}`}>
+                    <Dot />
+                  </VideoButtonLink>
+                </PosterContainer>
+                <CodeDvd onClick={() => copyToClipboard(item.code)}>
+                  {item.code}
+                </CodeDvd>
+              </DvdItem>
+            ))}
+          </DvdWrapper>
+        )}
       </Container>
     </Fragment>,
     document.body,

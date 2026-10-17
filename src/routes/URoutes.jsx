@@ -36,6 +36,10 @@ const LuckyBox = lazy(() =>
   componentLoader(() => import("../containers/UPV/Home/LuckyBox")),
 );
 
+const Spin = lazy(() =>
+  componentLoader(() => import("../containers/UPV/Home/Spin")),
+);
+
 const Stars = lazy(() =>
   componentLoader(() => import("../containers/UPV/Stars/Stars")),
 );
@@ -55,6 +59,7 @@ function URoutes() {
         <Route index element={<Navigate to="/upv/home" replace />} />
         <Route path="home" element={<Home />} />
         <Route path="lucky-box" element={<LuckyBox />} />
+        <Route path="spin" element={<Spin />} />
         <Route path="top-earnings" element={<TopEarnings />} />
         <Route path="stars" element={<Stars />} />
         <Route path="star/:id/*" element={<Star />} />
