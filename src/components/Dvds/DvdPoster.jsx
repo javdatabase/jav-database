@@ -14,7 +14,6 @@ import SexyShadowBackground from "../../assets/images/bg_sexy_shadow/bg_sexy_sha
 import { White } from "../../themes/colors";
 import { center } from "../../themes/styled";
 
-// URLs that loaded successfully this session — skip spinner on remount.
 const imageCache = new Set();
 
 const Dummy = styled.div`
@@ -39,7 +38,6 @@ function DvdPoster({ src, ...props }) {
   useEffect(() => {
     const newSource = src || SexyShadowBackground;
 
-    // Already cached this session — show immediately, no spinner.
     if (imageCache.has(newSource)) {
       setSource(newSource);
       setDummy(false);
@@ -50,7 +48,6 @@ function DvdPoster({ src, ...props }) {
     setReload(false);
     timer.current = setTimeout(() => {
       setSource(newSource);
-      // Force <img> remount so onLoad always fires even when src is unchanged.
       setLoadKey((k) => k + 1);
     }, 500);
 
@@ -60,7 +57,6 @@ function DvdPoster({ src, ...props }) {
   }, [src]);
 
   const handleLoad = useCallback(() => {
-    // Cancel any pending remount timer — image already loaded.
     timer.current && clearTimeout(timer.current);
     if (source && source === (src || SexyShadowBackground)) imageCache.add(source);
     setDummy(false);

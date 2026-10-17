@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import styled from "styled-components";
 
-import { Grey } from "../../../themes/colors";
+import { Grey, White } from "../../../themes/colors";
 import { Large } from "../../../themes/font";
 
 const InputCustom = styled.input`
@@ -23,6 +23,12 @@ const InputCustom = styled.input`
   &::placeholder {
     color: ${Grey};
     opacity: 1;
+  }
+
+  &:disabled {
+    background: ${White};
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `;
 

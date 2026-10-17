@@ -14,8 +14,6 @@ import { getEarningIdol, getBonusEarnings } from "./earnings.service";
 
 const SIZE_IDOLS = Idols.length;
 
-// --- Lazy computed values (computed on first access, cached forever) ---
-
 const getAllIdolsDetail = createLazy(() => getAllIdolsDetailImpl());
 
 const getBestIdols = createLazy(() =>
@@ -87,8 +85,6 @@ const getTotalIdolEarnings = createLazy(() =>
     0,
   ),
 );
-
-// --- Service functions (use raw data directly — no lazy needed) ---
 
 const ALL_IDOLS_BY_PAGE = (
   name,

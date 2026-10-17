@@ -7,7 +7,6 @@ import React, {
   useCallback,
 } from "react";
 import styled from "styled-components";
-import Cookies from "js-cookie";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDebouncedCallback } from "use-debounce";
 
@@ -16,6 +15,7 @@ import { modelStyle } from "../../../helpers/render-color";
 import { checkBestIdol } from "../../../services/jav/common.service";
 import { SPIN_IDOLS, findSpinIdol } from "../../../services/jav/spin.service";
 import { pickWeighted } from "../../../utils/weighted-random";
+import useSpinHistory from "../../../hooks/useSpinHistory";
 import Input from "../../../components/UI/Input/Input";
 import Select from "../../../components/UI/Select/Select";
 import SpinReel from "../../../components/UI/SpinReel/SpinReel";
@@ -47,9 +47,11 @@ import {
   SpinLastPick,
   SpinLastPickName,
   SpinButton,
-  SpinPoolTitle,
+  SpinSectionTitle,
+  SpinHistoryList,
 } from "../../../themes/components";
 
+const STORAGE_HISTORY = "jav-spin-history";
 const COOKIE_COUNT = "jav-spin-count";
 const COOKIE_LAST = "jav-spin-last";
 
@@ -75,8 +77,13 @@ function Spin() {
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
   const [spinning, setSpinning] = useState(false);
-  const [count, setCount] = useState(() => Number(Cookies.get(COOKIE_COUNT) || 0));
-  const [lastPick, setLastPick] = useState(() => findSpinIdol(Cookies.get(COOKIE_LAST) ?? ""));
+  const { history, addPick, clearHistory } = useSpinHistory({
+    storageKey: STORAGE_HISTORY,
+    legacyLastKey: COOKIE_LAST,
+    legacyCountKey: COOKIE_COUNT,
+    findItem: findSpinIdol,
+  });
+  const lastPick = history[0] ?? null;
   const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
   const [localWaist, setLocalWaist] = useState(location.state?.waist ?? "");
   const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
@@ -146,15 +153,11 @@ function Spin() {
 
   const handleEnd = useCallback(
     (winner) => {
-      const next = count + 1;
-      Cookies.set(COOKIE_COUNT, String(next));
-      Cookies.set(COOKIE_LAST, winner.idIdol);
-      setCount(next);
-      setLastPick(winner);
+      addPick(winner.idIdol);
       setSpinning(false);
       handleChangeData(winner);
     },
-    [count, handleChangeData]
+    [addPick, handleChangeData]
   );
 
   const renderTile = useCallback(
@@ -247,7 +250,7 @@ function Spin() {
             />
             <SpinControlBar>
               <SpinLastPick>
-                Last pick ({count}):
+                Last pick:
                 {lastPick ? (
                   <SpinLastPickName
                     $color={getIdolColor(lastPick)}
@@ -268,7 +271,32 @@ function Spin() {
                 {spinning ? "Spinning..." : lastPick ? "Spin again" : "Spin"}
               </SpinButton>
             </SpinControlBar>
-            <SpinPoolTitle>Pool ({idols.length})</SpinPoolTitle>
+            {history.length > 0 && (
+              <Fragment>
+                <SpinSectionTitle>
+                  History ({history.length})
+                  <FilterToggleButton
+                    $fromColor={Pink}
+                    $toColor={Orange}
+                    onClick={spinning ? undefined : clearHistory}
+                  >
+                    Clear
+                  </FilterToggleButton>
+                </SpinSectionTitle>
+                <SpinHistoryList>
+                  {history.map((item, index) => (
+                    <SpinLastPickName
+                      key={`${history.length - index}-${item.idIdol}`}
+                      $color={getIdolColor(item)}
+                      onClick={() => handleChangeData(item)}
+                    >
+                      #{history.length - index} {item.name}
+                    </SpinLastPickName>
+                  ))}
+                </SpinHistoryList>
+              </Fragment>
+            )}
+            <SpinSectionTitle>Pool ({idols.length})</SpinSectionTitle>
             <IdolGrid>
               {idols.map((item) => (
                 <IdolItem key={item.idIdol}>

@@ -5,7 +5,6 @@ import { Black, White, LightPurple, DarkPurple, Pink, Orange } from "./colors";
 import { center, fadeIn } from "./styled";
 import { Regular, XLarge, XXLarge } from "./font";
 
-// Route-level full-screen loading overlay
 export const ContainerLoading = styled.div`
   position: absolute;
   z-index: 9999;
@@ -17,12 +16,10 @@ export const ContainerLoading = styled.div`
   ${center}
 `;
 
-// Loading spinner image inside ContainerLoading
 export const LoadingIconStyled = styled.img`
   width: 150px;
 `;
 
-// Route-level 404 page container
 export const ContainerNotFound = styled.div`
   width: 100%;
   height: 100%;
@@ -34,7 +31,6 @@ export const ContainerNotFound = styled.div`
   text-align: center;
 `;
 
-// In-list "no results" message (used inside scrollable containers)
 export const NotFoundMessage = styled.div`
   width: 100%;
   height: 200px;
@@ -43,7 +39,6 @@ export const NotFoundMessage = styled.div`
   font-style: italic;
 `;
 
-// DVD / Video grid — 6 columns desktop, 4 at 1200px, 2 at mobile
 export const DvdGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -63,7 +58,6 @@ export const DvdGrid = styled.div`
   }
 `;
 
-// Idol / Star grid — 5 columns desktop, 3 at 1200px, 2 at mobile
 export const IdolStarGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -83,29 +77,24 @@ export const IdolStarGrid = styled.div`
   }
 `;
 
-// Single grid cell — centered flex column with fade-in
 export const GridItem = styled.div`
   ${center}
   width: 100%;
   animation: ${fadeIn} 1s linear;
 `;
 
-// Grid cell for DVD grids (same as GridItem)
 export const DvdItem = GridItem;
 
-// GridItem with side padding for ranking/earnings lists
 export const GridItemPadded = styled(GridItem)`
   padding: 0 20px;
   box-sizing: border-box;
 `;
 
-// Pagination wrapper at bottom of scrollable lists
 export const PaginationContainer = styled.div`
   ${center}
   margin-bottom: 5px;
 `;
 
-// Best idol ribbon badge (used as Link)
 export const BadgeIdol = styled(Link)`
   position: absolute;
   top: -4px;
@@ -121,7 +110,6 @@ export const BadgeIdol = styled(Link)`
   color: ${White};
 `;
 
-// Full-screen overlay for mobile bottom sheets
 export const DvdsSheetBackdrop = styled.div`
   position: fixed;
   top: 0;
@@ -132,7 +120,6 @@ export const DvdsSheetBackdrop = styled.div`
   background: rgba(0, 0, 0, 0.5);
 `;
 
-// Mobile bottom sheet panel for DVD lists
 export const DvdsSheet = styled.div`
   position: fixed;
   bottom: 0;
@@ -153,7 +140,6 @@ export const DvdsSheet = styled.div`
   overflow-y: auto;
 `;
 
-// Scrollable container without filter bar — Orange/Pink scrollbar
 export const SimpleContainer = styled.div`
   position: relative;
   width: 100%;
@@ -173,7 +159,6 @@ export const SimpleContainer = styled.div`
   }
 `;
 
-// Scrollable container with dynamic filter height and scrollbar color props
 export const FilterContainer = styled.div`
   position: relative;
   width: 100%;
@@ -202,7 +187,6 @@ export const FilterContainer = styled.div`
   }
 `;
 
-// Mobile filter toggle bar — hidden on desktop, shown on mobile
 export const MobileFilterBar = styled.div`
   display: none;
 
@@ -218,7 +202,6 @@ export const MobileFilterBar = styled.div`
   }
 `;
 
-// Toggle button inside MobileFilterBar
 export const FilterToggleButton = styled.div`
   padding: 6px 16px;
   border-radius: 8px;
@@ -232,7 +215,6 @@ export const FilterToggleButton = styled.div`
   font-size: ${Regular};
 `;
 
-// Row-layout filter panel with mobile slide-up sheet (Dvds/Videos pages)
 export const FilterRowPanel = styled.div`
   display: flex;
   flex-direction: row;
@@ -263,7 +245,6 @@ export const FilterRowPanel = styled.div`
   }
 `;
 
-// Column-layout filter panel with mobile slide-up sheet (Idols/Stars pages)
 export const FilterColumnPanel = styled.div`
   display: flex;
   flex-direction: column;
@@ -290,7 +271,6 @@ export const FilterColumnPanel = styled.div`
   }
 `;
 
-// Flex row wrapper for filter inputs
 export const RowFilter = styled.div`
   display: flex;
   flex-direction: row;
@@ -305,14 +285,12 @@ export const RowFilter = styled.div`
   }
 `;
 
-// Inline result count — shown in MobileFilterBar (mobile) or any always-visible bar
 export const FilterResult = styled.div`
   align-self: center;
   color: ${White};
   font-size: ${Regular};
 `;
 
-// Inline result count — desktop only, right-aligned flex item (used inside FilterRowPanel)
 export const FilterResultDesktop = styled.div`
   margin-left: auto;
   align-self: center;
@@ -324,7 +302,6 @@ export const FilterResultDesktop = styled.div`
   }
 `;
 
-// Right-aligned flex result count (Idols/Stars) — desktop only, wraps with double row-gap
 export const FilterResultPositioned = styled.div`
   margin-left: auto;
   align-self: center;
@@ -336,7 +313,6 @@ export const FilterResultPositioned = styled.div`
   }
 `;
 
-// Compact sort toolbar, visually distinct from the filter panel (Idols/Stars pages)
 export const SortBar = styled.div`
   display: flex;
   flex-direction: row;
@@ -361,7 +337,6 @@ export const SortLabel = styled.span`
   white-space: nowrap;
 `;
 
-// Pill-shaped clickable sort field; $active toggles the gradient fill
 export const SortChip = styled.div`
   display: flex;
   flex-shrink: 0;
@@ -387,7 +362,6 @@ export const SortChip = styled.div`
   }
 `;
 
-// Corner badge showing the active sort value on a grid card (Idols/Stars pages)
 export const SortBadge = styled.div`
   position: absolute;
   top: 8px;
@@ -401,7 +375,6 @@ export const SortBadge = styled.div`
   color: ${(props) => props.$color};
 `;
 
-// Detail section below WaterWheelSlider — matches slider width, full-width on mobile
 export const SliderDetailContainer = styled.div`
   ${center}
   margin-top: 20px;
@@ -414,7 +387,6 @@ export const SliderDetailContainer = styled.div`
   }
 `;
 
-// Virtuoso list wrapper with scrollbar for earnings/ranking pages
 export const VirtuosoListWrapper = styled.div`
   width: 100%;
   height: calc(var(--full-h) - var(--header-h) - 80px);
@@ -449,6 +421,8 @@ export const SpinControlBar = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 
   @media (max-width: 640px) {
+    flex-direction: column-reverse;
+    gap: 12px;
     padding: 0 16px;
   }
 `;
@@ -471,11 +445,17 @@ export const SpinLastPickName = styled.span`
 `;
 
 export const SpinButton = styled.button`
-  padding: 6px 16px;
+  ${center};
+  position: relative;
+  z-index: 3;
+  width: 150px;
+  padding: 10px 30px;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
+  box-shadow: none;
+  white-space: nowrap;
   font-family: Fredoka One;
-  font-size: ${Regular};
+  font-size: 16px;
   color: ${White};
   cursor: pointer;
   background: linear-gradient(
@@ -483,6 +463,12 @@ export const SpinButton = styled.button`
     ${(props) => props.$fromColor},
     ${(props) => props.$toColor}
   );
+  transition: all 0.3s ease-in-out;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0px 15px 10px -10px ${White};
+  }
 
   &:disabled {
     cursor: not-allowed;
@@ -490,7 +476,11 @@ export const SpinButton = styled.button`
   }
 `;
 
-export const SpinPoolTitle = styled.div`
+export const SpinSectionTitle = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 30px 20px 0;
   color: ${White};
   font-size: ${XLarge};
@@ -498,5 +488,18 @@ export const SpinPoolTitle = styled.div`
 
   @media (max-width: 640px) {
     padding: 16px 12px 0;
+  }
+`;
+
+export const SpinHistoryList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px 0;
+  box-sizing: border-box;
+  font-size: ${Regular};
+
+  @media (max-width: 640px) {
+    padding: 12px 12px 0;
   }
 `;

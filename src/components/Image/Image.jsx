@@ -14,7 +14,6 @@ import SexyShadowImage from "../../assets/images/img_sexy_shadow/img_sexy_shadow
 import { White } from "../../themes/colors";
 import { center } from "../../themes/styled";
 
-// URLs that loaded successfully this session — skip spinner on remount.
 const imageCache = new Set();
 
 const Dummy = styled.div`
@@ -30,8 +29,6 @@ const Dummy = styled.div`
 
 function Avatar({ src, lazy, ...props }) {
   const resolvedSrc = src || SexyShadowImage;
-  // Initialize source to null when not cached — prevents immediate network fetch for all
-  // off-screen images on mount. Source is only set once IntersectionObserver fires.
   const [source, setSource] = useState(() => imageCache.has(resolvedSrc) ? resolvedSrc : null);
   const [dummy, setDummy] = useState(() => !imageCache.has(resolvedSrc));
   const [reload, setReload] = useState(false);
@@ -39,7 +36,6 @@ function Avatar({ src, lazy, ...props }) {
   const timer = useRef(null);
   const dummyRef = useRef(null);
 
-  // Effect 1: reset state when src prop changes
   useEffect(() => {
     const newSource = src || SexyShadowImage;
 
@@ -56,9 +52,6 @@ function Avatar({ src, lazy, ...props }) {
     setReload(false);
   }, [src]);
 
-  // Effect 2: watch the Dummy spinner with IntersectionObserver; start loading only
-  // when the placeholder enters (or is near) the viewport — prevents the thundering herd
-  // of simultaneous network requests that caused first-load jank.
   useEffect(() => {
     if (!dummy) return;
 
@@ -72,7 +65,6 @@ function Avatar({ src, lazy, ...props }) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        // Skip if a retry timer from handleError is already pending
         if (timer.current) return;
         timer.current = setTimeout(() => {
           timer.current = null;

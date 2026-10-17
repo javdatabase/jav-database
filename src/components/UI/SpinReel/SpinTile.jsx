@@ -5,7 +5,7 @@ import Image from "../../Image/Image";
 
 import { White } from "../../../themes/colors";
 import { center } from "../../../themes/styled";
-import { Regular } from "../../../themes/font";
+import { Large } from "../../../themes/font";
 
 const Container = styled.div`
   ${center}
@@ -16,6 +16,10 @@ const Container = styled.div`
   background: ${(props) => props.$color};
   padding: 4px;
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    width: max(172px, 45vw);
+  }
 `;
 
 const AvatarContainer = styled.div`
@@ -42,14 +46,12 @@ const Avatar = styled(Image)`
 
 const Name = styled.div`
   width: 100%;
-  padding: 8px 4px 4px;
+  padding: 10px 6px 6px;
   box-sizing: border-box;
-  font-size: ${Regular};
+  font-size: ${Large};
   color: ${White};
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 `;
 
 function SpinTile({ avatar, name, color }) {

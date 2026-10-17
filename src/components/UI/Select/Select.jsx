@@ -2,15 +2,17 @@ import React, { memo } from "react";
 import Select from "react-select";
 
 import { Large } from "../../../themes/font";
-import { Grey } from "../../../themes/colors";
+import { Grey, White } from "../../../themes/colors";
 
 const selectStyle = {
-  control: (styles) => ({
+  control: (styles, { isDisabled }) => ({
     ...styles,
     width: "100%",
     minHeight: "40px",
     borderRadius: "6px",
     border: "none",
+    backgroundColor: White,
+    opacity: isDisabled ? 0.5 : 1,
   }),
   option: (styles) => ({
     ...styles,

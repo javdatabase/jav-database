@@ -50,12 +50,9 @@ class ErrorBoundary extends PureComponent {
 
   componentDidCatch(error) {
     if (isChunkLoadError(error) && recoverFromChunkError()) {
-      // Stale JS chunk from an older deploy — recovery is reloading the
-      // page already, so avoid flashing the scary error message.
       this.setState({ hasError: true, recovering: true, error });
       return;
     }
-    // eslint-disable-next-line no-console
     console.error(error);
     this.setState({ hasError: true, recovering: false, error });
   }

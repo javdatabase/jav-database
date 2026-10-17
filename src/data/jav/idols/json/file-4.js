@@ -2979,7 +2979,7 @@ const File4 = [
   },
   {
     idIdol: "jai257",
-    avatar: sora_komatsu.sora_komatsu_1,
+    avatar: sora_komatsu.sora_komatsu_5,
     name: "Sora Komatsu",
     other: "",
     born: "02/05/2001",
@@ -2993,7 +2993,7 @@ const File4 = [
       { picture: sora_komatsu.sora_komatsu_2 },
       { picture: sora_komatsu.sora_komatsu_3 },
       { picture: sora_komatsu.sora_komatsu_4 },
-      { picture: sora_komatsu.sora_komatsu_5 },
+      { picture: sora_komatsu.sora_komatsu_1 },
       { picture: sora_komatsu.sora_komatsu_6 },
       { picture: sora_komatsu.sora_komatsu_7 },
       { picture: sora_komatsu.sora_komatsu_8 },

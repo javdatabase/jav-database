@@ -51,7 +51,6 @@ const SORT_FIELDS = [
   { field: "idStar", label: "Newest", activeLabels: { asc: "Oldest", desc: "Newest" } },
 ];
 
-// VirtuosoGrid components defined at module level to avoid recreation on each render
 const StarListWrapper = styled(StarGrid)`
   padding-top: 0;
   padding-bottom: 0;
@@ -72,7 +71,6 @@ const starGridComponents = {
   Footer: StarGridFooter,
 };
 
-
 function Stars() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -86,7 +84,6 @@ function Stars() {
   const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
   const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
 
-  // Sync local text states when location.state changes externally (e.g. back navigation)
   useEffect(() => {
     setLocalName(location.state?.name ?? "");
     setLocalHeight(location.state?.height ?? "");

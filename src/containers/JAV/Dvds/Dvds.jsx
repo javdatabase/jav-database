@@ -38,7 +38,6 @@ const SelectCustom = styled(Select)`
   width: min(300px, 80vw);
 `;
 
-// VirtuosoGrid components defined at module level to avoid recreation on each render
 const DvdListWrapper = styled(DvdGrid)`
   padding-top: 0;
   padding-bottom: 0;
@@ -59,7 +58,6 @@ const dvdGridComponents = {
   Footer: DvdGridFooter,
 };
 
-
 function Dvds() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -70,7 +68,6 @@ function Dvds() {
   const [scrollParent, setScrollParent] = useState(null);
   const [localCode, setLocalCode] = useState(location.state?.code ?? "");
 
-  // Sync local text state when location.state changes externally (e.g. back navigation)
   useEffect(() => {
     setLocalCode(location.state?.code ?? "");
   }, [location.state?.code]);

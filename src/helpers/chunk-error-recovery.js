@@ -14,10 +14,6 @@ function reload() {
   window.location.reload();
 }
 
-// Stale JS chunk after a new deploy: force the service worker to fetch the
-// latest build, wait briefly for it to take control, then hard-reload so the
-// page picks up the current chunk hashes. Guarded by sessionStorage so a
-// genuinely broken/offline asset reloads once instead of looping forever.
 export function recoverFromChunkError() {
   if (sessionStorage.getItem(RELOAD_FLAG)) {
     return false;

@@ -6,12 +6,12 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import Cookies from "js-cookie";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDebouncedCallback } from "use-debounce";
 
 import { SPIN_STARS, findSpinStar } from "../../../services/upv/spin.service";
 import { pickWeighted } from "../../../utils/weighted-random";
+import useSpinHistory from "../../../hooks/useSpinHistory";
 import Input from "../../../components/UI/Input/Input";
 import SpinReel from "../../../components/UI/SpinReel/SpinReel";
 import SpinTile from "../../../components/UI/SpinReel/SpinTile";
@@ -34,9 +34,11 @@ import {
   SpinLastPick,
   SpinLastPickName,
   SpinButton,
-  SpinPoolTitle,
+  SpinSectionTitle,
+  SpinHistoryList,
 } from "../../../themes/components";
 
+const STORAGE_HISTORY = "upv-spin-history";
 const COOKIE_COUNT = "upv-spin-count";
 const COOKIE_LAST = "upv-spin-last";
 
@@ -51,8 +53,13 @@ function Spin() {
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
   const [spinning, setSpinning] = useState(false);
-  const [count, setCount] = useState(() => Number(Cookies.get(COOKIE_COUNT) || 0));
-  const [lastPick, setLastPick] = useState(() => findSpinStar(Cookies.get(COOKIE_LAST) ?? ""));
+  const { history, addPick, clearHistory } = useSpinHistory({
+    storageKey: STORAGE_HISTORY,
+    legacyLastKey: COOKIE_LAST,
+    legacyCountKey: COOKIE_COUNT,
+    findItem: findSpinStar,
+  });
+  const lastPick = history[0] ?? null;
   const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
   const [localWaist, setLocalWaist] = useState(location.state?.waist ?? "");
   const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
@@ -110,15 +117,11 @@ function Spin() {
 
   const handleEnd = useCallback(
     (winner) => {
-      const next = count + 1;
-      Cookies.set(COOKIE_COUNT, String(next));
-      Cookies.set(COOKIE_LAST, winner.idStar);
-      setCount(next);
-      setLastPick(winner);
+      addPick(winner.idStar);
       setSpinning(false);
       handleChangeData(winner);
     },
-    [count, handleChangeData]
+    [addPick, handleChangeData]
   );
 
   const renderTile = useCallback(
@@ -191,7 +194,7 @@ function Spin() {
             />
             <SpinControlBar>
               <SpinLastPick>
-                Last pick ({count}):
+                Last pick:
                 {lastPick ? (
                   <SpinLastPickName
                     $color={STAR_COLOR}
@@ -212,7 +215,32 @@ function Spin() {
                 {spinning ? "Spinning..." : lastPick ? "Spin again" : "Spin"}
               </SpinButton>
             </SpinControlBar>
-            <SpinPoolTitle>Pool ({stars.length})</SpinPoolTitle>
+            {history.length > 0 && (
+              <Fragment>
+                <SpinSectionTitle>
+                  History ({history.length})
+                  <FilterToggleButton
+                    $fromColor={Blue}
+                    $toColor={Grey}
+                    onClick={spinning ? undefined : clearHistory}
+                  >
+                    Clear
+                  </FilterToggleButton>
+                </SpinSectionTitle>
+                <SpinHistoryList>
+                  {history.map((item, index) => (
+                    <SpinLastPickName
+                      key={`${history.length - index}-${item.idStar}`}
+                      $color={STAR_COLOR}
+                      onClick={() => handleChangeData(item)}
+                    >
+                      #{history.length - index} {item.name}
+                    </SpinLastPickName>
+                  ))}
+                </SpinHistoryList>
+              </Fragment>
+            )}
+            <SpinSectionTitle>Pool ({stars.length})</SpinSectionTitle>
             <StarGrid>
               {stars.map((item) => (
                 <StarItem key={item.idStar}>

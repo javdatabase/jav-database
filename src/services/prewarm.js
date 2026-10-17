@@ -30,7 +30,6 @@ export function prewarm() {
   if (!state.ready && !state.prewarming) {
     state.prewarming = true;
     setTimeout(() => {
-      // Start all data fetching (fire and forget — results are cached by the service layer)
       getAllIdolsDetail();
       getAllIdolsDetailCommon();
       getBestIdols();

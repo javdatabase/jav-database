@@ -1,7 +1,6 @@
 import MainDvds from "../../../data/jav/dvds/main";
 import AmateurDvds from "../../../data/jav/dvds/amateur";
 
-// Pre-release DVDs are excluded because they get moved into main once released
 const normalizeCode = (code) =>
   String(code || "")
     .replaceAll("-", "")
