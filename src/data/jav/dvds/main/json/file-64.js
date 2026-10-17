@@ -2230,6 +2230,49 @@ const File64 = [
     type: "Censored",
     idols: [{ idIdol: "jai210", name: "Rio Kuriyama" }],
   },
+  {
+    code: "WA-596",
+    title: `[SELFIE] LEWD HOUSEWIVES, PERVERTED MASTURBATION FETISHES, 10 WIVES WITH BEAUTIFUL BREASTS AND BIG BOOBS`,
+    poster:
+      "https://pics.dmm.co.jp/mono/movie/adult/h_047wa596/h_047wa596pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai249", name: "Yuika Onosaka" }],
+  },
+  {
+    code: "PPPE-447",
+    title: `A BUSTY YOUNG WIFE TAKES THE BLAME FOR HER DEBT-RIDDEN HUSBAND. DAY AFTER DAY, NIGHT AFTER NIGHT, SHE IS SUBJECTED TO NIPPLE HARASSMENT AND TRAINING UNTIL SHE FALLS INTO BECOMING A NIPPLE SLAVE WHO BEGS FOR UNPROTECTED SEX... KAREN YUZURIHA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/pppe447/pppe447pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai205", name: "Karen Yuzuriha" }],
+  },
+  {
+    code: "PRPM-001",
+    title: `[CHEATING SLUTS] SPECIAL BIG-BREASTED WEDDING PLANNERS KAREN YUZURIHA AND MIYU AIZAWA WILL WHISPER TO YOU AND LET YOU HAVE A RUINOUS CUMSHOT.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/prpm001/prpm001pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai205", name: "Karen Yuzuriha" }],
+  },
+  {
+    code: "DSOD-094",
+    title: `GANG RAPE BY LITTLE BRATS. A BEAUTIFUL G-CUP TEACHER WHOSE WEAKNESS IS EXPLOITED BY HER STUDENTS IS ONCE AGAIN SUBJECTED TO REVENGE, HAVING HER BODY FILLED TO THE BRIM WITH IMMATURE SPERM WHEREVER SHE GOES. MEI ITSUKAICHI`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/dsod094/dsod094pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai230", name: "Mei Itsukaichi" }],
+  },
+  {
+    code: "HMN-920",
+    title: `MY STUDENT, ITSUKAICHI-SAN, SECRETLY LETS ME HAVE SEX WITH HER AND EJACULATE INSIDE HER WHILE SHE'S COMMUTING BY TRAIN.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/hmn920/hmn920pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai230", name: "Mei Itsukaichi" }],
+  },
+  {
+    code: "PPPE-449",
+    title: `MY GIRLFRIEND'S OLDER SISTER SEDUCES ME WITH HER BIG TITS AND ALLOWS ME TO CUM INSIDE HER - SATSUKI NAO`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/pppe449/pppe449pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai246", name: "Nao Satsuki" }],
+  },
 ];
 
 export default File64;
