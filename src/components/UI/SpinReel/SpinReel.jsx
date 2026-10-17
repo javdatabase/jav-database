@@ -3,6 +3,7 @@ import React, {
   useState,
   useRef,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useImperativeHandle,
 } from "react";
@@ -18,6 +19,7 @@ import { fadeIn } from "../../../themes/styled";
 const TILE_GAP = 16;
 const EXTRA_TILES = 4;
 const INITIAL_TILES = 12;
+const INITIAL_CENTER = 5.5;
 
 const glow = keyframes`
   0% {
@@ -126,7 +128,8 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
   const reelRef = useRef(reel);
   const poolRef = useRef(pool);
   const onEndRef = useRef(onEnd);
-  const positionRef = useRef(0);
+  const centerRef = useRef(INITIAL_CENTER);
+  const sizeRef = useRef(null);
   const frameRef = useRef(0);
   const spinningRef = useRef(false);
 
@@ -136,46 +139,72 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
     onEndRef.current = onEnd;
   });
 
-  const applyPosition = useCallback((value) => {
-    positionRef.current = value;
-    if (trackRef.current) {
-      trackRef.current.style.transform = `translate3d(${value}px, 0, 0)`;
-    }
+  const measure = useCallback(() => {
+    const viewport = viewportRef.current;
+    const firstTile = trackRef.current?.firstElementChild;
+    if (!viewport || !firstTile || !firstTile.offsetWidth) return null;
+    const tileWidth = firstTile.offsetWidth;
+    sizeRef.current = {
+      tileWidth,
+      step: tileWidth + TILE_GAP,
+      width: viewport.clientWidth,
+    };
+    return sizeRef.current;
   }, []);
+
+  const applyCenter = useCallback((value) => {
+    centerRef.current = value;
+    const size = sizeRef.current;
+    if (!size || !trackRef.current) return;
+    const position = size.width / 2 - value * size.step;
+    trackRef.current.style.transform = `translate3d(${position}px, 0, 0)`;
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    applyCenter(centerRef.current);
+  }, [reel, measure, applyCenter]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const observer = new ResizeObserver(() => {
+      measure();
+      applyCenter(centerRef.current);
+    });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [measure, applyCenter]);
 
   useEffect(() => {
     if (spinningRef.current) return;
     setReel(createReel(pool));
     setWinnerId(null);
-    applyPosition(0);
-  }, [pool, applyPosition]);
+    applyCenter(INITIAL_CENTER);
+  }, [pool, applyCenter]);
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
   const spin = useCallback(
     (winner) => {
-      const viewport = viewportRef.current;
-      const firstTile = trackRef.current?.firstElementChild;
-      if (spinningRef.current || !viewport || !firstTile) return;
+      const size = measure();
+      if (spinningRef.current || !size) return;
       spinningRef.current = true;
 
-      const tileWidth = firstTile.offsetWidth;
-      const step = tileWidth + TILE_GAP;
-      const width = viewport.clientWidth;
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
+      const halfTiles = size.width / 2 / size.step;
       const firstVisible = Math.max(
         0,
-        Math.floor(-positionRef.current / step) - 1,
+        Math.floor(centerRef.current - halfTiles) - 1,
       );
-      const start = positionRef.current + firstVisible * step;
-      const centerIndex = Math.floor((width / 2 - start) / step);
+      const start = centerRef.current - firstVisible;
       const tiles = reducedMotion
         ? randomBetween(10, 13)
         : randomBetween(SpinTiles.min, SpinTiles.max);
-      const target = centerIndex + tiles;
+      const target = Math.floor(start) + tiles;
 
       const next = reelRef.current.slice(firstVisible, target);
       while (next.length < target) {
@@ -188,23 +217,23 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
       }
 
       const end =
-        width / 2 - target * step - tileWidth * (0.1 + Math.random() * 0.8);
+        target + ((0.1 + Math.random() * 0.8) * size.tileWidth) / size.step;
       const duration = reducedMotion
         ? randomBetween(4000, 5000)
         : randomBetween(SpinDuration.min, SpinDuration.max);
       const friction = 2.7 + Math.random() * 0.6;
 
+      centerRef.current = start;
       flushSync(() => {
         setReel(next);
         setWinnerId(null);
         setSpinning(true);
       });
-      applyPosition(start);
 
       const began = performance.now();
       const animate = (now) => {
         const progress = Math.min(1, (now - began) / duration);
-        applyPosition(start + (end - start) * easeOut(progress, friction));
+        applyCenter(start + (end - start) * easeOut(progress, friction));
         if (progress < 1) {
           frameRef.current = requestAnimationFrame(animate);
           return;
@@ -216,7 +245,7 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
       };
       frameRef.current = requestAnimationFrame(animate);
     },
-    [applyPosition],
+    [measure, applyCenter],
   );
 
   useImperativeHandle(ref, () => ({ spin }), [spin]);
