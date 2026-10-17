@@ -12,8 +12,9 @@ import styled, { css, keyframes } from "styled-components";
 
 import { SpinTiles, SpinDuration } from "../../../helpers/spin-rates";
 import { pickWeighted } from "../../../utils/weighted-random";
+import { SpinSelectedColor } from "./SpinTile";
 
-import { Black, White } from "../../../themes/colors";
+import { Black, Green } from "../../../themes/colors";
 import { fadeIn } from "../../../themes/styled";
 
 const TILE_GAP = 16;
@@ -23,11 +24,11 @@ const INITIAL_CENTER = 5.5;
 
 const glow = keyframes`
   0% {
-    box-shadow: 0px 0px 0px 0px ${White};
+    box-shadow: 0px 0px 0px 0px ${Green};
   }
 
   50% {
-    box-shadow: 0px 0px 25px 5px ${White};
+    box-shadow: 0px 0px 25px 5px ${Green};
   }
 
   100% {
@@ -39,7 +40,7 @@ const Viewport = styled.div`
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 30px 0px;
+  padding: 46px 0px;
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 
@@ -72,22 +73,47 @@ const Track = styled.div`
   will-change: transform;
 `;
 
-const Selector = styled.div`
+const bounceDown = keyframes`
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(4px);
+  }
+`;
+
+const bounceUp = keyframes`
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+`;
+
+const Pointer = styled.div`
   position: absolute;
-  top: 10px;
-  bottom: 10px;
   left: 50%;
-  width: 4px;
-  border-radius: 4px;
-  transform: translateX(-50%);
   z-index: 3;
-  background: linear-gradient(
-    ${(props) => props.$fromColor},
-    ${(props) => props.$toColor}
-  );
-  box-shadow: 0px 0px 10px 0px
-    ${(props) => (props.$spinning ? props.$fromColor : White)};
-  transition: box-shadow 0.3s ease-in-out;
+  width: 28px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: ${SpinSelectedColor};
+  clip-path: ${(props) =>
+    props.$bottom
+      ? "polygon(50% 0, 100% 100%, 0 100%)"
+      : "polygon(0 0, 100% 0, 50% 100%)"};
+  ${(props) => (props.$bottom ? "bottom: 6px;" : "top: 6px;")}
+  ${(props) =>
+    props.$spinning &&
+    css`
+      animation: ${props.$bottom ? bounceUp : bounceDown} 0.4s ease-in-out
+        infinite;
+    `}
 `;
 
 const Tile = styled.div`
@@ -99,7 +125,7 @@ const Tile = styled.div`
   ${(props) =>
     props.$winner &&
     css`
-      transform: translateY(-10px) scale(1.06);
+      transform: translateY(0px) scale(1.06);
       animation: ${glow} 1.2s ease-in-out;
     `}
 `;
@@ -119,7 +145,7 @@ function createReel(pool) {
   );
 }
 
-function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
+function SpinReel({ ref, pool, renderItem, onEnd }) {
   const [reel, setReel] = useState(() => createReel(pool));
   const [spinning, setSpinning] = useState(false);
   const [winnerId, setWinnerId] = useState(null);
@@ -131,6 +157,7 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
   const centerRef = useRef(INITIAL_CENTER);
   const sizeRef = useRef(null);
   const frameRef = useRef(0);
+  const timeoutRef = useRef(0);
   const spinningRef = useRef(false);
 
   useEffect(() => {
@@ -183,12 +210,18 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
     applyCenter(INITIAL_CENTER);
   }, [pool, applyCenter]);
 
-  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frameRef.current);
+      clearTimeout(timeoutRef.current);
+    },
+    [],
+  );
 
   const spin = useCallback(
     (winner) => {
       const size = measure();
-      if (spinningRef.current || !size) return;
+      if (spinningRef.current || !size || !winner) return false;
       spinningRef.current = true;
 
       const reducedMotion = window.matchMedia(
@@ -230,6 +263,17 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
         setSpinning(true);
       });
 
+      const finish = () => {
+        if (!spinningRef.current) return;
+        cancelAnimationFrame(frameRef.current);
+        clearTimeout(timeoutRef.current);
+        applyCenter(end);
+        spinningRef.current = false;
+        setSpinning(false);
+        setWinnerId(winnerEntry.id);
+        onEndRef.current?.(winner);
+      };
+
       const began = performance.now();
       const animate = (now) => {
         const progress = Math.min(1, (now - began) / duration);
@@ -238,12 +282,11 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
           frameRef.current = requestAnimationFrame(animate);
           return;
         }
-        spinningRef.current = false;
-        setSpinning(false);
-        setWinnerId(winnerEntry.id);
-        onEndRef.current?.(winner);
+        finish();
       };
       frameRef.current = requestAnimationFrame(animate);
+      timeoutRef.current = setTimeout(finish, duration + 500);
+      return true;
     },
     [measure, applyCenter],
   );
@@ -252,15 +295,12 @@ function SpinReel({ ref, pool, renderItem, onEnd, fromColor, toColor }) {
 
   return (
     <Viewport ref={viewportRef}>
-      <Selector
-        $fromColor={fromColor}
-        $toColor={toColor}
-        $spinning={spinning}
-      />
+      <Pointer $spinning={spinning} />
+      <Pointer $bottom={true} $spinning={spinning} />
       <Track ref={trackRef}>
         {reel.map((entry) => (
           <Tile key={entry.id} $winner={entry.id === winnerId}>
-            {renderItem(entry.item)}
+            {renderItem(entry.item, entry.id === winnerId)}
           </Tile>
         ))}
       </Track>

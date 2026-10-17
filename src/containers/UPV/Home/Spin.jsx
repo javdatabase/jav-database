@@ -110,9 +110,10 @@ function Spin() {
 
   const handleSpin = useCallback(() => {
     if (spinning || !stars.length) return;
+    const started = reelRef.current?.spin(pickWeighted(stars)) ?? false;
+    if (!started) return;
     setSpinning(true);
     setShowFilter(false);
-    reelRef.current?.spin(pickWeighted(stars));
   }, [spinning, stars]);
 
   const handleEnd = useCallback(
@@ -125,7 +126,14 @@ function Spin() {
   );
 
   const renderTile = useCallback(
-    (item) => <SpinTile avatar={item.avatar} name={item.name} color={STAR_COLOR} />,
+    (item, selected) => (
+      <SpinTile
+        avatar={item.avatar}
+        name={item.name}
+        color={STAR_COLOR}
+        selected={selected}
+      />
+    ),
     []
   );
 
@@ -189,8 +197,6 @@ function Spin() {
               pool={stars}
               renderItem={renderTile}
               onEnd={handleEnd}
-              fromColor={Blue}
-              toColor={Grey}
             />
             <SpinControlBar>
               <SpinLastPick>

@@ -146,9 +146,10 @@ function Spin() {
 
   const handleSpin = useCallback(() => {
     if (spinning || !idols.length) return;
+    const started = reelRef.current?.spin(pickWeighted(idols)) ?? false;
+    if (!started) return;
     setSpinning(true);
     setShowFilter(false);
-    reelRef.current?.spin(pickWeighted(idols));
   }, [spinning, idols]);
 
   const handleEnd = useCallback(
@@ -161,11 +162,12 @@ function Spin() {
   );
 
   const renderTile = useCallback(
-    (item) => (
+    (item, selected) => (
       <SpinTile
         avatar={item.avatar}
         name={item.name}
         color={getIdolColor(item)}
+        selected={selected}
       />
     ),
     []
@@ -245,8 +247,6 @@ function Spin() {
               pool={idols}
               renderItem={renderTile}
               onEnd={handleEnd}
-              fromColor={Pink}
-              toColor={Orange}
             />
             <SpinControlBar>
               <SpinLastPick>

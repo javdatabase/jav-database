@@ -3,9 +3,11 @@ import styled from "styled-components";
 
 import Image from "../../Image/Image";
 
-import { White } from "../../../themes/colors";
+import { White, Green, LightBlue } from "../../../themes/colors";
 import { center } from "../../../themes/styled";
 import { Large } from "../../../themes/font";
+
+export const SpinSelectedColor = `linear-gradient(to right, ${Green}, ${LightBlue})`;
 
 const Container = styled.div`
   ${center}
@@ -15,6 +17,7 @@ const Container = styled.div`
   overflow: hidden;
   background: ${(props) => props.$color};
   padding: 4px;
+  transition: background 0.3s ease-in-out;
   box-sizing: border-box;
 
   @media (max-width: 640px) {
@@ -54,9 +57,9 @@ const Name = styled.div`
   overflow-wrap: break-word;
 `;
 
-function SpinTile({ avatar, name, color }) {
+function SpinTile({ avatar, name, color, selected = false }) {
   return (
-    <Container $color={color}>
+    <Container $color={selected ? SpinSelectedColor : color}>
       <AvatarContainer>
         <Avatar src={avatar} />
       </AvatarContainer>
