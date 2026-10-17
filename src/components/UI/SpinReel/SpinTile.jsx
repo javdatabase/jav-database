@@ -10,7 +10,7 @@ import { Large } from "../../../themes/font";
 const Container = styled.div`
   ${center}
   flex-direction: column;
-  width: clamp(120px, 15vw, 200px);
+  width: clamp(200px, 22vw, 280px);
   border-radius: 18px;
   overflow: hidden;
   background: ${(props) => props.$color};
