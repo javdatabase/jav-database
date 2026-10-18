@@ -2322,6 +2322,13 @@ const File64 = [
     type: "Censored",
     idols: [{ idIdol: "jai257", name: "Sora Komatsu" }],
   },
+  {
+    code: "MIMA-024",
+    title: `A DOUBLE LINGERIE CORSET BLOWJOB THAT DRIVES MEN WILD! LEWD SEX IN A RACE QUEEN COSTUME THAT TOYS WITH MEN!`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/mima024/mima024pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai195", name: "Rin Natsuki" }],
+  },
 ];
 
 export default File64;
