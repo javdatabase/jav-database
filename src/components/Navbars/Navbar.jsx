@@ -8,7 +8,7 @@ import { SIZE_AMATEUR_DVDS } from "../../services/jav/dvds/amateur.service";
 import { SIZE_VIDEOS } from "../../services/jav/videos.service";
 import { SIZE_IDOLS } from "../../services/jav/idols.service";
 import { SIZE_STARS } from "../../services/upv/stars.service";
-import { isNotMain } from "../../helpers/router-type";
+import { isNotMain, getSwitchPath } from "../../helpers/router-type";
 import Backdrop from "../UI/Backdrop/Backdrop";
 import DvdsIcon from "../../assets/images/ic_dvds/ic_dvds.svg";
 import HomeIcon from "../../assets/images/ic_home/ic_home.svg";
@@ -288,7 +288,7 @@ function Navbar({ show, toggleMenu }) {
         </LogoContainer>
         <ButtonContainer>
           <ButtonSwitch
-            to={isNotMain(location.pathname) ? "/jav" : "/upv"}
+            to={getSwitchPath(location.pathname)}
             $main={String(!isNotMain(location.pathname))}
             onClick={toggleMenu}
           >

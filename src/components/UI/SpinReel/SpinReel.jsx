@@ -11,7 +11,6 @@ import { flushSync } from "react-dom";
 import styled, { css, keyframes } from "styled-components";
 
 import { SpinTiles, SpinDuration } from "../../../helpers/spin-rates";
-import { pickWeighted } from "../../../utils/weighted-random";
 import { SpinSelectedColor } from "./SpinTile";
 
 import { Black, Green } from "../../../themes/colors";
@@ -20,6 +19,7 @@ import { fadeIn } from "../../../themes/styled";
 const TILE_GAP = 16;
 const EXTRA_TILES = 4;
 const INITIAL_TILES = 12;
+const MIN_REPEAT_GAP = 10;
 const INITIAL_CENTER = 5.5;
 
 const glow = keyframes`
@@ -138,11 +138,66 @@ const randomBetween = (min, max) =>
 
 const easeOut = (progress, friction) => 1 - Math.pow(1 - progress, friction);
 
+function shuffle(items) {
+  const response = [...items];
+  for (let i = response.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [response[i], response[j]] = [response[j], response[i]];
+  }
+  return response;
+}
+
+function createPicker(pool, recent = []) {
+  const gap = Math.min(MIN_REPEAT_GAP, pool.length - 1);
+  const history = [...recent];
+  let bag = [];
+
+  const add = (item) => {
+    history.push(item);
+  };
+
+  const next = (exclude = []) => {
+    const recentItems = history.slice(Math.max(0, history.length - gap));
+    const previous = history.slice(-1);
+    const rules = [
+      new Set([...recentItems, ...exclude]),
+      new Set([...previous, ...exclude]),
+      new Set(previous),
+      new Set(),
+    ];
+    if (!bag.length) bag = shuffle(pool);
+    for (const blocked of rules) {
+      let index = bag.findIndex((item) => !blocked.has(item));
+      if (index === -1) {
+        const fresh = shuffle(pool);
+        const freshIndex = fresh.findIndex((item) => !blocked.has(item));
+        if (freshIndex === -1) continue;
+        bag = fresh;
+        index = freshIndex;
+      }
+      const [item] = bag.splice(index, 1);
+      add(item);
+      return item;
+    }
+    const [item] = bag.splice(0, 1);
+    add(item);
+    return item;
+  };
+
+  return { gap, add, next };
+}
+
+function samePool(prev, next) {
+  return (
+    prev.length === next.length &&
+    prev.every((item, index) => item === next[index])
+  );
+}
+
 function createReel(pool) {
   if (!pool.length) return [];
-  return Array.from({ length: INITIAL_TILES }, () =>
-    toEntry(pickWeighted(pool)),
-  );
+  const picker = createPicker(pool);
+  return Array.from({ length: INITIAL_TILES }, () => toEntry(picker.next()));
 }
 
 function SpinReel({ ref, pool, renderItem, onEnd }) {
@@ -153,6 +208,7 @@ function SpinReel({ ref, pool, renderItem, onEnd }) {
   const trackRef = useRef(null);
   const reelRef = useRef(reel);
   const poolRef = useRef(pool);
+  const builtPoolRef = useRef(pool);
   const onEndRef = useRef(onEnd);
   const centerRef = useRef(INITIAL_CENTER);
   const sizeRef = useRef(null);
@@ -204,7 +260,8 @@ function SpinReel({ ref, pool, renderItem, onEnd }) {
   }, [measure, applyCenter]);
 
   useEffect(() => {
-    if (spinningRef.current) return;
+    if (spinningRef.current || samePool(builtPoolRef.current, pool)) return;
+    builtPoolRef.current = pool;
     setReel(createReel(pool));
     setWinnerId(null);
     applyCenter(INITIAL_CENTER);
@@ -237,16 +294,30 @@ function SpinReel({ ref, pool, renderItem, onEnd }) {
       const tiles = reducedMotion
         ? randomBetween(10, 13)
         : randomBetween(SpinTiles.min, SpinTiles.max);
-      const target = Math.floor(start) + tiles;
+      const gap = Math.min(MIN_REPEAT_GAP, poolRef.current.length - 1);
+      const lastWinnerIndex = reelRef.current
+        .slice(firstVisible)
+        .map((entry) => entry.item)
+        .lastIndexOf(winner);
+      const target = Math.max(
+        Math.floor(start) + tiles,
+        lastWinnerIndex === -1 ? 0 : lastWinnerIndex + gap + 1,
+      );
 
       const next = reelRef.current.slice(firstVisible, target);
+      const picker = createPicker(
+        poolRef.current,
+        next.map((entry) => entry.item),
+      );
       while (next.length < target) {
-        next.push(toEntry(pickWeighted(poolRef.current)));
+        const nearWinner = target - next.length <= picker.gap;
+        next.push(toEntry(picker.next(nearWinner ? [winner] : [])));
       }
       const winnerEntry = toEntry(winner);
       next.push(winnerEntry);
+      picker.add(winner);
       for (let i = 0; i < EXTRA_TILES; i++) {
-        next.push(toEntry(pickWeighted(poolRef.current)));
+        next.push(toEntry(picker.next()));
       }
 
       const end =

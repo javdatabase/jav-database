@@ -1,11 +1,11 @@
-const MonthSalary = 823599200 * 25 * 5;
+const MonthSalary = 9182359920;
 
-const StableSalary = 946785280 * 3;
+const StableSalary = 194678528;
 
-const NFTSalary = 3066400000 * 2;
+const NFTSalary = 130664000;
 
-const OneNightRatio = 6.2;
+const OneNightRatio = 6.9;
 
-const TokenRate = 900;
+const TokenRate = 947;
 
 export { MonthSalary, StableSalary, NFTSalary, OneNightRatio, TokenRate };

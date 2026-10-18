@@ -1,14 +1,14 @@
 const SpinRates = {
   idol: 1,
-  best: 2,
-  pretty: 3,
-  top: 3,
+  best: 1.5,
+  top: 2,
+  pretty: 2.5,
 };
 
-const SpinTopRank = 10;
+const SpinTopRank = 50;
 
-const SpinTiles = { min: 30, max: 40 };
+const SpinTiles = { min: 39, max: 69 };
 
-const SpinDuration = { min: 7500, max: 9500 };
+const SpinDuration = { min: 9000, max: 12000 };
 
 export { SpinRates, SpinTopRank, SpinTiles, SpinDuration };
