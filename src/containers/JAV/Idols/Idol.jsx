@@ -224,7 +224,7 @@ const TabContainer = styled.div`
   );
   justify-content: center;
   align-content: flex-start;
-  gap: clamp(8px, 1.5vw, 16px);
+  gap: clamp(20px, 2.5vw, 26px) clamp(8px, 1.5vw, 16px);
   padding: 15px 0px;
 
   @media (max-width: 640px) {

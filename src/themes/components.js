@@ -43,9 +43,13 @@ export const DvdGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 16px;
-  padding: 30px 20px;
+  padding: 16px 20px 30px;
   width: 100%;
   box-sizing: border-box;
+
+  & > * {
+    padding-top: 14px;
+  }
 
   @media (max-width: 1200px) {
     grid-template-columns: repeat(4, 1fr);
@@ -55,6 +59,10 @@ export const DvdGrid = styled.div`
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     padding: 16px 12px;
+
+    & > * {
+      padding-top: 0;
+    }
   }
 `;
 
@@ -62,9 +70,13 @@ export const IdolStarGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
-  padding: 30px 20px;
+  padding: 10px 20px 30px;
   width: 100%;
   box-sizing: border-box;
+
+  & > * {
+    padding-top: 20px;
+  }
 
   @media (max-width: 1200px) {
     grid-template-columns: repeat(3, 1fr);
@@ -74,6 +86,10 @@ export const IdolStarGrid = styled.div`
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     padding: 16px 12px;
+
+    & > * {
+      padding-top: 0;
+    }
   }
 `;
 
