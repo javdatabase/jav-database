@@ -10,7 +10,11 @@ import React, {
 import { flushSync } from "react-dom";
 import styled, { css, keyframes } from "styled-components";
 
-import { SpinTiles, SpinDuration } from "../../../helpers/spin-rates";
+import {
+  SpinTiles,
+  SpinDuration,
+  SpinFriction,
+} from "../../../helpers/spin-rates";
 import { SpinSelectedColor } from "./SpinTile";
 
 import { Black, Green } from "../../../themes/colors";
@@ -281,19 +285,13 @@ function SpinReel({ ref, pool, renderItem, onEnd }) {
       if (spinningRef.current || !size || !winner) return false;
       spinningRef.current = true;
 
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
       const halfTiles = size.width / 2 / size.step;
       const firstVisible = Math.max(
         0,
         Math.floor(centerRef.current - halfTiles) - 1,
       );
       const start = centerRef.current - firstVisible;
-      const tiles = reducedMotion
-        ? randomBetween(10, 13)
-        : randomBetween(SpinTiles.min, SpinTiles.max);
+      const tiles = randomBetween(SpinTiles.min, SpinTiles.max);
       const gap = Math.min(MIN_REPEAT_GAP, poolRef.current.length - 1);
       const lastWinnerIndex = reelRef.current
         .slice(firstVisible)
@@ -322,10 +320,9 @@ function SpinReel({ ref, pool, renderItem, onEnd }) {
 
       const end =
         target + ((0.1 + Math.random() * 0.8) * size.tileWidth) / size.step;
-      const duration = reducedMotion
-        ? randomBetween(4000, 5000)
-        : randomBetween(SpinDuration.min, SpinDuration.max);
-      const friction = 2.7 + Math.random() * 0.6;
+      const duration = randomBetween(SpinDuration.min, SpinDuration.max);
+      const friction =
+        SpinFriction.min + Math.random() * (SpinFriction.max - SpinFriction.min);
 
       centerRef.current = start;
       flushSync(() => {

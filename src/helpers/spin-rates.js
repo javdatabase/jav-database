@@ -7,8 +7,10 @@ const SpinRates = {
 
 const SpinTopRank = 50;
 
-const SpinTiles = { min: 39, max: 69 };
+const SpinTiles = { min: 26, max: 39 };
 
-const SpinDuration = { min: 9000, max: 12000 };
+const SpinDuration = { min: 10000, max: 12000 };
 
-export { SpinRates, SpinTopRank, SpinTiles, SpinDuration };
+const SpinFriction = { min: 2.6, max: 2.9 };
+
+export { SpinRates, SpinTopRank, SpinTiles, SpinDuration, SpinFriction };
