@@ -52,6 +52,7 @@ import * as mei_washio from "../images/mei-washio";
 import * as kokoro_asano from "../images/kokoro-asano";
 import * as miyu_sakuraka from "../images/miyu-sakuraka";
 import * as sora_komatsu from "../images/sora-komatsu";
+import * as kurimiya_futaba from "../images/kurimiya-futaba";
 
 const File4 = [
   {
@@ -3000,6 +3001,37 @@ const File4 = [
       { picture: sora_komatsu.sora_komatsu_9 },
       { picture: sora_komatsu.sora_komatsu_10 },
       { picture: sora_komatsu.sora_komatsu_11 },
+    ],
+  },
+  {
+    idIdol: "jai258",
+    avatar: kurimiya_futaba.kurimiya_futaba_7,
+    name: "Kurimiya Futaba",
+    other: "Yomogi Mochino",
+    born: "04/11/2001",
+    height: "156 cm",
+    breast: "86 cm",
+    cup: "D-Cup",
+    waist: "55 cm",
+    hips: "85 cm",
+    styles: [
+      { tag: "6 Stars JAV" },
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: kurimiya_futaba.kurimiya_futaba_2 },
+      { picture: kurimiya_futaba.kurimiya_futaba_3 },
+      { picture: kurimiya_futaba.kurimiya_futaba_4 },
+      { picture: kurimiya_futaba.kurimiya_futaba_5 },
+      { picture: kurimiya_futaba.kurimiya_futaba_6 },
+      { picture: kurimiya_futaba.kurimiya_futaba_1 },
+      { picture: kurimiya_futaba.kurimiya_futaba_8 },
+      { picture: kurimiya_futaba.kurimiya_futaba_9 },
+      { picture: kurimiya_futaba.kurimiya_futaba_10 },
+      { picture: kurimiya_futaba.kurimiya_futaba_11 },
     ],
   },
 ];

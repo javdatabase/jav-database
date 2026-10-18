@@ -8,7 +8,7 @@ import {
 } from "../../helpers/earning-values";
 
 const STAR_IDOL_ID = "";
-const SWEET_NIGHT_IDS = ["jai257", "jai257"];
+const SWEET_NIGHT_IDS = ["jai257", "jai257", "jai258", "jai258"];
 const BEST_DVD_IDS = new Set([
   "jai195",
   "jai205",
@@ -16,6 +16,7 @@ const BEST_DVD_IDS = new Set([
   "jai246",
   "jai249",
   "jai257",
+  "jai258",
 ]);
 const BEST_IDOL_IDS = new Set([
   "jai195",
@@ -24,9 +25,10 @@ const BEST_IDOL_IDS = new Set([
   "jai246",
   "jai249",
   "jai257",
+  "jai258",
 ]);
-const TOP_POINT_GROWTH_IDS = new Set(["jai205", "jai230", "jai257"]);
-const TOP_IDOL_IDS = new Set(["jai257"]);
+const TOP_POINT_GROWTH_IDS = new Set(["jai205", "jai230", "jai257", "jai258"]);
+const TOP_IDOL_IDS = new Set(["jai257", "jai258"]);
 const HAS_DVD_IDS = new Set([
   "jai195",
   "jai205",
@@ -34,8 +36,9 @@ const HAS_DVD_IDS = new Set([
   "jai246",
   "jai249",
   "jai257",
+  "jai258",
 ]);
-const NEWBIE_IDS = new Set(["jai257"]);
+const NEWBIE_IDS = new Set(["jai257", "jai258"]);
 
 function getStableEarningIdol(id) {
   const STABLE_IDS = new Set();
