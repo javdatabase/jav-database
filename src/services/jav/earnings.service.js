@@ -10,7 +10,11 @@ import {
 const STAR_IDOL_ID = "";
 const SWEET_NIGHT_IDS = ["jai257", "jai257", "jai258", "jai258"];
 const BEST_DVD_IDS = new Set([
+  "jai054",
+  "jai144",
+  "jai148",
   "jai195",
+  "jai196",
   "jai205",
   "jai230",
   "jai246",
@@ -19,7 +23,13 @@ const BEST_DVD_IDS = new Set([
   "jai258",
 ]);
 const BEST_IDOL_IDS = new Set([
+  "jai026",
+  "jai054",
+  "jai057",
+  "jai144",
+  "jai148",
   "jai195",
+  "jai196",
   "jai205",
   "jai230",
   "jai246",
@@ -27,10 +37,23 @@ const BEST_IDOL_IDS = new Set([
   "jai257",
   "jai258",
 ]);
-const TOP_POINT_GROWTH_IDS = new Set(["jai205", "jai230", "jai257", "jai258"]);
+const TOP_POINT_GROWTH_IDS = new Set([
+  "jai054",
+  "jai205",
+  "jai230",
+  "jai249",
+  "jai257",
+  "jai258",
+]);
 const TOP_IDOL_IDS = new Set(["jai257", "jai258"]);
 const HAS_DVD_IDS = new Set([
+  "jai026",
+  "jai054",
+  "jai057",
+  "jai144",
+  "jai148",
   "jai195",
+  "jai196",
   "jai205",
   "jai230",
   "jai246",
