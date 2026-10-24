@@ -1,4 +1,4 @@
-import { DRC199, HEY112, LLDV96, MXX91 } from "../images";
+import { DRC199, HEY112, LLDV96, MXX91, SKMJ149 } from "../images";
 
 const File40 = [
   {
@@ -1391,8 +1391,7 @@ const File40 = [
   {
     code: "SKMJ-149",
     title: `I WILL LEND YOU A NEW AMATEUR GIRL. 95 PSEUDONYM SUZUNE AKIMOTO ( SUPERMARKET / CLERK ) 20 YEARS OLDAN AMATEUR FEMALE COLLEGE STUDENT SMILES AND SHOOTS ANOTHER FACE ! ! ! A LARGE AMOUNT OF DOPYUDOPYU SPERM IS RECEIVED BY THE FACE AND OMA CO ○ IS BLUSHING ESTRUS ! CONTINUOUS PACIFIER AS IT IS ! EXTREMELY LIVELY SEX WITH A PURE WHITE DIRTY FACE ! ! !`,
-    poster:
-      "http://pics.dmm.co.jp/mono/movie/adult/h_1324skmj149/h_1324skmj149pl.jpg",
+    poster: SKMJ149,
     type: "Censored",
     idols: [{ idIdol: "jai193", name: "Suzune Akimoto" }],
   },

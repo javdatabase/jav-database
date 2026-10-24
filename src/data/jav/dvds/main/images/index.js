@@ -382,6 +382,7 @@ const GSDV001 = "/data/jav/dvds/main/images/GSDV-001.jpeg";
 const GMX003 = "/data/jav/dvds/main/images/GMX-003.jpeg";
 const GMX005 = "/data/jav/dvds/main/images/GMX-005.png";
 const DRC229 = "/data/jav/dvds/main/images/DRC-229.webp";
+const SKMJ149 = "/data/jav/dvds/main/images/SKMJ-149.jpg";
 
 export {
   CWP49,
@@ -768,4 +769,5 @@ export {
   GMX003,
   GMX005,
   DRC229,
+  SKMJ149,
 };

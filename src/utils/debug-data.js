@@ -40,6 +40,92 @@ function debugDvds() {
   return response;
 }
 
+// DMM redirects missing posters to /mono/noimage/now_printing.jpg (90x122)
+const FALLBACK_POSTER_SIZE = { width: 90, height: 122 };
+const POSTER_TIMEOUT = 20000;
+
+// Query param keeps scan requests out of the service worker image cache
+function withScanParam(src) {
+  return src + (src.includes("?") ? "&" : "?") + "debug-scan=1";
+}
+
+function checkPoster(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    const timer = setTimeout(() => finish("error"), POSTER_TIMEOUT);
+    function finish(status) {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      img.src = "";
+      resolve(status);
+    }
+    img.onload = () =>
+      finish(
+        img.naturalWidth === FALLBACK_POSTER_SIZE.width &&
+          img.naturalHeight === FALLBACK_POSTER_SIZE.height
+          ? "fallback"
+          : "ok"
+      );
+    img.onerror = () => finish("error");
+    try {
+      img.src = withScanParam(src);
+    } catch {
+      finish("error");
+    }
+  });
+}
+
+// Reports in batches so a 25k-poster scan doesn't re-render per image
+async function scanDvdPosters({
+  onProgress,
+  signal,
+  concurrency = 8,
+  flushInterval = 500,
+} = {}) {
+  const targets = Dvds.filter(
+    (item) => item.code && /^https?:\/\//.test(item.poster)
+  );
+  let index = 0;
+  let done = 0;
+  let pending = [];
+
+  function flush() {
+    if (signal?.aborted) return;
+    const errors = pending;
+    pending = [];
+    try {
+      onProgress?.({ done, total: targets.length, errors });
+    } catch (e) {
+      console.error("scanDvdPosters: onProgress failed", e);
+    }
+  }
+
+  async function worker() {
+    while (index < targets.length && !signal?.aborted) {
+      const dvd = targets[index++];
+      let status;
+      try {
+        status = await checkPoster(dvd.poster);
+      } catch {
+        status = "error";
+      }
+      if (signal?.aborted) return;
+      if (status !== "ok") pending.push({ code: dvd.code, status });
+      done++;
+    }
+  }
+
+  flush();
+  const timer = setInterval(flush, flushInterval);
+  try {
+    await Promise.all(Array.from({ length: concurrency }, worker));
+  } finally {
+    clearInterval(timer);
+    flush();
+  }
+}
+
 function debugIdols() {
   let response = [];
   for (let i = 1; i < IdolsStars.length; i++) {
@@ -79,7 +165,11 @@ function debugIdolsLowPictures() {
 function debugIdolsIncompleteInfo() {
   const response = [];
   const PLACEHOLDER_VALUES = ["--/--/----", "", "??", "-- cm", "-- in"];
+  const BROKEN_IMAGE_HOSTS = ["warashi-asian-pornstars.fr"];
   const placeholder = (val) => !val || PLACEHOLDER_VALUES.includes(val);
+  const brokenImage = (src) =>
+    typeof src === "string" &&
+    BROKEN_IMAGE_HOSTS.some((host) => src.includes(host));
   for (const item of IdolsStars) {
     const missing = [];
     if (placeholder(item.born)) missing.push("dob");
@@ -87,6 +177,12 @@ function debugIdolsIncompleteInfo() {
     if (placeholder(item.hips)) missing.push("hips");
     if (placeholder(item.waist)) missing.push("waist");
     if (placeholder(item.height)) missing.push("height");
+    if (
+      brokenImage(item.avatar) ||
+      item.album?.some((photo) => brokenImage(photo.picture))
+    ) {
+      missing.push("image");
+    }
     if (missing.length > 0) {
       response.push(item.name);
     }
@@ -121,4 +217,11 @@ function debugVideos() {
   return response;
 }
 
-export { debugDvds, debugIdols, debugVideos, debugIdolsLowPictures, debugIdolsIncompleteInfo };
+export {
+  debugDvds,
+  debugIdols,
+  debugVideos,
+  debugIdolsLowPictures,
+  debugIdolsIncompleteInfo,
+  scanDvdPosters,
+};

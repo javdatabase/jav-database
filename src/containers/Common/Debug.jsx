@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import styled from "styled-components";
 
 import {
@@ -8,6 +8,12 @@ import {
   debugIdolsLowPictures,
   debugIdolsIncompleteInfo,
 } from "../../utils/debug-data";
+import {
+  subscribePosterScan,
+  getPosterScanState,
+  startPosterScan,
+  stopPosterScan,
+} from "../../utils/poster-scan-store";
 
 import { White, Orange, Pink, Yellow, Green } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
@@ -56,11 +62,36 @@ const Section = styled.div`
 `;
 
 const Label = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   font-size: ${Large};
   font-weight: bold;
   color: ${White};
   margin-bottom: 10px;
   white-space: nowrap;
+`;
+
+const ScanButton = styled.button`
+  font-size: ${Regular};
+  font-weight: normal;
+  color: ${Yellow};
+  background: transparent;
+  border: 1px solid ${Yellow};
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+`;
+
+const Progress = styled.span`
+  font-size: ${Regular};
+  font-weight: normal;
+  color: ${Green};
 `;
 
 const TagList = styled.div`
@@ -106,7 +137,7 @@ const None = styled.div`
   font-style: italic;
 `;
 
-function DebugRow({ label, data }) {
+function DebugRow({ label, data, action }) {
   const [copied, setCopied] = useState(null);
   const isEmpty = typeof data === "string";
 
@@ -118,7 +149,10 @@ function DebugRow({ label, data }) {
 
   return (
     <Section>
-      <Label>● {label}</Label>
+      <Label>
+        ● {label}
+        {action}
+      </Label>
       {isEmpty ? (
         <None>{data}</None>
       ) : (
@@ -143,6 +177,20 @@ function Debug() {
   const [videoIsFalsy, setVideoIsFalsy] = useState("");
   const [lowPictures, setLowPictures] = useState("");
   const [incompleteInfo, setIncompleteInfo] = useState("");
+  const posterScan = useSyncExternalStore(
+    subscribePosterScan,
+    getPosterScanState
+  );
+  const scanStarted = posterScan.running || posterScan.finished;
+
+  function handleScanPosters() {
+    posterScan.running ? stopPosterScan() : startPosterScan();
+  }
+
+  const posterErrors = [
+    ...(Array.isArray(posterIsFalsy) ? posterIsFalsy : []),
+    ...posterScan.errors,
+  ];
 
   useEffect(() => {
     setTimeout(() => {
@@ -165,7 +213,25 @@ function Debug() {
       <Title>WARNING DATA</Title>
       <DebugRow label="Dvds Already Exists" data={alreadyExistDvds} />
       <DebugRow label="Poster Already Exists" data={alreadyExistPoster} />
-      <DebugRow label="Poster Error" data={posterIsFalsy} />
+      <DebugRow
+        label="Poster Error"
+        data={
+          posterErrors.length ? posterErrors : posterIsFalsy && "* none *"
+        }
+        action={
+          <>
+            <ScanButton onClick={handleScanPosters}>
+              {posterScan.running ? "Stop scan" : "Scan posters"}
+            </ScanButton>
+            {scanStarted && (
+              <Progress>
+                {posterScan.done}/{posterScan.total}
+                {posterScan.finished && " done"}
+              </Progress>
+            )}
+          </>
+        }
+      />
       <DebugRow label="ID Idols Already Exists" data={alreadyExistIdIdols} />
       <DebugRow label="Videos Already Exists" data={alreadyExistVideos} />
       <DebugRow label="Videos Error" data={videoIsFalsy} />

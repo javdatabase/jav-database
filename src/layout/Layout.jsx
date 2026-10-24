@@ -9,6 +9,7 @@ import Routes from "../routes/Routes";
 import Navbar from "../components/Navbars/Navbar";
 import Header from "../components/Headers/Header";
 import ErrorBoundary from "../components/ErrorBoundary/ErrorBoundary";
+import PosterScanBadge from "../components/PosterScanBadge/PosterScanBadge";
 import BugIcon from "../assets/images/ic_bug/ic_bug.svg";
 import ToolsIcon from "../assets/images/ic_tools/ic_tools.svg";
 
@@ -167,6 +168,7 @@ function Layout() {
       <ButtonLink to={"/tools"} style={{ left: "20px" }}>
         <img src={ToolsIcon} alt={""} />
       </ButtonLink>
+      <PosterScanBadge />
     </Container>
   );
 }
