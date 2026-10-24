@@ -377,30 +377,6 @@ const File2 = [
         picture: haruka_hakii.haruka_hakii_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38859/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-38859-008.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39322/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-39322-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/37000/37349/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-37349-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/37000/37348/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-37348-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/37000/37348/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-37348-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/37000/37349/large/wapdb-haruka-ichinose-pornostar-asiatique.warashi-asian-pornstars.fr-37349-001.jpg",
-      },
-      {
         picture: haruka_hakii.haruka_hakii_1,
       },
       {
@@ -1063,36 +1039,34 @@ const File2 = [
         picture: mitsuki_akai.mitsuki_akai_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22898/large/wapdb-mitsuki-akai-pornostar-asiatique.warashi-asian-pornstars.fr-22898-010.jpg",
-      },
-      {
         picture: mitsuki_akai.mitsuki_akai_1,
       },
       {
         picture: mitsuki_akai.mitsuki_akai_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/20000/20032/large/wapdb-mitsuki-akai-pornostar-asiatique.warashi-asian-pornstars.fr-20032-003.jpg",
+        picture: mitsuki_akai.mitsuki_akai_7,
+      },
+      {
+        picture: mitsuki_akai.mitsuki_akai_8,
       },
       {
         picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/25000/25955/large/wapdb-mitsuki-akai-pornostar-asiatique.warashi-asian-pornstars.fr-25955-002.jpg",
+          "https://cdni.pornpics.com/1280/7/727/75820987/75820987_006_5693.jpg",
       },
       {
         picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/33000/33250/large/wapdb-mitsuki-akai-pornostar-asiatique.warashi-asian-pornstars.fr-33250-001.jpg",
+          "https://cdni.pornpics.com/1280/7/818/28895730/28895730_005_08bc.jpg",
       },
       {
         picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/25000/25957/large/wapdb-mitsuki-akai-pornostar-asiatique.warashi-asian-pornstars.fr-25957-003.jpg",
+          "https://cdni.pornpics.com/1280/7/117/46070232/46070232_007_0832.jpg",
       },
     ],
   },
   {
     idIdol: "jai079",
-    avatar: mia_masuzaka.mia_masuzaka_7,
+    avatar: mia_masuzaka.mia_masuzaka_8,
     name: "Mia Masuzaka",
     other: "",
     born: "19/02/1998",
@@ -1104,11 +1078,7 @@ const File2 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/44000/44219/large/wapdb-mia-masuzaka-pornostar-asiatique.warashi-asian-pornstars.fr-44219-012.jpg",
-      },
-      {
-        picture: mia_masuzaka.mia_masuzaka_8,
+        picture: mia_masuzaka.mia_masuzaka_7,
       },
       {
         picture: mia_masuzaka.mia_masuzaka_5,
@@ -1126,15 +1096,13 @@ const File2 = [
         picture: mia_masuzaka.mia_masuzaka_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/44000/44221/large/wapdb-mia-masuzaka-pornostar-asiatique.warashi-asian-pornstars.fr-44221-012.jpg",
-      },
-      {
         picture: mia_masuzaka.mia_masuzaka_1,
       },
       {
         picture: mia_masuzaka.mia_masuzaka_9,
       },
+      { picture: mia_masuzaka.mia_masuzaka_10 },
+      { picture: mia_masuzaka.mia_masuzaka_11 },
     ],
   },
   {
@@ -1460,8 +1428,7 @@ const File2 = [
   },
   {
     idIdol: "jai087",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/29000/29715/large/wapdb-yua-kuramochi-pornostar-asiatique.warashi-asian-pornstars.fr-29715-007.jpg",
+    avatar: yua_kuramochi.yua_kuramochi_2,
     name: "Yua Kuramochi",
     other: "Yuino",
     born: "30/11/1992",
@@ -1477,13 +1444,6 @@ const File2 = [
       },
       {
         picture: yua_kuramochi.yua_kuramochi_4,
-      },
-      {
-        picture: yua_kuramochi.yua_kuramochi_2,
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/29000/29716/large/wapdb-yua-kuramochi-pornostar-asiatique.warashi-asian-pornstars.fr-29716-002.jpg",
       },
       {
         picture: yua_kuramochi.yua_kuramochi_1,
@@ -1593,8 +1553,7 @@ const File2 = [
   },
   {
     idIdol: "jai090",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/32000/32676/large/wapdb-nana-minami-pornostar-asiatique.warashi-asian-pornstars.fr-32676-001.jpg",
+    avatar: nana_minami.nana_minami_2,
     name: "Nana Minami",
     other: "",
     born: "30/11/1988",
@@ -1605,10 +1564,6 @@ const File2 = [
     hips: "85 cm",
     styles: [{ tag: "Retired" }, { tag: "Cute" }],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/32000/32158/large/wapdb-nana-minami-pornostar-asiatique.warashi-asian-pornstars.fr-32158-012.jpg",
-      },
       {
         picture: nana_minami.nana_minami_1,
       },
@@ -1777,16 +1732,10 @@ const File2 = [
         picture: saori_yagami.saori_yagami_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/50000/50859/large/wapdb-saori-yagami-pornostar-asiatique.warashi-asian-pornstars.fr-50859-001.jpg",
+        picture: saori_yagami.saori_yagami_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48583/large/wapdb-saori-yagami-pornostar-asiatique.warashi-asian-pornstars.fr-48583-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/36000/36203/large/wapdb-saori-yagami-pornostar-asiatique.warashi-asian-pornstars.fr-36203-020.jpg",
+        picture: saori_yagami.saori_yagami_6,
       },
     ],
   },
@@ -2339,30 +2288,16 @@ const File2 = [
       { tag: "Beautiful Breasts" },
     ],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39534/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39534-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39533/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39533-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39531/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39531-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39531/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39531-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39530/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39530-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39529/large/wapdb-mizuho-uehara-pornostar-asiatique.warashi-asian-pornstars.fr-39529-001.jpg",
-      },
+      { picture: mizuho_uehara.mizuho_uehara_2 },
+      { picture: mizuho_uehara.mizuho_uehara_3 },
+      { picture: mizuho_uehara.mizuho_uehara_4 },
+      { picture: mizuho_uehara.mizuho_uehara_5 },
+      { picture: mizuho_uehara.mizuho_uehara_6 },
+      { picture: mizuho_uehara.mizuho_uehara_7 },
+      { picture: mizuho_uehara.mizuho_uehara_8 },
+      { picture: mizuho_uehara.mizuho_uehara_9 },
+      { picture: mizuho_uehara.mizuho_uehara_10 },
+      { picture: mizuho_uehara.mizuho_uehara_11 },
     ],
   },
   {

@@ -7,6 +7,10 @@ const mia_masuzaka_6 = "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-6.jpg";
 const mia_masuzaka_7 = "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-7.jpg";
 const mia_masuzaka_8 = "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-8.jpg";
 const mia_masuzaka_9 = "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-9.jpg";
+const mia_masuzaka_10 =
+  "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-10.jpg";
+const mia_masuzaka_11 =
+  "/data/jav/idols/images/mia-masuzaka/mia-masuzaka-11.jpg";
 
 export {
   mia_masuzaka_1,
@@ -18,4 +22,6 @@ export {
   mia_masuzaka_7,
   mia_masuzaka_8,
   mia_masuzaka_9,
+  mia_masuzaka_10,
+  mia_masuzaka_11,
 };
