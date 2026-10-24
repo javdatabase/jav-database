@@ -63,6 +63,8 @@ import * as reira_natsuki from "../images/reira-natsuki";
 import * as remu_suzumori from "../images/remu-suzumori";
 import * as minamo_nagase from "../images/minamo-nagase";
 import * as hikari_ninomiya from "../images/hikari-ninomiya";
+import * as reira_kitagawa from "../images/reira-kitagawa";
+import * as tsugumi_morimoto from "../images/tsugumi-morimoto";
 
 const File3 = [
   {
@@ -1731,8 +1733,7 @@ const File3 = [
   },
   {
     idIdol: "jai155",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38027/large/wapdb-reira-kitagawa-pornostar-asiatique.warashi-asian-pornstars.fr-38027-002.jpg",
+    avatar: reira_kitagawa.reira_kitagawa_2,
     name: "Reira Kitagawa",
     other: "",
     born: "30/11/1995",
@@ -1743,14 +1744,12 @@ const File3 = [
     hips: "84 cm",
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Small Tits" }],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38027/large/wapdb-reira-kitagawa-pornostar-asiatique.warashi-asian-pornstars.fr-38027-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38025/large/wapdb-reira-kitagawa-pornostar-asiatique.warashi-asian-pornstars.fr-38025-001.jpg",
-      },
+      { picture: reira_kitagawa.reira_kitagawa_1 },
+      { picture: reira_kitagawa.reira_kitagawa_3 },
+      { picture: reira_kitagawa.reira_kitagawa_4 },
+      { picture: reira_kitagawa.reira_kitagawa_5 },
+      { picture: reira_kitagawa.reira_kitagawa_6 },
+      { picture: reira_kitagawa.reira_kitagawa_7 },
     ],
   },
   {
@@ -1842,30 +1841,10 @@ const File3 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42234/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42234-008.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42235/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42235-017.jpg",
-      },
-      {
         picture: nao_jinguji.nao_jinguji_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45649/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45649-003.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45255/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-45255-005.jpg",
-      },
-      {
         picture: nao_jinguji.nao_jinguji_6,
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42232/large/wapdb-nao-jinguji-pornostar-asiatique.warashi-asian-pornstars.fr-42232-001.jpg",
       },
       {
         picture: nao_jinguji.nao_jinguji_4,
@@ -1875,6 +1854,21 @@ const File3 = [
       },
       {
         picture: nao_jinguji.nao_jinguji_1,
+      },
+      {
+        picture: nao_jinguji.nao_jinguji_7,
+      },
+      {
+        picture: nao_jinguji.nao_jinguji_8,
+      },
+      {
+        picture: nao_jinguji.nao_jinguji_9,
+      },
+      {
+        picture: nao_jinguji.nao_jinguji_10,
+      },
+      {
+        picture: nao_jinguji.nao_jinguji_11,
       },
     ],
   },
@@ -1956,8 +1950,7 @@ const File3 = [
   },
   {
     idIdol: "jai162",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48919/large/wapdb-tsugumi-morimoto-pornostar-asiatique.warashi-asian-pornstars.fr-48919-012.jpg",
+    avatar: tsugumi_morimoto.tsugumi_morimoto_4,
     name: "Tsugumi Morimoto",
     other: "Misato Asahina",
     born: "07/08/1999",
@@ -1968,22 +1961,9 @@ const File3 = [
     hips: "90 cm",
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Killer Tits" }],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48921/large/wapdb-tsugumi-morimoto-pornostar-asiatique.warashi-asian-pornstars.fr-48921-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49081/large/wapdb-tsugumi-morimoto-pornostar-asiatique.warashi-asian-pornstars.fr-49081-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49140/large/wapdb-tsugumi-morimoto-pornostar-asiatique.warashi-asian-pornstars.fr-49140-012.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49142/large/wapdb-tsugumi-morimoto-pornostar-asiatique.warashi-asian-pornstars.fr-49142-001.jpg",
-      },
+      { picture: tsugumi_morimoto.tsugumi_morimoto_2 },
+      { picture: tsugumi_morimoto.tsugumi_morimoto_3 },
+      { picture: tsugumi_morimoto.tsugumi_morimoto_1 },
     ],
   },
   {
