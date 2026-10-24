@@ -2,11 +2,7 @@ import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { Link, matchPath, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
-import {
-  subscribePosterScan,
-  getPosterScanState,
-  stopPosterScan,
-} from "../../utils/poster-scan-store";
+import { posterScan, idolScan } from "../../utils/scan-store";
 import RollingIcon from "../../assets/images/ic_rolling/ic_rolling.svg";
 
 import { ScanChip } from "../../themes/components";
@@ -22,16 +18,25 @@ import {
 import { fadeIn } from "../../themes/styled";
 import { Small, Regular } from "../../themes/font";
 
-const Container = styled.div`
+const Stack = styled.div`
   position: fixed;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 500;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 160px);
+`;
+
+const Container = styled.div`
+  position: relative;
+  display: flex;
   align-items: center;
   gap: 10px;
-  max-width: calc(100vw - 160px);
+  max-width: 100%;
   padding: 8px 10px 8px 14px;
   box-sizing: border-box;
   border-radius: 30px;
@@ -98,7 +103,7 @@ const Total = styled.span`
 `;
 
 // Shared with the Debug page so progress reads the same everywhere
-function PosterScanStats({ scan, size }) {
+function ScanStats({ scan, size }) {
   const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
   const errorCount = scan.errors.length;
   const complete = scan.total > 0 && scan.done === scan.total;
@@ -113,17 +118,15 @@ function PosterScanStats({ scan, size }) {
   );
 }
 
-function PosterScanBadge() {
-  const scan = useSyncExternalStore(subscribePosterScan, getPosterScanState);
-  const { pathname } = useLocation();
+function ScanBadgeItem({ store }) {
+  const scan = useSyncExternalStore(store.subscribe, store.getState);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (scan.running) setDismissed(false);
   }, [scan.running]);
 
-  const onDebug = matchPath({ path: "/debug" }, pathname);
-  if (onDebug || dismissed || !(scan.running || scan.finished)) return null;
+  if (dismissed || !(scan.running || scan.finished)) return null;
 
   const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
 
@@ -131,11 +134,13 @@ function PosterScanBadge() {
     <Container>
       {scan.running && <Spinner src={RollingIcon} alt={""} />}
       <Info to={"/debug"}>
-        <span>{scan.running ? "Scanning posters" : "Poster scan"}</span>
-        <PosterScanStats scan={scan} />
+        <span>
+          {scan.running ? `Scanning ${store.label}` : `Scan ${store.label}`}
+        </span>
+        <ScanStats scan={scan} />
       </Info>
       {scan.running ? (
-        <ScanChip onClick={stopPosterScan}>Stop</ScanChip>
+        <ScanChip onClick={store.stop}>Stop</ScanChip>
       ) : (
         <ScanChip onClick={() => setDismissed(true)}>✕</ScanChip>
       )}
@@ -144,5 +149,17 @@ function PosterScanBadge() {
   );
 }
 
-export { PosterScanStats };
-export default PosterScanBadge;
+function ScanBadge() {
+  const { pathname } = useLocation();
+  if (matchPath({ path: "/debug" }, pathname)) return null;
+
+  return (
+    <Stack>
+      <ScanBadgeItem store={posterScan} />
+      <ScanBadgeItem store={idolScan} />
+    </Stack>
+  );
+}
+
+export { ScanStats };
+export default ScanBadge;

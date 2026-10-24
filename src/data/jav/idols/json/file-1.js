@@ -53,6 +53,7 @@ import * as rika_mari from "../images/rika-mari";
 import * as yui_hatano from "../images/yui-hatano";
 import * as yuna_shiina from "../images/yuna-shiina";
 import * as ruri_tachibana from "../images/ruri-tachibana";
+import * as ai_uehara from "../images/ai-uehara";
 
 const File1 = [
   {
@@ -279,8 +280,7 @@ const File1 = [
   },
   {
     idIdol: "jai005",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/ai-uehara/78/ai-uehara-4.jpg",
+    avatar: ai_uehara.ai_uehara_10,
     name: "Ai Uehara",
     other: "",
     born: "12/11/1992",
@@ -297,44 +297,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/112/ai-uehara-11.jpg",
+        picture: ai_uehara.ai_uehara_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/95/ai-uehara-3.jpg",
+        picture: ai_uehara.ai_uehara_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/74/ai-uehara-9.jpg",
+        picture: ai_uehara.ai_uehara_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/111/ai-uehara-12.jpg",
+        picture: ai_uehara.ai_uehara_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/62/ai-uehara-7.jpg",
+        picture: ai_uehara.ai_uehara_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/71/ai-uehara-11.jpg",
+        picture: ai_uehara.ai_uehara_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/104/ai-uehara-5.jpg",
+        picture: ai_uehara.ai_uehara_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/77/ai-uehara-12.jpg",
+        picture: ai_uehara.ai_uehara_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/77/ai-uehara-1.jpg",
+        picture: ai_uehara.ai_uehara_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ai-uehara/67/ai-uehara-10.jpg",
+        picture: ai_uehara.ai_uehara_4,
       },
     ],
   },
@@ -1629,8 +1619,7 @@ const File1 = [
         picture: miyuki_sakura.miyuki_sakura_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/miyuki-sakura/080517_561/miyuki-sakura-1.jpg",
+        picture: miyuki_sakura.miyuki_sakura_2,
       },
       {
         picture:
@@ -1757,8 +1746,7 @@ const File1 = [
     styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/11/mary-tachibana-4.jpg",
+        picture: mary_tachibana.mary_tachibana_2,
       },
       {
         picture:
@@ -1977,12 +1965,10 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/29/tsubasa-amami-8.jpg",
+        picture: tsubasa_amami.tsubasa_amami_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/62/tsubasa-amami-10.jpg",
+        picture: tsubasa_amami.tsubasa_amami_4,
       },
       {
         picture: tsubasa_amami.tsubasa_amami_2,
@@ -2314,8 +2300,7 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kanno/8/sayuki-kanno-11.jpg",
+        picture: sayuki_kanno.sayuki_kanno_4,
       },
       {
         picture: sayuki_kanno.sayuki_kanno_2,

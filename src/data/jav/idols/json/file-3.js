@@ -54,6 +54,7 @@ import * as shoko_takahashi from "../images/shoko-takahashi";
 import * as sora_aoi from "../images/sora-aoi";
 import * as yui_tatsumi from "../images/yui-tatsumi";
 import * as momoe_takanashi from "../images/momoe-takanashi";
+import * as nami_hoshino from "../images/nami-hoshino";
 
 const File3 = [
   {
@@ -394,8 +395,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/caribbeancompr/rie-tachikawa/050214_839/rie-tachikawa-3.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/rie-tachikawa/050214_839/rie-tachikawa-4.jpg",
+        picture: rie_tachikawa.rie_tachikawa_3,
       },
       {
         picture:
@@ -1360,8 +1360,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/riona-minami/35/riona-minami-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/riona-minami/14/riona-minami-1.jpg",
+        picture: riona_minami.riona_minami_3,
       },
       {
         picture: riona_minami.riona_minami_2,
@@ -1592,8 +1591,7 @@ const File3 = [
         picture: moa_hoshizora.moa_hoshizora_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/moa-hoshizora/17/moa-hoshizora-11.jpg",
+        picture: moa_hoshizora.moa_hoshizora_2,
       },
     ],
   },
@@ -2883,8 +2881,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/nami-hoshino/19/nami-hoshino-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nami-hoshino/14/nami-hoshino-12.jpg",
+        picture: nami_hoshino.nami_hoshino_1,
       },
       {
         picture:

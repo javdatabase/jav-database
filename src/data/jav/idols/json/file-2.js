@@ -52,6 +52,7 @@ import * as yuria_satomi from "../images/yuria-satomi";
 import * as yu_asakura from "../images/yu-asakura";
 import * as mizuho_uehara from "../images/mizuho-uehara";
 import * as runa_ogata from "../images/runa-ogata";
+import * as azumi_kinoshita from "../images/azumi-kinoshita";
 
 const File2 = [
   {
@@ -93,8 +94,7 @@ const File2 = [
           "https://www.japanesebeauties.net/japanese/azumi-kinoshita/9/azumi-kinoshita-5.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/azumi-kinoshita/6/azumi-kinoshita-12.jpg",
+        picture: azumi_kinoshita.azumi_kinoshita_1,
       },
       {
         picture:
@@ -198,8 +198,7 @@ const File2 = [
           "https://www.japanesebeauties.net/japanese/akiho-yoshizawa/123/akiho-yoshizawa-8.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/akiho-yoshizawa/120/akiho-yoshizawa-9.jpg",
+        picture: akiho_yoshizawa.akiho_yoshizawa_5,
       },
       {
         picture:
@@ -744,8 +743,7 @@ const File2 = [
           "https://www.japanesebeauties.net/japanese/yua-mikami/19/yua-mikami-7.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yua-mikami/18/yua-mikami-6.jpg",
+        picture: yua_mikami.yua_mikami_3,
       },
       {
         picture:
@@ -1140,8 +1138,7 @@ const File2 = [
           "https://www.japanesebeauties.net/japanese/erika-kirihara/21/erika-kirihara-8.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/erika-kirihara/13/erika-kirihara-11.jpg",
+        picture: erika_kirihara.erika_kirihara_3,
       },
       {
         picture:
@@ -1822,8 +1819,7 @@ const File2 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kaede-matsushima/22/kaede-matsushima-11.jpg",
+        picture: kaede_matsushima.kaede_matsushima_4,
       },
       {
         picture: kaede_matsushima.kaede_matsushima_3,
@@ -2481,8 +2477,7 @@ const File2 = [
         picture: maria_ozawa.maria_ozawa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/maria-ozawa/122409_677/maria-ozawa-2.jpg",
+        picture: maria_ozawa.maria_ozawa_5,
       },
       {
         picture:

@@ -40,23 +40,30 @@ function debugDvds() {
   return response;
 }
 
-// Placeholders hosts serve instead of missing posters
-const FALLBACK_POSTER_SIZES = [
+// Placeholders hosts serve instead of missing images
+const FALLBACK_IMAGE_SIZES = [
   { width: 90, height: 122 }, // DMM /mono/noimage/now_printing.jpg
   { width: 257, height: 126 }, // pixhost.to /image/removed.png
 ];
-const POSTER_TIMEOUT = 20000;
+const IMAGE_TIMEOUT = 20000;
+const isExternal = (src) => typeof src === "string" && /^https?:\/\//.test(src);
 
 // Query param keeps scan requests out of the service worker image cache
 function withScanParam(src) {
   return src + (src.includes("?") ? "&" : "?") + "debug-scan=1";
 }
 
-function checkPoster(src) {
+// Fragment also skips the service worker route, but isn't sent to the server,
+// so the request warms the same CDN cache entry the app uses
+function withScanFragment(src) {
+  return src.split("#")[0] + "#debug-scan";
+}
+
+function checkImage(src) {
   return new Promise((resolve) => {
     const img = new Image();
     img.decoding = "async";
-    const timer = setTimeout(() => finish("error"), POSTER_TIMEOUT);
+    const timer = setTimeout(() => finish("error"), IMAGE_TIMEOUT);
     function finish(status) {
       clearTimeout(timer);
       img.onload = img.onerror = null;
@@ -65,7 +72,7 @@ function checkPoster(src) {
     }
     img.onload = () =>
       finish(
-        FALLBACK_POSTER_SIZES.some(
+        FALLBACK_IMAGE_SIZES.some(
           ({ width, height }) =>
             img.naturalWidth === width && img.naturalHeight === height
         )
@@ -74,23 +81,18 @@ function checkPoster(src) {
       );
     img.onerror = () => finish("error");
     try {
-      img.src = withScanParam(src);
+      img.src = src;
     } catch {
       finish("error");
     }
   });
 }
 
-// Reports in batches so a 25k-poster scan doesn't re-render per image
-async function scanDvdPosters({
-  onProgress,
-  signal,
-  concurrency = 8,
-  flushInterval = 500,
-} = {}) {
-  const targets = Dvds.filter(
-    (item) => item.code && /^https?:\/\//.test(item.poster)
-  );
+// Reports in batches so a scan of thousands of images doesn't re-render per image
+async function scanImages(
+  targets,
+  { onProgress, signal, concurrency = 8, flushInterval = 500 } = {}
+) {
   let index = 0;
   let done = 0;
   let pending = [];
@@ -102,21 +104,21 @@ async function scanDvdPosters({
     try {
       onProgress?.({ done, total: targets.length, errors });
     } catch (e) {
-      console.error("scanDvdPosters: onProgress failed", e);
+      console.error("scanImages: onProgress failed", e);
     }
   }
 
   async function worker() {
     while (index < targets.length && !signal?.aborted) {
-      const dvd = targets[index++];
+      const { code, src } = targets[index++];
       let status;
       try {
-        status = await checkPoster(dvd.poster);
+        status = await checkImage(src);
       } catch {
         status = "error";
       }
       if (signal?.aborted) return;
-      if (status !== "ok") pending.push({ code: dvd.code, status });
+      if (status !== "ok") pending.push({ code, status });
       done++;
     }
   }
@@ -129,6 +131,25 @@ async function scanDvdPosters({
     clearInterval(timer);
     flush();
   }
+}
+
+function scanDvdPosters(options) {
+  const targets = Dvds.filter(
+    (item) => item.code && isExternal(item.poster)
+  ).map((item) => ({ code: item.code, src: withScanParam(item.poster) }));
+  return scanImages(targets, options);
+}
+
+function scanIdolImages(options) {
+  const targets = [];
+  for (const item of IdolsStars) {
+    const sources = [item.avatar, ...(item.album || []).map((p) => p.picture)];
+    for (const src of sources.filter(isExternal)) {
+      targets.push({ code: item.name, src: withScanFragment(src) });
+    }
+  }
+  // gentler than the poster scan: one origin serves most idol images
+  return scanImages(targets, { concurrency: 4, ...options });
 }
 
 function debugIdols() {
@@ -229,4 +250,5 @@ export {
   debugIdolsLowPictures,
   debugIdolsIncompleteInfo,
   scanDvdPosters,
+  scanIdolImages,
 };

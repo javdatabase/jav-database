@@ -8,13 +8,8 @@ import {
   debugIdolsLowPictures,
   debugIdolsIncompleteInfo,
 } from "../../utils/debug-data";
-import {
-  subscribePosterScan,
-  getPosterScanState,
-  startPosterScan,
-  stopPosterScan,
-} from "../../utils/poster-scan-store";
-import { PosterScanStats } from "../../components/PosterScanBadge/PosterScanBadge";
+import { posterScan, idolScan } from "../../utils/scan-store";
+import { ScanStats } from "../../components/ScanBadge/ScanBadge";
 import { ScanChip } from "../../themes/components";
 
 import { White, Orange, Pink, Yellow, Green } from "../../themes/colors";
@@ -164,6 +159,30 @@ function DebugRow({ label, data, action }) {
   );
 }
 
+function ScanAction({ store, scan, idleLabel }) {
+  return (
+    <>
+      <ScanChip onClick={scan.running ? store.stop : store.start}>
+        {scan.running ? "Stop scan" : idleLabel}
+      </ScanChip>
+      {(scan.running || scan.finished) && (
+        <ScanStats scan={scan} size={Regular} />
+      )}
+    </>
+  );
+}
+
+// One tag per idol; a load error on any of their images wins over a placeholder
+function groupByCode(errors) {
+  const byCode = new Map();
+  for (const error of errors) {
+    if (byCode.get(error.code)?.status !== "error") {
+      byCode.set(error.code, error);
+    }
+  }
+  return [...byCode.values()];
+}
+
 function Debug() {
   const [alreadyExistDvds, setAlreadyExistDvds] = useState("");
   const [alreadyExistPoster, setAlreadyExistPoster] = useState("");
@@ -173,20 +192,20 @@ function Debug() {
   const [videoIsFalsy, setVideoIsFalsy] = useState("");
   const [lowPictures, setLowPictures] = useState("");
   const [incompleteInfo, setIncompleteInfo] = useState("");
-  const posterScan = useSyncExternalStore(
-    subscribePosterScan,
-    getPosterScanState
+  const posterScanState = useSyncExternalStore(
+    posterScan.subscribe,
+    posterScan.getState
   );
-  const scanStarted = posterScan.running || posterScan.finished;
-
-  function handleScanPosters() {
-    posterScan.running ? stopPosterScan() : startPosterScan();
-  }
+  const idolScanState = useSyncExternalStore(
+    idolScan.subscribe,
+    idolScan.getState
+  );
 
   const posterErrors = [
     ...(Array.isArray(posterIsFalsy) ? posterIsFalsy : []),
-    ...posterScan.errors,
+    ...posterScanState.errors,
   ];
+  const idolImageErrors = groupByCode(idolScanState.errors);
 
   useEffect(() => {
     setTimeout(() => {
@@ -215,14 +234,11 @@ function Debug() {
           posterErrors.length ? posterErrors : posterIsFalsy && "* none *"
         }
         action={
-          <>
-            <ScanChip onClick={handleScanPosters}>
-              {posterScan.running ? "Stop scan" : "Scan posters"}
-            </ScanChip>
-            {scanStarted && (
-              <PosterScanStats scan={posterScan} size={Regular} />
-            )}
-          </>
+          <ScanAction
+            store={posterScan}
+            scan={posterScanState}
+            idleLabel="Scan posters"
+          />
         }
       />
       <DebugRow label="ID Idols Already Exists" data={alreadyExistIdIdols} />
@@ -230,6 +246,17 @@ function Debug() {
       <DebugRow label="Videos Error" data={videoIsFalsy} />
       <DebugRow label="Idols/Stars Low Pictures" data={lowPictures} />
       <DebugRow label="Idols/Stars Incomplete Info" data={incompleteInfo} />
+      <DebugRow
+        label="Idols/Stars Image Error"
+        data={idolImageErrors.length ? idolImageErrors : "* none *"}
+        action={
+          <ScanAction
+            store={idolScan}
+            scan={idolScanState}
+            idleLabel="Scan idol images"
+          />
+        }
+      />
     </Container>
   );
 }
