@@ -1,4 +1,4 @@
-import { RHJ280, SKY250 } from "../images";
+import { RHJ280, SKY250, KV204 } from "../images";
 
 const File10 = [
   {
@@ -74,7 +74,7 @@ const File10 = [
   {
     code: `KV-204`,
     title: `MORISAWA KANA AND AMATEUR MEN'S ONE ON ONE SEX`,
-    poster: `http://img18.pixhost.to/images/104/67489086_i362381.jpg`,
+    poster: KV204,
     type: `Censored`,
     idols: [{ idIdol: "jai016", name: "Kanako Iioka" }],
   },

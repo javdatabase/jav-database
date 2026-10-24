@@ -1089,7 +1089,7 @@ const File31 = [
     idols: [{ idIdol: "jai140", name: "Riona Minami" }],
   },
   {
-    code: "T28-576 ",
+    code: "T28-576",
     title: `CHEEKY GIRLS ○ TEACHERS WHO FORCEFULLY COMMIT WHILE BEING CHEATED AND ABUSED BY STUDENTS`,
     poster: "http://pics.dmm.co.jp/mono/movie/adult/55t28576/55t28576pl.jpg",
     type: "Censored",

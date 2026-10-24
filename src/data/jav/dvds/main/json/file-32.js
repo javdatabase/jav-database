@@ -19,6 +19,7 @@ import {
   HEY137,
   HEY148,
   BT177,
+  GDHH035,
 } from "../images";
 
 const File32 = [
@@ -455,7 +456,7 @@ const File32 = [
   {
     code: "GDHH-035",
     title: `MY PLEASURE TO HAVE A COMPANY OF THE PRESIDENT OF THE BRINK OF BANKRUPTCY IS , COMMITTING A YOUNG BODY THAT HAS BECOME ULTRA-HORNY ENOUGH TO GO MAD ALIVE WITH INCONTINENCE TO DRINK THE APHRODISIAC IN THE YOUNG BEAUTIFUL WOMAN WHO CAME TO THE INTERVIEW TO SEE THE LIE OF JOB ADS FROM THOROUGH SEARCH IT IS SPREE !`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/gdhh035/gdhh035pl.jpg",
+    poster: GDHH035,
     type: "Censored",
     idols: [{ idIdol: "jai029", name: "Misa Kudo" }],
   },

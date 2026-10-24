@@ -1,3 +1,5 @@
+import { MIRD137 } from "../images";
+
 const File7 = [
   {
     code: `NHDTA-878`,
@@ -748,7 +750,7 @@ const File7 = [
   {
     code: `MIRD-137`,
     title: `POLYGAMY PEOPLE HATEHANA HAMASAKI NANA AOYAMA MAO HOSAKA COLLAR DREAM`,
-    poster: `http://img10.pixhost.to/images/62/43210943_i241329.jpg`,
+    poster: MIRD137,
     type: `Censored`,
     idols: [
       { idIdol: "jai007", name: "Mao Hamasaki" },

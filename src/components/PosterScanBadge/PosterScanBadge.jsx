@@ -9,7 +9,8 @@ import {
 } from "../../utils/poster-scan-store";
 import RollingIcon from "../../assets/images/ic_rolling/ic_rolling.svg";
 
-import { Black, White, Grey, Orange, Pink, Green } from "../../themes/colors";
+import { ScanChip } from "../../themes/components";
+import { Black, White, Orange, Pink, Red } from "../../themes/colors";
 import { fadeIn } from "../../themes/styled";
 import { Small, Regular } from "../../themes/font";
 
@@ -58,33 +59,40 @@ const Info = styled(Link)`
   font-size: ${Regular};
   line-height: 1.3;
 
-  span,
-  small {
+  span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+`;
 
-  small {
-    font-size: ${Small};
-    color: ${({ $hasErrors }) => ($hasErrors ? Orange : Grey)};
+const Stats = styled.small`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: ${({ $size }) => $size || Small};
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.6);
+
+  b {
+    font-weight: normal;
+    color: ${Red};
   }
 `;
 
-const Action = styled.button`
-  flex-shrink: 0;
-  font-size: ${Regular};
-  color: ${({ $done }) => ($done ? Green : Orange)};
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 20px;
-  padding: 2px 10px;
-  cursor: pointer;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-`;
+// Shared with the Debug page so progress reads the same everywhere
+function PosterScanStats({ scan, size }) {
+  const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
+  const errorCount = scan.errors.length;
+  return (
+    <Stats $size={size}>
+      {percent}% · {scan.done}/{scan.total} ·{" "}
+      <b>
+        {errorCount} error{errorCount === 1 ? "" : "s"}
+      </b>
+    </Stats>
+  );
+}
 
 function PosterScanBadge() {
   const scan = useSyncExternalStore(subscribePosterScan, getPosterScanState);
@@ -99,28 +107,23 @@ function PosterScanBadge() {
   if (onDebug || dismissed || !(scan.running || scan.finished)) return null;
 
   const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
-  const errorCount = scan.errors.length;
 
   return (
     <Container>
       {scan.running && <Spinner src={RollingIcon} alt={""} />}
-      <Info to={"/debug"} $hasErrors={errorCount > 0}>
+      <Info to={"/debug"}>
         <span>{scan.running ? "Scanning posters" : "Poster scan done"}</span>
-        <small>
-          {percent}% · {scan.done}/{scan.total} · {errorCount} error
-          {errorCount === 1 ? "" : "s"}
-        </small>
+        <PosterScanStats scan={scan} />
       </Info>
       {scan.running ? (
-        <Action onClick={stopPosterScan}>Stop</Action>
+        <ScanChip onClick={stopPosterScan}>Stop</ScanChip>
       ) : (
-        <Action $done onClick={() => setDismissed(true)}>
-          ✕
-        </Action>
+        <ScanChip onClick={() => setDismissed(true)}>✕</ScanChip>
       )}
       <Bar $percent={percent} />
     </Container>
   );
 }
 
+export { PosterScanStats };
 export default PosterScanBadge;

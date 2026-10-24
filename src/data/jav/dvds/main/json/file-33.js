@@ -1,4 +1,4 @@
-import { HEY150, PT181 } from "../images";
+import { HEY150, PT181, YSN502 } from "../images";
 
 const File33 = [
   {
@@ -2658,8 +2658,7 @@ const File33 = [
   {
     code: "YSN-502",
     title: `SUDDENLY , MY MOTHER DEVOURED MY COCK . I HAD NO TIME TO BE SURPRISED BY THE EROTICISM OF MY SLEEPWALKING MOTHER , AND I WAS DROWNED IN PLAYING WITH MY MOTHER AS I WAS`,
-    poster:
-      "http://pics.dmm.co.jp/mono/movie/adult/h_127ysn502/h_127ysn502pl.jpg",
+    poster: YSN502,
     type: "Censored",
     idols: [{ idIdol: "jai162", name: "Tsugumi Morimoto" }],
   },

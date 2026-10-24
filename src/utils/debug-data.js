@@ -40,8 +40,11 @@ function debugDvds() {
   return response;
 }
 
-// DMM redirects missing posters to /mono/noimage/now_printing.jpg (90x122)
-const FALLBACK_POSTER_SIZE = { width: 90, height: 122 };
+// Placeholders hosts serve instead of missing posters
+const FALLBACK_POSTER_SIZES = [
+  { width: 90, height: 122 }, // DMM /mono/noimage/now_printing.jpg
+  { width: 257, height: 126 }, // pixhost.to /image/removed.png
+];
 const POSTER_TIMEOUT = 20000;
 
 // Query param keeps scan requests out of the service worker image cache
@@ -62,8 +65,10 @@ function checkPoster(src) {
     }
     img.onload = () =>
       finish(
-        img.naturalWidth === FALLBACK_POSTER_SIZE.width &&
-          img.naturalHeight === FALLBACK_POSTER_SIZE.height
+        FALLBACK_POSTER_SIZES.some(
+          ({ width, height }) =>
+            img.naturalWidth === width && img.naturalHeight === height
+        )
           ? "fallback"
           : "ok"
       );

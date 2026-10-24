@@ -383,6 +383,23 @@ const GMX003 = "/data/jav/dvds/main/images/GMX-003.jpeg";
 const GMX005 = "/data/jav/dvds/main/images/GMX-005.png";
 const DRC229 = "/data/jav/dvds/main/images/DRC-229.webp";
 const SKMJ149 = "/data/jav/dvds/main/images/SKMJ-149.jpg";
+const CEAD333 = "/data/jav/dvds/main/images/CEAD-333.jpeg";
+const DANDY344 = "/data/jav/dvds/main/images/DANDY-344.jpg";
+const DNW021 = "/data/jav/dvds/main/images/DNW-021.jpg";
+const GDHH035 = "/data/jav/dvds/main/images/GDHH-035.jpeg";
+const GRCH194 = "/data/jav/dvds/main/images/GRCH-194.jpeg";
+const HUNT715 = "/data/jav/dvds/main/images/HUNT-715.jpeg";
+const KIRD141 = "/data/jav/dvds/main/images/KIRD-141.jpg";
+const KV179 = "/data/jav/dvds/main/images/KV-179.jpg";
+const MIRD137 = "/data/jav/dvds/main/images/MIRD-137.webp";
+const NHDTB512 = "/data/jav/dvds/main/images/NHDTB-512.jpg";
+const RDD090 = "/data/jav/dvds/main/images/RDD-090.webp";
+const T28287 = "/data/jav/dvds/main/images/T28-287.jpeg";
+const UMSO437 = "/data/jav/dvds/main/images/UMSO-437.webp";
+const VDD130 = "/data/jav/dvds/main/images/VDD-130.jpg";
+const YSN502 = "/data/jav/dvds/main/images/YSN-502.webp";
+const YST101 = "/data/jav/dvds/main/images/YST-101.webp";
+const KV204 = "/data/jav/dvds/main/images/KV-204.jpg";
 
 export {
   CWP49,
@@ -770,4 +787,21 @@ export {
   GMX005,
   DRC229,
   SKMJ149,
+  CEAD333,
+  DANDY344,
+  DNW021,
+  GDHH035,
+  GRCH194,
+  HUNT715,
+  RDD090,
+  KIRD141,
+  KV179,
+  T28287,
+  MIRD137,
+  NHDTB512,
+  UMSO437,
+  VDD130,
+  YST101,
+  YSN502,
+  KV204,
 };

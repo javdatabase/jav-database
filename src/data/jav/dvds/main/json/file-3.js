@@ -9,6 +9,8 @@ import {
   S2M050,
   S2M055,
   SMDV17,
+  HUNT715,
+  RDD090,
 } from "../images";
 
 const File3 = [
@@ -2126,7 +2128,7 @@ const File3 = [
   {
     code: `HUNT-715`,
     title: `NO WAY , MY SISTER IS SUPER DE M ! ? YOU WOULD HAVE TO EAT PUDDING " I AM A HOME ! " SISTER BROTHER DEPRECIATION ALWAYS TRIVIAL REASON AND SO ON ! ! ONE DAY , MY SISTER ONCE YOU GRAB IT WITHOUT THINKING THE BREAST OF MY SISTER AND LEFT OVER MOMENTUM OF THE SUPER DE M GIRL IN BEGAN TO SQUIRM WITH BLUSHING SUDDENLY ! ! 2`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/1hunt715/1hunt715pl.jpg`,
+    poster: HUNT715,
     type: `Censored`,
     idols: [{ idIdol: "jai006", name: "Haruki Satou" }],
   },
@@ -2547,7 +2549,7 @@ const File3 = [
   {
     code: `RDD-090`,
     title: `HER SISTER SHOULD HAVE BEEN SLEEPING IN THE NEXT ROOM LOOKING THROUGH THE ETCH AND MY SISTER , BECAUSE MASTURBATION WAS A BLUSH ON THE CHEEK …`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/118rdd090/118rdd090pl.jpg`,
+    poster: RDD090,
     type: `Censored`,
     idols: [{ idIdol: "jai006", name: "Haruki Satou" }],
   },

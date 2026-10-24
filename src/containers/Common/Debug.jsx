@@ -14,6 +14,8 @@ import {
   startPosterScan,
   stopPosterScan,
 } from "../../utils/poster-scan-store";
+import { PosterScanStats } from "../../components/PosterScanBadge/PosterScanBadge";
+import { ScanChip } from "../../themes/components";
 
 import { White, Orange, Pink, Yellow, Green } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
@@ -73,41 +75,26 @@ const Label = styled.div`
   white-space: nowrap;
 `;
 
-const ScanButton = styled.button`
-  font-size: ${Regular};
-  font-weight: normal;
-  color: ${Yellow};
-  background: transparent;
-  border: 1px solid ${Yellow};
-  padding: 4px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-`;
-
-const Progress = styled.span`
-  font-size: ${Regular};
-  font-weight: normal;
-  color: ${Green};
-`;
-
 const TagList = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 `;
 
+const TAG_TONES = {
+  default: { color: Orange, rgb: "252, 103, 103" },
+  loadError: { color: Yellow, rgb: "247, 255, 0" },
+  copied: { color: Green, rgb: "23, 191, 68" },
+};
+
+const tone = (props) =>
+  TAG_TONES[props.$copied ? "copied" : props.$tone] || TAG_TONES.default;
+
 const Tag = styled.div`
   font-size: ${Regular};
-  color: ${({ $copied }) => ($copied ? Green : Orange)};
-  background: ${({ $copied }) =>
-    $copied ? "rgba(23, 191, 68, 0.15)" : "rgba(252, 103, 103, 0.1)"};
-  border: 1px solid
-    ${({ $copied }) =>
-      $copied ? "rgba(23, 191, 68, 0.5)" : "rgba(252, 103, 103, 0.35)"};
+  color: ${(props) => tone(props).color};
+  background: rgba(${(props) => tone(props).rgb}, 0.1);
+  border: 1px solid rgba(${(props) => tone(props).rgb}, 0.35);
   padding: 4px 12px;
   border-radius: 20px;
   line-height: 1.5;
@@ -120,14 +107,12 @@ const Tag = styled.div`
     color 0.15s;
 
   &:hover {
-    background: ${({ $copied }) =>
-      $copied ? "rgba(23, 191, 68, 0.25)" : "rgba(252, 103, 103, 0.25)"};
-    border-color: ${({ $copied }) => ($copied ? Green : Orange)};
+    background: rgba(${(props) => tone(props).rgb}, 0.25);
+    border-color: ${(props) => tone(props).color};
   }
 
   &:active {
-    background: ${({ $copied }) =>
-      $copied ? "rgba(23, 191, 68, 0.4)" : "rgba(252, 103, 103, 0.45)"};
+    background: rgba(${(props) => tone(props).rgb}, 0.45);
   }
 `;
 
@@ -157,11 +142,22 @@ function DebugRow({ label, data, action }) {
         <None>{data}</None>
       ) : (
         <TagList>
-          {data.map((item, i) => (
-            <Tag key={i} $copied={copied === i} onClick={() => handleCopy(item, i)}>
-              {item}
-            </Tag>
-          ))}
+          {data.map((item, i) => {
+            // scan results are { code, status }; other rows are plain strings
+            const text = typeof item === "string" ? item : item.code;
+            const loadError = item.status === "error";
+            return (
+              <Tag
+                key={i}
+                $copied={copied === i}
+                $tone={loadError ? "loadError" : "default"}
+                title={loadError ? "Load error" : undefined}
+                onClick={() => handleCopy(text, i)}
+              >
+                {text}
+              </Tag>
+            );
+          })}
         </TagList>
       )}
     </Section>
@@ -220,14 +216,11 @@ function Debug() {
         }
         action={
           <>
-            <ScanButton onClick={handleScanPosters}>
+            <ScanChip onClick={handleScanPosters}>
               {posterScan.running ? "Stop scan" : "Scan posters"}
-            </ScanButton>
+            </ScanChip>
             {scanStarted && (
-              <Progress>
-                {posterScan.done}/{posterScan.total}
-                {posterScan.finished && " done"}
-              </Progress>
+              <PosterScanStats scan={posterScan} size={Regular} />
             )}
           </>
         }

@@ -2846,7 +2846,7 @@ const File5 = [
     idols: [{ idIdol: "jai021", name: "Aki Sasaki" }],
   },
   {
-    code: `TKI-042 `,
+    code: `TKI-042`,
     title: `ONIBAKU ' INITIATION ' 6 AKI SASAKI`,
     poster: `http://pics.dmm.co.jp/mono/movie/adult/h_286tki042/h_286tki042pl.jpg`,
     type: `Censored`,

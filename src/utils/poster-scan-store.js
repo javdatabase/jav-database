@@ -8,10 +8,6 @@ function setState(patch) {
   listeners.forEach((listener) => listener());
 }
 
-function formatError({ code, status }) {
-  return status === "fallback" ? code : `${code} (load error)`;
-}
-
 function subscribePosterScan(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -35,9 +31,7 @@ async function startPosterScan() {
         setState({
           done,
           total,
-          errors: errors.length
-            ? state.errors.concat(errors.map(formatError))
-            : state.errors,
+          errors: errors.length ? state.errors.concat(errors) : state.errors,
         }),
     });
   } catch (e) {

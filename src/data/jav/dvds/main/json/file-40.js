@@ -1,4 +1,4 @@
-import { DRC199, HEY112, LLDV96, MXX91, SKMJ149 } from "../images";
+import { DRC199, HEY112, LLDV96, MXX91, SKMJ149, NHDTB512 } from "../images";
 
 const File40 = [
   {
@@ -531,7 +531,7 @@ const File40 = [
   {
     code: "NHDTB-512",
     title: `A PART-TIME JOB GIRL WHO FEELS WHILE FLUSHING HER FACE WHILE SERVING CUSTOMERS 13 ~ BAKERY , CAR WASH , STRAWBERRY FARM, TAKOYAKI SHOP ~`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/1nhdtb512/1nhdtb512pl.jpg",
+    poster: NHDTB512,
     type: "Censored",
     idols: [{ idIdol: "jai185", name: "Nene Tanaka" }],
   },

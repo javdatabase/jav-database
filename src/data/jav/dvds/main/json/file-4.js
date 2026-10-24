@@ -1,4 +1,4 @@
-import { LLDV08 } from "../images";
+import { LLDV08, KV179, T28287 } from "../images";
 
 const File4 = [
   {
@@ -53,7 +53,7 @@ const File4 = [
   {
     code: `T28-287`,
     title: `BUSTY MAID M HUMILIATION`,
-    poster: `http://img10.pixhost.to/images/130/44389990_i189337.jpg`,
+    poster: T28287,
     type: `Censored`,
     idols: [{ idIdol: "jai006", name: "Haruki Satou" }],
   },
@@ -2947,7 +2947,7 @@ const File4 = [
   {
     code: `KV-179`,
     title: `141 MINUTES NONSTOP SHOOTING , UNCUT EDITING LIVE VAGINAL CUM SHOT 23 TIMES IN A ROW FOR A LONG TIME CLEANING AND BLOWJOB 17 CONSECUTIVE SHOTS! IT IS ! MIZUNO ASAHI`,
-    poster: `http://img9.pixhost.to/images/769/42268960_i325753.jpg`,
+    poster: KV179,
     type: `Censored`,
     idols: [{ idIdol: "jai011", name: "Asahi Mizuno" }],
   },

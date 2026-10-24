@@ -519,3 +519,22 @@ export const SpinHistoryList = styled.div`
     padding: 12px 12px 0;
   }
 `;
+
+export const ScanChip = styled.button`
+  ${center};
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  font-family: Fredoka One;
+  font-size: ${Regular};
+  color: ${White};
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(to right, ${Orange}, ${Pink});
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+`;

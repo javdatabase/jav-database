@@ -1,4 +1,4 @@
-import { CWP104, LAF26, MKDS77 } from "../images";
+import { CWP104, LAF26, MKDS77, DANDY344 } from "../images";
 
 const File8 = [
   {
@@ -2933,7 +2933,7 @@ const File8 = [
   {
     code: `DANDY-344`,
     title: `" IT WAS YA IF YOU THINK YOU OR GET ANGRY BELIEVED WHEN I WAS SENZURI HIDDEN SIDE DISH THE NIPPLE THAT IS TRANSPARENT MARRIED WOMAN SOAK IN MIXED BATHING IS ALSO GOING TO BE HIDDEN IN THE TOWEL " VOL.1`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/1dandy344/1dandy344pl.jpg`,
+    poster: DANDY344,
     type: `Censored`,
     idols: [{ idIdol: "jai002", name: "Hibiki Otsuki" }],
   },

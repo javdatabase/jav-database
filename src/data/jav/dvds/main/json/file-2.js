@@ -13,6 +13,7 @@ import {
   SKY140,
   SKY236,
   SKY266,
+  GRCH194,
 } from "../images";
 
 const File2 = [
@@ -597,7 +598,7 @@ const File2 = [
   {
     code: `GRCH-194`,
     title: `OBSTINATE THE LADY SELFISH LIBIDO , AND RELEASES ~ ORDER SEX ~`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/1grch194/1grch194pl.jpg`,
+    poster: GRCH194,
     type: `Censored`,
     idols: [
       { idIdol: "jai001", name: "Yui Hatano" },
