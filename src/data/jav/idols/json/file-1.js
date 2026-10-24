@@ -1707,10 +1707,6 @@ const File1 = [
         picture: akari_asagiri.akari_asagiri_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/uralesbian/eri-hirasawa-akari-asagiri/118_asagiri_akari_hirasawa_eri/eri-hirasawa-akari-asagiri-2.jpg",
-      },
-      {
         picture: akari_asagiri.akari_asagiri_5,
       },
       {
