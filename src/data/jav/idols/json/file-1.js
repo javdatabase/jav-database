@@ -54,6 +54,7 @@ import * as yui_hatano from "../images/yui-hatano";
 import * as yuna_shiina from "../images/yuna-shiina";
 import * as ruri_tachibana from "../images/ruri-tachibana";
 import * as ai_uehara from "../images/ai-uehara";
+import * as miki_torii from "../images/miki-torii";
 
 const File1 = [
   {
@@ -185,36 +186,28 @@ const File1 = [
         picture: ruka_kanae.ruka_kanae_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/2/ruka-kanae-8.jpg",
+        picture: ruka_kanae.ruka_kanae_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/3/ruka-kanae-11.jpg",
+        picture: ruka_kanae.ruka_kanae_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/10/ruka-kanae-9.jpg",
+        picture: ruka_kanae.ruka_kanae_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/4/ruka-kanae-12.jpg",
+        picture: ruka_kanae.ruka_kanae_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/17/ruka-kanae-9.jpg",
+        picture: ruka_kanae.ruka_kanae_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/16/ruka-kanae-2.jpg",
+        picture: ruka_kanae.ruka_kanae_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/19/ruka-kanae-7.jpg",
+        picture: ruka_kanae.ruka_kanae_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ruka-kanae/18/ruka-kanae-5.jpg",
+        picture: ruka_kanae.ruka_kanae_7,
       },
     ],
   },
@@ -238,40 +231,31 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/nana-ninomiya/051014-600/nana-ninomiya-7.jpg",
+        picture: nana_ninomiya.nana_ninomiya_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/21/nana-ninomiya-8.jpg",
+        picture: nana_ninomiya.nana_ninomiya_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/50/nana-ninomiya-6.jpg",
+        picture: nana_ninomiya.nana_ninomiya_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/nana-ninomiya/041814_823/nana-ninomiya-11.jpg",
+        picture: nana_ninomiya.nana_ninomiya_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/30/nana-ninomiya-10.jpg",
+        picture: nana_ninomiya.nana_ninomiya_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/20/nana-ninomiya-8.jpg",
+        picture: nana_ninomiya.nana_ninomiya_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/11/nana-ninomiya-12.jpg",
+        picture: nana_ninomiya.nana_ninomiya_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/18/nana-ninomiya-6.jpg",
+        picture: nana_ninomiya.nana_ninomiya_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-ninomiya/13/nana-ninomiya-6.jpg",
+        picture: nana_ninomiya.nana_ninomiya_6,
       },
       {
         picture: nana_ninomiya.nana_ninomiya_2,
@@ -350,8 +334,7 @@ const File1 = [
         picture: haruki_satou.haruki_satou_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruki-sato/66/haruki-sato-11.jpg",
+        picture: haruki_satou.haruki_satou_9,
       },
       {
         picture: haruki_satou.haruki_satou_3,
@@ -360,12 +343,10 @@ const File1 = [
         picture: haruki_satou.haruki_satou_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruki-sato/46/haruki-sato-12.jpg",
+        picture: haruki_satou.haruki_satou_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruki-sato/74/haruki-sato-11.jpg",
+        picture: haruki_satou.haruki_satou_11,
       },
       {
         picture: haruki_satou.haruki_satou_4,
@@ -374,12 +355,10 @@ const File1 = [
         picture: haruki_satou.haruki_satou_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruki-sato/51/haruki-sato-10.jpg",
+        picture: haruki_satou.haruki_satou_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruki-sato/94/haruki-sato-4.jpg",
+        picture: haruki_satou.haruki_satou_10,
       },
     ],
   },
@@ -453,42 +432,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/eri-hosaka/013015-796/eri-hosaka-11.jpg",
+        picture: eri_hosaka.eri_hosaka_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/eri-hosaka/23/eri-hosaka-12.jpg",
+        picture: eri_hosaka.eri_hosaka_9,
       },
       {
         picture: eri_hosaka.eri_hosaka_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/eri-hosaka/010715-777/eri-hosaka-4.jpg",
+        picture: eri_hosaka.eri_hosaka_4,
       },
       {
         picture: eri_hosaka.eri_hosaka_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/eri-hosaka/022715-817/eri-hosaka-4.jpg",
+        picture: eri_hosaka.eri_hosaka_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/eri-hosaka/25/eri-hosaka-2.jpg",
+        picture: eri_hosaka.eri_hosaka_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/eri-hosaka/21/eri-hosaka-4.jpg",
+        picture: eri_hosaka.eri_hosaka_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/eri-hosaka/15/eri-hosaka-2.jpg",
+        picture: eri_hosaka.eri_hosaka_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/eri-hosaka/4/eri-hosaka-12.jpg",
+        picture: eri_hosaka.eri_hosaka_11,
       },
     ],
   },
@@ -506,44 +477,34 @@ const File1 = [
     styles: [{ tag: "6 Stars JAV" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/13/yuna-shiina-8.jpg",
+        picture: yuna_shiina.yuna_shiina_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/12/yuna-shiina-9.jpg",
+        picture: yuna_shiina.yuna_shiina_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/32/yuna-shiina-3.jpg",
+        picture: yuna_shiina.yuna_shiina_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/3/yuna-shiina-7.jpg",
+        picture: yuna_shiina.yuna_shiina_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/33/yuna-shiina-8.jpg",
+        picture: yuna_shiina.yuna_shiina_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/25/yuna-shiina-5.jpg",
+        picture: yuna_shiina.yuna_shiina_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/27/yuna-shiina-9.jpg",
+        picture: yuna_shiina.yuna_shiina_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/24/yuna-shiina-7.jpg",
+        picture: yuna_shiina.yuna_shiina_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/29/yuna-shiina-1.jpg",
+        picture: yuna_shiina.yuna_shiina_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yuna-shiina/22/yuna-shiina-7.jpg",
+        picture: yuna_shiina.yuna_shiina_4,
       },
     ],
   },
@@ -651,42 +612,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/28/aimi-yoshikawa-12.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/16/aimi-yoshikawa-7.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/35/aimi-yoshikawa-9.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/21/aimi-yoshikawa-2.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_5,
       },
       {
         picture: aimi_yoshikawa.aimi_yoshikawa_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/57/aimi-yoshikawa-11.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/6/aimi-yoshikawa-2.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_10,
       },
       {
         picture: aimi_yoshikawa.aimi_yoshikawa_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/34/aimi-yoshikawa-1.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aimi-yoshikawa/3/aimi-yoshikawa-2.jpg",
+        picture: aimi_yoshikawa.aimi_yoshikawa_7,
       },
     ],
   },
@@ -725,8 +678,7 @@ const File1 = [
   },
   {
     idIdol: "jai014",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/urumi-narumi/64/urumi-narumi-12.jpg",
+    avatar: rika_mari.rika_mari_10,
     name: "Rika Mari",
     other: "Urumi Narumi",
     born: "09/06/1993",
@@ -738,42 +690,34 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/61/urumi-narumi-4.jpg",
+        picture: rika_mari.rika_mari_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/4/urumi-narumi-5.jpg",
+        picture: rika_mari.rika_mari_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/5/urumi-narumi-10.jpg",
+        picture: rika_mari.rika_mari_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/10/urumi-narumi-4.jpg",
+        picture: rika_mari.rika_mari_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/8/urumi-narumi-9.jpg",
+        picture: rika_mari.rika_mari_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/36/urumi-narumi-1.jpg",
+        picture: rika_mari.rika_mari_5,
       },
       {
         picture: rika_mari.rika_mari_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/62/urumi-narumi-3.jpg",
+        picture: rika_mari.rika_mari_9,
       },
       {
         picture: rika_mari.rika_mari_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/urumi-narumi/2/urumi-narumi-5.jpg",
+        picture: rika_mari.rika_mari_4,
       },
     ],
   },
@@ -927,8 +871,7 @@ const File1 = [
   },
   {
     idIdol: "jai018",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancom/hitomi-kitagawa/041914-584/hitomi-kitagawa-10.jpg",
+    avatar: hitomi_kitagawa.hitomi_kitagawa_5,
     name: "Hitomi Kitagawa",
     other: "",
     born: "02/12/1991",
@@ -947,26 +890,22 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/hitomi-kitagawa/091616_011/hitomi-kitagawa-3.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_6,
       },
       {
         picture: hitomi_kitagawa.hitomi_kitagawa_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-kitagawa/22/hitomi-kitagawa-9.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-kitagawa/41/hitomi-kitagawa-4.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_10,
       },
       {
         picture: hitomi_kitagawa.hitomi_kitagawa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-kitagawa/9/hitomi-kitagawa-7.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_11,
       },
       {
         picture: hitomi_kitagawa.hitomi_kitagawa_1,
@@ -975,19 +914,16 @@ const File1 = [
         picture: hitomi_kitagawa.hitomi_kitagawa_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-kitagawa/35/hitomi-kitagawa-6.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-kitagawa/35/hitomi-kitagawa-11.jpg",
+        picture: hitomi_kitagawa.hitomi_kitagawa_8,
       },
     ],
   },
   {
     idIdol: "jai019",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/hitomi-inoue/10/hitomi-inoue-9.jpg",
+    avatar: hitomi_inoue.hitomi_inoue_2,
     name: "Hitomi Inoue",
     other: "",
     born: "30/11/1992",
@@ -999,28 +935,22 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/9/hitomi-inoue-7.jpg",
+        picture: hitomi_inoue.hitomi_inoue_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/9/hitomi-inoue-6.jpg",
+        picture: hitomi_inoue.hitomi_inoue_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/4/hitomi-inoue-12.jpg",
+        picture: hitomi_inoue.hitomi_inoue_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/3/hitomi-inoue-6.jpg",
+        picture: hitomi_inoue.hitomi_inoue_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/3/hitomi-inoue-5.jpg",
+        picture: hitomi_inoue.hitomi_inoue_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/hitomi-inoue/3/hitomi-inoue-10.jpg",
+        picture: hitomi_inoue.hitomi_inoue_3,
       },
       {
         picture: hitomi_inoue.hitomi_inoue_1,
@@ -1046,44 +976,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/15/mashiro-yuna-7.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/13/mashiro-yuna-11.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/15/mashiro-yuna-1.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/21/mashiro-yuna-11.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/21/mashiro-yuna-12.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/6/mashiro-yuna-1.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_11,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/14/mashiro-yuna-6.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/14/mashiro-yuna-4.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/20/mashiro-yuna-10.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/mashiro-yuna/19/mashiro-yuna-6.jpg",
+        picture: kirari_hoshizora.kirari_hoshizora_7,
       },
     ],
   },
@@ -1205,16 +1125,13 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rei-mizuna/3/rei-mizuna-8.jpg",
+        picture: rei_mizuna.rei_mizuna_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rei-mizuna/2/rei-mizuna-11.jpg",
+        picture: rei_mizuna.rei_mizuna_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rei-mizuna/2/rei-mizuna-3.jpg",
+        picture: rei_mizuna.rei_mizuna_8,
       },
       {
         picture: rei_mizuna.rei_mizuna_3,
@@ -1223,24 +1140,19 @@ const File1 = [
         picture: rei_mizuna.rei_mizuna_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rei-mizuna/34/rei-mizuna-5.jpg",
+        picture: rei_mizuna.rei_mizuna_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rei-mizuna/50/rei-mizuna-10.jpg",
+        picture: rei_mizuna.rei_mizuna_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/heyzo/rei-mizuna/0698/rei-mizuna-5.jpg",
+        picture: rei_mizuna.rei_mizuna_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/rei-mizuna/041715_179/rei-mizuna-9.jpg",
+        picture: rei_mizuna.rei_mizuna_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/rei-mizuna/032215-833/rei-mizuna-10.jpg",
+        picture: rei_mizuna.rei_mizuna_4,
       },
     ],
   },
@@ -1267,40 +1179,31 @@ const File1 = [
         picture: shiori_kamisaki.shiori_kamisaki_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/28/shiori-kamisaki-7.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/29/shiori-kamisaki-8.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/46/shiori-kamisaki-12.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/42/shiori-kamisaki-8.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/23/shiori-kamisaki-9.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/44/shiori-kamisaki-11.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/43/shiori-kamisaki-7.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/7/shiori-kamisaki-7.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/shiori-kamisaki/16/shiori-kamisaki-11.jpg",
+        picture: shiori_kamisaki.shiori_kamisaki_3,
       },
     ],
   },
@@ -1366,40 +1269,31 @@ const File1 = [
     styles: [{ tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/88/ayaka-tomoda-8.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/86/ayaka-tomoda-12.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/87/ayaka-tomoda-6.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/95/ayaka-tomoda-5.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/95/ayaka-tomoda-8.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/32/ayaka-tomoda-7.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/92/ayaka-tomoda-1.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/89/ayaka-tomoda-5.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/ayaka-tomoda/93/ayaka-tomoda-2.jpg",
+        picture: ayaka_tomoda.ayaka_tomoda_9,
       },
       {
         picture: ayaka_tomoda.ayaka_tomoda_1,
@@ -1408,8 +1302,7 @@ const File1 = [
   },
   {
     idIdol: "jai027",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancompr/maya-kawamura/032615_156/maya-kawamura-3.jpg",
+    avatar: maya_kawamura.maya_kawamura_6,
     name: "Maya Kawamura",
     other: "",
     born: "22/02/1995",
@@ -1429,8 +1322,7 @@ const File1 = [
         picture: maya_kawamura.maya_kawamura_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/maya-kawamura/14/maya-kawamura-9.jpg",
+        picture: maya_kawamura.maya_kawamura_8,
       },
       {
         picture: maya_kawamura.maya_kawamura_1,
@@ -1443,24 +1335,19 @@ const File1 = [
         picture: maya_kawamura.maya_kawamura_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/maya-kawamura/032615_156/maya-kawamura-2.jpg",
+        picture: maya_kawamura.maya_kawamura_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/maya-kawamura/010315-773/maya-kawamura-2.jpg",
+        picture: maya_kawamura.maya_kawamura_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/maya-kawamura/14/maya-kawamura-11.jpg",
+        picture: maya_kawamura.maya_kawamura_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/maya-kawamura/5/maya-kawamura-1.jpg",
+        picture: maya_kawamura.maya_kawamura_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/maya-kawamura/9/maya-kawamura-9.jpg",
+        picture: maya_kawamura.maya_kawamura_10,
       },
     ],
   },
@@ -1484,43 +1371,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/23/rui-saotome-9.jpg",
+        picture: rui_saotome.rui_saotome_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/23/rui-saotome-8.jpg",
+        picture: rui_saotome.rui_saotome_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/23/rui-saotome-7.jpg",
+        picture: rui_saotome.rui_saotome_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/12/rui-saotome-2.jpg",
+        picture: rui_saotome.rui_saotome_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/7/rui-saotome-10.jpg",
+        picture: rui_saotome.rui_saotome_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/25/rui-saotome-3.jpg",
+        picture: rui_saotome.rui_saotome_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/25/rui-saotome-4.jpg",
+        picture: rui_saotome.rui_saotome_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/25/rui-saotome-12.jpg",
+        picture: rui_saotome.rui_saotome_8,
       },
       {
         picture: rui_saotome.rui_saotome_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-saotome/25/rui-saotome-11.jpg",
+        picture: rui_saotome.rui_saotome_7,
       },
     ],
   },
@@ -1538,27 +1416,22 @@ const File1 = [
     styles: [{ tag: "Pretty" }, { tag: "Retired" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-shinohara/8/rui-shinohara-5.jpg",
+        picture: misa_kudo.misa_kudo_6,
       },
       {
         picture: misa_kudo.misa_kudo_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-shinohara/7/rui-shinohara-10.jpg",
+        picture: misa_kudo.misa_kudo_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-shinohara/2/rui-shinohara-8.jpg",
+        picture: misa_kudo.misa_kudo_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-shinohara/10/rui-shinohara-5.jpg",
+        picture: misa_kudo.misa_kudo_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-shinohara/4/rui-shinohara-10.jpg",
+        picture: misa_kudo.misa_kudo_5,
       },
     ],
   },
@@ -1576,19 +1449,16 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Mature" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/serina-hayakawa/052710_839/serina-hayakawa-1.jpg",
+        picture: serina_hayakawa.serina_hayakawa_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/serina-hayakawa/052710_839/serina-hayakawa-4.jpg",
+        picture: serina_hayakawa.serina_hayakawa_3,
       },
     ],
   },
   {
     idIdol: "jai031",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/miyuki-sakura/6/miyuki-sakura-1.jpg",
+    avatar: miyuki_sakura.miyuki_sakura_6,
     name: "Miyuki Sakura",
     other: "Yui Yamamoto",
     born: "01/12/1996",
@@ -1600,20 +1470,16 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyuki-sakura/6/miyuki-sakura-3.jpg",
+        picture: miyuki_sakura.miyuki_sakura_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyuki-sakura/6/miyuki-sakura-8.jpg",
+        picture: miyuki_sakura.miyuki_sakura_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyuki-sakura/13/miyuki-sakura-12.jpg",
+        picture: miyuki_sakura.miyuki_sakura_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyuki-sakura/13/miyuki-sakura-4.jpg",
+        picture: miyuki_sakura.miyuki_sakura_5,
       },
       {
         picture: miyuki_sakura.miyuki_sakura_1,
@@ -1622,8 +1488,7 @@ const File1 = [
         picture: miyuki_sakura.miyuki_sakura_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/miyuki-sakura/010518_001/miyuki-sakura-9.jpg",
+        picture: miyuki_sakura.miyuki_sakura_3,
       },
     ],
   },
@@ -1648,45 +1513,37 @@ const File1 = [
         picture: arisa_aizawa.arisa_aizawa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/5/arisa-aizawa-4.jpg",
+        picture: arisa_aizawa.arisa_aizawa_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/5/arisa-aizawa-1.jpg",
+        picture: arisa_aizawa.arisa_aizawa_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/10/arisa-aizawa-12.jpg",
+        picture: arisa_aizawa.arisa_aizawa_5,
       },
       {
         picture: arisa_aizawa.arisa_aizawa_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/10/arisa-aizawa-7.jpg",
+        picture: arisa_aizawa.arisa_aizawa_6,
       },
       {
         picture: arisa_aizawa.arisa_aizawa_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/11/arisa-aizawa-2.jpg",
+        picture: arisa_aizawa.arisa_aizawa_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/9/arisa-aizawa-8.jpg",
+        picture: arisa_aizawa.arisa_aizawa_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/arisa-aizawa/6/arisa-aizawa-3.jpg",
+        picture: arisa_aizawa.arisa_aizawa_10,
       },
     ],
   },
   {
     idIdol: "jai033",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/miki-torii/11/miki-torii-5.jpg",
+    avatar: miki_torii.miki_torii_2,
     name: "Miki Torii",
     other: "Ria Fujita",
     born: "01/01/1990",
@@ -1698,43 +1555,34 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/6/miki-torii-1.jpg",
+        picture: miki_torii.miki_torii_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/5/miki-torii-3.jpg",
+        picture: miki_torii.miki_torii_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/5/miki-torii-4.jpg",
+        picture: miki_torii.miki_torii_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/5/miki-torii-6.jpg",
+        picture: miki_torii.miki_torii_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/5/miki-torii-9.jpg",
+        picture: miki_torii.miki_torii_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/5/miki-torii-8.jpg",
+        picture: miki_torii.miki_torii_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/10/miki-torii-12.jpg",
+        picture: miki_torii.miki_torii_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miki-torii/4/miki-torii-5.jpg",
+        picture: miki_torii.miki_torii_3,
       },
     ],
   },
   {
     idIdol: "jai034",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/mary-tachibana/8/mary-tachibana-10.jpg",
+    avatar: mary_tachibana.mary_tachibana_11,
     name: "Mary Tachibana",
     other: "",
     born: "07/07/1993",
@@ -1749,46 +1597,37 @@ const File1 = [
         picture: mary_tachibana.mary_tachibana_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/43/mary-tachibana-12.jpg",
+        picture: mary_tachibana.mary_tachibana_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/8/mary-tachibana-11.jpg",
+        picture: mary_tachibana.mary_tachibana_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/36/mary-tachibana-4.jpg",
+        picture: mary_tachibana.mary_tachibana_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/8/mary-tachibana-8.jpg",
+        picture: mary_tachibana.mary_tachibana_10,
       },
       {
         picture: mary_tachibana.mary_tachibana_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/40/mary-tachibana-11.jpg",
+        picture: mary_tachibana.mary_tachibana_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/40/mary-tachibana-3.jpg",
+        picture: mary_tachibana.mary_tachibana_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/39/mary-tachibana-10.jpg",
+        picture: mary_tachibana.mary_tachibana_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mary-tachibana/39/mary-tachibana-9.jpg",
+        picture: mary_tachibana.mary_tachibana_5,
       },
     ],
   },
   {
     idIdol: "jai035",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/kizuna-sakura/12/kizuna-sakura-1.jpg",
+    avatar: kizuna_sakura.kizuna_sakura_5,
     name: "Kizuna Sakura",
     other: "",
     born: "30/05/1989",
@@ -1806,43 +1645,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/10/kizuna-sakura-10.jpg",
+        picture: kizuna_sakura.kizuna_sakura_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/5/kizuna-sakura-1.jpg",
+        picture: kizuna_sakura.kizuna_sakura_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/10/kizuna-sakura-3.jpg",
+        picture: kizuna_sakura.kizuna_sakura_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/9/kizuna-sakura-3.jpg",
+        picture: kizuna_sakura.kizuna_sakura_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/3/kizuna-sakura-12.jpg",
+        picture: kizuna_sakura.kizuna_sakura_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/6/kizuna-sakura-11.jpg",
+        picture: kizuna_sakura.kizuna_sakura_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/1/kizuna-sakura-7.jpg",
+        picture: kizuna_sakura.kizuna_sakura_2,
       },
       {
         picture: kizuna_sakura.kizuna_sakura_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/12/kizuna-sakura-3.jpg",
+        picture: kizuna_sakura.kizuna_sakura_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kizuna-sakura/12/kizuna-sakura-8.jpg",
+        picture: kizuna_sakura.kizuna_sakura_7,
       },
     ],
   },
@@ -1921,28 +1751,22 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayaka-minami/5/sayaka-minami-5.jpg",
+        picture: sayaka_minami.sayaka_minami_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/sayaka-minami/120111_209/sayaka-minami-3.jpg",
+        picture: sayaka_minami.sayaka_minami_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/sayaka-minami/120111_209/sayaka-minami-1.jpg",
+        picture: sayaka_minami.sayaka_minami_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/sayaka-minami/120111_209/sayaka-minami-2.jpg",
+        picture: sayaka_minami.sayaka_minami_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/sayaka-minami/120111_209/sayaka-minami-4.jpg",
+        picture: sayaka_minami.sayaka_minami_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayaka-minami/4/sayaka-minami-4.jpg",
+        picture: sayaka_minami.sayaka_minami_6,
       },
     ],
   },
@@ -1974,39 +1798,31 @@ const File1 = [
         picture: tsubasa_amami.tsubasa_amami_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/31/tsubasa-amami-9.jpg",
+        picture: tsubasa_amami.tsubasa_amami_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/36/tsubasa-amami-11.jpg",
+        picture: tsubasa_amami.tsubasa_amami_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/44/tsubasa-amami-12.jpg",
+        picture: tsubasa_amami.tsubasa_amami_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/46/tsubasa-amami-7.jpg",
+        picture: tsubasa_amami.tsubasa_amami_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/14/tsubasa-amami-9.jpg",
+        picture: tsubasa_amami.tsubasa_amami_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/69/tsubasa-amami-10.jpg",
+        picture: tsubasa_amami.tsubasa_amami_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsubasa-amami/68/tsubasa-amami-5.jpg",
+        picture: tsubasa_amami.tsubasa_amami_10,
       },
     ],
   },
   {
     idIdol: "jai039",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/kokomi-naruse/142/kokomi-naruse-8.jpg",
+    avatar: kokomi_naruse.kokomi_naruse_8,
     name: "Kokomi Naruse",
     other: "",
     born: "03/03/1989",
@@ -2023,43 +1839,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/96/kokomi-naruse-8.jpg",
+        picture: kokomi_naruse.kokomi_naruse_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/56/kokomi-naruse-10.jpg",
+        picture: kokomi_naruse.kokomi_naruse_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/146/kokomi-naruse-11.jpg",
+        picture: kokomi_naruse.kokomi_naruse_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/115/kokomi-naruse-9.jpg",
+        picture: kokomi_naruse.kokomi_naruse_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/102/kokomi-naruse-11.jpg",
+        picture: kokomi_naruse.kokomi_naruse_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/109/kokomi-naruse-4.jpg",
+        picture: kokomi_naruse.kokomi_naruse_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/167/kokomi-naruse-7.jpg",
+        picture: kokomi_naruse.kokomi_naruse_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/137/kokomi-naruse-4.jpg",
+        picture: kokomi_naruse.kokomi_naruse_6,
       },
       {
         picture: kokomi_naruse.kokomi_naruse_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kokomi-naruse/130/kokomi-naruse-12.jpg",
+        picture: kokomi_naruse.kokomi_naruse_5,
       },
     ],
   },
@@ -2077,43 +1884,34 @@ const File1 = [
     styles: [{ tag: "Pretty" }, { tag: "Retired" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/moka-nisinamo/5/moka-nisinamo-1.jpg",
+        picture: momoka_nishina.momoka_nishina_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/24/momoka-nishina-10.jpg",
+        picture: momoka_nishina.momoka_nishina_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/1/momoka-nishina-12.jpg",
+        picture: momoka_nishina.momoka_nishina_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/4/momoka-nishina-12.jpg",
+        picture: momoka_nishina.momoka_nishina_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/3/momoka-nishina-5.jpg",
+        picture: momoka_nishina.momoka_nishina_9,
       },
       {
         picture: momoka_nishina.momoka_nishina_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/28/momoka-nishina-2.jpg",
+        picture: momoka_nishina.momoka_nishina_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/4/momoka-nishina-7.jpg",
+        picture: momoka_nishina.momoka_nishina_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/15/momoka-nishina-10.jpg",
+        picture: momoka_nishina.momoka_nishina_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momoka-nishina/21/momoka-nishina-9.jpg",
+        picture: momoka_nishina.momoka_nishina_6,
       },
     ],
   },
@@ -2187,48 +1985,40 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/azusa-nagasawa/041913_554/azusa-nagasawa-6.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/azusa-nagasawa/041913_554/azusa-nagasawa-4.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/azusa-nagasawa/041913_554/azusa-nagasawa-5.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/azusa-nagasawa/1/azusa-nagasawa-8.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_10,
       },
       {
         picture: azusa_nagasawa.azusa_nagasawa_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/azusa-nagasawa/3/azusa-nagasawa-10.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_11,
       },
       {
         picture: azusa_nagasawa.azusa_nagasawa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/azusa-nagasawa/050312_305/azusa-nagasawa-5.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_9,
       },
       {
         picture: azusa_nagasawa.azusa_nagasawa_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/azusa-nagasawa/062211_120/azusa-nagasawa-5.jpg",
+        picture: azusa_nagasawa.azusa_nagasawa_5,
       },
     ],
   },
   {
     idIdol: "jai043",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/anri-okita/72/anri-okita-7.jpg",
+    avatar: anri_okita.anri_okita_10,
     name: "Anri Okita",
     other: "",
     born: "28/10/1986",
@@ -2246,43 +2036,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/58/anri-okita-11.jpg",
+        picture: anri_okita.anri_okita_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/60/anri-okita-11.jpg",
+        picture: anri_okita.anri_okita_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/16/anri-okita-11.jpg",
+        picture: anri_okita.anri_okita_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/69/anri-okita-10.jpg",
+        picture: anri_okita.anri_okita_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/64/anri-okita-12.jpg",
+        picture: anri_okita.anri_okita_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/55/anri-okita-7.jpg",
+        picture: anri_okita.anri_okita_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/75/anri-okita-7.jpg",
+        picture: anri_okita.anri_okita_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/68/anri-okita-11.jpg",
+        picture: anri_okita.anri_okita_8,
       },
       {
         picture: anri_okita.anri_okita_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/anri-okita/14/anri-okita-7.jpg",
+        picture: anri_okita.anri_okita_2,
       },
     ],
   },
@@ -2306,35 +2087,28 @@ const File1 = [
         picture: sayuki_kanno.sayuki_kanno_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kannno/4/sayuki-kannno-8.jpg",
+        picture: sayuki_kanno.sayuki_kanno_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kannno/5/sayuki-kannno-7.jpg",
+        picture: sayuki_kanno.sayuki_kanno_7,
       },
       {
         picture: sayuki_kanno.sayuki_kanno_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kanno/5/sayuki-kanno-7.jpg",
+        picture: sayuki_kanno.sayuki_kanno_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kannno/1/sayuki-kannno-7.jpg",
+        picture: sayuki_kanno.sayuki_kanno_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kannno/7/sayuki-kannno-6.jpg",
+        picture: sayuki_kanno.sayuki_kanno_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kannno/9/sayuki-kannno-10.jpg",
+        picture: sayuki_kanno.sayuki_kanno_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sayuki-kanno/2/sayuki-kanno-2.jpg",
+        picture: sayuki_kanno.sayuki_kanno_10,
       },
     ],
   },
@@ -2382,8 +2156,7 @@ const File1 = [
   },
   {
     idIdol: "jai046",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/nana-usami/16/nana-usami-2.jpg",
+    avatar: nana_usami.nana_usami_4,
     name: "Nana Usami",
     other: "",
     born: "31/12/1992",
@@ -2395,38 +2168,31 @@ const File1 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/2/nana-usami-10.jpg",
+        picture: nana_usami.nana_usami_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/9/nana-usami-3.jpg",
+        picture: nana_usami.nana_usami_11,
       },
       {
         picture: nana_usami.nana_usami_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/9/nana-usami-10.jpg",
+        picture: nana_usami.nana_usami_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/17/nana-usami-9.jpg",
+        picture: nana_usami.nana_usami_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/35/nana-usami-1.jpg",
+        picture: nana_usami.nana_usami_9,
       },
       {
         picture: nana_usami.nana_usami_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/21/nana-usami-4.jpg",
+        picture: nana_usami.nana_usami_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nana-usami/21/nana-usami-11.jpg",
+        picture: nana_usami.nana_usami_7,
       },
       {
         picture: nana_usami.nana_usami_2,
@@ -2435,8 +2201,7 @@ const File1 = [
   },
   {
     idIdol: "jai047",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/haruka-yoshikawa/2/haruka-yoshikawa-5.jpg",
+    avatar: kaori_saejima.kaori_saejima_3,
     name: "Kaori Saejima",
     other: "Haruka Yoshikawa",
     born: "16/08/1989",
@@ -2452,12 +2217,10 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruka-yoshikawa/2/haruka-yoshikawa-4.jpg",
+        picture: kaori_saejima.kaori_saejima_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruka-yoshikawa/4/haruka-yoshikawa-1.jpg",
+        picture: kaori_saejima.kaori_saejima_4,
       },
       {
         picture: kaori_saejima.kaori_saejima_1,
@@ -2545,20 +2308,16 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/ruri-tachibana/hnd00400/ruri-tachibana-5.jpg",
+        picture: ruri_tachibana.ruri_tachibana_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/ruri-tachibana/miae00027/ruri-tachibana-3.jpg",
+        picture: ruri_tachibana.ruri_tachibana_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/ruri-tachibana/mvsd00319/ruri-tachibana-7.jpg",
+        picture: ruri_tachibana.ruri_tachibana_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/rino-shirosaki/h_086toen00006/rino-shirosaki-9.jpg",
+        picture: ruri_tachibana.ruri_tachibana_2,
       },
     ],
   },
@@ -2576,40 +2335,31 @@ const File1 = [
     styles: [{ tag: "Pretty" }, { tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/15/saki-mizumi-2.jpg",
+        picture: saki_mizumi.saki_mizumi_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/15/saki-mizumi-5.jpg",
+        picture: saki_mizumi.saki_mizumi_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/15/saki-mizumi-7.jpg",
+        picture: saki_mizumi.saki_mizumi_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/15/saki-mizumi-10.jpg",
+        picture: saki_mizumi.saki_mizumi_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/3/saki-mizumi-10.jpg",
+        picture: saki_mizumi.saki_mizumi_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/3/saki-mizumi-12.jpg",
+        picture: saki_mizumi.saki_mizumi_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/24/saki-mizumi-2.jpg",
+        picture: saki_mizumi.saki_mizumi_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/24/saki-mizumi-1.jpg",
+        picture: saki_mizumi.saki_mizumi_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/saki-mizumi/22/saki-mizumi-1.jpg",
+        picture: saki_mizumi.saki_mizumi_7,
       },
       {
         picture: saki_mizumi.saki_mizumi_2,
@@ -2618,8 +2368,7 @@ const File1 = [
   },
   {
     idIdol: "jai053",
-    avatar:
-      "https://www.japanesebeauties.net/jpg/sexasian18/789/gallery/_R/Rio_Fujisaki/gallery4/SexAsian18_007.jpg",
+    avatar: kokone_mizutani.kokone_mizutani_11,
     name: "Kokone Mizutani",
     other: "Rio Fujisaki",
     born: "29/12/1988",
@@ -2638,43 +2387,34 @@ const File1 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/kokone-mizutani/111016-300/kokone-mizutani-5.jpg",
+        picture: kokone_mizutani.kokone_mizutani_3,
       },
       {
         picture: kokone_mizutani.kokone_mizutani_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/kokone-mizutani/080616_001/kokone-mizutani-11.jpg",
+        picture: kokone_mizutani.kokone_mizutani_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/kokone-mizutani/121416_005/kokone-mizutani-11.jpg",
+        picture: kokone_mizutani.kokone_mizutani_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/kokone-mizutani/121416_005/kokone-mizutani-13.jpg",
+        picture: kokone_mizutani.kokone_mizutani_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/kokone-mizutani/072616-216/kokone-mizutani-12.jpg",
+        picture: kokone_mizutani.kokone_mizutani_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rio-fujisaki/7/rio-fujisaki-7.jpg",
+        picture: kokone_mizutani.kokone_mizutani_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rio-fujisaki/40/rio-fujisaki-6.jpg",
+        picture: kokone_mizutani.kokone_mizutani_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rio-fujisaki/42/rio-fujisaki-11.jpg",
+        picture: kokone_mizutani.kokone_mizutani_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rio-fujisaki/40/rio-fujisaki-10.jpg",
+        picture: kokone_mizutani.kokone_mizutani_7,
       },
     ],
   },
@@ -2792,36 +2532,28 @@ const File1 = [
         picture: rui_hiduki.rui_hiduki_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/2/rui-hiduki-1.jpg",
+        picture: rui_hiduki.rui_hiduki_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/8/rui-hiduki-4.jpg",
+        picture: rui_hiduki.rui_hiduki_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/9/rui-hiduki-7.jpg",
+        picture: rui_hiduki.rui_hiduki_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/3/rui-hiduki-9.jpg",
+        picture: rui_hiduki.rui_hiduki_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/3/rui-hiduki-7.jpg",
+        picture: rui_hiduki.rui_hiduki_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/3/rui-hiduki-6.jpg",
+        picture: rui_hiduki.rui_hiduki_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/6/rui-hiduki-3.jpg",
+        picture: rui_hiduki.rui_hiduki_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/rui-hiduki/8/rui-hiduki-2.jpg",
+        picture: rui_hiduki.rui_hiduki_9,
       },
       {
         picture: rui_hiduki.rui_hiduki_2,
@@ -2842,39 +2574,31 @@ const File1 = [
     styles: [{ tag: "Pretty" }, { tag: "Cute" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/haruka-inoue/22/haruka-inoue-11.jpg",
+        picture: yumi_maeda.yumi_maeda_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yumi-maeda/14/yumi-maeda-12.jpg",
+        picture: yumi_maeda.yumi_maeda_9,
       },
       {
         picture: yumi_maeda.yumi_maeda_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yumi-maeda/4/yumi-maeda-1.jpg",
+        picture: yumi_maeda.yumi_maeda_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yumi-maeda/13/yumi-maeda-6.jpg",
+        picture: yumi_maeda.yumi_maeda_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/yumi-maeda/080917-476/yumi-maeda-7.jpg",
+        picture: yumi_maeda.yumi_maeda_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mirai-haruka/7/mirai-haruka-10.jpg",
+        picture: yumi_maeda.yumi_maeda_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/yumi-maeda/100314_971/yumi-maeda-10.jpg",
+        picture: yumi_maeda.yumi_maeda_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yumi-maeda/5/yumi-maeda-11.jpg",
+        picture: yumi_maeda.yumi_maeda_11,
       },
       {
         picture: yumi_maeda.yumi_maeda_3,

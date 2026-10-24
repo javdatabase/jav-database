@@ -8,6 +8,8 @@ const momoka_tachibana_7 = "/data/jav/idols/images/momoka-tachibana/momoka-tachi
 const momoka_tachibana_8 = "/data/jav/idols/images/momoka-tachibana/momoka-tachibana-8.jpg";
 const momoka_tachibana_9 = "/data/jav/idols/images/momoka-tachibana/momoka-tachibana-9.jpg";
 const momoka_tachibana_10 = "/data/jav/idols/images/momoka-tachibana/momoka-tachibana-10.jpg";
+const momoka_tachibana_11 =
+  "/data/jav/idols/images/momoka-tachibana/momoka-tachibana-11.jpg";
 
 export {
   momoka_tachibana_1,
@@ -20,4 +22,5 @@ export {
   momoka_tachibana_8,
   momoka_tachibana_9,
   momoka_tachibana_10,
+  momoka_tachibana_11,
 };

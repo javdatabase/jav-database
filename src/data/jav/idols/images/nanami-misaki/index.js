@@ -12,6 +12,10 @@ const nanami_misaki_8 =
   "/data/jav/idols/images/nanami-misaki/nanami-misaki-8.jpg";
 const nanami_misaki_9 =
   "/data/jav/idols/images/nanami-misaki/nanami-misaki-9.jpg";
+const nanami_misaki_10 =
+  "/data/jav/idols/images/nanami-misaki/nanami-misaki-10.jpg";
+const nanami_misaki_11 =
+  "/data/jav/idols/images/nanami-misaki/nanami-misaki-11.jpg";
 
 export {
   nanami_misaki_1,
@@ -23,4 +27,6 @@ export {
   nanami_misaki_7,
   nanami_misaki_8,
   nanami_misaki_9,
+  nanami_misaki_10,
+  nanami_misaki_11,
 };

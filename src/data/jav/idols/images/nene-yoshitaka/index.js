@@ -10,6 +10,16 @@ const nene_yoshitaka_5 =
   "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-5.jpg";
 const nene_yoshitaka_6 =
   "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-6.jpg";
+const nene_yoshitaka_7 =
+  "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-7.jpg";
+const nene_yoshitaka_8 =
+  "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-8.jpg";
+const nene_yoshitaka_9 =
+  "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-9.jpg";
+const nene_yoshitaka_10 =
+  "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-10.jpg";
+const nene_yoshitaka_11 =
+  "/data/jav/idols/images/nene-yoshitaka/nene-yoshitaka-11.jpg";
 
 export {
   nene_yoshitaka_1,
@@ -18,4 +28,9 @@ export {
   nene_yoshitaka_4,
   nene_yoshitaka_5,
   nene_yoshitaka_6,
+  nene_yoshitaka_7,
+  nene_yoshitaka_8,
+  nene_yoshitaka_9,
+  nene_yoshitaka_10,
+  nene_yoshitaka_11,
 };
