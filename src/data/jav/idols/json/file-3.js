@@ -30,12 +30,35 @@ import * as kaho_imai from "../images/kaho-imai";
 import * as suzume_mino from "../images/suzume-mino";
 import * as nozomi_arimura from "../images/nozomi-arimura";
 import * as moe_arihana from "../images/moe-arihana";
+import * as chitose_hara from "../images/chitose-hara";
+import * as rie_tachikawa from "../images/rie-tachikawa";
+import * as nozomi_aso from "../images/nozomi-aso";
+import * as airi_miyazaki from "../images/airi-miyazaki";
+import * as satomi_suzuki from "../images/satomi-suzuki";
+import * as yukina_saeki from "../images/yukina-saeki";
+import * as moka from "../images/moka";
+import * as riona_suzune from "../images/riona-suzune";
+import * as alice_ozawa from "../images/alice-ozawa";
+import * as kotone_suzumiya from "../images/kotone-suzumiya";
+import * as china_matsuoka from "../images/china-matsuoka";
+import * as jessica_kizaki from "../images/jessica-kizaki";
+import * as kana_yume from "../images/kana-yume";
+import * as kanna_misaki from "../images/kanna-misaki";
+import * as mana_sakura from "../images/mana-sakura";
+import * as kaede_mizukawa from "../images/kaede-mizukawa";
+import * as miyu_hoshino from "../images/miyu-hoshino";
+import * as moa_hoshizora from "../images/moa-hoshizora";
+import * as shion_utsunomiya from "../images/shion-utsunomiya";
+import * as riona_minami from "../images/riona-minami";
+import * as shoko_takahashi from "../images/shoko-takahashi";
+import * as sora_aoi from "../images/sora-aoi";
+import * as yui_tatsumi from "../images/yui-tatsumi";
+import * as momoe_takanashi from "../images/momoe-takanashi";
 
 const File3 = [
   {
     idIdol: "jai114",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/nozomi-aso/21/nozomi-aso-1.jpg",
+    avatar: nozomi_aso.nozomi_aso_5,
     name: "Nozomi Aso",
     other: "",
     born: "20/12/1988",
@@ -53,12 +76,10 @@ const File3 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/nozomi-aso/080218_007/nozomi-aso-2.jpg",
+        picture: nozomi_aso.nozomi_aso_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/nozomi-aso/042517_516/nozomi-aso-47.jpg",
+        picture: nozomi_aso.nozomi_aso_1,
       },
       {
         picture:
@@ -73,16 +94,13 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/nozomi-aso/19/nozomi-aso-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-aso/20/nozomi-aso-4.jpg",
+        picture: nozomi_aso.nozomi_aso_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/nozomi-aso/030416_513/nozomi-aso-3.jpg",
+        picture: nozomi_aso.nozomi_aso_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-aso/9/nozomi-aso-4.jpg",
+        picture: nozomi_aso.nozomi_aso_6,
       },
       {
         picture:
@@ -160,8 +178,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/1pondo/chitose-hara/041616_281/chitose-hara-25.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/chitose-hara/041616_281/chitose-hara-43.jpg",
+        picture: chitose_hara.chitose_hara_2,
       },
       {
         picture:
@@ -172,8 +189,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/1pondo/chitose-hara/041616_281/chitose-hara-57.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/chitose-hara/041616_281/chitose-hara-24.jpg",
+        picture: chitose_hara.chitose_hara_1,
       },
       {
         picture:
@@ -183,7 +199,7 @@ const File3 = [
   },
   {
     idIdol: "jai117",
-    avatar: "https://www.japanesebeauties.net/japanese/rion/2/rion-1.jpg",
+    avatar: shion_utsunomiya.shion_utsunomiya_2,
     name: "Shion Utsunomiya",
     other: "Rion",
     born: "01/03/1994",
@@ -201,13 +217,13 @@ const File3 = [
     ],
     album: [
       {
-        picture: "https://www.japanesebeauties.net/japanese/rion/16/rion-4.jpg",
+        picture: shion_utsunomiya.shion_utsunomiya_1,
       },
       {
         picture: "https://www.japanesebeauties.net/japanese/rion/5/rion-4.jpg",
       },
       {
-        picture: "https://www.japanesebeauties.net/japanese/rion/4/rion-6.jpg",
+        picture: shion_utsunomiya.shion_utsunomiya_5,
       },
       {
         picture: "https://www.japanesebeauties.net/japanese/rion/1/rion-8.jpg",
@@ -216,14 +232,14 @@ const File3 = [
         picture: "https://www.japanesebeauties.net/japanese/rion/19/rion-6.jpg",
       },
       {
-        picture: "https://www.japanesebeauties.net/japanese/rion/12/rion-5.jpg",
+        picture: shion_utsunomiya.shion_utsunomiya_3,
       },
       {
         picture:
           "https://www.japanesebeauties.net/japanese/rion/23/rion-12.jpg",
       },
       {
-        picture: "https://www.japanesebeauties.net/japanese/rion/24/rion-7.jpg",
+        picture: shion_utsunomiya.shion_utsunomiya_4,
       },
       {
         picture: "https://www.japanesebeauties.net/japanese/rion/3/rion-12.jpg",
@@ -235,8 +251,7 @@ const File3 = [
   },
   {
     idIdol: "jai118",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/sora-aoi/1/sora-aoi-3.jpg",
+    avatar: sora_aoi.sora_aoi_1,
     name: "Sora Aoi",
     other: "",
     born: "11/11/1983",
@@ -263,8 +278,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/sora-aoi/22/sora-aoi-6.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sora-aoi/3/sora-aoi-8.jpg",
+        picture: sora_aoi.sora_aoi_3,
       },
       {
         picture:
@@ -275,12 +289,10 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/sora-aoi/12/sora-aoi-2.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sora-aoi/11/sora-aoi-12.jpg",
+        picture: sora_aoi.sora_aoi_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/sora-aoi/4/sora-aoi-5.jpg",
+        picture: sora_aoi.sora_aoi_4,
       },
       {
         picture:
@@ -354,8 +366,7 @@ const File3 = [
   },
   {
     idIdol: "jai120",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancom/rie-tachikawa/090913-426/rie-tachikawa-3.jpg",
+    avatar: rie_tachikawa.rie_tachikawa_2,
     name: "Rie Tachikawa",
     other: "",
     born: "07/04/1993",
@@ -376,8 +387,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/caribbeancompr/rie-tachikawa/050214_839/rie-tachikawa-1.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/rie-tachikawa/012414_743/rie-tachikawa-17.jpg",
+        picture: rie_tachikawa.rie_tachikawa_1,
       },
       {
         picture:
@@ -514,8 +524,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/china-matsuoka/118/china-matsuoka-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/china-matsuoka/11/china-matsuoka-10.jpg",
+        picture: china_matsuoka.china_matsuoka_1,
       },
     ],
   },
@@ -545,8 +554,7 @@ const File3 = [
   },
   {
     idIdol: "jai124",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancom/airi-miyazaki/082915-959/airi-miyazaki-6.jpg",
+    avatar: airi_miyazaki.airi_miyazaki_1,
     name: "Airi Miyazaki",
     other: "Kei Mimori",
     born: "17/06/1991",
@@ -627,8 +635,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/caribbeancom/yukina-saeki/051215-875/yukina-saeki-13.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/yukina-saeki/051215-875/yukina-saeki-14.jpg",
+        picture: yukina_saeki.yukina_saeki_1,
       },
       {
         picture:
@@ -643,8 +650,7 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/heyzo/yukina-saeki/0827/yukina-saeki-5.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/heyzo/yukina-saeki/0846/yukina-saeki-5.jpg",
+        picture: yukina_saeki.yukina_saeki_2,
       },
       {
         picture:
@@ -658,8 +664,7 @@ const File3 = [
   },
   {
     idIdol: "jai126",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/mari-kokusho/1/mari-kokusho-10.jpg",
+    avatar: kaede_mizukawa.kaede_mizukawa_1,
     name: "Kaede Mizukawa",
     other: "Mari Kokusho",
     born: "30/11/1988",
@@ -755,8 +760,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/riona-suzune/18/riona-suzune-10.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/riona-suzune/112411_205/riona-suzune-1.jpg",
+        picture: riona_suzune.riona_suzune_1,
       },
       {
         picture:
@@ -774,8 +778,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/riona-suzune/5/riona-suzune-3.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/heyzo/riona-suzune/0291/riona-suzune-4.jpg",
+        picture: riona_suzune.riona_suzune_2,
       },
       {
         picture:
@@ -816,8 +819,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/miyu-hoshino/30/miyu-hoshino-2.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyu-hoshino/34/miyu-hoshino-8.jpg",
+        picture: miyu_hoshino.miyu_hoshino_1,
       },
       {
         picture:
@@ -828,12 +830,10 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/miyu-hoshino/2/miyu-hoshino-1.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyu-hoshino/42/miyu-hoshino-8.jpg",
+        picture: miyu_hoshino.miyu_hoshino_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miyu-hoshino/42/miyu-hoshino-2.jpg",
+        picture: miyu_hoshino.miyu_hoshino_2,
       },
       {
         picture:
@@ -901,8 +901,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/alice-ozawa/3/alice-ozawa-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/alice-ozawa/1/alice-ozawa-5.jpg",
+        picture: alice_ozawa.alice_ozawa_1,
       },
       {
         picture:
@@ -979,8 +978,7 @@ const File3 = [
   },
   {
     idIdol: "jai132",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancompr/erika/091511_156/erika-2.jpg",
+    avatar: moka.moka_1,
     name: "Moka",
     other: "Erika",
     born: "07/07/1988",
@@ -1083,8 +1081,7 @@ const File3 = [
   },
   {
     idIdol: "jai134",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/yui-tatsumi/27/yui-tatsumi-5.jpg",
+    avatar: yui_tatsumi.yui_tatsumi_1,
     name: "Yui Tatsumi",
     other: "",
     born: "08/06/1984",
@@ -1123,8 +1120,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/yui-tatsumi/1/yui-tatsumi-7.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/yui-tatsumi/3/yui-tatsumi-7.jpg",
+        picture: yui_tatsumi.yui_tatsumi_2,
       },
       {
         picture:
@@ -1240,8 +1236,7 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Mixed-Race" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/jessica-kizaki/150/jessica-kizaki-12.jpg",
+        picture: jessica_kizaki.jessica_kizaki_1,
       },
       {
         picture:
@@ -1326,8 +1321,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/mana-sakura/175/mana-sakura-11.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mana-sakura/73/mana-sakura-5.jpg",
+        picture: mana_sakura.mana_sakura_2,
       },
       {
         picture:
@@ -1338,8 +1332,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/mana-sakura/58/mana-sakura-1.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/mana-sakura/165/mana-sakura-4.jpg",
+        picture: mana_sakura.mana_sakura_1,
       },
     ],
   },
@@ -1371,12 +1364,10 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/riona-minami/14/riona-minami-1.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/riona-minami/32/riona-minami-12.jpg",
+        picture: riona_minami.riona_minami_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/riona-minami/2/riona-minami-12.jpg",
+        picture: riona_minami.riona_minami_1,
       },
       {
         picture:
@@ -1406,8 +1397,7 @@ const File3 = [
   },
   {
     idIdol: "jai141",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/shoko-takahashi/5/shoko-takahashi-4.jpg",
+    avatar: shoko_takahashi.shoko_takahashi_1,
     name: "Shoko Takahashi",
     other: "",
     born: "13/05/1993",
@@ -1490,8 +1480,7 @@ const File3 = [
   },
   {
     idIdol: "jai143",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/kana-yume/137/kana-yume-7.jpg",
+    avatar: kana_yume.kana_yume_1,
     name: "Kana Yume",
     other: "Jun Mizukawa",
     born: "12/02/1993",
@@ -1507,8 +1496,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/kana-yume/41/kana-yume-11.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kana-yume/146/kana-yume-6.jpg",
+        picture: kana_yume.kana_yume_2,
       },
       {
         picture:
@@ -1546,8 +1534,7 @@ const File3 = [
   },
   {
     idIdol: "jai144",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/kanna-misaki/2/kanna-misaki-2.jpg",
+    avatar: kanna_misaki.kanna_misaki_2,
     name: "Kanna Misaki",
     other: "",
     born: "03/07/1994",
@@ -1559,8 +1546,7 @@ const File3 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/kanna-misaki/1/kanna-misaki-6.jpg",
+        picture: kanna_misaki.kanna_misaki_1,
       },
       {
         picture:
@@ -1603,8 +1589,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/moa-hoshizora/15/moa-hoshizora-12.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/moa-hoshizora/10/moa-hoshizora-1.jpg",
+        picture: moa_hoshizora.moa_hoshizora_1,
       },
       {
         picture:
@@ -1687,12 +1672,10 @@ const File3 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/satomi-suzuki/100710_946/satomi-suzuki-1.jpg",
+        picture: satomi_suzuki.satomi_suzuki_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/satomi-suzuki/121214-756/satomi-suzuki-8.jpg",
+        picture: satomi_suzuki.satomi_suzuki_1,
       },
       {
         picture:
@@ -1703,24 +1686,20 @@ const File3 = [
           "https://www.japanesebeauties.net/hardcore/caribbeancompr/satomi-suzuki/071510_887/satomi-suzuki-4.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/satomi-suzuki/111610-536/satomi-suzuki-1.jpg",
+        picture: satomi_suzuki.satomi_suzuki_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/satomi-suzuki/032911-656/satomi-suzuki-2.jpg",
+        picture: satomi_suzuki.satomi_suzuki_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/heyzo/satomi-suzuki/0765/satomi-suzuki-6.jpg",
+        picture: satomi_suzuki.satomi_suzuki_6,
       },
       {
         picture:
           "https://www.japanesebeauties.net/hardcore/caribbeancom/satomi-suzuki/110214-726/satomi-suzuki-2.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/satomi-suzuki/021511-620/satomi-suzuki-1.jpg",
+        picture: satomi_suzuki.satomi_suzuki_3,
       },
       {
         picture:
@@ -2322,8 +2301,7 @@ const File3 = [
           "https://www.japanesebeauties.net/japanese/aoi-shirosaki/7/aoi-shirosaki-7.jpg",
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/aoi-shirosaki/13/aoi-shirosaki-7.jpg",
+        picture: kotone_suzumiya.kotone_suzumiya_1,
       },
       {
         picture:
@@ -2481,8 +2459,7 @@ const File3 = [
   },
   {
     idIdol: "jai169",
-    avatar:
-      "https://www.japanesebeauties.net/r18/momoe-takanashi/h_1285cbikmv00036/momoe-takanashi-9.jpg",
+    avatar: momoe_takanashi.momoe_takanashi_1,
     name: "Momoe Takanashi",
     other: "",
     born: "17/02/1998",

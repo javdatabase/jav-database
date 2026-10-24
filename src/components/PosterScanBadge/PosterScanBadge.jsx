@@ -10,7 +10,15 @@ import {
 import RollingIcon from "../../assets/images/ic_rolling/ic_rolling.svg";
 
 import { ScanChip } from "../../themes/components";
-import { Black, White, Orange, Pink, Red } from "../../themes/colors";
+import {
+  Black,
+  White,
+  Orange,
+  Pink,
+  Red,
+  Blue,
+  Green,
+} from "../../themes/colors";
 import { fadeIn } from "../../themes/styled";
 import { Small, Regular } from "../../themes/font";
 
@@ -80,13 +88,24 @@ const Stats = styled.small`
   }
 `;
 
+// Done count turns from blue to green once it reaches the total
+const Count = styled.span`
+  color: ${({ $complete }) => ($complete ? Green : Blue)};
+`;
+
+const Total = styled.span`
+  color: ${Green};
+`;
+
 // Shared with the Debug page so progress reads the same everywhere
 function PosterScanStats({ scan, size }) {
   const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
   const errorCount = scan.errors.length;
+  const complete = scan.total > 0 && scan.done === scan.total;
   return (
     <Stats $size={size}>
-      {percent}% · {scan.done}/{scan.total} ·{" "}
+      {percent}% · <Count $complete={complete}>{scan.done}</Count>/
+      <Total>{scan.total}</Total> ·{" "}
       <b>
         {errorCount} error{errorCount === 1 ? "" : "s"}
       </b>
@@ -112,7 +131,7 @@ function PosterScanBadge() {
     <Container>
       {scan.running && <Spinner src={RollingIcon} alt={""} />}
       <Info to={"/debug"}>
-        <span>{scan.running ? "Scanning posters" : "Poster scan done"}</span>
+        <span>{scan.running ? "Scanning posters" : "Poster scan"}</span>
         <PosterScanStats scan={scan} />
       </Info>
       {scan.running ? (
