@@ -59,6 +59,10 @@ import * as harua_narumiya from "../images/harua-narumiya";
 import * as mahoro_yoshino from "../images/mahoro-yoshino";
 import * as shunka_ayami from "../images/shunka-ayami";
 import * as rino_hazuki from "../images/rino-hazuki";
+import * as reira_natsuki from "../images/reira-natsuki";
+import * as remu_suzumori from "../images/remu-suzumori";
+import * as minamo_nagase from "../images/minamo-nagase";
+import * as hikari_ninomiya from "../images/hikari-ninomiya";
 
 const File3 = [
   {
@@ -125,14 +129,6 @@ const File3 = [
     hips: "90 cm",
     styles: [{ tag: "Retired" }, { tag: "Mature" }],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/28000/28375/large/wapdb-yuna-hayashi-pornostar-asiatique.warashi-asian-pornstars.fr-28375-005.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/32000/32690/large/wapdb-yuna-hayashi-pornostar-asiatique.warashi-asian-pornstars.fr-32690-001.jpg",
-      },
       { picture: yuna_hayashi.yuna_hayashi_1 },
       { picture: yuna_hayashi.yuna_hayashi_2 },
       { picture: yuna_hayashi.yuna_hayashi_4 },
@@ -141,12 +137,13 @@ const File3 = [
       { picture: yuna_hayashi.yuna_hayashi_7 },
       { picture: yuna_hayashi.yuna_hayashi_8 },
       { picture: yuna_hayashi.yuna_hayashi_9 },
+      { picture: yuna_hayashi.yuna_hayashi_10 },
+      { picture: yuna_hayashi.yuna_hayashi_11 },
     ],
   },
   {
     idIdol: "jai116",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/33000/33093/large/wapdb-chitose-hara-pornostar-asiatique.warashi-asian-pornstars.fr-33093-001.jpg",
+    avatar: chitose_hara.chitose_hara_11,
     name: "Chitose Hara",
     other: "",
     born: "21/04/1977",
@@ -157,9 +154,6 @@ const File3 = [
     hips: "85 cm",
     styles: [{ tag: "Retired" }, { tag: "Mature" }],
     album: [
-      {
-        picture: chitose_hara.chitose_hara_6,
-      },
       {
         picture: chitose_hara.chitose_hara_8,
       },
@@ -184,10 +178,8 @@ const File3 = [
       {
         picture: chitose_hara.chitose_hara_1,
       },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/33000/33947/large/wapdb-chitose-hara-pornostar-asiatique.warashi-asian-pornstars.fr-33947-013.jpg",
-      },
+      { picture: chitose_hara.chitose_hara_6 },
+      { picture: chitose_hara.chitose_hara_10 },
     ],
   },
   {
@@ -592,12 +584,10 @@ const File3 = [
         picture: yukina_saeki.yukina_saeki_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/30000/30210/large/wapdb-yukina-saeki-pornostar-asiatique.warashi-asian-pornstars.fr-30210-012.jpg",
-      },
-      {
         picture: yukina_saeki.yukina_saeki_5,
       },
+      { picture: yukina_saeki.yukina_saeki_10 },
+      { picture: yukina_saeki.yukina_saeki_11 },
     ],
   },
   {
@@ -647,8 +637,7 @@ const File3 = [
   },
   {
     idIdol: "jai127",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48684/large/wapdb-reira-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-48684-001.jpg",
+    avatar: reira_natsuki.reira_natsuki_1,
     name: "Reira Natsuki",
     other: "",
     born: "30/11/1997",
@@ -658,16 +647,7 @@ const File3 = [
     waist: "59 cm",
     hips: "95 cm",
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Killer Tits" }],
-    album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48683/large/wapdb-reira-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-48683-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48685/large/wapdb-reira-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-48685-001.jpg",
-      },
-    ],
+    album: [{ picture: reira_natsuki.reira_natsuki_2 }],
   },
   {
     idIdol: "jai128",
@@ -896,14 +876,6 @@ const File3 = [
         picture: moka.moka_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/33000/33251/large/wapdb-moka-pornostar-asiatique.warashi-asian-pornstars.fr-33251-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/19000/19077/large/wapdb-moka-pornostar-asiatique.warashi-asian-pornstars.fr-19077-003.jpg",
-      },
-      {
         picture: moka.moka_2,
       },
       {
@@ -912,12 +884,13 @@ const File3 = [
       {
         picture: moka.moka_3,
       },
+      { picture: moka.moka_10 },
+      { picture: moka.moka_11 },
     ],
   },
   {
     idIdol: "jai133",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46014/large/wapdb-suzu-honjo-pornostar-asiatique.warashi-asian-pornstars.fr-46014-001.jpg",
+    avatar: suzu_honjo.suzu_honjo_6,
     name: "Suzu Honjo",
     other: "",
     born: "12/01/1997",
@@ -948,9 +921,6 @@ const File3 = [
         picture: suzu_honjo.suzu_honjo_5,
       },
       {
-        picture: suzu_honjo.suzu_honjo_6,
-      },
-      {
         picture: suzu_honjo.suzu_honjo_7,
       },
       {
@@ -961,6 +931,9 @@ const File3 = [
       },
       {
         picture: suzu_honjo.suzu_honjo_10,
+      },
+      {
+        picture: suzu_honjo.suzu_honjo_11,
       },
     ],
   },
@@ -1079,8 +1052,7 @@ const File3 = [
   },
   {
     idIdol: "jai137",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45885/large/wapdb-akiko-hasegawa-pornostar-asiatique.warashi-asian-pornstars.fr-45885-002.jpg",
+    avatar: akiko_hasegawa.akiko_hasegawa_2,
     name: "Akiko Hasegawa",
     other: "",
     born: "30/11/1981",
@@ -1195,8 +1167,7 @@ const File3 = [
   },
   {
     idIdol: "jai140",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/32000/32842/large/wapdb-riona-minami-pornostar-asiatique.warashi-asian-pornstars.fr-32842-001.jpg",
+    avatar: riona_minami.riona_minami_1,
     name: "Riona Minami",
     other: "",
     born: "23/12/1992",
@@ -1222,9 +1193,6 @@ const File3 = [
         picture: riona_minami.riona_minami_2,
       },
       {
-        picture: riona_minami.riona_minami_1,
-      },
-      {
         picture: riona_minami.riona_minami_4,
       },
       {
@@ -1242,6 +1210,7 @@ const File3 = [
       {
         picture: riona_minami.riona_minami_8,
       },
+      { picture: riona_minami.riona_minami_11 },
     ],
   },
   {
@@ -1377,14 +1346,6 @@ const File3 = [
     album: [
       {
         picture: kanna_misaki.kanna_misaki_1,
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38806/large/wapdb-kanna-misaki-pornostar-asiatique.warashi-asian-pornstars.fr-38806-014.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/38000/38806/large/wapdb-kanna-misaki-pornostar-asiatique.warashi-asian-pornstars.fr-38806-001.jpg",
       },
     ],
   },
@@ -1606,8 +1567,7 @@ const File3 = [
   },
   {
     idIdol: "jai151",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49406/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-49406-001.jpg",
+    avatar: remu_suzumori.remu_suzumori_1,
     name: "Remu Suzumori",
     other: "",
     born: "03/12/1997",
@@ -1621,54 +1581,44 @@ const File3 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Mixed-Race" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49280/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-49280-001.jpg",
+        picture: remu_suzumori.remu_suzumori_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49072/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-49072-001.jpg",
+        picture: remu_suzumori.remu_suzumori_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48572/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48572-010.jpg",
+        picture: remu_suzumori.remu_suzumori_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48569/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48569-001.jpg",
+        picture: remu_suzumori.remu_suzumori_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48565/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48565-001.jpg",
+        picture: remu_suzumori.remu_suzumori_6,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48570/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48570-001.jpg",
+        picture: remu_suzumori.remu_suzumori_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48567/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48567-001.jpg",
+        picture: remu_suzumori.remu_suzumori_8,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48572/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48572-008.jpg",
+        picture: remu_suzumori.remu_suzumori_9,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48572/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48572-007.jpg",
+        picture: remu_suzumori.remu_suzumori_10,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48566/large/wapdb-remu-suzumori-pornostar-asiatique.warashi-asian-pornstars.fr-48566-001.jpg",
+        picture: remu_suzumori.remu_suzumori_11,
       },
     ],
   },
   {
     idIdol: "jai152",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48509/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-48509-001.jpg",
+    avatar: minamo_nagase.minamo_nagase_11,
     name: "Minamo Nagase",
     other: "",
     born: "12/02/1998",
@@ -1685,51 +1635,40 @@ const File3 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46713/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46713-001.jpg",
+        picture: minamo_nagase.minamo_nagase_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46715/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46715-001.jpg",
+        picture: minamo_nagase.minamo_nagase_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46718/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46718-003.jpg",
+        picture: minamo_nagase.minamo_nagase_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46718/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46718-009.jpg",
+        picture: minamo_nagase.minamo_nagase_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46718/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46718-006.jpg",
+        picture: minamo_nagase.minamo_nagase_6,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46718/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46718-007.jpg",
+        picture: minamo_nagase.minamo_nagase_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48470/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-48470-001.jpg",
+        picture: minamo_nagase.minamo_nagase_8,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46717/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-46717-010.jpg",
+        picture: minamo_nagase.minamo_nagase_9,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49264/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-49264-001.jpg",
+        picture: minamo_nagase.minamo_nagase_10,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48468/large/wapdb-minamo-nagase-pornostar-asiatique.warashi-asian-pornstars.fr-48468-001.jpg",
+        picture: minamo_nagase.minamo_nagase_1,
       },
     ],
   },
   {
     idIdol: "jai153",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45599/large/wapdb-hikari-ninomiya-pornostar-asiatique.warashi-asian-pornstars.fr-45599-001.jpg",
+    avatar: hikari_ninomiya.hikari_ninomiya_1,
     name: "Hikari Ninomiya",
     other: "",
     born: "15/03/1999",
@@ -1740,18 +1679,9 @@ const File3 = [
     hips: "88 cm",
     styles: [{ tag: "Retired" }, { tag: "Cute" }],
     album: [
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48766/large/wapdb-hikari-ninomiya-pornostar-asiatique.warashi-asian-pornstars.fr-48766-011.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47888/large/wapdb-hikari-ninomiya-pornostar-asiatique.warashi-asian-pornstars.fr-47888-012.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45599/large/wapdb-hikari-ninomiya-pornostar-asiatique.warashi-asian-pornstars.fr-45599-010.jpg",
-      },
+      { picture: hikari_ninomiya.hikari_ninomiya_2 },
+      { picture: hikari_ninomiya.hikari_ninomiya_3 },
+      { picture: hikari_ninomiya.hikari_ninomiya_4 },
     ],
   },
   {

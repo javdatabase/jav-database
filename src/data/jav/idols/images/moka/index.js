@@ -7,6 +7,8 @@ const moka_6 = "/data/jav/idols/images/moka/moka-6.jpg";
 const moka_7 = "/data/jav/idols/images/moka/moka-7.jpg";
 const moka_8 = "/data/jav/idols/images/moka/moka-8.jpg";
 const moka_9 = "/data/jav/idols/images/moka/moka-9.jpg";
+const moka_10 = "/data/jav/idols/images/moka/moka-10.jpg";
+const moka_11 = "/data/jav/idols/images/moka/moka-11.jpg";
 
 export {
   moka_1,
@@ -18,4 +20,6 @@ export {
   moka_7,
   moka_8,
   moka_9,
+  moka_10,
+  moka_11,
 };

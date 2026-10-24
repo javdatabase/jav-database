@@ -9,6 +9,8 @@ const riona_minami_8 = "/data/jav/idols/images/riona-minami/riona-minami-8.jpg";
 const riona_minami_9 = "/data/jav/idols/images/riona-minami/riona-minami-9.jpg";
 const riona_minami_10 =
   "/data/jav/idols/images/riona-minami/riona-minami-10.jpg";
+const riona_minami_11 =
+  "/data/jav/idols/images/riona-minami/riona-minami-11.jpg";
 
 export {
   riona_minami_1,
@@ -21,4 +23,5 @@ export {
   riona_minami_8,
   riona_minami_9,
   riona_minami_10,
+  riona_minami_11,
 };
