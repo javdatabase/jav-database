@@ -544,6 +544,18 @@ const File1 = [
       {
         picture: hina_kinami.hina_kinami_7,
       },
+      {
+        picture: hina_kinami.hina_kinami_8,
+      },
+      {
+        picture: hina_kinami.hina_kinami_9,
+      },
+      {
+        picture: hina_kinami.hina_kinami_10,
+      },
+      {
+        picture: hina_kinami.hina_kinami_11,
+      },
     ],
   },
   {
@@ -1428,6 +1440,15 @@ const File1 = [
       {
         picture: serina_hayakawa.serina_hayakawa_3,
       },
+      {
+        picture: serina_hayakawa.serina_hayakawa_4,
+      },
+      {
+        picture: serina_hayakawa.serina_hayakawa_5,
+      },
+      {
+        picture: serina_hayakawa.serina_hayakawa_6,
+      },
     ],
   },
   {
@@ -1463,6 +1484,15 @@ const File1 = [
       },
       {
         picture: miyuki_sakura.miyuki_sakura_3,
+      },
+      {
+        picture: miyuki_sakura.miyuki_sakura_9,
+      },
+      {
+        picture: miyuki_sakura.miyuki_sakura_10,
+      },
+      {
+        picture: miyuki_sakura.miyuki_sakura_11,
       },
     ],
   },
@@ -1551,6 +1581,12 @@ const File1 = [
       },
       {
         picture: miki_torii.miki_torii_3,
+      },
+      {
+        picture: miki_torii.miki_torii_10,
+      },
+      {
+        picture: miki_torii.miki_torii_11,
       },
     ],
   },
@@ -1741,6 +1777,18 @@ const File1 = [
       },
       {
         picture: sayaka_minami.sayaka_minami_6,
+      },
+      {
+        picture: sayaka_minami.sayaka_minami_8,
+      },
+      {
+        picture: sayaka_minami.sayaka_minami_9,
+      },
+      {
+        picture: sayaka_minami.sayaka_minami_10,
+      },
+      {
+        picture: sayaka_minami.sayaka_minami_11,
       },
     ],
   },

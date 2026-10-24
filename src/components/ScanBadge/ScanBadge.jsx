@@ -118,15 +118,27 @@ function ScanStats({ scan, size }) {
   );
 }
 
+// How long the final result stays visible after a scan ends
+const FINISHED_VISIBLE_MS = 4000;
+
 function ScanBadgeItem({ store }) {
   const scan = useSyncExternalStore(store.subscribe, store.getState);
-  const [dismissed, setDismissed] = useState(false);
+  const [, setNow] = useState(0);
+
+  // based on the store's finish time, so remounting (e.g. leaving /debug) doesn't show it again
+  const remaining = scan.finished
+    ? scan.finishedAt + FINISHED_VISIBLE_MS - Date.now()
+    : 0;
 
   useEffect(() => {
-    if (scan.running) setDismissed(false);
-  }, [scan.running]);
+    if (!scan.finished) return;
+    const left = scan.finishedAt + FINISHED_VISIBLE_MS - Date.now();
+    if (left <= 0) return;
+    const timer = setTimeout(() => setNow(Date.now()), left);
+    return () => clearTimeout(timer);
+  }, [scan.finished, scan.finishedAt]);
 
-  if (dismissed || !(scan.running || scan.finished)) return null;
+  if (!scan.running && remaining <= 0) return null;
 
   const percent = scan.total ? Math.floor((scan.done / scan.total) * 100) : 0;
 
@@ -139,11 +151,7 @@ function ScanBadgeItem({ store }) {
         </span>
         <ScanStats scan={scan} />
       </Info>
-      {scan.running ? (
-        <ScanChip onClick={store.stop}>Stop</ScanChip>
-      ) : (
-        <ScanChip onClick={() => setDismissed(true)}>✕</ScanChip>
-      )}
+      {scan.running && <ScanChip onClick={store.stop}>Stop</ScanChip>}
       <Bar $percent={percent} />
     </Container>
   );

@@ -30,7 +30,7 @@ function createScanStore(label, run) {
       // a stopped scan has already been replaced or marked finished
       if (controller === current) {
         controller = null;
-        setState({ running: false, finished: true });
+        setState({ running: false, finished: true, finishedAt: Date.now() });
       }
     }
   }
@@ -39,7 +39,7 @@ function createScanStore(label, run) {
     if (!controller) return;
     controller.abort();
     controller = null;
-    setState({ running: false, finished: true });
+    setState({ running: false, finished: true, finishedAt: Date.now() });
   }
 
   return {
