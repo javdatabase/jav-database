@@ -65,6 +65,10 @@ import * as minamo_nagase from "../images/minamo-nagase";
 import * as hikari_ninomiya from "../images/hikari-ninomiya";
 import * as reira_kitagawa from "../images/reira-kitagawa";
 import * as tsugumi_morimoto from "../images/tsugumi-morimoto";
+import * as maron_natsuki from "../images/maron-natsuki";
+import * as mami_hoshino from "../images/mami-hoshino";
+import * as inori_fukazawa from "../images/inori-fukazawa";
+import * as yurara_sasamoto from "../images/yurara-sasamoto";
 
 const File3 = [
   {
@@ -1986,8 +1990,7 @@ const File3 = [
   },
   {
     idIdol: "jai164",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/36000/36759/large/wapdb-aoi-shirosaki-pornostar-asiatique.warashi-asian-pornstars.fr-36759-001.jpg",
+    avatar: kotone_suzumiya.kotone_suzumiya_2,
     name: "Kotone Suzumiya",
     other: "Aoi Shirosaki",
     born: "27/06/1992",
@@ -1999,24 +2002,13 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture: kotone_suzumiya.kotone_suzumiya_2,
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/27000/27742/large/wapdb-aoi-shirosaki-pornostar-asiatique.warashi-asian-pornstars.fr-27742-008.jpg",
+        picture: kotone_suzumiya.kotone_suzumiya_1,
       },
       {
         picture: kotone_suzumiya.kotone_suzumiya_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/36000/36760/large/wapdb-aoi-shirosaki-pornostar-asiatique.warashi-asian-pornstars.fr-36760-016.jpg",
-      },
-      {
         picture: kotone_suzumiya.kotone_suzumiya_8,
-      },
-      {
-        picture: kotone_suzumiya.kotone_suzumiya_1,
       },
       {
         picture: kotone_suzumiya.kotone_suzumiya_6,
@@ -2029,6 +2021,15 @@ const File3 = [
       },
       {
         picture: kotone_suzumiya.kotone_suzumiya_4,
+      },
+      {
+        picture: kotone_suzumiya.kotone_suzumiya_9,
+      },
+      {
+        picture: kotone_suzumiya.kotone_suzumiya_10,
+      },
+      {
+        picture: kotone_suzumiya.kotone_suzumiya_11,
       },
     ],
   },
@@ -2142,6 +2143,9 @@ const File3 = [
       },
       {
         picture: nozomi_takei.nozomi_takei_1,
+      },
+      {
+        picture: nozomi_takei.nozomi_takei_8,
       },
     ],
   },
@@ -2310,8 +2314,7 @@ const File3 = [
   },
   {
     idIdol: "jai172",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48980/large/wapdb-maron-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-48980-001.jpg",
+    avatar: maron_natsuki.maron_natsuki_1,
     name: "Maron Natsuki",
     other: "Eru Natsuya",
     born: "25/12/1996",
@@ -2323,12 +2326,7 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48978/large/wapdb-maron-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-48978-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49658/large/wapdb-maron-natsuki-pornostar-asiatique.warashi-asian-pornstars.fr-49658-003.jpg",
+        picture: maron_natsuki.maron_natsuki_2,
       },
     ],
   },
@@ -2364,8 +2362,7 @@ const File3 = [
   },
   {
     idIdol: "jai174",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51545/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51545-020.jpg",
+    avatar: mami_hoshino.mami_hoshino_2,
     name: "Mami Hoshino",
     other: "",
     born: "30/10/2000",
@@ -2377,36 +2374,16 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51544/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51544-019.jpg",
+        picture: mami_hoshino.mami_hoshino_1,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51544/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51544-020.jpg",
+        picture: mami_hoshino.mami_hoshino_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51545/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51545-019.jpg",
+        picture: mami_hoshino.mami_hoshino_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51545/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51545-002.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51547/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51547-012.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51545/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51545-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51543/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51543-001.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51546/large/wapdb-mami-hoshino-pornostar-asiatique.warashi-asian-pornstars.fr-51546-001.jpg",
+        picture: mami_hoshino.mami_hoshino_5,
       },
     ],
   },
@@ -2588,8 +2565,7 @@ const File3 = [
   },
   {
     idIdol: "jai179",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49349/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-49349-001.jpg",
+    avatar: kaho_imai.kaho_imai_2,
     name: "Kaho Imai",
     other: "",
     born: "30/11/1999",
@@ -2601,42 +2577,31 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Killer Tits" }, { tag: "Teens" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47333/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47333-001.jpg",
+        picture: kaho_imai.kaho_imai_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47333/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47333-002.jpg",
+        picture: kaho_imai.kaho_imai_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47333/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47333-003.jpg",
+        picture: kaho_imai.kaho_imai_5,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47335/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47335-007.jpg",
+        picture: kaho_imai.kaho_imai_6,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47332/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47332-002.jpg",
+        picture: kaho_imai.kaho_imai_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49351/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-49351-012.jpg",
-      },
-
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/47000/47682/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-47682-009.jpg",
-      },
-
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51425/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-51425-003.jpg",
+        picture: kaho_imai.kaho_imai_8,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/49000/49352/large/wapdb-kaho-imai-pornostar-asiatique.warashi-asian-pornstars.fr-49352-016.jpg",
+        picture: kaho_imai.kaho_imai_9,
+      },
+      {
+        picture: kaho_imai.kaho_imai_10,
+      },
+      {
+        picture: kaho_imai.kaho_imai_11,
       },
       {
         picture: kaho_imai.kaho_imai_1,
@@ -2657,16 +2622,10 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Killer Tits" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51891/large/wapdb-yuria-kanae-pornostar-asiatique.warashi-asian-pornstars.fr-51891-010.jpg",
+        picture: yuria_kanae.yuria_kanae_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51890/large/wapdb-yuria-kanae-pornostar-asiatique.warashi-asian-pornstars.fr-51890-010.jpg",
-      },
-      {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51891/large/wapdb-yuria-kanae-pornostar-asiatique.warashi-asian-pornstars.fr-51891-001.jpg",
+        picture: yuria_kanae.yuria_kanae_3,
       },
     ],
   },
@@ -2693,8 +2652,7 @@ const File3 = [
   },
   {
     idIdol: "jai182",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51016/large/wapdb-inori-fukazawa-pornostar-asiatique.warashi-asian-pornstars.fr-51016-010.jpg",
+    avatar: inori_fukazawa.inori_fukazawa_4,
     name: "Inori Fukazawa",
     other: "",
     born: "12/07/1997",
@@ -2706,12 +2664,19 @@ const File3 = [
     styles: [{ tag: "Retired" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51013/large/wapdb-inori-fukazawa-pornostar-asiatique.warashi-asian-pornstars.fr-51013-003.jpg",
+        picture: inori_fukazawa.inori_fukazawa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/52000/52026/large/wapdb-inori-fukazawa-pornostar-asiatique.warashi-asian-pornstars.fr-52026-001.jpg",
+        picture: inori_fukazawa.inori_fukazawa_3,
+      },
+      {
+        picture: inori_fukazawa.inori_fukazawa_1,
+      },
+      {
+        picture: inori_fukazawa.inori_fukazawa_5,
+      },
+      {
+        picture: inori_fukazawa.inori_fukazawa_6,
       },
     ],
   },
@@ -2768,8 +2733,7 @@ const File3 = [
   },
   {
     idIdol: "jai184",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/42000/42688/large/wapdb-yurara-sasamoto-pornostar-asiatique.warashi-asian-pornstars.fr-42688-001.jpg",
+    avatar: yurara_sasamoto.yurara_sasamoto_1,
     name: "Yurara Sasamoto",
     other: "Sena Asami",
     born: "14/10/1994",
@@ -2781,12 +2745,13 @@ const File3 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/43000/43148/large/wapdb-yurara-sasamoto-pornostar-asiatique.warashi-asian-pornstars.fr-43148-008.jpg",
+        picture: yurara_sasamoto.yurara_sasamoto_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/44000/44567/large/wapdb-yurara-sasamoto-pornostar-asiatique.warashi-asian-pornstars.fr-44567-001.jpg",
+        picture: yurara_sasamoto.yurara_sasamoto_3,
+      },
+      {
+        picture: yurara_sasamoto.yurara_sasamoto_4,
       },
     ],
   },

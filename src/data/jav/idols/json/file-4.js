@@ -70,6 +70,8 @@ import * as miharu_usa from "../images/miharu-usa";
 import * as miri_mizuki from "../images/miri-mizuki";
 import * as momo_sakura from "../images/momo-sakura";
 import * as nene_tanaka from "../images/nene-tanaka";
+import * as jun_aizawa from "../images/jun-aizawa";
+import * as reona_kirishima from "../images/reona-kirishima";
 
 const File4 = [
   {
@@ -131,8 +133,7 @@ const File4 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Teens" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-003.jpg",
+        picture: risa_onodera.risa_onodera_9,
       },
       {
         picture: risa_onodera.risa_onodera_2,
@@ -144,8 +145,7 @@ const File4 = [
         picture: risa_onodera.risa_onodera_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-006.jpg",
+        picture: risa_onodera.risa_onodera_10,
       },
       {
         picture: risa_onodera.risa_onodera_5,
@@ -160,8 +160,7 @@ const File4 = [
         picture: risa_onodera.risa_onodera_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-008.jpg",
+        picture: risa_onodera.risa_onodera_11,
       },
     ],
   },
@@ -352,8 +351,7 @@ const File4 = [
   },
   {
     idIdol: "jai191",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-002.jpg",
+    avatar: jun_aizawa.jun_aizawa_1,
     name: "Jun Aizawa",
     other: "",
     born: "17/11/1994",
@@ -370,16 +368,34 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-003.jpg",
+        picture: jun_aizawa.jun_aizawa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-004.jpg",
+        picture: jun_aizawa.jun_aizawa_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22565/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22565-001.jpg",
+        picture: jun_aizawa.jun_aizawa_4,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_5,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_6,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_7,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_8,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_9,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_10,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_11,
       },
     ],
   },
@@ -593,7 +609,7 @@ const File4 = [
   },
   {
     idIdol: "jai198",
-    avatar: miharu_usa.miharu_usa_9,
+    avatar: miharu_usa.miharu_usa_3,
     name: "Miharu Usa",
     other: "",
     born: "03/03/1992",
@@ -622,7 +638,7 @@ const File4 = [
         picture: miharu_usa.miharu_usa_7,
       },
       {
-        picture: miharu_usa.miharu_usa_3,
+        picture: miharu_usa.miharu_usa_9,
       },
       {
         picture: miharu_usa.miharu_usa_4,
@@ -634,12 +650,10 @@ const File4 = [
         picture: miharu_usa.miharu_usa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39424/large/wapdb-miharu-usa-pornostar-asiatique.warashi-asian-pornstars.fr-39424-009.jpg",
+        picture: miharu_usa.miharu_usa_10,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46213/large/wapdb-miharu-usa-pornostar-asiatique.warashi-asian-pornstars.fr-46213-006.jpg",
+        picture: miharu_usa.miharu_usa_11,
       },
     ],
   },
@@ -983,8 +997,7 @@ const File4 = [
   },
   {
     idIdol: "jai206",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48548/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48548-001.jpg",
+    avatar: reona_kirishima.reona_kirishima_1,
     name: "Reona Kirishima",
     other: "Karen Ishida",
     born: "10/06/1996",
@@ -1000,16 +1013,22 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48547/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48547-004.jpg",
+        picture: reona_kirishima.reona_kirishima_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48545/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48545-001.jpg",
+        picture: reona_kirishima.reona_kirishima_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48549/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48549-001.jpg",
+        picture: reona_kirishima.reona_kirishima_4,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_5,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_6,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_7,
       },
     ],
   },
@@ -2173,7 +2192,7 @@ const File4 = [
   },
   {
     idIdol: "jai238",
-    avatar: naho_ozawa.naho_ozawa_1,
+    avatar: naho_ozawa.naho_ozawa_8,
     name: "Naho Ozawa",
     other: "",
     born: "26/01/1983",
@@ -2197,11 +2216,10 @@ const File4 = [
         picture: naho_ozawa.naho_ozawa_6,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/6000/6061/large/wapdb-naho-ozawa-pornostar-asiatique.warashi-asian-pornstars.fr-6061-009.jpg",
+        picture: naho_ozawa.naho_ozawa_11,
       },
       {
-        picture: naho_ozawa.naho_ozawa_8,
+        picture: naho_ozawa.naho_ozawa_1,
       },
       {
         picture: naho_ozawa.naho_ozawa_3,
@@ -2219,8 +2237,7 @@ const File4 = [
   },
   {
     idIdol: "jai239",
-    avatar:
-      "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45198/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-45198-001.jpg",
+    avatar: sarina_momonaga.sarina_momonaga_9,
     name: "Sarina Momonaga",
     other: "Sarina Kurokawa",
     born: "12/12/1996",
@@ -2229,7 +2246,7 @@ const File4 = [
     cup: "F-Cup",
     waist: "56 cm",
     hips: "85 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
         picture: sarina_momonaga.sarina_momonaga_1,
@@ -2253,16 +2270,13 @@ const File4 = [
         picture: sarina_momonaga.sarina_momonaga_7,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/40000/40432/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-40432-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_8,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/41000/41677/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-41677-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_10,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/41000/41432/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-41432-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_11,
       },
     ],
   },

@@ -14,6 +14,12 @@ const kotone_suzumiya_7 =
   "/data/jav/idols/images/kotone-suzumiya/kotone-suzumiya-7.jpg";
 const kotone_suzumiya_8 =
   "/data/jav/idols/images/kotone-suzumiya/kotone-suzumiya-8.jpg";
+const kotone_suzumiya_9 =
+  "/data/jav/idols/images/kotone-suzumiya/kotone-suzumiya-9.jpg";
+const kotone_suzumiya_10 =
+  "/data/jav/idols/images/kotone-suzumiya/kotone-suzumiya-10.jpg";
+const kotone_suzumiya_11 =
+  "/data/jav/idols/images/kotone-suzumiya/kotone-suzumiya-11.jpg";
 
 export {
   kotone_suzumiya_1,
@@ -24,4 +30,7 @@ export {
   kotone_suzumiya_6,
   kotone_suzumiya_7,
   kotone_suzumiya_8,
+  kotone_suzumiya_9,
+  kotone_suzumiya_10,
+  kotone_suzumiya_11,
 };

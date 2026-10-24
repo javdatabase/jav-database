@@ -8,6 +8,7 @@ const naho_ozawa_7 = "/data/jav/idols/images/naho-ozawa/naho-ozawa-7.jpg";
 const naho_ozawa_8 = "/data/jav/idols/images/naho-ozawa/naho-ozawa-8.jpg";
 const naho_ozawa_9 = "/data/jav/idols/images/naho-ozawa/naho-ozawa-9.jpg";
 const naho_ozawa_10 = "/data/jav/idols/images/naho-ozawa/naho-ozawa-10.jpg";
+const naho_ozawa_11 = "/data/jav/idols/images/naho-ozawa/naho-ozawa-11.jpg";
 
 export {
   naho_ozawa_1,
@@ -20,4 +21,5 @@ export {
   naho_ozawa_8,
   naho_ozawa_9,
   naho_ozawa_10,
+  naho_ozawa_11,
 };

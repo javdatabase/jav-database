@@ -7,6 +7,8 @@ const miharu_usa_6 = "/data/jav/idols/images/miharu-usa/miharu-usa-6.jpg";
 const miharu_usa_7 = "/data/jav/idols/images/miharu-usa/miharu-usa-7.jpg";
 const miharu_usa_8 = "/data/jav/idols/images/miharu-usa/miharu-usa-8.jpg";
 const miharu_usa_9 = "/data/jav/idols/images/miharu-usa/miharu-usa-9.jpg";
+const miharu_usa_10 = "/data/jav/idols/images/miharu-usa/miharu-usa-10.jpg";
+const miharu_usa_11 = "/data/jav/idols/images/miharu-usa/miharu-usa-11.jpg";
 
 export {
   miharu_usa_1,
@@ -18,4 +20,6 @@ export {
   miharu_usa_7,
   miharu_usa_8,
   miharu_usa_9,
+  miharu_usa_10,
+  miharu_usa_11,
 };
