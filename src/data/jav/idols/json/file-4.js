@@ -1534,7 +1534,7 @@ const File4 = [
   },
   {
     idIdol: "jai218",
-    avatar: saori_okumura.saori_okumura_1,
+    avatar: saori_okumura.saori_okumura_7,
     name: "Saori Okumura",
     other: "Saki Ikeda",
     born: "30/11/1984",
@@ -1546,7 +1546,7 @@ const File4 = [
     styles: [{ tag: "Retired" }, { tag: "Slender" }, { tag: "Mature" }],
     album: [
       {
-        picture: saori_okumura.saori_okumura_7,
+        picture: saori_okumura.saori_okumura_1,
       },
       {
         picture: saori_okumura.saori_okumura_6,
@@ -1568,6 +1568,12 @@ const File4 = [
       },
       {
         picture: saori_okumura.saori_okumura_3,
+      },
+      {
+        picture: saori_okumura.saori_okumura_10,
+      },
+      {
+        picture: saori_okumura.saori_okumura_11,
       },
     ],
   },
@@ -1618,7 +1624,7 @@ const File4 = [
   },
   {
     idIdol: "jai220",
-    avatar: mugi_kobato.mugi_kobato_1,
+    avatar: mugi_kobato.mugi_kobato_10,
     name: "Mugi Kobato",
     other: "",
     born: "08/03/1999",
@@ -1654,6 +1660,15 @@ const File4 = [
       },
       {
         picture: mugi_kobato.mugi_kobato_8,
+      },
+      {
+        picture: mugi_kobato.mugi_kobato_1,
+      },
+      {
+        picture: mugi_kobato.mugi_kobato_9,
+      },
+      {
+        picture: mugi_kobato.mugi_kobato_11,
       },
     ],
   },

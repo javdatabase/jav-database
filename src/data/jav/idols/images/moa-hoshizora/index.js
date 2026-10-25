@@ -12,6 +12,14 @@ const moa_hoshizora_6 =
   "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-6.jpg";
 const moa_hoshizora_7 =
   "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-7.jpg";
+const moa_hoshizora_8 =
+  "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-8.jpg";
+const moa_hoshizora_9 =
+  "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-9.jpg";
+const moa_hoshizora_10 =
+  "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-10.jpg";
+const moa_hoshizora_11 =
+  "/data/jav/idols/images/moa-hoshizora/moa-hoshizora-11.jpg";
 
 export {
   moa_hoshizora_1,
@@ -21,4 +29,8 @@ export {
   moa_hoshizora_5,
   moa_hoshizora_6,
   moa_hoshizora_7,
+  moa_hoshizora_8,
+  moa_hoshizora_9,
+  moa_hoshizora_10,
+  moa_hoshizora_11,
 };

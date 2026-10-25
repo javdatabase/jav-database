@@ -16,6 +16,10 @@ const saori_okumura_8 =
   "/data/jav/idols/images/saori-okumura/saori-okumura-8.jpg";
 const saori_okumura_9 =
   "/data/jav/idols/images/saori-okumura/saori-okumura-9.jpg";
+const saori_okumura_10 =
+  "/data/jav/idols/images/saori-okumura/saori-okumura-10.jpg";
+const saori_okumura_11 =
+  "/data/jav/idols/images/saori-okumura/saori-okumura-11.jpg";
 
 export {
   saori_okumura_1,
@@ -27,4 +31,6 @@ export {
   saori_okumura_7,
   saori_okumura_8,
   saori_okumura_9,
+  saori_okumura_10,
+  saori_okumura_11,
 };

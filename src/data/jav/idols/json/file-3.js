@@ -388,7 +388,7 @@ const File3 = [
   },
   {
     idIdol: "jai121",
-    avatar: rola_takizawa.rola_takizawa_6,
+    avatar: rola_takizawa.rola_takizawa_5,
     name: "Rola Takizawa",
     other: "Rora Mizusaki",
     born: "04/06/1992",
@@ -423,10 +423,19 @@ const File3 = [
         picture: rola_takizawa.rola_takizawa_4,
       },
       {
-        picture: rola_takizawa.rola_takizawa_5,
+        picture: rola_takizawa.rola_takizawa_6,
       },
       {
         picture: rola_takizawa.rola_takizawa_7,
+      },
+      {
+        picture: rola_takizawa.rola_takizawa_9,
+      },
+      {
+        picture: rola_takizawa.rola_takizawa_10,
+      },
+      {
+        picture: rola_takizawa.rola_takizawa_11,
       },
     ],
   },
@@ -1290,6 +1299,14 @@ const File3 = [
     album: [
       { picture: ririna_yamaoka.ririna_yamaoka_1 },
       { picture: ririna_yamaoka.ririna_yamaoka_2 },
+      { picture: ririna_yamaoka.ririna_yamaoka_4 },
+      { picture: ririna_yamaoka.ririna_yamaoka_5 },
+      { picture: ririna_yamaoka.ririna_yamaoka_6 },
+      { picture: ririna_yamaoka.ririna_yamaoka_7 },
+      { picture: ririna_yamaoka.ririna_yamaoka_8 },
+      { picture: ririna_yamaoka.ririna_yamaoka_9 },
+      { picture: ririna_yamaoka.ririna_yamaoka_10 },
+      { picture: ririna_yamaoka.ririna_yamaoka_11 },
     ],
   },
   {
@@ -1385,6 +1402,18 @@ const File3 = [
       },
       {
         picture: moa_hoshizora.moa_hoshizora_2,
+      },
+      {
+        picture: moa_hoshizora.moa_hoshizora_8,
+      },
+      {
+        picture: moa_hoshizora.moa_hoshizora_9,
+      },
+      {
+        picture: moa_hoshizora.moa_hoshizora_10,
+      },
+      {
+        picture: moa_hoshizora.moa_hoshizora_11,
       },
     ],
   },
@@ -2035,7 +2064,7 @@ const File3 = [
   },
   {
     idIdol: "jai165",
-    avatar: kanon_yano.kanon_yano_1,
+    avatar: kanon_yano.kanon_yano_11,
     name: "Kanon Yano",
     other: "Konoha Narumi",
     born: "30/03/1999",
@@ -2065,6 +2094,21 @@ const File3 = [
       },
       {
         picture: kanon_yano.kanon_yano_2,
+      },
+      {
+        picture: kanon_yano.kanon_yano_7,
+      },
+      {
+        picture: kanon_yano.kanon_yano_8,
+      },
+      {
+        picture: kanon_yano.kanon_yano_9,
+      },
+      {
+        picture: kanon_yano.kanon_yano_10,
+      },
+      {
+        picture: kanon_yano.kanon_yano_1,
       },
     ],
   },
@@ -2151,7 +2195,7 @@ const File3 = [
   },
   {
     idIdol: "jai168",
-    avatar: mirei_imada.mirei_imada_2,
+    avatar: mirei_imada.mirei_imada_1,
     name: "Mirei Imada",
     other: "Kotono Nanasaki",
     born: "30/03/1985",
@@ -2168,7 +2212,38 @@ const File3 = [
     ],
     album: [
       {
-        picture: mirei_imada.mirei_imada_1,
+        picture: mirei_imada.mirei_imada_2,
+      },
+      {
+        picture: mirei_imada.mirei_imada_3,
+      },
+      {
+        picture: mirei_imada.mirei_imada_4,
+      },
+      {
+        picture: mirei_imada.mirei_imada_5,
+      },
+      {
+        picture: mirei_imada.mirei_imada_6,
+      },
+      {
+        picture: mirei_imada.mirei_imada_7,
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/727/70128403/70128403_009_08d5.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/460/7/727/70128403/70128403_001_5ab2.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/460/7/727/60779594/60779594_003_f11a.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/460/7/727/60779594/60779594_005_91ee.jpg",
       },
     ],
   },
@@ -2460,6 +2535,24 @@ const File3 = [
       },
       {
         picture: miyabi_midorikawa.miyabi_midorikawa_3,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_6,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_7,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_8,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_9,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_10,
+      },
+      {
+        picture: miyabi_midorikawa.miyabi_midorikawa_11,
       },
     ],
   },
