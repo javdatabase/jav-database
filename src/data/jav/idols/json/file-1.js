@@ -2264,6 +2264,14 @@ const File1 = [
     album: [
       { picture: honoka_tsuji.honoka_tsuji_2 },
       { picture: honoka_tsuji.honoka_tsuji_3 },
+      { picture: honoka_tsuji.honoka_tsuji_4 },
+      { picture: honoka_tsuji.honoka_tsuji_5 },
+      { picture: honoka_tsuji.honoka_tsuji_6 },
+      { picture: honoka_tsuji.honoka_tsuji_7 },
+      { picture: honoka_tsuji.honoka_tsuji_8 },
+      { picture: honoka_tsuji.honoka_tsuji_9 },
+      { picture: honoka_tsuji.honoka_tsuji_10 },
+      { picture: honoka_tsuji.honoka_tsuji_11 },
     ],
   },
   {
@@ -2340,6 +2348,24 @@ const File1 = [
       },
       {
         picture: ruri_tachibana.ruri_tachibana_2,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_6,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_7,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_8,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_9,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_10,
+      },
+      {
+        picture: ruri_tachibana.ruri_tachibana_11,
       },
     ],
   },
