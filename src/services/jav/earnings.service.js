@@ -7,7 +7,7 @@ import {
   ActiveEarnings,
 } from "../../helpers/earning-values";
 
-const STAR_IDOL_ID = "";
+const STAR_IDOL_ID = "jai158";
 const SWEET_NIGHT_IDS = [
   "jai157",
   "jai158",
