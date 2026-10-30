@@ -11,6 +11,11 @@ const STAR_IDOL_ID = "";
 const SWEET_NIGHT_IDS = [
   "jai157",
   "jai158",
+  "jai158",
+  "jai158",
+  "jai158",
+  "jai158",
+  "jai158",
   "jai240",
   "jai250",
   "jai251",
