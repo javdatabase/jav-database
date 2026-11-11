@@ -23,9 +23,12 @@ import {
   LightBlue,
   Blue,
   Green,
+  Red,
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
-import { Large, XLarge, XXLarge } from "../../../themes/font";
+import { Large, Regular, XLarge, XXLarge } from "../../../themes/font";
+import { jsString, jsTemplate } from "../../../helpers/js-literal";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 const Container = styled.div`
   width: 100%;
@@ -102,6 +105,13 @@ const InputCustom = styled(Input)`
   width: 100%;
 `;
 
+const Error = styled.div`
+  color: ${Red};
+  font-size: ${Regular};
+  font-weight: bold;
+  margin-top: 10px;
+`;
+
 const SelectCustom = styled(Select)`
   width: 100%;
 `;
@@ -154,23 +164,32 @@ function UPVVideoDataTool() {
     );
   }, [title, content, stars]);
 
+  // Only a valid https URL is accepted; URL.href percent-encodes quotes and
+  // angle brackets, so it cannot break out of the iframe src attribute.
+  const embedUrl = useMemo(() => getSafeEmbedUrl(content), [content]);
+  const contentError = content && !embedUrl ? "Content must be a valid https URL" : "";
+
   const result = useMemo(() => {
-    if (!title && !content && (!stars || !stars.length)) {
+    if (!title && !embedUrl && (!stars || !stars.length)) {
       return "";
     }
+    const iframe = embedUrl
+      ? `<iframe src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`
+      : "";
     return `{
-        title: \`${title}\`,
-        content: \`<iframe src="${content}" frameborder="0" allowfullscreen></iframe>\`,
+        title: ${jsTemplate(title)},
+        content: ${jsTemplate(iframe)},
         type: "US/EU",
         stars: [${
           stars
             ?.map(
-              (item) => `{ idStar: "${item.value}", name: "${item.label}" }`,
+              (item) =>
+                `{ idStar: ${jsString(item.value)}, name: ${jsString(item.label)} }`,
             )
             .join(", ") || ""
         }],
   },`;
-  }, [title, content, stars]);
+  }, [title, embedUrl, stars]);
 
   useEffect(() => {
     return () => {
@@ -224,6 +243,7 @@ function UPVVideoDataTool() {
               value={content}
               onChange={(e) => setContent(e.target.value.trim())}
             />
+            {contentError && <Error>{contentError}</Error>}
           </Content>
           <Content>
             <SelectCustom

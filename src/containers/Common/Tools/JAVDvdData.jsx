@@ -8,6 +8,7 @@ import React, {
 import styled from "styled-components";
 
 import ShortIdols from "../../../helpers/short-idols";
+import { jsString, jsTemplate } from "../../../helpers/js-literal";
 import { getIdolRank } from "../../../services/jav/common.service";
 import { IS_DVD_CODE_EXIST } from "../../../services/jav/dvds/common.service";
 import Input from "../../../components/UI/Input/Input";
@@ -173,13 +174,16 @@ function JAVDvdDataTool() {
       return "";
     }
     return `{
-      code: "${code}",
-      title: \`${title}\`,
-      poster: "${poster}",
-      type: "${type?.label || ""}",
+      code: ${jsString(code)},
+      title: ${jsTemplate(title)},
+      poster: ${jsString(poster)},
+      type: ${jsString(type?.label)},
       idols: [${
         idols
-          ?.map((item) => `{ idIdol: "${item.value}", name: "${item.label}" }`)
+          ?.map(
+            (item) =>
+              `{ idIdol: ${jsString(item.value)}, name: ${jsString(item.label)} }`,
+          )
           .join(", ") || ""
       }],
 },`;

@@ -11,6 +11,7 @@ import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Sli
 import BestStarCard from "../../../components/Stars/BestStarCard";
 import BestStarDetail from "../../../components/Stars/BestStarDetail";
 import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 import { Black, White, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
@@ -202,6 +203,11 @@ function LuckyBox() {
     setData(getStarsRandom());
   }, []);
 
+  const embedUrl = useMemo(
+    () => (type === "videos" ? getSafeEmbedUrl(data?.content) : ""),
+    [type, data],
+  );
+
   return (
     <Container>
       <MobileTabBar>
@@ -254,11 +260,17 @@ function LuckyBox() {
               ),
             )}
           </StarsContainer>
-          <VideoContent
-            dangerouslySetInnerHTML={{
-              __html: data?.content ?? "",
-            }}
-          />
+          <VideoContent>
+            {embedUrl && (
+              <iframe
+                key={embedUrl}
+                src={embedUrl}
+                title={data?.title ?? "video"}
+                frameBorder="0"
+                allowFullScreen
+              />
+            )}
+          </VideoContent>
         </VideoContainer>
       ) : (
         <>

@@ -10,6 +10,7 @@ import Textarea from "../../../components/UI/Textarea/Textarea";
 import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import ShortIdols from "../../../helpers/short-idols";
+import { jsString, jsTemplate } from "../../../helpers/js-literal";
 import { getIdolRank } from "../../../services/jav/common.service";
 import { IS_DVD_CODE_EXIST } from "../../../services/jav/dvds/common.service";
 import {
@@ -204,7 +205,9 @@ function GetJAVDvdDataTool() {
     let title = "";
     if (rawTitle) {
       rawTitle = rawTitle.replace(/ - JAVLibrary/i, "").trim();
-      title = rawTitle.replaceAll(code, "").trim().toUpperCase();
+      title = decodeHtmlEntities(rawTitle.replaceAll(code, ""))
+        .trim()
+        .toUpperCase();
     }
 
     const poster = extract(/<img[^>]+id="video_jacket_img"[^>]+src="([^"]+)"/i);
@@ -241,7 +244,7 @@ function GetJAVDvdDataTool() {
     if (code && title && poster) {
       temp = {
         code: String(code).toUpperCase(),
-        title: decodeHtmlEntities(title),
+        title: title,
         poster: poster,
         type: "Censored",
         idols: idols.length
@@ -309,15 +312,15 @@ function GetJAVDvdDataTool() {
       return `${dvds
         .map(
           (item) => `{
-            code: "${item.code}",
-            title: \`${item.title}\`,
-            poster: "${item.poster}",
+            code: ${jsString(item.code)},
+            title: ${jsTemplate(item.title)},
+            poster: ${jsString(item.poster)},
             type: "Censored",
             idols: [${
               item.idols
                 ?.map(
                   (item) =>
-                    `{ idIdol: "${item.idIdol}", name: "${item.name}" }`,
+                    `{ idIdol: ${jsString(item.idIdol)}, name: ${jsString(item.name)} }`,
                 )
                 .join(", ") || ""
             }],

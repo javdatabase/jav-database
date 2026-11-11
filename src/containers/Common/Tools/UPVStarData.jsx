@@ -8,6 +8,7 @@ import React, {
 import styled from "styled-components";
 
 import SizesCup from "../../../helpers/sizes-cup";
+import { jsString } from "../../../helpers/js-literal";
 import { SIZE_STARS } from "../../../services/upv/stars.service";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
@@ -231,18 +232,18 @@ function UPVStarDataTool() {
           idStar: "ups${Array(3 - String(SIZE_STARS + 1).length)
             .fill("0")
             .join("")}${SIZE_STARS + 1}",
-          avatar: "${avatar}",
-          name: "${name}",
-          born: "${born}",
-          height: "${height} cm",
-          breast: "${breast} in",
-          cup: "${cup?.label || ""}",
-          waist: "${waist} in",
-          hips: "${hips} in",
+          avatar: ${jsString(avatar)},
+          name: ${jsString(name)},
+          born: ${jsString(born)},
+          height: ${jsString(`${height} cm`)},
+          breast: ${jsString(`${breast} in`)},
+          cup: ${jsString(cup?.label)},
+          waist: ${jsString(`${waist} in`)},
+          hips: ${jsString(`${hips} in`)},
           album: [${
             album
               ?.filter((item) => !!item)
-              .map((item) => `{ picture: "${item}" }`)
+              .map((item) => `{ picture: ${jsString(item)} }`)
               .join(", ") || ""
           }],
   },`;

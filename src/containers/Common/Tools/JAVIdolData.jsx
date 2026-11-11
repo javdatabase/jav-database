@@ -8,6 +8,7 @@ import React, {
 import styled from "styled-components";
 
 import SizesCup from "../../../helpers/sizes-cup";
+import { jsString } from "../../../helpers/js-literal";
 import ModelStyles from "../../../helpers/model-styles";
 import { modelStyle } from "../../../helpers/render-color";
 import { SIZE_IDOLS } from "../../../services/jav/idols.service";
@@ -255,22 +256,23 @@ function JAVIdolDataTool() {
         idIdol: "jai${Array(3 - String(SIZE_IDOLS + 1).length)
           .fill("0")
           .join("")}${SIZE_IDOLS + 1}",
-        avatar: "${avatar}",
-        name: "${name}",
-        other: "${other}",
-        born: "${born}",
-        height: "${height} cm",
-        breast: "${breast} cm",
-        cup: "${cup?.label || ""}",
-        waist: "${waist} cm",
-        hips: "${hips} cm",
+        avatar: ${jsString(avatar)},
+        name: ${jsString(name)},
+        other: ${jsString(other)},
+        born: ${jsString(born)},
+        height: ${jsString(`${height} cm`)},
+        breast: ${jsString(`${breast} cm`)},
+        cup: ${jsString(cup?.label)},
+        waist: ${jsString(`${waist} cm`)},
+        hips: ${jsString(`${hips} cm`)},
         styles: [${
-          styles?.map((item) => `{ tag: "${item.label}" }`).join(", ") || ""
+          styles?.map((item) => `{ tag: ${jsString(item.label)} }`).join(", ") ||
+          ""
         }],
         album: [${
           album
             ?.filter((item) => !!item)
-            .map((item) => `{ picture: "${item}" }`)
+            .map((item) => `{ picture: ${jsString(item)} }`)
             .join(", ") || ""
         }],
 },`;

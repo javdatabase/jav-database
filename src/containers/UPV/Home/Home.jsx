@@ -6,6 +6,7 @@ import { SIZE_VIDEOS, ALL_VIDEOS } from "../../../services/upv/videos.service";
 import Pagination from "../../../components/UI/Pagination/Pagination";
 import StarTag from "../../../components/Stars/StarTag";
 import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 import { White, Black, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
@@ -118,6 +119,11 @@ function Home() {
     return (location.state?.page ?? 1) - 1;
   }, [location.state]);
 
+  const embedUrl = useMemo(
+    () => getSafeEmbedUrl(ALL_VIDEOS[highlight]?.content),
+    [highlight],
+  );
+
   const handleChangePage = useCallback(
     (page) => {
       const state = { ...location.state, page: page };
@@ -156,11 +162,17 @@ function Home() {
             )
           )}
         </StarsContainer>
-        <VideoContent
-          dangerouslySetInnerHTML={{
-            __html: ALL_VIDEOS[highlight]?.content ?? "",
-          }}
-        />
+        <VideoContent>
+          {embedUrl && (
+            <iframe
+              key={embedUrl}
+              src={embedUrl}
+              title={ALL_VIDEOS[highlight]?.title ?? "video"}
+              frameBorder="0"
+              allowFullScreen
+            />
+          )}
+        </VideoContent>
       </VideoContainer>
       <PaginationContainer>
         <Pagination

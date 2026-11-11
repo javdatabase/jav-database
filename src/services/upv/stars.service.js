@@ -59,7 +59,9 @@ const STAR_PROFILE = (id) => {
       break;
     }
   }
-  const points = SWEET_STAR_POINTS_BY_IDS[id] || 0;
+  const points = Object.hasOwn(SWEET_STAR_POINTS_BY_IDS, id)
+    ? SWEET_STAR_POINTS_BY_IDS[id]
+    : 0;
   return { ...star, points: points };
 };
 

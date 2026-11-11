@@ -8,6 +8,7 @@ import React, {
 import styled from "styled-components";
 
 import Input from "../../../components/UI/Input/Input";
+import { jsString } from "../../../helpers/js-literal";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 
 import {
@@ -160,7 +161,7 @@ function JAVVideoDataTool() {
       return "";
     }
 
-    return `{ code: "${code}", xid: "${xid}" },`;
+    return `{ code: ${jsString(code)}, xid: ${jsString(xid)} },`;
   }, [code, xid]);
 
   useEffect(() => {
