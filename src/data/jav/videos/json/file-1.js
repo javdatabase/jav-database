@@ -1190,6 +1190,8 @@ const File1 = [
   { code: "DLDSS-534", xid: "3240" },
   { code: "STARS-237", xid: "3242" },
   { code: "SONE-811", xid: "3243" },
+  { code: "ADN-814", xid: "3247" },
+  { code: "IPZZ-965", xid: "3248" },
 ];
 
 export default File1;
