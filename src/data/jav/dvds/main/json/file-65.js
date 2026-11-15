@@ -521,6 +521,48 @@ const File65 = [
     type: "Censored",
     idols: [{ idIdol: "jai234", name: "Yuka Murakami" }],
   },
+  {
+    code: "VEC-791",
+    title: `MY MOTHER'S BEST FRIEND - AZUMA MIKA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/vec791/vec791pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai245", name: "Mika Azuma" }],
+  },
+  {
+    code: "DLDSS-572",
+    title: `FROM 9 AM, WHEN MY HUSBAND LEAVES FOR WORK, UNTIL 6 PM, I'M ENGAGED IN UNPROTECTED SEX WITH MY FATHER-IN-LAW, TRYING TO MAKE GRANDCHILDREN. - MISAKI KANNA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1dldss572/1dldss572pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai144", name: "Kanna Misaki" }],
+  },
+  {
+    code: "DLDSS-578",
+    title: `MY BROTHER'S WIFE ARBITRARILY NAMED MY PENIS AND DOTES ON IT. "THERE, THERE, YOUR LITTLE DICK IS NOW CALLED TAMA-CHAN." GODDESS JUN`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1dldss578/1dldss578pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai250", name: "Jun Megami" }],
+  },
+  {
+    code: "DLDSS-581",
+    title: `"NO MATTER HOW FAMOUS THE HOT SPRING IS..." MY WIFE WENT TO THE HOT SPRINGS AND HASN'T COME BACK. - NAHO OZAWA`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1dldss581/1dldss581pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai238", name: "Naho Ozawa" }],
+  },
+  {
+    code: "DLDSS-584",
+    title: `"I'M STILL YOUR BOSS, BELIEVE IT OR NOT." A HAUGHTY FEMALE BOSS SHAMELESSLY FAWNS OVER HER INCOMPETENT SUBORDINATE WITH VULGAR, OBSCENE LANGUAGE. MINO SUZUME`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/1dldss584/1dldss584pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai157", name: "Suzume Mino" }],
+  },
+  {
+    code: "JQJ-007",
+    title: `MADONNA'S EXCLUSIVE MODEL 'IYO SHINOHARA' X IDEA POCKET'S EXCLUSIVE MODEL 'HINANO KANON' - TWO ULTIMATE BEAUTIES COLLABORATE!! SWAP COUPLE NTR ~A WEEK OF DOUBLE CHEATING AND ADULTERY DURING A VISIT TO THE COUNTRYSIDE~`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/jqj007/jqj007pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai236", name: "Shio Asami" }],
+  },
 ];
 
 export default File65;

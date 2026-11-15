@@ -165,7 +165,7 @@ function DvdDetail({ show, toggleModal, data }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.ms/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
+    return `https://vlxx.net/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   const controlModal = useCallback(
