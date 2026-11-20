@@ -165,6 +165,7 @@ const ShortIdols = [
   { idIdol: "jai164", name: "Kotone Suzumiya" },
   { idIdol: "jai165", name: "Kanon Yano" },
   { idIdol: "jai166", name: "Rikka Ono" },
+  { idIdol: "jai167", name: "Iroha Hakata" },
   { idIdol: "jai168", name: "Mirei Imada" },
   { idIdol: "jai169", name: "Momoe Takanashi" },
   { idIdol: "jai170", name: "Riri Nanatsumori" },

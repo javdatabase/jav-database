@@ -14,6 +14,7 @@ import * as anela from "../images/anela";
 import * as mana_minami from "../images/mana-minami";
 import * as kanon_yano from "../images/kanon-yano";
 import * as rikka_ono from "../images/rikka-ono";
+import * as iroha_hakata from "../images/iroha-hakata";
 import * as mirei_imada from "../images/mirei-imada";
 import * as riri_nanatsumori from "../images/riri-nanatsumori";
 import * as aka_asuka from "../images/aka-asuka";
@@ -2153,6 +2154,56 @@ const File3 = [
       },
       {
         picture: rikka_ono.rikka_ono_11,
+      },
+    ],
+  },
+  {
+    idIdol: "jai167",
+    avatar: iroha_hakata.iroha_hakata_5,
+    name: "Iroha Hakata",
+    other: "",
+    born: "08/01/2006",
+    height: "158 cm",
+    breast: "95 cm",
+    cup: "I-Cup",
+    waist: "56 cm",
+    hips: "88 cm",
+    styles: [
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      {
+        picture: iroha_hakata.iroha_hakata_2,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_3,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_4,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_1,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_6,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_7,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_8,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_9,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_10,
+      },
+      {
+        picture: iroha_hakata.iroha_hakata_11,
       },
     ],
   },
