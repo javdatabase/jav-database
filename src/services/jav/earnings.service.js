@@ -9,6 +9,8 @@ import {
 
 const STAR_IDOL_ID = "";
 const SWEET_NIGHT_IDS = [
+  "jai041",
+  "jai041",
   "jai157",
   "jai157",
   "jai167",
