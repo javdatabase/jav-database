@@ -1,10 +1,10 @@
-const MonthSalary = 9182359920;
+const MonthSalary = 8800000000;
 
-const StableSalary = 194678528;
+const StableSalary = 2800000000;
 
-const NFTSalary = 130664000;
+const NFTSalary = 2400000000;
 
-const OneNightRatio = 6.9;
+const OneNightRatio = 6;
 
 const TokenRate = 947;
 

@@ -1,46 +1,46 @@
 const MonthEarnings = {
-  ranking: 91198561604,
-  point1000: 75294789,
-  point500: 64702353,
-  point200: 41220130,
-  point100: 3512223,
-  point50: 2336815,
-  point20: 194436,
-  point10: 152510,
-  point5: 130000,
-  point0: 12250,
-  veryPretty: 1133555,
-  1000: 329500010,
-  sixStar: 100000,
-  killerTits: 80000,
-  beautifulBreasts: 40000,
-  nft: 65600,
-  censoredDvds: 3436,
-  uncensoredDvds: 7518,
-  best: 880000,
-  video: 33930,
+  ranking: 86400000000,
+  point1000: 4800000000,
+  point500: 2000000000,
+  point200: 800000000,
+  point100: 300000000,
+  point50: 96000000,
+  point20: 40000000,
+  point10: 20000000,
+  point5: 8000000,
+  point0: 3000000,
+  veryPretty: 240000000,
+  1000: 68000000,
+  sixStar: 96000000,
+  killerTits: 88000000,
+  beautifulBreasts: 82000000,
+  nft: 40000000,
+  censoredDvds: 800000,
+  uncensoredDvds: 6400000,
+  best: 92000000,
+  video: 9600000,
 };
 
-const StableEarnings = 1920000;
+const StableEarnings = 48000000;
 
-const ActiveEarnings = 24200000;
+const ActiveEarnings = 72000000;
 
-const OneNightRatio = 4.7;
+const OneNightRatio = 4;
 
 const WeekEarnings = {
-  starIdol: 1995289440,
-  bestDvd: 83505600,
-  bestIdol: 72244360,
-  sweetNight: 1612900000,
-  topGrowth: 42043600,
-  topIdol: 32243600,
-  hasDvd: 2397800,
-  newbie: 1267000,
+  starIdol: 9600000000,
+  bestDvd: 72000000,
+  bestIdol: 80000000,
+  sweetNight: 6000000000,
+  topGrowth: 24000000,
+  topIdol: 24000000,
+  hasDvd: 2000000,
+  newbie: 8000000,
 };
 
-const TokenRate = 6.9;
+const TokenRate = 7;
 
-const BonusRatio = 9.6;
+const BonusRatio = 8;
 
 export {
   MonthEarnings,
