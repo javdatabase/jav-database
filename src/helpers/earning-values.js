@@ -21,17 +21,17 @@ const MonthEarnings = {
   video: 9600000,
 };
 
-const StableEarnings = 48000000;
+const StableEarnings = 148000000;
 
 const ActiveEarnings = 72000000;
 
 const OneNightRatio = 4;
 
 const WeekEarnings = {
-  starIdol: 9600000000,
+  starIdol: 8400000000,
   bestDvd: 72000000,
   bestIdol: 80000000,
-  sweetNight: 6000000000,
+  sweetNight: 7000000000,
   topGrowth: 24000000,
   topIdol: 24000000,
   hasDvd: 2000000,
@@ -40,7 +40,7 @@ const WeekEarnings = {
 
 const TokenRate = 7;
 
-const BonusRatio = 8;
+const BonusRatio = 4;
 
 export {
   MonthEarnings,

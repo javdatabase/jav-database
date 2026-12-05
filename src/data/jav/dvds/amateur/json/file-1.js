@@ -141,6 +141,13 @@ const File1 = [
     type: "Censored",
     idols: [{ idIdol: "jai000", name: "Miu Nikaido" }],
   },
+  {
+    code: "IDPC-034",
+    title: `FIRST IMPRESSION 198: MISAKI YUZUHA, 30 YEARS OLD, A CURRENTLY WORKING NURSE WITH 6 YEARS OF EXPERIENCE AT A HOSPITAL IN TOKYO.`,
+    poster: "https://pics.dmm.co.jp/mono/movie/adult/idpc034/idpc034pl.jpg",
+    type: "Censored",
+    idols: [{ idIdol: "jai000", name: "Yuzuha Misaki" }],
+  },
 ];
 
 export default File1;

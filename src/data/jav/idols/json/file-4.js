@@ -270,7 +270,11 @@ const File4 = [
     cup: "F-Cup",
     waist: "57 cm",
     hips: "86 cm",
-    styles: [{ tag: "Retired" }, { tag: "Beautiful Breasts" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Retired" },
+      { tag: "Beautiful Breasts" },
+    ],
     album: [
       {
         picture: saeko_matsushita.saeko_matsushita_1,
