@@ -2,15 +2,13 @@ import React, { Fragment, memo, useMemo, useCallback } from "react";
 import styled from "styled-components";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
-import {
-  SIZE_MAIN_DVDS,
-  SIZE_PRE_RELEASE_DVDS,
-  SIZE_AMATEUR_DVDS,
-} from "../../services/jav/dvds.service";
+import { SIZE_MAIN_DVDS } from "../../services/jav/dvds/main.service";
+import { SIZE_PRE_RELEASE_DVDS } from "../../services/jav/dvds/pre-release.service";
+import { SIZE_AMATEUR_DVDS } from "../../services/jav/dvds/amateur.service";
 import { SIZE_VIDEOS } from "../../services/jav/videos.service";
 import { SIZE_IDOLS } from "../../services/jav/idols.service";
 import { SIZE_STARS } from "../../services/upv/stars.service";
-import { isNotMain } from "../../helpers/router-type";
+import { isNotMain, getSwitchPath } from "../../helpers/router-type";
 import Backdrop from "../UI/Backdrop/Backdrop";
 import DvdsIcon from "../../assets/images/ic_dvds/ic_dvds.svg";
 import HomeIcon from "../../assets/images/ic_home/ic_home.svg";
@@ -24,28 +22,34 @@ import OnlineVideoIcon from "../../assets/images/ic_online_video/ic_online_video
 import MedalIcon from "../../assets/images/ic_medal/ic_medal.svg";
 import NextIcon from "../../assets/images/ic_next/ic_next.svg";
 import SwapIcon from "../../assets/images/ic_swap/ic_swap.svg";
+import WheelIcon from "../../assets/images/ic_wheel/ic_wheel.svg";
 
 import { Black, White, Grey, Blue, Pink, Orange } from "../../themes/colors";
 import { center } from "../../themes/styled";
-import { XLarge } from "../../themes/font";
+import { XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
-  width: 300px;
+  width: min(300px, 85vw);
   height: 100vh;
   position: fixed;
-  z-index: 300;
+  z-index: 600;
   top: 0;
-  left: ${(props) => (props.show ? 0 : -300)}px;
+  left: ${(props) => (props.$show ? 0 : "-100%")};
   background: ${(props) =>
-    props.main === "true"
+    props.$main === "true"
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : `linear-gradient(to right, ${Blue}, ${Grey})`};
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   transition: 0.3s;
   display: flex;
   flex-direction: column;
   padding: 30px 0px;
   box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 20px 0px;
+  }
 `;
 
 const LogoContainer = styled.div`
@@ -53,17 +57,31 @@ const LogoContainer = styled.div`
   flex-direction: column;
   cursor: pointer;
   margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 12px;
+  }
 `;
 
 const ImageLogo = styled.img`
   height: 80px;
+
+  @media (max-width: 768px) {
+    height: 50px;
+  }
 `;
 
 const CompanyName = styled.div`
   font-weight: 900;
   font-size: ${XLarge};
-  margin-top: 20px
+  margin-top: 20px;
   color: ${White};
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+    margin-top: 12px;
+  }
 `;
 
 const ButtonContainer = styled.div`
@@ -77,7 +95,7 @@ const ButtonSwitch = styled(Link)`
   ${center};
   width: 150px;
   background: ${(props) =>
-    props.main === "true"
+    props.$main === "true"
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   padding: 10px 30px;
@@ -102,15 +120,46 @@ const ButtonSwitch = styled(Link)`
   }
 `;
 
+const TopEarningsFixed = styled(Link)`
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 601;
+  ${center};
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background: ${Black};
+  box-shadow: 0px 0px 20px 0px ${Black};
+  text-decoration: none;
+  color: ${Pink};
+  font-size: ${XXLarge};
+  display: none;
+
+  @media (max-width: 768px) {
+    display: ${(props) => (props.$show ? "flex" : "none")};
+  }
+
+  &:hover {
+    box-shadow: 0px 0px 20px 0px ${Grey};
+  }
+`;
+
 const Navigate = styled(Link)`
   padding: 20px 30px;
-  background: ${(props) => (props.active === 1 ? Black : "transparent")};
+  background: ${(props) => (props.$active === 1 ? Black : "transparent")};
   text-decoration: none;
   color: ${White};
   border-bottom: solid 1px ${White};
+  font-size: 16px;
 
   &:hover {
     background: ${Black};
+  }
+
+  @media (max-width: 768px) {
+    padding: 14px 20px;
+    font-size: 14px;
   }
 `;
 
@@ -147,6 +196,11 @@ function Navbar({ show, toggleMenu }) {
               path: "/jav/home",
               title: "Home",
               icon: HomeIcon,
+            },
+            {
+              path: "/jav/spin",
+              title: "Spin",
+              icon: WheelIcon,
             },
             {
               path: "/jav/ranking",
@@ -196,6 +250,11 @@ function Navbar({ show, toggleMenu }) {
               icon: HomeIcon,
             },
             {
+              path: "/upv/spin",
+              title: "Spin",
+              icon: WheelIcon,
+            },
+            {
               path: "/upv/top-earnings",
               title: "Top Earnings",
               icon: LineChartIcon,
@@ -206,7 +265,7 @@ function Navbar({ show, toggleMenu }) {
               icon: WomanIcon,
             },
           ],
-    [location.pathname]
+    [location.pathname],
   );
 
   const handleClickLogo = useCallback(() => {
@@ -216,8 +275,11 @@ function Navbar({ show, toggleMenu }) {
 
   return (
     <Fragment>
+      <TopEarningsFixed to="/top-earnings" $show={show} onClick={toggleMenu}>
+        ❂
+      </TopEarningsFixed>
       <Backdrop show={show} hiddenModal={toggleMenu} />
-      <Container show={show} main={String(!isNotMain(location.pathname))}>
+      <Container $show={show} $main={String(!isNotMain(location.pathname))}>
         <LogoContainer onClick={handleClickLogo}>
           <ImageLogo src={DvdsIcon} alt={""} />
           <CompanyName>
@@ -226,8 +288,8 @@ function Navbar({ show, toggleMenu }) {
         </LogoContainer>
         <ButtonContainer>
           <ButtonSwitch
-            to={isNotMain(location.pathname) ? "/jav" : "/upv"}
-            main={String(!isNotMain(location.pathname))}
+            to={getSwitchPath(location.pathname)}
+            $main={String(!isNotMain(location.pathname))}
             onClick={toggleMenu}
           >
             <img src={SwapIcon} alt={""} /> Switch to{" "}
@@ -238,7 +300,7 @@ function Navbar({ show, toggleMenu }) {
         {navItems.map((item, index) => (
           <Navigate
             key={item.path}
-            active={location.pathname === item.path ? 1 : 0}
+            $active={location.pathname === item.path ? 1 : 0}
             to={item.path}
             onClick={toggleMenu}
             style={{

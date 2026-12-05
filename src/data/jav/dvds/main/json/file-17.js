@@ -7,6 +7,8 @@ import {
   DRG06,
   MKD003,
   VIPD342,
+  VDD130,
+  YST101,
 } from "../images";
 
 const File17 = [
@@ -1018,7 +1020,7 @@ const File17 = [
   {
     code: "YST-101",
     title: `TODAY IS ALSO THE TOY IN FATHER-IN-LAW ... YURI NIKAIDO`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/540yst101/540yst101pl.jpg",
+    poster: YST101,
     type: "Censored",
     idols: [{ idIdol: "jai050", name: "Yuri Nikaido" }],
   },
@@ -1506,7 +1508,7 @@ const File17 = [
   {
     code: "VDD-130",
     title: `FEMALE DOCTOR IN ... [ THREATENING SUITE ROOM ] YURI NIKAIDO`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/24vdd130/24vdd130pl.jpg",
+    poster: VDD130,
     type: "Censored",
     idols: [{ idIdol: "jai050", name: "Yuri Nikaido" }],
   },
@@ -2251,7 +2253,10 @@ const File17 = [
     title: `YUMA ASAMI YUMA AND MINORI HATSUNE MINORI × HYPER - BARELY THERE MOSAIC`,
     poster: "http://pics.dmm.co.jp/mono/movie/adult/oned961/oned961pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai075", name: "Minori Hatsune" }],
+    idols: [
+      { idIdol: "jai075", name: "Minori Hatsune" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: "EBOD-150",

@@ -8,12 +8,14 @@ import React, {
 import styled from "styled-components";
 
 import SizesCup from "../../../helpers/sizes-cup";
+import { jsString } from "../../../helpers/js-literal";
 import { SIZE_STARS } from "../../../services/upv/stars.service";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
 import ClipboardPurpleIcon from "../../../assets/images/ic_clipboard_purple/ic_clipboard_purple.svg";
 import ClipboardGreenIcon from "../../../assets/images/ic_clipboard_green/ic_clipboard_green.svg";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -33,10 +35,10 @@ import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px 160px;
+  padding: 35px clamp(20px, 8vw, 160px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
@@ -65,6 +67,11 @@ const Row = styled.div`
   flex: 1;
   display: flex;
   margin: 0px -30px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    margin: 0;
+  }
 `;
 
 const Column = styled.div`
@@ -72,6 +79,11 @@ const Column = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0px 30px;
+
+  @media (max-width: 640px) {
+    margin: 0;
+    margin-bottom: 20px;
+  }
 `;
 
 const Content = styled.div`
@@ -134,14 +146,14 @@ const ButtonImage = styled.img`
   bottom: 10px;
   width: 20px;
   height: 20px;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
-  opacity: ${(props) => (props.disabled ? 0.6 : 1)};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
+  opacity: ${(props) => (props.$disabled ? 0.6 : 1)};
 `;
 
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? Green : LightBlue};
+    props.$disabled ? Grey : props.$active ? Green : LightBlue};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -149,12 +161,12 @@ const ButtonCopy = styled.div`
   color: ${Black};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : Yellow};
+      props.$disabled ? Grey : props.$active ? Green : Yellow};
   }
 `;
 
@@ -168,18 +180,39 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-upv-star-data";
+
 function UPVStarDataTool() {
-  const [avatar, setAvatar] = useState("");
-  const [name, setName] = useState("");
-  const [born, setBorn] = useState("");
-  const [height, setHeight] = useState("");
-  const [breast, setBreast] = useState("");
-  const [cup, setCup] = useState(null);
-  const [waist, setWaist] = useState("");
-  const [hips, setHips] = useState("");
-  const [album, setAlbum] = useState([""]);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [avatar, setAvatar] = useState(cache.avatar ?? "");
+  const [name, setName] = useState(cache.name ?? "");
+  const [born, setBorn] = useState(cache.born ?? "");
+  const [height, setHeight] = useState(cache.height ?? "");
+  const [breast, setBreast] = useState(cache.breast ?? "");
+  const [cup, setCup] = useState(cache.cup ?? null);
+  const [waist, setWaist] = useState(cache.waist ?? "");
+  const [hips, setHips] = useState(cache.hips ?? "");
+  const [album, setAlbum] = useState(cache.album?.length ? cache.album : [""]);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        avatar,
+        name,
+        born,
+        height,
+        breast,
+        cup,
+        waist,
+        hips,
+        album,
+      }),
+    );
+  }, [avatar, name, born, height, breast, cup, waist, hips, album]);
 
   const result = useMemo(() => {
     if (
@@ -199,18 +232,18 @@ function UPVStarDataTool() {
           idStar: "ups${Array(3 - String(SIZE_STARS + 1).length)
             .fill("0")
             .join("")}${SIZE_STARS + 1}",
-          avatar: "${avatar}",
-          name: "${name}",
-          born: "${born}",
-          height: "${height} cm",
-          breast: "${breast} in",
-          cup: "${cup?.label || ""}",
-          waist: "${waist} in",
-          hips: "${hips} in",
+          avatar: ${jsString(avatar)},
+          name: ${jsString(name)},
+          born: ${jsString(born)},
+          height: ${jsString(`${height} cm`)},
+          breast: ${jsString(`${breast} in`)},
+          cup: ${jsString(cup?.label)},
+          waist: ${jsString(`${waist} in`)},
+          hips: ${jsString(`${hips} in`)},
           album: [${
             album
               ?.filter((item) => !!item)
-              .map((item) => `{ picture: "${item}" }`)
+              .map((item) => `{ picture: ${jsString(item)} }`)
               .join(", ") || ""
           }],
   },`;
@@ -220,7 +253,7 @@ function UPVStarDataTool() {
     if (!name) {
       return "";
     }
-    return `{ idStar: "jai${Array(3 - String(SIZE_STARS + 1).length)
+    return `{ idStar: "ups${Array(3 - String(SIZE_STARS + 1).length)
       .fill("0")
       .join("")}${SIZE_STARS + 1}", name: "${name}" },`;
   }, [name]);
@@ -246,6 +279,7 @@ function UPVStarDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -254,7 +288,7 @@ function UPVStarDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   const shortToClipboard = useCallback(() => {
     if (shortResult && !copied) {
@@ -269,6 +303,7 @@ function UPVStarDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -277,7 +312,7 @@ function UPVStarDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [shortResult, copied]);
+  }, [shortResult, copied, markCopied]);
 
   return (
     <Container>
@@ -356,8 +391,8 @@ function UPVStarDataTool() {
                 onChange={(e) =>
                   setAlbum((prev) =>
                     prev.map((i, n) =>
-                      n === index ? e.target.value.trim() : i
-                    )
+                      n === index ? e.target.value.trim() : i,
+                    ),
                   )
                 }
               />
@@ -394,23 +429,24 @@ function UPVStarDataTool() {
               value={shortResult}
             />
             <ButtonImage
-              disabled={!shortResult}
+              $disabled={!shortResult}
               src={copied ? ClipboardGreenIcon : ClipboardPurpleIcon}
               onClick={shortToClipboard}
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setAvatar("");
               setName("");
               setBorn("");

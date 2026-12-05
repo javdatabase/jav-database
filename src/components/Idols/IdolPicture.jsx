@@ -11,15 +11,21 @@ import { XXLarge } from "../../themes/font";
 
 const AvatarModal = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: ${(props) => (props.show === "true" ? "block" : "none")};
+  display: ${(props) => (props.$show === "true" ? "block" : "none")};
   min-width: 62vh;
   height: 90vh;
   border-radius: 12px;
   animation: ${fadeIn} 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
+    height: 65vh;
+  }
 `;
 
 const AvatarIdol = styled(Image)`
@@ -27,16 +33,22 @@ const AvatarIdol = styled(Image)`
   height: 90vh;
   object-fit: cover;
   border-radius: 12px;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 70vw;
+    height: 65vh;
+  }
 `;
 
 const PrevButton = styled.div`
   position: fixed;
-  z-index: 500;
+  z-index: 530;
   top: 50%;
   left: 28%;
   transform: translateY(-50%);
   ${center}
-  display: ${(props) => (props.show === "true" ? "flex" : "none")};
+  display: ${(props) => (props.$show === "true" ? "flex" : "none")};
   width: 40px;
   height: 40px;
   background: ${Orange};
@@ -52,16 +64,22 @@ const PrevButton = styled.div`
     background: ${Pink};
     color: ${White};
   }
+
+  @media (max-width: 640px) {
+    left: 8px;
+    width: 36px;
+    height: 36px;
+  }
 `;
 
 const NextButton = styled.div`
   position: fixed;
-  z-index: 500;
+  z-index: 530;
   top: 50%;
   right: 28%;
   transform: translateY(-50%);
   ${center}
-  display: ${(props) => (props.show === "true" ? "flex" : "none")};
+  display: ${(props) => (props.$show === "true" ? "flex" : "none")};
   width: 40px;
   height: 40px;
   background: ${Orange};
@@ -76,6 +94,12 @@ const NextButton = styled.div`
   &:hover {
     background: ${Pink};
     color: ${White};
+  }
+
+  @media (max-width: 640px) {
+    right: 8px;
+    width: 36px;
+    height: 36px;
   }
 `;
 
@@ -102,10 +126,10 @@ function IdolPicture({ show, toggleModal, listData, data, setData }) {
 
   const controlModal = useCallback(
     (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      if (["ArrowLeft", "ArrowUp"].includes(event.key)) {
         prevImage();
       }
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      if (["ArrowRight", "ArrowDown"].includes(event.key)) {
         nextImage();
       }
       if (event.key === "Escape") {
@@ -130,13 +154,13 @@ function IdolPicture({ show, toggleModal, listData, data, setData }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <PrevButton show={show.toString()} onClick={prevImage}>
+      <PrevButton $show={show.toString()} onClick={prevImage}>
         {"<"}
       </PrevButton>
-      <AvatarModal show={show.toString()}>
+      <AvatarModal $show={show.toString()}>
         <AvatarIdol src={data} />
       </AvatarModal>
-      <NextButton show={show.toString()} onClick={nextImage}>
+      <NextButton $show={show.toString()} onClick={nextImage}>
         {">"}
       </NextButton>
     </Fragment>,

@@ -5,7 +5,8 @@ const AnimationItem = styled.div`
   transition: all 0.3s ease-in-out;
   position: absolute;
   left: 0;
-  right: 0;
+  width: var(--slide-w, 21vw);
+  height: var(--slide-h, calc(14vw + 40px));
   display: none;
 
   &.highlight-item {

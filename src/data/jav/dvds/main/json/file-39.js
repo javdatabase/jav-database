@@ -11,6 +11,7 @@ import {
   SSDV64,
   MMDV86,
   MMDV89,
+  CEAD333,
 } from "../images";
 
 const File39 = [
@@ -830,7 +831,7 @@ const File39 = [
   {
     code: "CEAD-333",
     title: `AFTER ALL I WANT TO SEE IT ! A BEAUTIFUL GIRL WHO GREEDILY SHAKES HER HIPS ACROSS JI-PO MIYA MURI GURI PUSH COWGIRL SEX !`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/cead333/cead333pl.jpg",
+    poster: CEAD333,
     type: "Censored",
     idols: [{ idIdol: "jai001", name: "Yui Hatano" }],
   },

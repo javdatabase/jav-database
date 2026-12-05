@@ -8,8 +8,8 @@ import * as rin_natsuki from "../images/rin-natsuki";
 import * as mina_kitano from "../images/mina-kitano";
 import * as wan_horikita from "../images/wan-horikita";
 import * as nao_yuri from "../images/nao-yuri";
-import * as kaname_momojiri from "../images/kaname_momojiri";
-import * as mai_kanami from "../images/mai_kanami";
+import * as kaname_momojiri from "../images/kaname-momojiri";
+import * as mai_kanami from "../images/mai-kanami";
 import * as karen_yuzuriha from "../images/karen-yuzuriha";
 import * as ren_usui from "../images/ren-usui";
 import * as saika_kawakita from "../images/saika-kawakita";
@@ -32,12 +32,51 @@ import * as nene_misumi from "../images/nene-misumi";
 import * as ako_kimura from "../images/ako-kimura";
 import * as yuuka_niizuma from "../images/yuuka-niizuma";
 import * as unpai from "../images/unpai";
+import * as kanna_seto from "../images/kanna-seto";
+import * as aika_yamagishi from "../images/aika-yamagishi";
+import * as hikari_azusa from "../images/hikari-azusa";
+import * as konan_koyoi from "../images/konan-koyoi";
+import * as rio_kuriyama from "../images/rio-kuriyama";
+import * as miu_shiromine from "../images/miu-shiromine";
+import * as nanami_misaki from "../images/nanami-misaki";
+import * as mika_azuma from "../images/mika-azuma";
+import * as nao_satsuki from "../images/nao-satsuki";
+import * as rin_hachimitsu from "../images/rin-hachimitsu";
+import * as uta_miyoshi from "../images/uta-miyoshi";
+import * as yuika_onosaka from "../images/yuika-onosaka";
+import * as jun_megami from "../images/jun-megami";
+import * as mitsu_konoha from "../images/mitsu-konoha";
+import * as ichika from "../images/ichika";
+import * as riho_agatsuma from "../images/riho-agatsuma";
+import * as mei_washio from "../images/mei-washio";
+import * as kokoro_asano from "../images/kokoro-asano";
+import * as miyu_sakuraka from "../images/miyu-sakuraka";
+import * as sora_komatsu from "../images/sora-komatsu";
+import * as kurimiya_futaba from "../images/kurimiya-futaba";
+import * as an_mitsumi from "../images/an-mitsumi";
+import * as miru_sakamichi from "../images/miru-sakamichi";
+import * as saori_okumura from "../images/saori-okumura";
+import * as tsumugi_akari from "../images/tsumugi-akari";
+import * as akari_niimura from "../images/akari-niimura";
+import * as naho_ozawa from "../images/naho-ozawa";
+import * as moe_amatsuka from "../images/moe-amatsuka";
+import * as nene_yoshitaka from "../images/nene-yoshitaka";
+import * as sakura_miura from "../images/sakura-miura";
+import * as sarina_momonaga from "../images/sarina-momonaga";
+import * as yuma_asami from "../images/yuma-asami";
+import * as nozomi_nishiyama from "../images/nozomi-nishiyama";
+import * as risa_onodera from "../images/risa-onodera";
+import * as miharu_usa from "../images/miharu-usa";
+import * as miri_mizuki from "../images/miri-mizuki";
+import * as momo_sakura from "../images/momo-sakura";
+import * as nene_tanaka from "../images/nene-tanaka";
+import * as jun_aizawa from "../images/jun-aizawa";
+import * as reona_kirishima from "../images/reona-kirishima";
 
 const File4 = [
   {
     idIdol: "jai185",
-    avatar:
-      "https://www.japanesebeauties.net/r18/nene-tanaka/venu00979/nene-tanaka-6.jpg",
+    avatar: nene_tanaka.nene_tanaka_11,
     name: "Nene Tanaka",
     other: "",
     born: "20/09/1992",
@@ -49,51 +88,40 @@ const File4 = [
     styles: [{ tag: "Killer Tits" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_237nacr00377/nene-tanaka-18.jpg",
+        picture: nene_tanaka.nene_tanaka_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/venu00972/nene-tanaka-2.jpg",
+        picture: nene_tanaka.nene_tanaka_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1248kiwvr00185/nene-tanaka-14.jpg",
+        picture: nene_tanaka.nene_tanaka_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/dasd00738/nene-tanaka-3.jpg",
+        picture: nene_tanaka.nene_tanaka_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1511manivr00010/nene-tanaka-6.jpg",
+        picture: nene_tanaka.nene_tanaka_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1248kiwvr00171/nene-tanaka-11.jpg",
+        picture: nene_tanaka.nene_tanaka_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1248kiwvr00167/nene-tanaka-9.jpg",
+        picture: nene_tanaka.nene_tanaka_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1270ccvr00054/nene-tanaka-7.jpg",
+        picture: nene_tanaka.nene_tanaka_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/1nhvr00094/nene-tanaka-10.jpg",
+        picture: nene_tanaka.nene_tanaka_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/nene-tanaka/h_1270ccvr00054/nene-tanaka-9.jpg",
+        picture: nene_tanaka.nene_tanaka_7,
       },
     ],
   },
   {
     idIdol: "jai186",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancompr/risa-onodera/080418_002/risa-onodera-3.jpg",
+    avatar: risa_onodera.risa_onodera_1,
     name: "Risa Onodera",
     other: "",
     born: "25/01/1997",
@@ -105,44 +133,34 @@ const File4 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Teens" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-003.jpg",
+        picture: risa_onodera.risa_onodera_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/risa-onodera/092518-760/risa-onodera-5.jpg",
+        picture: risa_onodera.risa_onodera_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/risa-onodera/17/risa-onodera-11.jpg",
+        picture: risa_onodera.risa_onodera_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/risa-onodera/1/risa-onodera-11.jpg",
+        picture: risa_onodera.risa_onodera_4,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-006.jpg",
+        picture: risa_onodera.risa_onodera_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/risa-onodera/10/risa-onodera-1.jpg",
+        picture: risa_onodera.risa_onodera_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/risa-onodera/042718_004/risa-onodera-3.jpg",
+        picture: risa_onodera.risa_onodera_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/risa-onodera/3/risa-onodera-6.jpg",
+        picture: risa_onodera.risa_onodera_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/risa-onodera/18/risa-onodera-6.jpg",
+        picture: risa_onodera.risa_onodera_7,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39847/large/wapdb-risa-onodera-pornostar-asiatique.warashi-asian-pornstars.fr-39847-008.jpg",
+        picture: risa_onodera.risa_onodera_11,
       },
     ],
   },
@@ -252,7 +270,11 @@ const File4 = [
     cup: "F-Cup",
     waist: "57 cm",
     hips: "86 cm",
-    styles: [{ tag: "Retired" }, { tag: "Beautiful Breasts" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Retired" },
+      { tag: "Beautiful Breasts" },
+    ],
     album: [
       {
         picture: saeko_matsushita.saeko_matsushita_1,
@@ -288,8 +310,7 @@ const File4 = [
   },
   {
     idIdol: "jai190",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/miri-mizuki/3/miri-mizuki-10.jpg",
+    avatar: miri_mizuki.miri_mizuki_1,
     name: "Miri Mizuki",
     other: "Emiri Momota",
     born: "03/02/1995",
@@ -301,51 +322,40 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Slender" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/5/miri-mizuki-11.jpg",
+        picture: miri_mizuki.miri_mizuki_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/9/miri-mizuki-2.jpg",
+        picture: miri_mizuki.miri_mizuki_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/7/miri-mizuki-12.jpg",
+        picture: miri_mizuki.miri_mizuki_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/7/miri-mizuki-2.jpg",
+        picture: miri_mizuki.miri_mizuki_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/2/miri-mizuki-3.jpg",
+        picture: miri_mizuki.miri_mizuki_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/2/miri-mizuki-7.jpg",
+        picture: miri_mizuki.miri_mizuki_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/8/miri-mizuki-2.jpg",
+        picture: miri_mizuki.miri_mizuki_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/4/miri-mizuki-8.jpg",
+        picture: miri_mizuki.miri_mizuki_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/4/miri-mizuki-11.jpg",
+        picture: miri_mizuki.miri_mizuki_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miri-mizuki/5/miri-mizuki-3.jpg",
+        picture: miri_mizuki.miri_mizuki_8,
       },
     ],
   },
   {
     idIdol: "jai191",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-002.jpg",
+    avatar: jun_aizawa.jun_aizawa_1,
     name: "Jun Aizawa",
     other: "",
     born: "17/11/1994",
@@ -362,16 +372,34 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-003.jpg",
+        picture: jun_aizawa.jun_aizawa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22566/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22566-004.jpg",
+        picture: jun_aizawa.jun_aizawa_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/22000/22565/large/wapdb-jun-aizawa-pornostar-asiatique.warashi-asian-pornstars.fr-22565-001.jpg",
+        picture: jun_aizawa.jun_aizawa_4,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_5,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_6,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_7,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_8,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_9,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_10,
+      },
+      {
+        picture: jun_aizawa.jun_aizawa_11,
       },
     ],
   },
@@ -463,7 +491,7 @@ const File4 = [
     cup: "E-Cup",
     waist: "63 cm",
     hips: "92 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
         picture: rin_natsuki.rin_natsuki_2,
@@ -499,7 +527,7 @@ const File4 = [
   },
   {
     idIdol: "jai196",
-    avatar: mina_kitano.mina_kitano_4,
+    avatar: mina_kitano.mina_kitano_7,
     name: "Mina Kitano",
     other: "",
     born: "20/05/2000",
@@ -513,6 +541,7 @@ const File4 = [
       { tag: "Killer Tits" },
       { tag: "Slender" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -531,7 +560,7 @@ const File4 = [
         picture: mina_kitano.mina_kitano_6,
       },
       {
-        picture: mina_kitano.mina_kitano_7,
+        picture: mina_kitano.mina_kitano_4,
       },
       {
         picture: mina_kitano.mina_kitano_8,
@@ -584,8 +613,7 @@ const File4 = [
   },
   {
     idIdol: "jai198",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/miharu-usa/9/miharu-usa-2.jpg",
+    avatar: miharu_usa.miharu_usa_3,
     name: "Miharu Usa",
     other: "",
     born: "03/03/1992",
@@ -602,51 +630,40 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/4/miharu-usa-12.jpg",
+        picture: miharu_usa.miharu_usa_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/2/miharu-usa-7.jpg",
+        picture: miharu_usa.miharu_usa_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/7/miharu-usa-9.jpg",
+        picture: miharu_usa.miharu_usa_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/5/miharu-usa-12.jpg",
+        picture: miharu_usa.miharu_usa_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/12/miharu-usa-1.jpg",
+        picture: miharu_usa.miharu_usa_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/12/miharu-usa-8.jpg",
+        picture: miharu_usa.miharu_usa_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/10/miharu-usa-3.jpg",
+        picture: miharu_usa.miharu_usa_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miharu-usa/1/miharu-usa-2.jpg",
+        picture: miharu_usa.miharu_usa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/39000/39424/large/wapdb-miharu-usa-pornostar-asiatique.warashi-asian-pornstars.fr-39424-009.jpg",
+        picture: miharu_usa.miharu_usa_10,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/46000/46213/large/wapdb-miharu-usa-pornostar-asiatique.warashi-asian-pornstars.fr-46213-006.jpg",
+        picture: miharu_usa.miharu_usa_11,
       },
     ],
   },
   {
     idIdol: "jai199",
-    avatar:
-      "https://www.japanesebeauties.net/japanese/momo-sakura/4/momo-sakura-1.jpg",
+    avatar: momo_sakura.momo_sakura_11,
     name: "Momo Sakura",
     other: "",
     born: "03/12/1996",
@@ -663,51 +680,40 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/19/momo-sakura-8.jpg",
+        picture: momo_sakura.momo_sakura_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/20/momo-sakura-9.jpg",
+        picture: momo_sakura.momo_sakura_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/11/momo-sakura-9.jpg",
+        picture: momo_sakura.momo_sakura_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/2/momo-sakura-7.jpg",
+        picture: momo_sakura.momo_sakura_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/13/momo-sakura-7.jpg",
+        picture: momo_sakura.momo_sakura_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/16/momo-sakura-12.jpg",
+        picture: momo_sakura.momo_sakura_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/10/momo-sakura-6.jpg",
+        picture: momo_sakura.momo_sakura_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/21/momo-sakura-11.jpg",
+        picture: momo_sakura.momo_sakura_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/15/momo-sakura-8.jpg",
+        picture: momo_sakura.momo_sakura_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/momo-sakura/14/momo-sakura-7.jpg",
+        picture: momo_sakura.momo_sakura_6,
       },
     ],
   },
   {
     idIdol: "jai200",
-    avatar:
-      "https://www.japanesebeauties.net/r18/miu-shiramine/ipvr00121/miu-shiramine-2.jpg",
+    avatar: miu_shiromine.miu_shiromine_11,
     name: "Miu Shiromine",
     other: "",
     born: "16/02/1997",
@@ -716,19 +722,37 @@ const File4 = [
     cup: "F-Cup",
     waist: "60 cm",
     hips: "94 cm",
-    styles: [{ tag: "Killer Tits" }, { tag: "Long Legs" }],
+    styles: [{ tag: "Killer Tits" }, { tag: "Long Legs" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/miu-shiramine/ipx00589/miu-shiramine-1.jpg",
+        picture: miu_shiromine.miu_shiromine_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/miu-shiramine/ipx00589/miu-shiramine-9.jpg",
+        picture: miu_shiromine.miu_shiromine_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/miu-shiramine/ipx00589/miu-shiramine-10.jpg",
+        picture: miu_shiromine.miu_shiromine_10,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_3,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_4,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_5,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_6,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_7,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_8,
+      },
+      {
+        picture: miu_shiromine.miu_shiromine_2,
       },
     ],
   },
@@ -779,7 +803,7 @@ const File4 = [
   },
   {
     idIdol: "jai202",
-    avatar: kaname_momojiri.kaname_momojiri_5,
+    avatar: kaname_momojiri.kaname_momojiri_3,
     name: "Kaname Momojiri",
     other: "",
     born: "08/08/2000",
@@ -794,13 +818,14 @@ const File4 = [
       { tag: "Killer Tits" },
       { tag: "Slender" },
       { tag: "Former Gravure Model" },
+      { tag: "NFT" },
     ],
     album: [
       {
         picture: kaname_momojiri.kaname_momojiri_2,
       },
       {
-        picture: kaname_momojiri.kaname_momojiri_3,
+        picture: kaname_momojiri.kaname_momojiri_5,
       },
       {
         picture: kaname_momojiri.kaname_momojiri_4,
@@ -830,7 +855,7 @@ const File4 = [
   },
   {
     idIdol: "jai203",
-    avatar: mai_kanami.mai_kanami_5,
+    avatar: mai_kanami.mai_kanami_9,
     name: "Mai Kanami",
     other: "",
     born: "15/05/1997",
@@ -843,6 +868,7 @@ const File4 = [
       { tag: "Retired" },
       { tag: "Beautiful Breasts" },
       { tag: "Long Legs" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -867,7 +893,7 @@ const File4 = [
         picture: mai_kanami.mai_kanami_8,
       },
       {
-        picture: mai_kanami.mai_kanami_9,
+        picture: mai_kanami.mai_kanami_5,
       },
       {
         picture: mai_kanami.mai_kanami_10,
@@ -879,8 +905,7 @@ const File4 = [
   },
   {
     idIdol: "jai204",
-    avatar:
-      "https://japanesebeauties.net/japanese/aika-yamagishi/5/aika-yamagishi-9.jpg",
+    avatar: aika_yamagishi.aika_yamagishi_8,
     name: "Aika Yamagishi",
     other: "",
     born: "30/11/1992",
@@ -892,34 +917,40 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Small Tits" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/6/aika-yamagishi-6.jpg",
+        picture: aika_yamagishi.aika_yamagishi_6,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/10/aika-yamagishi-12.jpg",
+        picture: aika_yamagishi.aika_yamagishi_10,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/10/aika-yamagishi-2.jpg",
+        picture: aika_yamagishi.aika_yamagishi_11,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/4/aika-yamagishi-2.jpg",
+        picture: aika_yamagishi.aika_yamagishi_5,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/3/aika-yamagishi-4.jpg",
+        picture: aika_yamagishi.aika_yamagishi_3,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/aika-yamagishi/8/aika-yamagishi-9.jpg",
+        picture: aika_yamagishi.aika_yamagishi_4,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_9,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_1,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_2,
+      },
+      {
+        picture: aika_yamagishi.aika_yamagishi_7,
       },
     ],
   },
   {
     idIdol: "jai205",
-    avatar: karen_yuzuriha.karen_yuzuriha_10,
+    avatar: karen_yuzuriha.karen_yuzuriha_2,
     name: "Karen Yuzuriha",
     other: "",
     born: "28/03/2001",
@@ -933,10 +964,11 @@ const File4 = [
       { tag: "Killer Tits" },
       { tag: "Slender" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture: karen_yuzuriha.karen_yuzuriha_2,
+        picture: karen_yuzuriha.karen_yuzuriha_10,
       },
       {
         picture: karen_yuzuriha.karen_yuzuriha_3,
@@ -969,8 +1001,7 @@ const File4 = [
   },
   {
     idIdol: "jai206",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48548/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48548-001.jpg",
+    avatar: reona_kirishima.reona_kirishima_1,
     name: "Reona Kirishima",
     other: "Karen Ishida",
     born: "10/06/1996",
@@ -986,23 +1017,28 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48547/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48547-004.jpg",
+        picture: reona_kirishima.reona_kirishima_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48545/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48545-001.jpg",
+        picture: reona_kirishima.reona_kirishima_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/48000/48549/large/wapdb-reona-kirishima-pornostar-asiatique.warashi-asian-pornstars.fr-48549-001.jpg",
+        picture: reona_kirishima.reona_kirishima_4,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_5,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_6,
+      },
+      {
+        picture: reona_kirishima.reona_kirishima_7,
       },
     ],
   },
   {
     idIdol: "jai207",
-    avatar:
-      "https://japanesebeauties.net/japanese/miru-sakamichi/22/miru-sakamichi-4.jpg",
+    avatar: miru_sakamichi.miru_sakamichi_1,
     name: "Miru Sakamichi",
     other: "",
     born: "29/11/1999",
@@ -1014,51 +1050,40 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/24/miru-sakamichi-10.jpg",
+        picture: miru_sakamichi.miru_sakamichi_10,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miru-sakamichi/11/miru-sakamichi-4.jpg",
+        picture: miru_sakamichi.miru_sakamichi_5,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/20/miru-sakamichi-10.jpg",
+        picture: miru_sakamichi.miru_sakamichi_8,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/23/miru-sakamichi-6.jpg",
+        picture: miru_sakamichi.miru_sakamichi_11,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/23/miru-sakamichi-1.jpg",
+        picture: miru_sakamichi.miru_sakamichi_9,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/16/miru-sakamichi-2.jpg",
+        picture: miru_sakamichi.miru_sakamichi_2,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/miru-sakamichi/18/miru-sakamichi-4.jpg",
+        picture: miru_sakamichi.miru_sakamichi_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miru-sakamichi/1/miru-sakamichi-11.jpg",
+        picture: miru_sakamichi.miru_sakamichi_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miru-sakamichi/9/miru-sakamichi-10.jpg",
+        picture: miru_sakamichi.miru_sakamichi_3,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/miru-sakamichi/7/miru-sakamichi-10.jpg",
+        picture: miru_sakamichi.miru_sakamichi_6,
       },
     ],
   },
   {
     idIdol: "jai208",
-    avatar:
-      "https://japanesebeauties.net/japanese/tsumugi-akari/50/tsumugi-akari-9.jpg",
+    avatar: tsumugi_akari.tsumugi_akari_2,
     name: "Tsumugi Akari",
     other: "",
     born: "31/03/1998",
@@ -1070,51 +1095,40 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Small Tits" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/37/tsumugi-akari-10.jpg",
+        picture: tsumugi_akari.tsumugi_akari_10,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/35/tsumugi-akari-2.jpg",
+        picture: tsumugi_akari.tsumugi_akari_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsumugi-akari/14/tsumugi-akari-6.jpg",
+        picture: tsumugi_akari.tsumugi_akari_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsumugi-akari/28/tsumugi-akari-7.jpg",
+        picture: tsumugi_akari.tsumugi_akari_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsumugi-akari/27/tsumugi-akari-1.jpg",
+        picture: tsumugi_akari.tsumugi_akari_5,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/32/tsumugi-akari-7.jpg",
+        picture: tsumugi_akari.tsumugi_akari_7,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/49/tsumugi-akari-3.jpg",
+        picture: tsumugi_akari.tsumugi_akari_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/tsumugi-akari/11/tsumugi-akari-7.jpg",
+        picture: tsumugi_akari.tsumugi_akari_3,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/33/tsumugi-akari-12.jpg",
+        picture: tsumugi_akari.tsumugi_akari_9,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/tsumugi-akari/30/tsumugi-akari-10.jpg",
+        picture: tsumugi_akari.tsumugi_akari_8,
       },
     ],
   },
   {
     idIdol: "jai209",
-    avatar:
-      "https://www.japanesebeauties.net/hardcore/caribbeancompr/nozomi-nishiyama/011014_745/nozomi-nishiyama-6.jpg",
+    avatar: nozomi_nishiyama.nozomi_nishiyama_3,
     name: "Nozomi Nishiyama",
     other: "",
     born: "01/05/1991",
@@ -1131,51 +1145,41 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-nishiyama/10/nozomi-nishiyama-6.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_5,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/nozomi-nishiyama/051712_316/nozomi-nishiyama-7.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_11,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-nishiyama/12/nozomi-nishiyama-11.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_7,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-nishiyama/13/nozomi-nishiyama-4.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_6,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/nozomi-nishiyama/052312_344/nozomi-nishiyama-5.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_1,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/1pondo/nozomi-nishiyama/052312_344/nozomi-nishiyama-7.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_9,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/nozomi-nishiyama/020412-934/nozomi-nishiyama-3.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_2,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/japanese/nozomi-nishiyama/1/nozomi-nishiyama-10.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_4,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancom/nozomi-nishiyama/051112-019/nozomi-nishiyama-3.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_8,
       },
       {
-        picture:
-          "https://www.japanesebeauties.net/hardcore/caribbeancompr/nozomi-nishiyama/011014_745/nozomi-nishiyama-3.jpg",
+        picture: nozomi_nishiyama.nozomi_nishiyama_10,
       },
     ],
   },
   {
     idIdol: "jai210",
-    avatar:
-      "https://www.japanesebeauties.net/r18/rio-kuriyama/ipx00544/rio-kuriyama-1.jpg",
+    avatar: rio_kuriyama.rio_kuriyama_11,
+
     name: "Rio Kuriyama",
     other: "",
     born: "02/08/1998",
@@ -1190,18 +1194,44 @@ const File4 = [
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture:
-          "https://www.japanesebeauties.net/r18/rio-kuriyama/ipx00544/rio-kuriyama-12.jpg",
+        picture: rio_kuriyama.rio_kuriyama_7,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_6,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_2,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_3,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_5,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_1,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_8,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_9,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_10,
+      },
+      {
+        picture: rio_kuriyama.rio_kuriyama_4,
       },
     ],
   },
   {
     idIdol: "jai211",
-    avatar:
-      "https://www.japanesebeauties.net/r18/ren-usui/h_1116capi00161/ren-usui-9.jpg",
+    avatar: ren_usui.ren_usui_4,
     name: "Ren Usui",
     other: "",
     born: "29/09/1995",
@@ -1225,8 +1255,7 @@ const File4 = [
   },
   {
     idIdol: "jai212",
-    avatar:
-      "https://japanesebeauties.net/japanese/an-mitsumi/4/an-mitsumi-1.jpg",
+    avatar: an_mitsumi.an_mitsumi_8,
     name: "An Mitsumi",
     other: "Ranran Fujii",
     born: "15/11/2000",
@@ -1238,50 +1267,40 @@ const File4 = [
     styles: [{ tag: "Killer Tits" }, { tag: "Long Legs" }, { tag: "Teens" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/10/an-mitsumi-12.jpg",
+        picture: an_mitsumi.an_mitsumi_5,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/4/an-mitsumi-9.jpg",
+        picture: an_mitsumi.an_mitsumi_10,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/9/an-mitsumi-3.jpg",
+        picture: an_mitsumi.an_mitsumi_1,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/3/an-mitsumi-4.jpg",
+        picture: an_mitsumi.an_mitsumi_7,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/5/an-mitsumi-9.jpg",
+        picture: an_mitsumi.an_mitsumi_3,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/5/an-mitsumi-10.jpg",
+        picture: an_mitsumi.an_mitsumi_9,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/6/an-mitsumi-7.jpg",
+        picture: an_mitsumi.an_mitsumi_11,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/12/an-mitsumi-4.jpg",
+        picture: an_mitsumi.an_mitsumi_4,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/8/an-mitsumi-7.jpg",
+        picture: an_mitsumi.an_mitsumi_2,
       },
       {
-        picture:
-          "https://japanesebeauties.net/japanese/an-mitsumi/10/an-mitsumi-9.jpg",
+        picture: an_mitsumi.an_mitsumi_6,
       },
     ],
   },
   {
     idIdol: "jai213",
-    avatar: saika_kawakita.saika_kawakita_2,
+    avatar: saika_kawakita.saika_kawakita_6,
     name: "Saika Kawakita",
     other: "",
     born: "30/11/1999",
@@ -1293,27 +1312,19 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/r18/saika-kawakita/oae00214/saika-kawakita-1.jpg",
+        picture: saika_kawakita.saika_kawakita_2,
       },
       {
         picture: saika_kawakita.saika_kawakita_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/r18/saika-kawakita/ofje00186/saika-kawakita-10.jpg",
-      },
-      {
         picture: saika_kawakita.saika_kawakita_3,
-      },
-      {
-        picture: saika_kawakita.saika_kawakita_4,
       },
       {
         picture: saika_kawakita.saika_kawakita_5,
       },
       {
-        picture: saika_kawakita.saika_kawakita_6,
+        picture: saika_kawakita.saika_kawakita_4,
       },
       {
         picture: saika_kawakita.saika_kawakita_7,
@@ -1324,11 +1335,17 @@ const File4 = [
       {
         picture: saika_kawakita.saika_kawakita_9,
       },
+      {
+        picture: saika_kawakita.saika_kawakita_10,
+      },
+      {
+        picture: saika_kawakita.saika_kawakita_11,
+      },
     ],
   },
   {
     idIdol: "jai214",
-    avatar: ria_yamate.ria_yamate_3,
+    avatar: ria_yamate.ria_yamate_9,
     name: "Ria Yamate",
     other: "",
     born: "23/02/2000",
@@ -1343,6 +1360,7 @@ const File4 = [
       { tag: "Cute" },
       { tag: "Killer Tits" },
       { tag: "Long Legs" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -1367,7 +1385,7 @@ const File4 = [
         picture: ria_yamate.ria_yamate_8,
       },
       {
-        picture: ria_yamate.ria_yamate_9,
+        picture: ria_yamate.ria_yamate_3,
       },
       {
         picture: ria_yamate.ria_yamate_10,
@@ -1379,8 +1397,8 @@ const File4 = [
   },
   {
     idIdol: "jai215",
-    avatar:
-      "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/53000/53928/large/wapdb-hikari-azusa-pornostar-asiatique.warashi-asian-pornstars.fr-53928-011.jpg",
+    avatar: hikari_azusa.hikari_azusa_5,
+
     name: "Hikari Azusa",
     other: "",
     born: "30/11/1999",
@@ -1389,26 +1407,43 @@ const File4 = [
     cup: "F-Cup",
     waist: "54 cm",
     hips: "86 cm",
-    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }],
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/51000/51409/large/wapdb-hikari-azusa-pornostar-asiatique.warashi-asian-pornstars.fr-51409-001.jpg",
+        picture: hikari_azusa.hikari_azusa_2,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/53000/53927/large/wapdb-hikari-azusa-pornostar-asiatique.warashi-asian-pornstars.fr-53927-011.jpg",
+        picture: hikari_azusa.hikari_azusa_3,
       },
       {
-        picture:
-          "http://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/54000/54039/large/wapdb-hikari-azusa-pornostar-asiatique.warashi-asian-pornstars.fr-54039-001.jpg",
+        picture: hikari_azusa.hikari_azusa_1,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_4,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_6,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_7,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_8,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_9,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_10,
+      },
+      {
+        picture: hikari_azusa.hikari_azusa_11,
       },
     ],
   },
   {
     idIdol: "jai216",
-    avatar:
-      "https://japanesebeauties.one/japanese/nene-yoshitaka/13/nene-yoshitaka-6.jpg",
+    avatar: nene_yoshitaka.nene_yoshitaka_2,
     name: "Nene Yoshitaka",
     other: "",
     born: "12/01/1995",
@@ -1425,51 +1460,40 @@ const File4 = [
     ],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/10/nene-yoshitaka-8.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/4/nene-yoshitaka-10.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/4/nene-yoshitaka-2.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/13/nene-yoshitaka-12.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/13/nene-yoshitaka-2.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/9/nene-yoshitaka-1.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/6/nene-yoshitaka-6.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/8/nene-yoshitaka-5.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_11,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/7/nene-yoshitaka-7.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nene-yoshitaka/1/nene-yoshitaka-6.jpg",
+        picture: nene_yoshitaka.nene_yoshitaka_7,
       },
     ],
   },
   {
     idIdol: "jai217",
-    avatar:
-      "https://japanesebeauties.one/japanese/sakura-miura/2/sakura-miura-10.jpg",
+    avatar: sakura_miura.sakura_miura_2,
     name: "Sakura Miura",
     other: "",
     born: "30/11/1997",
@@ -1481,51 +1505,40 @@ const File4 = [
     styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/4/sakura-miura-9.jpg",
+        picture: sakura_miura.sakura_miura_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/4/sakura-miura-1.jpg",
+        picture: sakura_miura.sakura_miura_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/3/sakura-miura-1.jpg",
+        picture: sakura_miura.sakura_miura_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/3/sakura-miura-10.jpg",
+        picture: sakura_miura.sakura_miura_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/8/sakura-miura-5.jpg",
+        picture: sakura_miura.sakura_miura_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/5/sakura-miura-10.jpg",
+        picture: sakura_miura.sakura_miura_7,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/5/sakura-miura-6.jpg",
+        picture: sakura_miura.sakura_miura_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/7/sakura-miura-2.jpg",
+        picture: sakura_miura.sakura_miura_11,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/6/sakura-miura-5.jpg",
+        picture: sakura_miura.sakura_miura_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sakura-miura/1/sakura-miura-6.jpg",
+        picture: sakura_miura.sakura_miura_3,
       },
     ],
   },
   {
     idIdol: "jai218",
-    avatar:
-      "https://japanesebeauties.one/hardcore/1pondo/yuuna-sasaki/112318_773/yuuna-sasaki-38.jpg",
+    avatar: saori_okumura.saori_okumura_7,
     name: "Saori Okumura",
     other: "Saki Ikeda",
     born: "30/11/1984",
@@ -1537,43 +1550,40 @@ const File4 = [
     styles: [{ tag: "Retired" }, { tag: "Slender" }, { tag: "Mature" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/caribbeancom/saori-okumura/051419-919/saori-okumura-5.jpg",
+        picture: saori_okumura.saori_okumura_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/1pondo/yuuna-sasaki/082018_732/yuuna-sasaki-7.jpg",
+        picture: saori_okumura.saori_okumura_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/caribbeancompr/yuuna-sasaki/071319_001/yuuna-sasaki-5.jpg",
+        picture: saori_okumura.saori_okumura_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/caribbeancompr/yuuna-sasaki/102519_002/yuuna-sasaki-4.jpg",
+        picture: saori_okumura.saori_okumura_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/caribbeancompr/yuuna-sasaki/020120_001/yuuna-sasaki-17.jpg",
+        picture: saori_okumura.saori_okumura_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/1pondo/saori-okumura/033019_828/saori-okumura-8.jpg",
+        picture: saori_okumura.saori_okumura_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/1pondo/yuuna-sasaki/011819_799/yuuna-sasaki-34.jpg",
+        picture: saori_okumura.saori_okumura_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/hardcore/caribbeancompr/yuuna-sasaki/083019_002/yuuna-sasaki-4.jpg",
+        picture: saori_okumura.saori_okumura_3,
+      },
+      {
+        picture: saori_okumura.saori_okumura_10,
+      },
+      {
+        picture: saori_okumura.saori_okumura_11,
       },
     ],
   },
   {
     idIdol: "jai219",
-    avatar:
-      "https://japanesebeauties.one/japanese/akari-niimura/14/akari-niimura-7.jpg",
+    avatar: akari_niimura.akari_niimura_11,
     name: "Akari Niimura",
     other: "",
     born: "07/07/1994",
@@ -1585,50 +1595,40 @@ const File4 = [
     styles: [{ tag: "Killer Tits" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/14/akari-niimura-11.jpg",
+        picture: akari_niimura.akari_niimura_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/1/akari-niimura-2.jpg",
+        picture: akari_niimura.akari_niimura_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/12/akari-niimura-10.jpg",
+        picture: akari_niimura.akari_niimura_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/10/akari-niimura-3.jpg",
+        picture: akari_niimura.akari_niimura_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/10/akari-niimura-8.jpg",
+        picture: akari_niimura.akari_niimura_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/10/akari-niimura-10.jpg",
+        picture: akari_niimura.akari_niimura_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/15/akari-niimura-9.jpg",
+        picture: akari_niimura.akari_niimura_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/3/akari-niimura-5.jpg",
+        picture: akari_niimura.akari_niimura_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/9/akari-niimura-9.jpg",
+        picture: akari_niimura.akari_niimura_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/akari-niimura/9/akari-niimura-4.jpg",
+        picture: akari_niimura.akari_niimura_7,
       },
     ],
   },
   {
     idIdol: "jai220",
-    avatar: mugi_kobato.mugi_kobato_1,
+    avatar: mugi_kobato.mugi_kobato_10,
     name: "Mugi Kobato",
     other: "",
     born: "08/03/1999",
@@ -1665,12 +1665,20 @@ const File4 = [
       {
         picture: mugi_kobato.mugi_kobato_8,
       },
+      {
+        picture: mugi_kobato.mugi_kobato_1,
+      },
+      {
+        picture: mugi_kobato.mugi_kobato_9,
+      },
+      {
+        picture: mugi_kobato.mugi_kobato_11,
+      },
     ],
   },
   {
     idIdol: "jai221",
-    avatar:
-      "https://japanesebeauties.one/r18/konan-sayoi/ssis00075/konan-sayoi-5.jpg",
+    avatar: konan_koyoi.konan_koyoi_7,
     name: "Konan Koyoi",
     other: "",
     born: "02/04/1999",
@@ -1679,26 +1687,48 @@ const File4 = [
     cup: "H-Cup",
     waist: "59 cm",
     hips: "94 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Retired" }, { tag: "Killer Tits" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Retired" },
+      { tag: "Killer Tits" },
+      { tag: "NFT" },
+    ],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/r18/konan-sayoi/sivr00155/konan-sayoi-8.jpg",
+        picture: konan_koyoi.konan_koyoi_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/r18/konan-sayoi/sivr00155/konan-sayoi-5.jpg",
+        picture: konan_koyoi.konan_koyoi_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/r18/konan-sayoi/sivr00155/konan-sayoi-11.jpg",
+        picture: konan_koyoi.konan_koyoi_4,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_5,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_6,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_1,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_8,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_9,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_10,
+      },
+      {
+        picture: konan_koyoi.konan_koyoi_11,
       },
     ],
   },
   {
     idIdol: "jai222",
-    avatar:
-      "https://japanesebeauties.one/japanese/moe-amatsuka/137/moe-amatsuka-3.jpg",
+    avatar: moe_amatsuka.moe_amatsuka_5,
     name: "Moe Amatsuka",
     other: "",
     born: "10/07/1994",
@@ -1710,51 +1740,40 @@ const File4 = [
     styles: [{ tag: "Retired" }, { tag: "Cute" }, { tag: "Slender" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/110/moe-amatsuka-1.jpg",
+        picture: moe_amatsuka.moe_amatsuka_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/110/moe-amatsuka-12.jpg",
+        picture: moe_amatsuka.moe_amatsuka_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/135/moe-amatsuka-1.jpg",
+        picture: moe_amatsuka.moe_amatsuka_8,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/137/moe-amatsuka-10.jpg",
+        picture: moe_amatsuka.moe_amatsuka_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/122/moe-amatsuka-4.jpg",
+        picture: moe_amatsuka.moe_amatsuka_7,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/107/moe-amatsuka-3.jpg",
+        picture: moe_amatsuka.moe_amatsuka_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/43/moe-amatsuka-11.jpg",
+        picture: moe_amatsuka.moe_amatsuka_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/91/moe-amatsuka-12.jpg",
+        picture: moe_amatsuka.moe_amatsuka_11,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/84/moe-amatsuka-3.jpg",
+        picture: moe_amatsuka.moe_amatsuka_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/moe-amatsuka/157/moe-amatsuka-9.jpg",
+        picture: moe_amatsuka.moe_amatsuka_9,
       },
     ],
   },
   {
     idIdol: "jai223",
-    avatar:
-      "https://japanesebeauties.one/japanese/nanami-misaki/9/nanami-misaki-4.jpg",
+    avatar: nanami_misaki.nanami_misaki_8,
     name: "Nanami Misaki",
     other: "",
     born: "09/06/1996",
@@ -1768,32 +1787,31 @@ const File4 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
+      { tag: "NFT" },
     ],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/2/nanami-misaki-6.jpg",
+        picture: nanami_misaki.nanami_misaki_10,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/4/nanami-misaki-3.jpg",
+        picture: nanami_misaki.nanami_misaki_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/6/nanami-misaki-5.jpg",
+        picture: nanami_misaki.nanami_misaki_7,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/5/nanami-misaki-10.jpg",
+        picture: nanami_misaki.nanami_misaki_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/8/nanami-misaki-8.jpg",
+        picture: nanami_misaki.nanami_misaki_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/nanami-misaki/8/nanami-misaki-5.jpg",
+        picture: nanami_misaki.nanami_misaki_11,
       },
+      { picture: nanami_misaki.nanami_misaki_1 },
+      { picture: nanami_misaki.nanami_misaki_2 },
+      { picture: nanami_misaki.nanami_misaki_3 },
+      { picture: nanami_misaki.nanami_misaki_4 },
     ],
   },
   {
@@ -1811,6 +1829,7 @@ const File4 = [
       { tag: "Retired" },
       { tag: "Beautiful Breasts" },
       { tag: "Teens" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -1826,7 +1845,7 @@ const File4 = [
   },
   {
     idIdol: "jai225",
-    avatar: momona_koibuchi.momona_koibuchi_10,
+    avatar: momona_koibuchi.momona_koibuchi_9,
     name: "Momona Koibuchi",
     other: "",
     born: "14/06/2000",
@@ -1835,7 +1854,7 @@ const File4 = [
     cup: "M-Cup",
     waist: "65 cm",
     hips: "92 cm",
-    styles: [{ tag: "Killer Tits" }],
+    styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
     album: [
       {
         picture: momona_koibuchi.momona_koibuchi_1,
@@ -1859,7 +1878,7 @@ const File4 = [
         picture: momona_koibuchi.momona_koibuchi_7,
       },
       {
-        picture: momona_koibuchi.momona_koibuchi_9,
+        picture: momona_koibuchi.momona_koibuchi_10,
       },
       {
         picture: momona_koibuchi.momona_koibuchi_8,
@@ -1871,7 +1890,7 @@ const File4 = [
   },
   {
     idIdol: "jai226",
-    avatar: aoi_ichino.aoi_ichino_5,
+    avatar: aoi_ichino.aoi_ichino_1,
     name: "Aoi Ichino",
     other: "",
     born: "15/09/1989",
@@ -1880,12 +1899,18 @@ const File4 = [
     cup: "G-Cup",
     waist: "59 cm",
     hips: "90 cm",
-    styles: [{ tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
-      { picture: aoi_ichino.aoi_ichino_1 },
+      { picture: aoi_ichino.aoi_ichino_5 },
       { picture: aoi_ichino.aoi_ichino_2 },
       { picture: aoi_ichino.aoi_ichino_3 },
       { picture: aoi_ichino.aoi_ichino_4 },
+      { picture: aoi_ichino.aoi_ichino_6 },
+      { picture: aoi_ichino.aoi_ichino_7 },
+      { picture: aoi_ichino.aoi_ichino_8 },
+      { picture: aoi_ichino.aoi_ichino_9 },
+      { picture: aoi_ichino.aoi_ichino_10 },
+      { picture: aoi_ichino.aoi_ichino_11 },
     ],
   },
   {
@@ -1920,7 +1945,7 @@ const File4 = [
   },
   {
     idIdol: "jai228",
-    avatar: non_ohana.non_ohana_3,
+    avatar: non_ohana.non_ohana_5,
     name: "Non Ohana",
     other: "",
     born: "28/06/2001",
@@ -1929,13 +1954,13 @@ const File4 = [
     cup: "F-Cup",
     waist: "60 cm",
     hips: "88 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       { picture: non_ohana.non_ohana_1 },
       { picture: non_ohana.non_ohana_2 },
       { picture: non_ohana.non_ohana_11 },
       { picture: non_ohana.non_ohana_4 },
-      { picture: non_ohana.non_ohana_5 },
+      { picture: non_ohana.non_ohana_3 },
       { picture: non_ohana.non_ohana_6 },
       { picture: non_ohana.non_ohana_7 },
       { picture: non_ohana.non_ohana_8 },
@@ -1965,7 +1990,7 @@ const File4 = [
   },
   {
     idIdol: "jai230",
-    avatar: mei_itsukaichi.mei_itsukaichi_6,
+    avatar: mei_itsukaichi.mei_itsukaichi_10,
     name: "Mei Itsukaichi",
     other: "",
     born: "18/09/2000",
@@ -1974,21 +1999,23 @@ const File4 = [
     cup: "G-Cup",
     waist: "58 cm",
     hips: "87 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       { picture: mei_itsukaichi.mei_itsukaichi_2 },
+      { picture: mei_itsukaichi.mei_itsukaichi_6 },
       { picture: mei_itsukaichi.mei_itsukaichi_3 },
-      { picture: mei_itsukaichi.mei_itsukaichi_4 },
       { picture: mei_itsukaichi.mei_itsukaichi_5 },
       { picture: mei_itsukaichi.mei_itsukaichi_1 },
       { picture: mei_itsukaichi.mei_itsukaichi_7 },
       { picture: mei_itsukaichi.mei_itsukaichi_8 },
       { picture: mei_itsukaichi.mei_itsukaichi_9 },
+      { picture: mei_itsukaichi.mei_itsukaichi_4 },
+      { picture: mei_itsukaichi.mei_itsukaichi_11 },
     ],
   },
   {
     idIdol: "jai231",
-    avatar: marin_mita.marin_mita_2,
+    avatar: marin_mita.marin_mita_10,
     name: "Marin Mita",
     other: "",
     born: "28/06/2002",
@@ -2006,7 +2033,7 @@ const File4 = [
       { picture: marin_mita.marin_mita_7 },
       { picture: marin_mita.marin_mita_8 },
       { picture: marin_mita.marin_mita_9 },
-      { picture: marin_mita.marin_mita_10 },
+      { picture: marin_mita.marin_mita_2 },
       { picture: marin_mita.marin_mita_1 },
       { picture: marin_mita.marin_mita_11 },
     ],
@@ -2026,6 +2053,7 @@ const File4 = [
       { tag: "Cute" },
       { tag: "Beautiful Breasts" },
       { tag: "Killer Tits" },
+      { tag: "NFT" },
     ],
     album: [
       { picture: kiho_kanematsu.kiho_kanematsu_10 },
@@ -2042,7 +2070,7 @@ const File4 = [
   },
   {
     idIdol: "jai233",
-    avatar: himari.himari_1,
+    avatar: himari.himari_5,
     name: "Himari",
     other: "",
     born: "21/05/1996",
@@ -2051,13 +2079,17 @@ const File4 = [
     cup: "Q-Cup",
     waist: "65 cm",
     hips: "98 cm",
-    styles: [{ tag: "Beautiful Breasts" }, { tag: "Killer Tits" }],
+    styles: [
+      { tag: "Beautiful Breasts" },
+      { tag: "Killer Tits" },
+      { tag: "NFT" },
+    ],
     album: [
       { picture: himari.himari_11 },
       { picture: himari.himari_2 },
       { picture: himari.himari_3 },
       { picture: himari.himari_4 },
-      { picture: himari.himari_5 },
+      { picture: himari.himari_1 },
       { picture: himari.himari_6 },
       { picture: himari.himari_7 },
       { picture: himari.himari_8 },
@@ -2067,7 +2099,7 @@ const File4 = [
   },
   {
     idIdol: "jai234",
-    avatar: yuka_murakami.yuka_murakami_8,
+    avatar: yuka_murakami.yuka_murakami_2,
     name: "Yuka Murakami",
     other: "",
     born: "30/01/2003",
@@ -2076,9 +2108,9 @@ const File4 = [
     cup: "E-Cup",
     waist: "58 cm",
     hips: "88 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
-      { picture: yuka_murakami.yuka_murakami_2 },
+      { picture: yuka_murakami.yuka_murakami_8 },
       { picture: yuka_murakami.yuka_murakami_3 },
       { picture: yuka_murakami.yuka_murakami_4 },
       { picture: yuka_murakami.yuka_murakami_5 },
@@ -2092,7 +2124,7 @@ const File4 = [
   },
   {
     idIdol: "jai235",
-    avatar: mirei_shinonome.mirei_shinonome_6,
+    avatar: mirei_shinonome.mirei_shinonome_11,
     name: "Mirei Shinonome",
     other: "Mirei Uno",
     born: "26/08/2001",
@@ -2105,6 +2137,7 @@ const File4 = [
       { tag: "Retired" },
       { tag: "Beautiful Breasts" },
       { tag: "Slender" },
+      { tag: "NFT" },
     ],
     album: [
       { picture: mirei_shinonome.mirei_shinonome_2 },
@@ -2112,11 +2145,16 @@ const File4 = [
       { picture: mirei_shinonome.mirei_shinonome_4 },
       { picture: mirei_shinonome.mirei_shinonome_5 },
       { picture: mirei_shinonome.mirei_shinonome_1 },
+      { picture: mirei_shinonome.mirei_shinonome_7 },
+      { picture: mirei_shinonome.mirei_shinonome_8 },
+      { picture: mirei_shinonome.mirei_shinonome_9 },
+      { picture: mirei_shinonome.mirei_shinonome_10 },
+      { picture: mirei_shinonome.mirei_shinonome_6 },
     ],
   },
   {
     idIdol: "jai236",
-    avatar: shio_asami.shio_asami_8,
+    avatar: shio_asami.shio_asami_1,
     name: "Shio Asami",
     other: "Kanon Hinano",
     born: "08/08/1999",
@@ -2125,7 +2163,7 @@ const File4 = [
     cup: "J-Cup",
     waist: "58 cm",
     hips: "92 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }],
+    styles: [{ tag: "Pretty" }, { tag: "Killer Tits" }, { tag: "NFT" }],
     album: [
       { picture: shio_asami.shio_asami_2 },
       { picture: shio_asami.shio_asami_3 },
@@ -2133,7 +2171,7 @@ const File4 = [
       { picture: shio_asami.shio_asami_5 },
       { picture: shio_asami.shio_asami_6 },
       { picture: shio_asami.shio_asami_7 },
-      { picture: shio_asami.shio_asami_1 },
+      { picture: shio_asami.shio_asami_8 },
       { picture: shio_asami.shio_asami_9 },
       { picture: shio_asami.shio_asami_10 },
       { picture: shio_asami.shio_asami_11 },
@@ -2141,7 +2179,7 @@ const File4 = [
   },
   {
     idIdol: "jai237",
-    avatar: nene_misumi.nene_misumi_1,
+    avatar: nene_misumi.nene_misumi_4,
     name: "Nene Misumi",
     other: "",
     born: "17/06/2001",
@@ -2150,11 +2188,18 @@ const File4 = [
     cup: "H-Cup",
     waist: "56 cm",
     hips: "86 cm",
-    styles: [{ tag: "Pretty" }, { tag: "Beautiful Breasts" }],
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
     album: [
       { picture: nene_misumi.nene_misumi_2 },
       { picture: nene_misumi.nene_misumi_3 },
-      { picture: nene_misumi.nene_misumi_4 },
+      { picture: nene_misumi.nene_misumi_1 },
       { picture: nene_misumi.nene_misumi_5 },
       { picture: nene_misumi.nene_misumi_6 },
       { picture: nene_misumi.nene_misumi_7 },
@@ -2166,8 +2211,7 @@ const File4 = [
   },
   {
     idIdol: "jai238",
-    avatar:
-      "https://japanesebeauties.one/japanese/naho-ozawa/13/naho-ozawa-6.jpg",
+    avatar: naho_ozawa.naho_ozawa_8,
     name: "Naho Ozawa",
     other: "",
     born: "26/01/1983",
@@ -2179,51 +2223,40 @@ const File4 = [
     styles: [{ tag: "Mature" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/18/naho-ozawa-1.jpg",
+        picture: naho_ozawa.naho_ozawa_9,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/16/naho-ozawa-8.jpg",
+        picture: naho_ozawa.naho_ozawa_7,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/14/naho-ozawa-5.jpg",
+        picture: naho_ozawa.naho_ozawa_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/15/naho-ozawa-4.jpg",
+        picture: naho_ozawa.naho_ozawa_6,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/6000/6061/large/wapdb-naho-ozawa-pornostar-asiatique.warashi-asian-pornstars.fr-6061-009.jpg",
+        picture: naho_ozawa.naho_ozawa_11,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/15/naho-ozawa-7.jpg",
+        picture: naho_ozawa.naho_ozawa_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/19/naho-ozawa-7.jpg",
+        picture: naho_ozawa.naho_ozawa_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/17/naho-ozawa-8.jpg",
+        picture: naho_ozawa.naho_ozawa_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/12/naho-ozawa-6.jpg",
+        picture: naho_ozawa.naho_ozawa_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/naho-ozawa/9/naho-ozawa-10.jpg",
+        picture: naho_ozawa.naho_ozawa_10,
       },
     ],
   },
   {
     idIdol: "jai239",
-    avatar:
-      "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/45000/45198/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-45198-001.jpg",
+    avatar: sarina_momonaga.sarina_momonaga_9,
     name: "Sarina Momonaga",
     other: "Sarina Kurokawa",
     born: "12/12/1996",
@@ -2232,47 +2265,37 @@ const File4 = [
     cup: "F-Cup",
     waist: "56 cm",
     hips: "85 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/5/sarina-kurokawa-8.jpg",
+        picture: sarina_momonaga.sarina_momonaga_1,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/4/sarina-kurokawa-4.jpg",
+        picture: sarina_momonaga.sarina_momonaga_4,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/8/sarina-kurokawa-10.jpg",
+        picture: sarina_momonaga.sarina_momonaga_6,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/6/sarina-kurokawa-7.jpg",
+        picture: sarina_momonaga.sarina_momonaga_5,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/10/sarina-kurokawa-8.jpg",
+        picture: sarina_momonaga.sarina_momonaga_2,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/3/sarina-kurokawa-12.jpg",
+        picture: sarina_momonaga.sarina_momonaga_3,
       },
       {
-        picture:
-          "https://japanesebeauties.one/japanese/sarina-kurokawa/2/sarina-kurokawa-6.jpg",
+        picture: sarina_momonaga.sarina_momonaga_7,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/40000/40432/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-40432-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_8,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/41000/41677/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-41677-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_10,
       },
       {
-        picture:
-          "https://warashi-asian-pornstars.fr/WAPdB-img/pornostars-f-galeries/41000/41432/large/wapdb-sarina-kurokawa-pornostar-asiatique.warashi-asian-pornstars.fr-41432-001.jpg",
+        picture: sarina_momonaga.sarina_momonaga_11,
       },
     ],
   },
@@ -2291,6 +2314,7 @@ const File4 = [
       { tag: "Pretty" },
       { tag: "Beautiful Breasts" },
       { tag: "Killer Tits" },
+      { tag: "NFT" },
     ],
     album: [
       {
@@ -2327,7 +2351,7 @@ const File4 = [
   },
   {
     idIdol: "jai241",
-    avatar: yuuka_niizuma.yuuka_niizuma_2,
+    avatar: yuuka_niizuma.yuuka_niizuma_6,
     name: "Yuuka Niizuma",
     other: "",
     born: "03/12/1993",
@@ -2336,7 +2360,7 @@ const File4 = [
     cup: "H-Cup",
     waist: "60 cm",
     hips: "88 cm",
-    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }],
+    styles: [{ tag: "Cute" }, { tag: "Beautiful Breasts" }, { tag: "NFT" }],
     album: [
       {
         picture: yuuka_niizuma.yuuka_niizuma_1,
@@ -2351,7 +2375,7 @@ const File4 = [
         picture: yuuka_niizuma.yuuka_niizuma_5,
       },
       {
-        picture: yuuka_niizuma.yuuka_niizuma_6,
+        picture: yuuka_niizuma.yuuka_niizuma_2,
       },
       {
         picture: yuuka_niizuma.yuuka_niizuma_7,
@@ -2372,7 +2396,7 @@ const File4 = [
   },
   {
     idIdol: "jai242",
-    avatar: unpai.unpai_4,
+    avatar: unpai.unpai_5,
     name: "Unpai",
     other: "Sayaka Ito",
     born: "17/07/1995",
@@ -2397,7 +2421,7 @@ const File4 = [
         picture: unpai.unpai_1,
       },
       {
-        picture: unpai.unpai_5,
+        picture: unpai.unpai_4,
       },
       {
         picture: unpai.unpai_6,
@@ -2417,6 +2441,464 @@ const File4 = [
       {
         picture: unpai.unpai_11,
       },
+    ],
+  },
+  {
+    idIdol: "jai243",
+    avatar: kanna_seto.kanna_seto_1,
+    name: "Kanna Seto",
+    other: "",
+    born: "10/05/2004",
+    height: "170 cm",
+    breast: "101 cm",
+    cup: "J-Cup",
+    waist: "59 cm",
+    hips: "91 cm",
+    styles: [
+      { tag: "Beautiful Breasts" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: kanna_seto.kanna_seto_8 },
+      { picture: kanna_seto.kanna_seto_3 },
+      { picture: kanna_seto.kanna_seto_4 },
+      { picture: kanna_seto.kanna_seto_5 },
+      { picture: kanna_seto.kanna_seto_6 },
+      { picture: kanna_seto.kanna_seto_7 },
+      { picture: kanna_seto.kanna_seto_2 },
+      { picture: kanna_seto.kanna_seto_9 },
+      { picture: kanna_seto.kanna_seto_10 },
+      { picture: kanna_seto.kanna_seto_11 },
+    ],
+  },
+  {
+    idIdol: "jai244",
+    avatar: yuma_asami.yuma_asami_10,
+    name: "Yuma Asami",
+    other: "",
+    born: "24/03/1987",
+    height: "158 cm",
+    breast: "96 cm",
+    cup: "H-Cup",
+    waist: "58 cm",
+    hips: "88 cm",
+    styles: [
+      { tag: "Retired" },
+      { tag: "6 Stars JAV" },
+      { tag: "Cute" },
+      { tag: "Killer Tits" },
+    ],
+    album: [
+      {
+        picture: yuma_asami.yuma_asami_6,
+      },
+      {
+        picture: yuma_asami.yuma_asami_9,
+      },
+      {
+        picture: yuma_asami.yuma_asami_2,
+      },
+      {
+        picture: yuma_asami.yuma_asami_11,
+      },
+      {
+        picture: yuma_asami.yuma_asami_1,
+      },
+      {
+        picture: yuma_asami.yuma_asami_7,
+      },
+      {
+        picture: yuma_asami.yuma_asami_8,
+      },
+      {
+        picture: yuma_asami.yuma_asami_4,
+      },
+      {
+        picture: yuma_asami.yuma_asami_5,
+      },
+      {
+        picture: yuma_asami.yuma_asami_3,
+      },
+    ],
+  },
+  {
+    idIdol: "jai245",
+    avatar: mika_azuma.mika_azuma_2,
+    name: "Mika Azuma",
+    other: "",
+    born: "15/10/2000",
+    height: "167 cm",
+    breast: "103 cm",
+    cup: "I-Cup",
+    waist: "67 cm",
+    hips: "108 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: mika_azuma.mika_azuma_1 },
+      { picture: mika_azuma.mika_azuma_3 },
+      { picture: mika_azuma.mika_azuma_4 },
+      { picture: mika_azuma.mika_azuma_5 },
+      { picture: mika_azuma.mika_azuma_6 },
+      { picture: mika_azuma.mika_azuma_7 },
+      { picture: mika_azuma.mika_azuma_8 },
+      { picture: mika_azuma.mika_azuma_9 },
+      { picture: mika_azuma.mika_azuma_10 },
+      { picture: mika_azuma.mika_azuma_11 },
+    ],
+  },
+  {
+    idIdol: "jai246",
+    avatar: nao_satsuki.nao_satsuki_5,
+    name: "Nao Satsuki",
+    other: "",
+    born: "16/06/2002",
+    height: "164 cm",
+    breast: "92 cm",
+    cup: "H-Cup",
+    waist: "59 cm",
+    hips: "84 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: nao_satsuki.nao_satsuki_2 },
+      { picture: nao_satsuki.nao_satsuki_3 },
+      { picture: nao_satsuki.nao_satsuki_4 },
+      { picture: nao_satsuki.nao_satsuki_1 },
+      { picture: nao_satsuki.nao_satsuki_6 },
+      { picture: nao_satsuki.nao_satsuki_7 },
+      { picture: nao_satsuki.nao_satsuki_8 },
+      { picture: nao_satsuki.nao_satsuki_9 },
+      { picture: nao_satsuki.nao_satsuki_10 },
+      { picture: nao_satsuki.nao_satsuki_11 },
+    ],
+  },
+  {
+    idIdol: "jai247",
+    avatar: rin_hachimitsu.rin_hachimitsu_8,
+    name: "Rin Hachimitsu",
+    other: "",
+    born: "08/01/2000",
+    height: "166 cm",
+    breast: "95 cm",
+    cup: "H-Cup",
+    waist: "55 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
+    album: [
+      { picture: rin_hachimitsu.rin_hachimitsu_2 },
+      { picture: rin_hachimitsu.rin_hachimitsu_3 },
+      { picture: rin_hachimitsu.rin_hachimitsu_4 },
+      { picture: rin_hachimitsu.rin_hachimitsu_5 },
+      { picture: rin_hachimitsu.rin_hachimitsu_6 },
+      { picture: rin_hachimitsu.rin_hachimitsu_7 },
+      { picture: rin_hachimitsu.rin_hachimitsu_1 },
+      { picture: rin_hachimitsu.rin_hachimitsu_9 },
+      { picture: rin_hachimitsu.rin_hachimitsu_10 },
+      { picture: rin_hachimitsu.rin_hachimitsu_11 },
+    ],
+  },
+  {
+    idIdol: "jai248",
+    avatar: uta_miyoshi.uta_miyoshi_1,
+    name: "Uta Miyoshi",
+    other: "",
+    born: "09/06/2002",
+    height: "165 cm",
+    breast: "85 cm",
+    cup: "F-Cup",
+    waist: "55 cm",
+    hips: "87 cm",
+    styles: [{ tag: "Cute" }, { tag: "Slender" }],
+    album: [
+      { picture: uta_miyoshi.uta_miyoshi_2 },
+      { picture: uta_miyoshi.uta_miyoshi_3 },
+      { picture: uta_miyoshi.uta_miyoshi_4 },
+      { picture: uta_miyoshi.uta_miyoshi_5 },
+      { picture: uta_miyoshi.uta_miyoshi_6 },
+      { picture: uta_miyoshi.uta_miyoshi_7 },
+      { picture: uta_miyoshi.uta_miyoshi_8 },
+      { picture: uta_miyoshi.uta_miyoshi_9 },
+      { picture: uta_miyoshi.uta_miyoshi_10 },
+      { picture: uta_miyoshi.uta_miyoshi_11 },
+    ],
+  },
+  {
+    idIdol: "jai249",
+    avatar: yuika_onosaka.yuika_onosaka_9,
+    name: "Yuika Onosaka",
+    other: "",
+    born: "09/02/2002",
+    height: "164 cm",
+    breast: "97 cm",
+    cup: "H-Cup",
+    waist: "62 cm",
+    hips: "100 cm",
+    styles: [
+      { tag: "Cute" },
+      { tag: "Killer Tits" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: yuika_onosaka.yuika_onosaka_2 },
+      { picture: yuika_onosaka.yuika_onosaka_3 },
+      { picture: yuika_onosaka.yuika_onosaka_4 },
+      { picture: yuika_onosaka.yuika_onosaka_5 },
+      { picture: yuika_onosaka.yuika_onosaka_6 },
+      { picture: yuika_onosaka.yuika_onosaka_7 },
+      { picture: yuika_onosaka.yuika_onosaka_8 },
+      { picture: yuika_onosaka.yuika_onosaka_1 },
+      { picture: yuika_onosaka.yuika_onosaka_10 },
+      { picture: yuika_onosaka.yuika_onosaka_11 },
+    ],
+  },
+  {
+    idIdol: "jai250",
+    avatar: jun_megami.jun_megami_4,
+    name: "Jun Megami",
+    other: "",
+    born: "08/01/1999",
+    height: "154 cm",
+    breast: "88 cm",
+    cup: "G-Cup",
+    waist: "54 cm",
+    hips: "86 cm",
+    styles: [
+      { tag: "Pretty" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: jun_megami.jun_megami_2 },
+      { picture: jun_megami.jun_megami_3 },
+      { picture: jun_megami.jun_megami_1 },
+      { picture: jun_megami.jun_megami_5 },
+      { picture: jun_megami.jun_megami_6 },
+      { picture: jun_megami.jun_megami_7 },
+      { picture: jun_megami.jun_megami_8 },
+      { picture: jun_megami.jun_megami_9 },
+      { picture: jun_megami.jun_megami_10 },
+      { picture: jun_megami.jun_megami_11 },
+    ],
+  },
+  {
+    idIdol: "jai251",
+    avatar: mitsu_konoha.mitsu_konoha_3,
+    name: "Mitsu Konoha",
+    other: "",
+    born: "22/01/2006",
+    height: "168 cm",
+    breast: "93 cm",
+    cup: "H-Cup",
+    waist: "56 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Teens" }, { tag: "Killer Tits" }, { tag: "Slender" }],
+    album: [
+      {
+        picture: mitsu_konoha.mitsu_konoha_2,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_1,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_4,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_5,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_6,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_7,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_8,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_9,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_10,
+      },
+      {
+        picture: mitsu_konoha.mitsu_konoha_11,
+      },
+    ],
+  },
+  {
+    idIdol: "jai252",
+    avatar: ichika.ichika_6,
+    name: "Ichika",
+    other: "",
+    born: "18/08/1995",
+    height: "162 cm",
+    breast: "92 cm",
+    cup: "H-Cup",
+    waist: "57 cm",
+    hips: "87 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "Slender" }, { tag: "Mature" }],
+    album: [
+      { picture: ichika.ichika_2 },
+      { picture: ichika.ichika_3 },
+      { picture: ichika.ichika_4 },
+      { picture: ichika.ichika_5 },
+      { picture: ichika.ichika_1 },
+      { picture: ichika.ichika_7 },
+      { picture: ichika.ichika_8 },
+      { picture: ichika.ichika_9 },
+      { picture: ichika.ichika_10 },
+      { picture: ichika.ichika_11 },
+    ],
+  },
+  {
+    idIdol: "jai253",
+    avatar: riho_agatsuma.riho_agatsuma_3,
+    name: "Riho Agatsuma",
+    other: "",
+    born: "01/08/1989",
+    height: "154 cm",
+    breast: "90 cm",
+    cup: "G-Cup",
+    waist: "55 cm",
+    hips: "86 cm",
+    styles: [{ tag: "Retired" }, { tag: "Killer Tits" }, { tag: "Mature" }],
+    album: [
+      { picture: riho_agatsuma.riho_agatsuma_2 },
+      { picture: riho_agatsuma.riho_agatsuma_1 },
+    ],
+  },
+  {
+    idIdol: "jai254",
+    avatar: mei_washio.mei_washio_6,
+    name: "Mei Washio",
+    other: "Jun Kakei",
+    born: "20/10/1997",
+    height: "165 cm",
+    breast: "104 cm",
+    cup: "J-Cup",
+    waist: "59 cm",
+    hips: "89 cm",
+    styles: [{ tag: "Killer Tits" }, { tag: "NFT" }],
+    album: [
+      { picture: mei_washio.mei_washio_2 },
+      { picture: mei_washio.mei_washio_3 },
+      { picture: mei_washio.mei_washio_4 },
+      { picture: mei_washio.mei_washio_5 },
+      { picture: mei_washio.mei_washio_1 },
+      { picture: mei_washio.mei_washio_7 },
+      { picture: mei_washio.mei_washio_8 },
+      { picture: mei_washio.mei_washio_9 },
+      { picture: mei_washio.mei_washio_10 },
+      { picture: mei_washio.mei_washio_11 },
+    ],
+  },
+  {
+    idIdol: "jai255",
+    avatar: kokoro_asano.kokoro_asano_2,
+    name: "Kokoro Asano",
+    other: "Kokoro Utano",
+    born: "11/06/2002",
+    height: "156 cm",
+    breast: "83 cm",
+    cup: "E-Cup",
+    waist: "56 cm",
+    hips: "85 cm",
+    styles: [{ tag: "Cute" }, { tag: "Slender" }, { tag: "NFT" }],
+    album: [
+      { picture: kokoro_asano.kokoro_asano_3 },
+      { picture: kokoro_asano.kokoro_asano_1 },
+      { picture: kokoro_asano.kokoro_asano_4 },
+      { picture: kokoro_asano.kokoro_asano_5 },
+      { picture: kokoro_asano.kokoro_asano_6 },
+      { picture: kokoro_asano.kokoro_asano_7 },
+      { picture: kokoro_asano.kokoro_asano_8 },
+      { picture: kokoro_asano.kokoro_asano_9 },
+      { picture: kokoro_asano.kokoro_asano_10 },
+      { picture: kokoro_asano.kokoro_asano_11 },
+    ],
+  },
+  {
+    idIdol: "jai256",
+    avatar: miyu_sakuraka.miyu_sakuraka_7,
+    name: "Miyu Sakuraka",
+    other: "Rina Kashino",
+    born: "29/03/2001",
+    height: "166 cm",
+    breast: "88 cm",
+    cup: "D-Cup",
+    waist: "56 cm",
+    hips: "86 cm",
+    styles: [{ tag: "Retired" }, { tag: "Small Tits" }, { tag: "Slender" }],
+    album: [
+      { picture: miyu_sakuraka.miyu_sakuraka_2 },
+      { picture: miyu_sakuraka.miyu_sakuraka_1 },
+      { picture: miyu_sakuraka.miyu_sakuraka_4 },
+      { picture: miyu_sakuraka.miyu_sakuraka_5 },
+      { picture: miyu_sakuraka.miyu_sakuraka_6 },
+      { picture: miyu_sakuraka.miyu_sakuraka_3 },
+      { picture: miyu_sakuraka.miyu_sakuraka_8 },
+      { picture: miyu_sakuraka.miyu_sakuraka_9 },
+      { picture: miyu_sakuraka.miyu_sakuraka_10 },
+      { picture: miyu_sakuraka.miyu_sakuraka_11 },
+    ],
+  },
+  {
+    idIdol: "jai257",
+    avatar: sora_komatsu.sora_komatsu_5,
+    name: "Sora Komatsu",
+    other: "",
+    born: "02/05/2001",
+    height: "160 cm",
+    breast: "88 cm",
+    cup: "G-Cup",
+    waist: "55 cm",
+    hips: "90 cm",
+    styles: [{ tag: "Teens" }, { tag: "Killer Tits" }, { tag: "Slender" }],
+    album: [
+      { picture: sora_komatsu.sora_komatsu_2 },
+      { picture: sora_komatsu.sora_komatsu_3 },
+      { picture: sora_komatsu.sora_komatsu_4 },
+      { picture: sora_komatsu.sora_komatsu_1 },
+      { picture: sora_komatsu.sora_komatsu_6 },
+      { picture: sora_komatsu.sora_komatsu_7 },
+      { picture: sora_komatsu.sora_komatsu_8 },
+      { picture: sora_komatsu.sora_komatsu_9 },
+      { picture: sora_komatsu.sora_komatsu_10 },
+      { picture: sora_komatsu.sora_komatsu_11 },
+    ],
+  },
+  {
+    idIdol: "jai258",
+    avatar: kurimiya_futaba.kurimiya_futaba_7,
+    name: "Kurimiya Futaba",
+    other: "Yomogi Mochino",
+    born: "04/11/2001",
+    height: "156 cm",
+    breast: "86 cm",
+    cup: "D-Cup",
+    waist: "55 cm",
+    hips: "85 cm",
+    styles: [
+      { tag: "6 Stars JAV" },
+      { tag: "Cute" },
+      { tag: "Beautiful Breasts" },
+      { tag: "Slender" },
+      { tag: "NFT" },
+    ],
+    album: [
+      { picture: kurimiya_futaba.kurimiya_futaba_2 },
+      { picture: kurimiya_futaba.kurimiya_futaba_3 },
+      { picture: kurimiya_futaba.kurimiya_futaba_4 },
+      { picture: kurimiya_futaba.kurimiya_futaba_5 },
+      { picture: kurimiya_futaba.kurimiya_futaba_6 },
+      { picture: kurimiya_futaba.kurimiya_futaba_1 },
+      { picture: kurimiya_futaba.kurimiya_futaba_8 },
+      { picture: kurimiya_futaba.kurimiya_futaba_9 },
+      { picture: kurimiya_futaba.kurimiya_futaba_10 },
+      { picture: kurimiya_futaba.kurimiya_futaba_11 },
     ],
   },
 ];

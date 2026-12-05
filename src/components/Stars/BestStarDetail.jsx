@@ -8,7 +8,7 @@ import StarPicture from "./StarPicture";
 
 import { Black, White, Blue, LightBlue, Yellow } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Regular, XXLarge } from "../../themes/font";
+import { Regular, XLarge, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   width: 100%;
@@ -17,7 +17,7 @@ const Container = styled.div`
   padding: 10px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
+    props.$customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -34,48 +34,125 @@ const PositionStar = styled.div`
   background: ${White};
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: ${Regular};
+    align-self: flex-start;
+    margin-top: 10px;
+  }
 `;
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
+  border-radius: 18px;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const AvatarStar = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
+`;
+
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
 `;
 
 const StarInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameStar = styled.div`
   color: ${Blue};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    font-size: ${XLarge};
+  }
 `;
 
 const InformationStar = styled.div`
   color: ${Black};
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+`;
+
+const MobilePhotosBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${Yellow}, ${LightBlue});
+    color: ${Black};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
+`;
+
+const DesktopEmpty = styled.div`
+  height: 46px;
+
+  @media (max-width: 768px) {
+    display: none;
+    height: 0px;
+  }
 `;
 
 const PicturesContainer = styled.div`
-  width: auto;
+  width: calc(25vw + 50px);
+  min-width: calc(25vw + 50px);
+  height: calc(2 * (7.5vw + 10px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const PictureBorder = styled.div`
@@ -103,17 +180,21 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
+    props.$customColor || `linear-gradient(to right, ${Yellow}, ${LightBlue})`};
   text-decoration: none;
   color: ${Black};
   font-size: ${Regular};
   transition: height 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+  }
 
   ${Container}:hover & {
     height: 30px;
@@ -142,20 +223,20 @@ function BestStarDetail({ data, active, customColor }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
     <Fragment>
       {active && (
-        <Container customColor={customColor}>
+        <Container $customColor={customColor}>
           <PositionStar>{data.position}</PositionStar>
-          <div style={{ display: "flex", width: "100%" }}>
+          <InfoWrapper>
             <AvatarContainer>
               <AvatarStar src={data.avatar} />
               <ViewProfile
                 to={`/upv/star/${data.idStar}`}
-                customColor={customColor}
+                $customColor={customColor}
               >
                 View
               </ViewProfile>
@@ -172,7 +253,14 @@ function BestStarDetail({ data, active, customColor }) {
                 <br />● Waist: {data.waist}
                 <br />● Hips: {data.hips}
               </InformationStar>
-              <div style={{ height: 46 }} />
+              {data.album.length > 0 && (
+                <MobilePhotosBtn
+                  onClick={() => handleModal(data.album[0].picture)}
+                >
+                  Photos ({Math.min(data.album.length, 10)})
+                </MobilePhotosBtn>
+              )}
+              <DesktopEmpty />
             </StarInformationContainer>
             <PicturesContainer>
               {data.album
@@ -187,7 +275,7 @@ function BestStarDetail({ data, active, customColor }) {
                   </PictureBorder>
                 ))}
             </PicturesContainer>
-          </div>
+          </InfoWrapper>
         </Container>
       )}
       <StarPicture

@@ -1,5 +1,4 @@
 import React, { useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
@@ -7,10 +6,12 @@ import { SIZE_VIDEOS, ALL_VIDEOS } from "../../../services/upv/videos.service";
 import Pagination from "../../../components/UI/Pagination/Pagination";
 import StarTag from "../../../components/Stars/StarTag";
 import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 import { White, Black, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { XLarge, Large } from "../../../themes/font";
+import { PaginationContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -19,9 +20,20 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 0px;
+  padding: 10px 0px;
   box-sizing: border-box;
+  overflow-y: auto;
   animation: ${fadeIn} 0.8s ease-in-out;
+`;
+
+const ButtonRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 clamp(8px, 3vw, 45px);
+  box-sizing: border-box;
+  margin-bottom: 20px;
 `;
 
 const ButtonLeft = styled.div`
@@ -29,10 +41,6 @@ const ButtonLeft = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: linear-gradient(to right, ${Blue}, ${Grey});
-  position: absolute;
-  top: 20px;
-  left: 45px;
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   color: ${Black};
@@ -48,10 +56,6 @@ const ButtonRight = styled(Link)`
   padding: 5px;
   border-radius: 6px;
   background: transparent;
-  position: absolute;
-  top: 20px;
-  right: 45px;
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   text-decoration: none;
@@ -65,8 +69,11 @@ const ButtonRight = styled(Link)`
 `;
 
 const VideoContainer = styled.div`
-  max-width: 930px;
+  width: 100%;
+  max-width: 943px;
   margin-bottom: 30px;
+  padding: 0 16px;
+  box-sizing: border-box;
 `;
 
 const Title = styled.div`
@@ -91,15 +98,17 @@ const TagStar = styled(StarTag)`
 `;
 
 const VideoContent = styled.div`
-  width: 943px;
-  height: 530px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
-`;
+  overflow: hidden;
 
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
+  iframe {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
 `;
 
 function Home() {
@@ -107,8 +116,13 @@ function Home() {
   const location = useLocation();
 
   const highlight = useMemo(() => {
-    return get(location.state, "page", 1) - 1;
+    return (location.state?.page ?? 1) - 1;
   }, [location.state]);
+
+  const embedUrl = useMemo(
+    () => getSafeEmbedUrl(ALL_VIDEOS[highlight]?.content),
+    [highlight],
+  );
 
   const handleChangePage = useCallback(
     (page) => {
@@ -120,15 +134,17 @@ function Home() {
 
   return (
     <Container>
-      <ButtonLeft>NEW ADDED</ButtonLeft>
-      <ButtonRight to={"/upv/lucky-box"}>LUCKY BOX</ButtonRight>
+      <ButtonRow>
+        <ButtonLeft>NEW ADDED</ButtonLeft>
+        <ButtonRight to={"/upv/lucky-box"}>LUCKY BOX</ButtonRight>
+      </ButtonRow>
       <VideoContainer>
         <Title>
-          {get(ALL_VIDEOS[highlight], "title", "")}{" "}
-          <Type>[{get(ALL_VIDEOS[highlight], "type", "")}]</Type>
+          {ALL_VIDEOS[highlight]?.title ?? ""}{" "}
+          <Type>[{ALL_VIDEOS[highlight]?.type ?? ""}]</Type>
         </Title>
         <StarsContainer>
-          {get(ALL_VIDEOS[highlight], "stars", []).map((item) =>
+          {(ALL_VIDEOS[highlight]?.stars ?? []).map((item) =>
             item.idStar === "ups000" ? (
               <TagStar
                 key={item.idStar}
@@ -146,16 +162,22 @@ function Home() {
             )
           )}
         </StarsContainer>
-        <VideoContent
-          dangerouslySetInnerHTML={{
-            __html: get(ALL_VIDEOS[highlight], "content", ""),
-          }}
-        />
+        <VideoContent>
+          {embedUrl && (
+            <iframe
+              key={embedUrl}
+              src={embedUrl}
+              title={ALL_VIDEOS[highlight]?.title ?? "video"}
+              frameBorder="0"
+              allowFullScreen
+            />
+          )}
+        </VideoContent>
       </VideoContainer>
       <PaginationContainer>
         <Pagination
           count={SIZE_VIDEOS}
-          page={get(location.state, "page", 1)}
+          page={location.state?.page ?? 1}
           size={1}
           handleChangePage={handleChangePage}
         />

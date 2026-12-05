@@ -40,6 +40,118 @@ function debugDvds() {
   return response;
 }
 
+// Placeholders hosts serve instead of missing images
+const FALLBACK_IMAGE_SIZES = [
+  { width: 90, height: 122 }, // DMM /mono/noimage/now_printing.jpg
+  { width: 257, height: 126 }, // pixhost.to /image/removed.png
+];
+const IMAGE_TIMEOUT = 20000;
+const isExternal = (src) => typeof src === "string" && /^https?:\/\//.test(src);
+
+// Query param keeps scan requests out of the service worker image cache
+function withScanParam(src) {
+  return src + (src.includes("?") ? "&" : "?") + "debug-scan=1";
+}
+
+// Fragment also skips the service worker route, but isn't sent to the server,
+// so the request warms the same CDN cache entry the app uses
+function withScanFragment(src) {
+  return src.split("#")[0] + "#debug-scan";
+}
+
+function checkImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    const timer = setTimeout(() => finish("error"), IMAGE_TIMEOUT);
+    function finish(status) {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      img.src = "";
+      resolve(status);
+    }
+    img.onload = () =>
+      finish(
+        FALLBACK_IMAGE_SIZES.some(
+          ({ width, height }) =>
+            img.naturalWidth === width && img.naturalHeight === height
+        )
+          ? "fallback"
+          : "ok"
+      );
+    img.onerror = () => finish("error");
+    try {
+      img.src = src;
+    } catch {
+      finish("error");
+    }
+  });
+}
+
+// Reports in batches so a scan of thousands of images doesn't re-render per image
+async function scanImages(
+  targets,
+  { onProgress, signal, concurrency = 8, flushInterval = 500 } = {}
+) {
+  let index = 0;
+  let done = 0;
+  let pending = [];
+
+  function flush() {
+    if (signal?.aborted) return;
+    const errors = pending;
+    pending = [];
+    try {
+      onProgress?.({ done, total: targets.length, errors });
+    } catch (e) {
+      console.error("scanImages: onProgress failed", e);
+    }
+  }
+
+  async function worker() {
+    while (index < targets.length && !signal?.aborted) {
+      const { code, src } = targets[index++];
+      let status;
+      try {
+        status = await checkImage(src);
+      } catch {
+        status = "error";
+      }
+      if (signal?.aborted) return;
+      if (status !== "ok") pending.push({ code, status });
+      done++;
+    }
+  }
+
+  flush();
+  const timer = setInterval(flush, flushInterval);
+  try {
+    await Promise.all(Array.from({ length: concurrency }, worker));
+  } finally {
+    clearInterval(timer);
+    flush();
+  }
+}
+
+function scanDvdPosters(options) {
+  const targets = Dvds.filter(
+    (item) => item.code && isExternal(item.poster)
+  ).map((item) => ({ code: item.code, src: withScanParam(item.poster) }));
+  return scanImages(targets, options);
+}
+
+function scanIdolImages(options) {
+  const targets = [];
+  for (const item of IdolsStars) {
+    const sources = [item.avatar, ...(item.album || []).map((p) => p.picture)];
+    for (const src of sources.filter(isExternal)) {
+      targets.push({ code: item.name, src: withScanFragment(src) });
+    }
+  }
+  // gentler than the poster scan: one origin serves most idol images
+  return scanImages(targets, { concurrency: 4, ...options });
+}
+
 function debugIdols() {
   let response = [];
   for (let i = 1; i < IdolsStars.length; i++) {
@@ -63,6 +175,45 @@ function debugIdols() {
   } else {
     return "* none *";
   }
+}
+
+function debugIdolsLowPictures() {
+  const response = [];
+  for (const item of IdolsStars) {
+    const count = item.album ? item.album.length : 0;
+    if (count < 10) {
+      response.push(item.name);
+    }
+  }
+  return response.length !== 0 ? response : "* none *";
+}
+
+function debugIdolsIncompleteInfo() {
+  const response = [];
+  const PLACEHOLDER_VALUES = ["--/--/----", "", "??", "-- cm", "-- in"];
+  const BROKEN_IMAGE_HOSTS = ["warashi-asian-pornstars.fr"];
+  const placeholder = (val) => !val || PLACEHOLDER_VALUES.includes(val);
+  const brokenImage = (src) =>
+    typeof src === "string" &&
+    BROKEN_IMAGE_HOSTS.some((host) => src.includes(host));
+  for (const item of IdolsStars) {
+    const missing = [];
+    if (placeholder(item.born)) missing.push("dob");
+    if (placeholder(item.breast)) missing.push("breast");
+    if (placeholder(item.hips)) missing.push("hips");
+    if (placeholder(item.waist)) missing.push("waist");
+    if (placeholder(item.height)) missing.push("height");
+    if (
+      brokenImage(item.avatar) ||
+      item.album?.some((photo) => brokenImage(photo.picture))
+    ) {
+      missing.push("image");
+    }
+    if (missing.length > 0) {
+      response.push(item.name);
+    }
+  }
+  return response.length !== 0 ? response : "* none *";
 }
 
 function debugVideos() {
@@ -92,4 +243,12 @@ function debugVideos() {
   return response;
 }
 
-export { debugDvds, debugIdols, debugVideos };
+export {
+  debugDvds,
+  debugIdols,
+  debugVideos,
+  debugIdolsLowPictures,
+  debugIdolsIncompleteInfo,
+  scanDvdPosters,
+  scanIdolImages,
+};

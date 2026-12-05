@@ -1,14 +1,14 @@
-import rin_natsuki_1 from "./rin-natsuki-1.jpeg";
-import rin_natsuki_2 from "./rin-natsuki-2.jpeg";
-import rin_natsuki_3 from "./rin-natsuki-3.jpeg";
-import rin_natsuki_4 from "./rin-natsuki-4.jpeg";
-import rin_natsuki_5 from "./rin-natsuki-5.jpeg";
-import rin_natsuki_6 from "./rin-natsuki-6.jpeg";
-import rin_natsuki_7 from "./rin-natsuki-7.jpeg";
-import rin_natsuki_8 from "./rin-natsuki-8.jpeg";
-import rin_natsuki_9 from "./rin-natsuki-9.jpeg";
-import rin_natsuki_10 from "./rin-natsuki-10.jpeg";
-import rin_natsuki_11 from "./rin-natsuki-11.jpeg";
+const rin_natsuki_1 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-1.jpg";
+const rin_natsuki_2 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-2.jpg";
+const rin_natsuki_3 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-3.jpg";
+const rin_natsuki_4 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-4.jpg";
+const rin_natsuki_5 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-5.jpg";
+const rin_natsuki_6 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-6.jpg";
+const rin_natsuki_7 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-7.jpg";
+const rin_natsuki_8 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-8.jpg";
+const rin_natsuki_9 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-9.jpg";
+const rin_natsuki_10 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-10.jpg";
+const rin_natsuki_11 = "/data/jav/idols/images/rin-natsuki/rin-natsuki-11.jpg";
 
 export {
   rin_natsuki_1,

@@ -8,6 +8,7 @@ import React, {
 import styled from "styled-components";
 
 import Input from "../../../components/UI/Input/Input";
+import { jsString } from "../../../helpers/js-literal";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 
 import {
@@ -24,15 +25,16 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
-import { ALL_DVDS_RELEASE_BY_PAGE } from "../../../services/jav/dvds.service";
+import { ALL_DVDS_RELEASE_BY_PAGE } from "../../../services/jav/dvds/main.service";
 import { ALL_VIDEOS_BY_PAGE } from "../../../services/jav/videos.service";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px 160px;
+  padding: 35px clamp(20px, 8vw, 160px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
@@ -61,6 +63,11 @@ const Row = styled.div`
   flex: 1;
   display: flex;
   margin: 0px -30px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    margin: 0;
+  }
 `;
 
 const Column = styled.div`
@@ -68,6 +75,11 @@ const Column = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0px 30px;
+
+  @media (max-width: 640px) {
+    margin: 0;
+    margin-bottom: 20px;
+  }
 `;
 
 const Content = styled.div`
@@ -102,7 +114,7 @@ const InputCustom = styled(Input)`
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? DarkBlue : LightBlue};
+    props.$disabled ? Grey : props.$active ? DarkBlue : LightBlue};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -110,12 +122,12 @@ const ButtonCopy = styled.div`
   color: ${White};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : LightBlue};
+      props.$disabled ? Grey : props.$active ? Green : LightBlue};
   }
 `;
 
@@ -129,19 +141,27 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-jav-video-data";
+
 function JAVVideoDataTool() {
-  const [code, setCode] = useState("");
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [code, setCode] = useState(cache.code ?? "");
   const [error, setError] = useState("");
-  const [xid, setXid] = useState("");
+  const [xid, setXid] = useState(cache.xid ?? "");
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ code, xid }));
+  }, [code, xid]);
 
   const result = useMemo(() => {
     if (!code && !xid) {
       return "";
     }
 
-    return `{ code: "${code}", xid: "${xid}" },`;
+    return `{ code: ${jsString(code)}, xid: ${jsString(xid)} },`;
   }, [code, xid]);
 
   useEffect(() => {
@@ -160,8 +180,8 @@ function JAVVideoDataTool() {
         noDvds
           ? "Code is not exist"
           : hasVideos
-          ? "Code is exist"
-          : "Code is valid"
+            ? "Code is exist"
+            : "Code is valid",
       );
     } else {
       setError("");
@@ -181,6 +201,7 @@ function JAVVideoDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -189,7 +210,7 @@ function JAVVideoDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -224,17 +245,18 @@ function JAVVideoDataTool() {
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setCode("");
               setXid("");
             }}

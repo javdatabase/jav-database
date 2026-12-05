@@ -1,15 +1,15 @@
 import React, {
   Fragment,
+  forwardRef,
   useState,
   useMemo,
   useEffect,
   useCallback,
 } from "react";
-import { get, chunk } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Grid } from "react-virtualized";
-import ElementResizeEvent from "element-resize-event";
+import { VirtuosoGrid } from "react-virtuoso";
+import { useDebouncedCallback } from "use-debounce";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import ModelStyles from "../../../helpers/model-styles";
@@ -25,278 +25,252 @@ import IdolDetail from "../../../components/Idols/IdolDetail";
 import {
   Pink,
   Orange,
-  White,
   DarkPurple,
   LightPurple,
   DarkBlue,
   LightBlue,
   Grey,
 } from "../../../themes/colors";
-import { Regular } from "../../../themes/font";
-import { center, fadeIn } from "../../../themes/styled";
-
-const FilterIdolsContainer = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-bottom: solid 3px ${Pink};
-  box-sizing: border-box;
-`;
-
-const RowFilter = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  min-height: 80px;
-  padding: 20px;
-  box-sizing: border-box;
-`;
+import {
+  IdolStarGrid as IdolGrid,
+  GridItem as IdolItem,
+  PaginationContainer,
+  NotFoundMessage as NotFound,
+  FilterContainer as Container,
+  MobileFilterBar,
+  FilterToggleButton,
+  FilterColumnPanel as FilterIdolsContainer,
+  RowFilter,
+  SortBar,
+  SortLabel,
+  SortChip,
+  FilterResult as ResultBar,
+  FilterResultPositioned as Result,
+} from "../../../themes/components";
 
 const SelectCustom = styled(Select)`
-  width: 300px;
+  width: min(300px, 80vw);
 `;
 
 const CheckboxGroup = styled.div`
   display: flex;
 `;
 
-const Result = styled.div`
-  position: absolute;
-  top: 50%;
-  right: 30px;
-  transform: translateY(-50%);
-  color: ${White};
-  font-size: ${Regular};
+const SORT_FIELDS = [
+  { field: "name", label: "Name" },
+  { field: "age", label: "Age" },
+  { field: "height", label: "Height" },
+  { field: "breast", label: "Breast" },
+  { field: "hips", label: "Hips" },
+  { field: "idIdol", label: "Newest", activeLabels: { asc: "Oldest", desc: "Newest" } },
+];
+
+const IdolListWrapper = styled(IdolGrid)`
+  padding-top: 0;
+  padding-bottom: 0;
 `;
 
-const Container = styled.div`
-  position: relative;
-  width: 100%;
-  height: calc(100vh - 100px - ${(props) => props.filterHeight}px);
-  overflow: auto;
-  box-sizing: border-box;
+const IdolListComp = forwardRef(({ style, children }, ref) => (
+  <IdolListWrapper ref={ref} style={style}>{children}</IdolListWrapper>
+));
 
-  &::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
+const IdolItemComp = ({ children, context, ...props }) => <IdolItem {...props}>{children}</IdolItem>;
+const IdolGridHeader = () => <div style={{ height: 30 }} />;
+const IdolGridFooter = () => <div style={{ height: 30 }} />;
 
-  &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Orange}, ${Pink});
-    border-radius: 10px;
-  }
-`;
-
-const IdolContainer = styled.div`
-  ${center};
-  padding: 30px 0px;
-`;
-
-const IdolItem = styled.div`
-  ${center};
-  width: 82%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
-`;
-
-const NotFound = styled.div`
-  width: 100%;
-  height: 200px;
-  color: ${White};
-  ${center};
-  font-style: italic;
-`;
+const idolGridComponents = {
+  List: IdolListComp,
+  Item: IdolItemComp,
+  Header: IdolGridHeader,
+  Footer: IdolGridFooter,
+};
 
 function Idols() {
   const navigate = useNavigate();
   const location = useLocation();
   const [filterHeight, setFilterHeight] = useState(160);
+  const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+  const [scrollParent, setScrollParent] = useState(null);
+  const [localName, setLocalName] = useState(location.state?.name ?? "");
+  const [localHeight, setLocalHeight] = useState(location.state?.height ?? "");
+  const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
+  const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
+
+  useEffect(() => {
+    setLocalName(location.state?.name ?? "");
+    setLocalHeight(location.state?.height ?? "");
+    setLocalBreast(location.state?.breast ?? "");
+    setLocalHips(location.state?.hips ?? "");
+  }, [location.state?.name, location.state?.height, location.state?.breast, location.state?.hips]);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const idols = useMemo(() => {
     setShow(false);
     const state = location.state;
-    const result = ALL_IDOLS_BY_PAGE(
-      get(state, "name", ""),
-      get(state, "cup", null),
-      get(state, "styles", null),
-      get(state, "best", false),
-      get(state, "uncensored", false),
-      get(state, "working", true),
-      get(state, "height", ""),
-      get(state, "breast", ""),
-      get(state, "hips", ""),
-      get(state, "normal", false),
-      get(state, "censored", false),
-      get(state, "retired", false),
-      get(state, "page", 1),
+    return ALL_IDOLS_BY_PAGE(
+      state?.name ?? "",
+      state?.cup ?? null,
+      state?.styles ?? null,
+      state?.best ?? false,
+      state?.uncensored ?? false,
+      state?.working ?? true,
+      state?.height ?? "",
+      state?.breast ?? "",
+      state?.hips ?? "",
+      state?.normal ?? false,
+      state?.censored ?? false,
+      state?.retired ?? false,
+      state?.sort ?? "idIdol_desc",
+      state?.page ?? 1,
       30
     );
-    return result;
   }, [location.state]);
-
-  const gridIdols = useMemo(() => {
-    return chunk(idols.data, 5);
-  }, [idols]);
-
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-idols");
-    setFilterHeight(element.clientHeight);
-  }, []);
 
   useEffect(() => {
     const element = document.getElementById("filter-idols");
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleChangeName = useCallback(
-    (name) => {
-      const state = { ...location.state, name: name, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
+  const debouncedName = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, name: value, page: 1 } });
+  }, 300);
+
+  const debouncedHeight = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, height: value, page: 1 } });
+  }, 300);
+
+  const debouncedBreast = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, breast: value, page: 1 } });
+  }, 300);
+
+  const debouncedHips = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, hips: value, page: 1 } });
+  }, 300);
 
   const handleChangeCup = useCallback(
     (cup) => {
-      const state = { ...location.state, cup: cup, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, cup, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangeStyles = useCallback(
     (styles) => {
-      const state = { ...location.state, styles: styles, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, styles, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangeBest = useCallback(() => {
-    const state = {
-      ...location.state,
-      best: !get(location.state, "best", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, best: !(location.state?.best ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeUncensored = useCallback(() => {
-    const state = {
-      ...location.state,
-      uncensored: !get(location.state, "uncensored", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, uncensored: !(location.state?.uncensored ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeWorking = useCallback(() => {
-    const state = {
-      ...location.state,
-      working: !get(location.state, "working", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, working: !(location.state?.working ?? true), page: 1 },
+    });
   }, [navigate, location]);
 
-  const handleChangeHeight = useCallback(
-    (height) => {
-      const state = { ...location.state, height: height, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeBreast = useCallback(
-    (breast) => {
-      const state = { ...location.state, breast: breast, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHips = useCallback(
-    (hips) => {
-      const state = { ...location.state, hips: hips, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
   const handleChangeNormal = useCallback(() => {
-    const state = {
-      ...location.state,
-      normal: !get(location.state, "normal", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, normal: !(location.state?.normal ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeCensored = useCallback(() => {
-    const state = {
-      ...location.state,
-      censored: !get(location.state, "censored", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, censored: !(location.state?.censored ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangeRetired = useCallback(() => {
-    const state = {
-      ...location.state,
-      retired: !get(location.state, "retired", false),
-      page: 1,
-    };
-    navigate(location.pathname, { state });
+    navigate(location.pathname, {
+      state: { ...location.state, retired: !(location.state?.retired ?? false), page: 1 },
+    });
   }, [navigate, location]);
 
   const handleChangePage = useCallback(
     (page) => {
-      const state = {
-        ...location.state,
-        page: page,
-      };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, page } });
+    },
+    [navigate, location]
+  );
+
+  const [sortField, sortOrder] = (location.state?.sort ?? "idIdol_desc").split("_");
+
+  const handleChangeSort = useCallback(
+    (field) => {
+      const [currentField, currentOrder] = (location.state?.sort ?? "idIdol_desc").split("_");
+      const nextOrder = currentField === field && currentOrder === "asc" ? "desc" : "asc";
+      navigate(location.pathname, {
+        state: { ...location.state, sort: `${field}_${nextOrder}`, page: 1 },
+      });
     },
     [navigate, location]
   );
 
   const toggleModal = useCallback(() => {
-    setShow(!show);
-  }, [show]);
+    setShow((prev) => !prev);
+  }, []);
 
   const handleChangeData = useCallback(
     (value) => {
-      if (value) {
-        setData(value);
-      } else {
-        setData(null);
-      }
+      setData(value || null);
       toggleModal();
     },
     [toggleModal]
   );
 
+  const idolItemContent = useCallback(
+    (index) => {
+      const idol = idols.data[index];
+      return (
+        <IdolCard
+          data={idol}
+          click={() => handleChangeData(idol)}
+          sortField={sortField}
+        />
+      );
+    },
+    [idols.data, handleChangeData, sortField]
+  );
+
   return (
     <Fragment>
-      <FilterIdolsContainer id={"filter-idols"}>
+      <MobileFilterBar $borderColor={Pink}>
+        <FilterToggleButton $fromColor={Pink} $toColor={Orange} onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <ResultBar>
+          ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
+        </ResultBar>
+      </MobileFilterBar>
+      <FilterIdolsContainer id={"filter-idols"} $borderColor={Pink} $showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={get(location.state, "name", "")}
-            onChange={(e) => handleChangeName(e.target.value)}
+            value={localName}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalName(v);
+              debouncedName(v);
+            }}
           />
           <SelectCustom
             isMulti={true}
@@ -306,8 +280,10 @@ function Idols() {
               color: sizeCup(item),
             }))}
             placeholder={"Select size cup..."}
-            value={get(location.state, "cup", null)}
-            onChange={(value) => handleChangeCup(value)}
+            value={location.state?.cup ?? null}
+            onChange={handleChangeCup}
+            menuPosition="fixed"
+            menuPortalTarget={document.body}
           />
           <SelectCustom
             isMulti={true}
@@ -317,13 +293,15 @@ function Idols() {
               color: modelStyle(item),
             }))}
             placeholder={"Select model styles..."}
-            value={get(location.state, "styles", null)}
-            onChange={(value) => handleChangeStyles(value)}
+            value={location.state?.styles ?? null}
+            onChange={handleChangeStyles}
+            menuPosition="fixed"
+            menuPortalTarget={document.body}
           />
           <CheckboxGroup>
             <Checkbox
               label={"The Best"}
-              value={get(location.state, "best", false)}
+              value={location.state?.best ?? false}
               onChange={handleChangeBest}
               customColor={`linear-gradient(to right, ${LightPurple}, ${DarkPurple})`}
             />
@@ -331,7 +309,7 @@ function Idols() {
           <CheckboxGroup>
             <Checkbox
               label={"Uncensored"}
-              value={get(location.state, "uncensored", false)}
+              value={location.state?.uncensored ?? false}
               onChange={handleChangeUncensored}
               customColor={`linear-gradient(to right, ${DarkBlue}, ${LightBlue})`}
             />
@@ -339,7 +317,7 @@ function Idols() {
           <CheckboxGroup>
             <Checkbox
               label={"Working"}
-              value={get(location.state, "working", true)}
+              value={location.state?.working ?? true}
               onChange={handleChangeWorking}
             />
           </CheckboxGroup>
@@ -348,95 +326,96 @@ function Idols() {
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={get(location.state, "height", "")}
-            onChange={(e) => handleChangeHeight(e.target.value)}
+            value={localHeight}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHeight(v);
+              debouncedHeight(v);
+            }}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={get(location.state, "breast", "")}
-            onChange={(e) => handleChangeBreast(e.target.value)}
+            value={localBreast}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalBreast(v);
+              debouncedBreast(v);
+            }}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={get(location.state, "hips", "")}
-            onChange={(e) => handleChangeHips(e.target.value)}
+            value={localHips}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHips(v);
+              debouncedHips(v);
+            }}
           />
           <CheckboxGroup>
             <Checkbox
               label={"Normal"}
-              value={get(location.state, "normal", false)}
+              value={location.state?.normal ?? false}
               onChange={handleChangeNormal}
             />
           </CheckboxGroup>
           <CheckboxGroup>
             <Checkbox
               label={"Censored"}
-              value={get(location.state, "censored", false)}
+              value={location.state?.censored ?? false}
               onChange={handleChangeCensored}
             />
           </CheckboxGroup>
           <CheckboxGroup>
             <Checkbox
               label={"Retired"}
-              value={get(location.state, "retired", false)}
+              value={location.state?.retired ?? false}
               onChange={handleChangeRetired}
               customColor={Grey}
             />
           </CheckboxGroup>
+          <Result>
+            ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
+          </Result>
         </RowFilter>
-        <Result>
-          ( {idols.size + ` ${idols.size > 1 ? "results" : "result"}`} )
-        </Result>
+        <SortBar $borderColor={Pink}>
+          <SortLabel>Sort by</SortLabel>
+          {SORT_FIELDS.map(({ field, label, activeLabels }) => (
+            <SortChip
+              key={field}
+              $active={sortField === field}
+              $fromColor={Pink}
+              $toColor={Orange}
+              onClick={() => handleChangeSort(field)}
+            >
+              {sortField === field && activeLabels ? activeLabels[sortOrder] : label}
+              {sortField === field ? (sortOrder === "asc" ? " ↑" : " ↓") : ""}
+            </SortChip>
+          ))}
+        </SortBar>
       </FilterIdolsContainer>
-      <Container filterHeight={filterHeight}>
+      <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Orange} $toColor={Pink}>
         {idols.size === 0 ? (
           <NotFound>Not Found</NotFound>
-        ) : (
-          <IdolContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={5}
-              rowCount={gridIdols.length}
-              columnWidth={(window.innerWidth - 20) / 5}
-              rowHeight={520}
-              width={window.innerWidth - 20}
-              height={520 * gridIdols.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridIdols?.[rowIndex][columnIndex] && (
-                    <IdolItem>
-                      <IdolCard
-                        data={gridIdols[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridIdols[rowIndex][columnIndex])
-                        }
-                      />
-                    </IdolItem>
-                  )}
-                </div>
-              )}
-            />
-          </IdolContainer>
-        )}
-        <PaginationContainer>
-          <Pagination
-            count={idols.size}
-            page={get(location.state, "page", 1)}
-            size={30}
-            handleChangePage={handleChangePage}
+        ) : scrollParent ? (
+          <VirtuosoGrid
+            customScrollParent={scrollParent}
+            overscan={300}
+            totalCount={idols.data.length}
+            components={idolGridComponents}
+            itemContent={idolItemContent}
           />
-        </PaginationContainer>
+        ) : null}
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={idols.size}
+          page={location.state?.page ?? 1}
+          size={30}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <IdolDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

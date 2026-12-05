@@ -1045,6 +1045,121 @@ const File1 = [
       },
     ],
   },
+  {
+    idStar: "ups021",
+    avatar: "https://pbs.twimg.com/media/GDjb6j9X0AAOTTQ.jpg:large",
+    name: "Anny Walker",
+    born: "02/01/2002",
+    height: "165 cm",
+    breast: "33 in",
+    cup: "C-Cup",
+    waist: "24 in",
+    hips: "34 in",
+    album: [
+      { picture: "https://pbs.twimg.com/media/F3U71vpXQAA981W.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/FP5yR3gWYAkMFij.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GItHU_bXYAAUO9e.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GBk_3v4WYAAqWDo.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/F0dQY9KWICA3rNd.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/Fp_8kenaMAED-tW.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GEDQSFxXkAA-3ks.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GEoQfO8XoAEjW4_.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/GmZ9Ah9XUAAX5A-.jpg:large" },
+      { picture: "https://pbs.twimg.com/media/FMXy8a5XIAYQcsG.jpg:large" },
+    ],
+  },
+  {
+    idStar: "ups022",
+    avatar:
+      "https://cdni.pornpics.com/1280/7/844/45743546/45743546_030_1192.jpg",
+    name: "Angelique Lapiedra",
+    born: "10/06/2002",
+    height: "175 cm",
+    breast: "34 in",
+    cup: "B-Cup",
+    waist: "25 in",
+    hips: "35 in",
+    album: [
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/687/93934096/93934096_026_53f9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/637/62240462/62240462_012_d8d0.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/684/88165015/88165015_054_d64f.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/388/32899544/32899544_007_51b9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/394/24099994/24099994_002_8070.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/688/64802944/64802944_060_e02f.jpg",
+      },
+    ],
+  },
+  {
+    idStar: "ups023",
+    avatar:
+      "https://cdni.pornpics.com/1280/1/394/62340563/62340563_008_8814.jpg",
+    name: "Vixi Rafi",
+    born: "22/06/2006",
+    height: "172 cm",
+    breast: "35 in",
+    cup: "A-Cup",
+    waist: "25 in",
+    hips: "36 in",
+    album: [
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/397/38584571/38584571_007_b8f9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/811/62109362/62109362_035_0ddc.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/795/52115193/52115193_042_d7ff.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/389/17374760/17374760_010_d402.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/745/94963403/94963403_052_df8d.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/395/62146013/62146013_006_a7c1.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/389/97029558/97029558_010_a5e9.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/7/772/52093192/52093192_090_3b27.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/393/99129061/99129061_005_9f23.jpg",
+      },
+      {
+        picture:
+          "https://cdni.pornpics.com/1280/1/388/56563509/56563509_009_02b1.jpg",
+      },
+    ],
+  },
 ];
 
 export default File1;

@@ -5,11 +5,8 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get, chunk } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Grid } from "react-virtualized";
-import ElementResizeEvent from "element-resize-event";
 
 import ShortIdols from "../../../helpers/short-idols";
 import { getIdolRank } from "../../../services/jav/common.service";
@@ -20,116 +17,55 @@ import Pagination from "../../../components/UI/Pagination/Pagination";
 import DvdCard from "../../../components/Dvds/DvdCard";
 import DvdDetail from "../../../components/Dvds/DvdDetail";
 
+import { Pink, Orange, Red, Yellow, LightBlue } from "../../../themes/colors";
 import {
-  Pink,
-  Orange,
-  White,
-  Red,
-  Yellow,
-  LightBlue,
-} from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
-import { Regular } from "../../../themes/font";
-
-const FilterDvdContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 80px;
-  padding: 20px;
-  border-bottom: solid 3px ${Pink};
-  box-sizing: border-box;
-`;
+  DvdGrid,
+  DvdItem,
+  PaginationContainer,
+  NotFoundMessage as NotFound,
+  FilterContainer as Container,
+  MobileFilterBar,
+  FilterToggleButton,
+  FilterRowPanel as FilterDvdContainer,
+  FilterResult as Result,
+  FilterResultDesktop as ResultDesktop,
+} from "../../../themes/components";
 
 const SelectCustom = styled(Select)`
-  width: 300px;
-  margin-left: 30px;
+  width: min(300px, 80vw);
 `;
 
-const Result = styled.div`
-  align-self: center;
-  color: ${White};
-  font-size: ${Regular};
-`;
-
-const Container = styled.div`
-  position: relative;
-  width: 100%;
-  height: calc(100vh - 100px - ${(props) => props.filterHeight}px);
-  overflow: auto;
-  box-sizing: border-box;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Orange}, ${Pink});
-    border-radius: 10px;
-  }
-`;
-
-const DvdContainer = styled.div`
-  ${center}
-  padding: 30px 10px;
-`;
-
-const DvdItem = styled.div`
-  ${center}
-  width: 88%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
-`;
-
-const NotFound = styled.div`
-  width: 100%;
-  height: 200px;
-  color: ${White};
-  ${center};
-  font-style: italic;
-`;
 
 function Videos() {
   const navigate = useNavigate();
   const location = useLocation();
   const [filterHeight, setFilterHeight] = useState(80);
+  const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const dvds = useMemo(() => {
     const state = location.state;
     const result = ALL_VIDEOS_BY_PAGE(
-      get(state, "code", ""),
-      get(state, "idols", null),
-      get(state, "page", 1),
+      state?.code ?? "",
+      state?.idols ?? null,
+      state?.page ?? 1,
       60
     );
     return result;
   }, [location.state]);
 
-  const gridDvds = useMemo(() => {
-    return chunk(dvds.data, 6);
-  }, [dvds]);
-
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-dvds");
-    setFilterHeight(element.clientHeight);
-  }, []);
-
   useEffect(() => {
     const element = document.getElementById("filter-dvds");
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChangeCode = useCallback(
     (code) => {
@@ -173,11 +109,19 @@ function Videos() {
 
   return (
     <Fragment>
-      <FilterDvdContainer id={"filter-dvds"}>
-        <div style={{ display: "flex" }}>
+      <MobileFilterBar $borderColor={Pink}>
+        <FilterToggleButton $fromColor={Pink} $toColor={Orange} onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <Result>
+          ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
+        </Result>
+      </MobileFilterBar>
+      <FilterDvdContainer id={"filter-dvds"} $showFilter={showFilter}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           <Input
             placeholder={"Search code..."}
-            value={get(location.state, "code", "")}
+            value={location.state?.code ?? ""}
             onChange={(e) => handleChangeCode(e.target.value)}
           />
           <SelectCustom
@@ -193,61 +137,38 @@ function Videos() {
                   : [Pink, Orange],
             }))}
             placeholder={"Select idols..."}
-            value={get(location.state, "idols", null)}
+            value={location.state?.idols ?? null}
             onChange={(value) => handleChangeIdols(value)}
           />
         </div>
-        <Result>
+        <ResultDesktop>
           ( {dvds.size + ` ${dvds.size > 1 ? "results" : "result"}`} )
-        </Result>
+        </ResultDesktop>
       </FilterDvdContainer>
-      <Container filterHeight={filterHeight}>
+      <Container $filterHeight={filterHeight} $fromColor={Orange} $toColor={Pink}>
         {dvds.size === 0 ? (
           <NotFound>Not Found</NotFound>
         ) : (
-          <DvdContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={6}
-              rowCount={gridDvds.length}
-              columnWidth={(window.innerWidth - 20) / 6}
-              rowHeight={228}
-              width={window.innerWidth - 20}
-              height={228 * gridDvds.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridDvds?.[rowIndex][columnIndex] && (
-                    <DvdItem>
-                      <DvdCard
-                        data={gridDvds[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridDvds[rowIndex][columnIndex])
-                        }
-                      />
-                    </DvdItem>
-                  )}
-                </div>
-              )}
-            />
-          </DvdContainer>
+          <DvdGrid>
+            {dvds.data.map((dvd) => (
+              <DvdItem key={dvd.code}>
+                <DvdCard
+                  data={dvd}
+                  click={() => handleChangeData(dvd)}
+                />
+              </DvdItem>
+            ))}
+          </DvdGrid>
         )}
-        <PaginationContainer>
-          <Pagination
-            count={dvds.size}
-            page={get(location.state, "page", 1)}
-            size={60}
-            handleChangePage={handleChangePage}
-          />
-        </PaginationContainer>
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={dvds.size}
+          page={location.state?.page ?? 1}
+          size={60}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <DvdDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

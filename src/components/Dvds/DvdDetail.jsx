@@ -8,7 +8,6 @@ import React, {
   useCallback,
 } from "react";
 import { createPortal } from "react-dom";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -37,33 +36,55 @@ import { Large, XXLarge } from "../../themes/font";
 
 const Container = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  ${center}
-  display: ${(props) => (props.show ? "flex" : "none")};
+  display: ${(props) => (props.$show ? "flex" : "none")};
+  flex-direction: row;
+  align-items: flex-start;
   padding: 10px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+  }
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   animation: ${fadeIn} 0.3s ease-in-out;
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 36vw;
-  height: 24vw;
+  width: clamp(200px, 36vw, 520px);
+  aspect-ratio: 3 / 2;
+  height: auto;
+
+  @media (max-width: 600px) {
+    width: min(75vw, 400px);
+  }
 `;
 
 const DetailContainer = styled.div`
-  width: 36vw;
-  height: calc(24vw + 6px);
+  width: clamp(200px, 36vw, 520px);
+  min-height: clamp(134px, calc(24vw + 6px), 346px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+  gap: 10px;
+
+  @media (max-width: 600px) {
+    width: 100%;
+    min-height: auto;
+    padding: 10px 5px;
+  }
 `;
 
 const CodeDvd = styled.div`
@@ -99,9 +120,9 @@ const TagIdol = styled(IdolTag)`
   border: solid 2px ${Black};
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -144,11 +165,7 @@ function DvdDetail({ show, toggleModal, data }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(
-      VIDEO_CONTENT(get(data, "code", "")),
-      "xid",
-      "",
-    )}`;
+    return `https://vlxx.net/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   const controlModal = useCallback(
@@ -177,13 +194,13 @@ function DvdDetail({ show, toggleModal, data }) {
   }, [show, controlModal]);
 
   const copyToClipboard = useCallback(() => {
-    if (get(data, "code", "") && !copied) {
+    if ((data?.code ?? "") && !copied) {
       const textarea = document.createElement("textarea");
       textarea.style.position = "fixed";
       textarea.style.left = "0";
       textarea.style.top = "0";
       textarea.style.opacity = "0";
-      textarea.value = get(data, "code", "");
+      textarea.value = data?.code ?? "";
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
@@ -202,11 +219,8 @@ function DvdDetail({ show, toggleModal, data }) {
   return createPortal(
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
-      <Container
-        show={show}
-        uncensored={get(data, "type", "") === "Uncensored"}
-      >
-        <PosterDvd src={get(data, "poster", null)} />
+      <Container $show={show} $uncensored={(data?.type ?? "") === "Uncensored"}>
+        <PosterDvd src={data?.poster ?? null} />
         <DetailContainer>
           <div
             style={{
@@ -217,14 +231,14 @@ function DvdDetail({ show, toggleModal, data }) {
             }}
           >
             <CodeDvd onClick={copyToClipboard}>
-              {get(data, "code", "")}
+              {data?.code ?? ""}
               <ButtonImage
                 src={copied ? ClipboardGreenIcon : ClipboardGreyIcon}
               />
             </CodeDvd>
-            {checkVideo(get(data, "code", null)) && (
+            {checkVideo(data?.code ?? null) && (
               <Fragment>
-                <VideoButtonLink to={`/jav/video/${get(data, "code", "")}`}>
+                <VideoButtonLink to={`/jav/video/${data?.code ?? ""}`}>
                   <Dot />
                 </VideoButtonLink>
                 <WebVideoButtonLink
@@ -237,9 +251,9 @@ function DvdDetail({ show, toggleModal, data }) {
               </Fragment>
             )}
           </div>
-          <Title>{get(data, "title", "")}</Title>
+          <Title>{data?.title ?? ""}</Title>
           <IdolsContainer>
-            {get(data, "idols", []).map((item) =>
+            {(data?.idols ?? []).map((item) =>
               item.idIdol === "jai000" ? (
                 <TagIdol
                   key={item.idIdol}
@@ -254,8 +268,8 @@ function DvdDetail({ show, toggleModal, data }) {
                 >
                   <TagIdol
                     key={item.idIdol}
-                    queen={getIdolRank(item.idIdol) === 1}
-                    runnerUp={getIdolRank(item.idIdol) === 2}
+                    $queen={getIdolRank(item.idIdol) === 1}
+                    $runnerUp={getIdolRank(item.idIdol) === 2}
                     name={item.name}
                   />
                 </Link>

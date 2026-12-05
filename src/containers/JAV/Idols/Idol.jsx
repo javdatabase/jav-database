@@ -1,9 +1,8 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get, chunk } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Grid } from "react-virtualized";
 
+import { BonusRatio } from "../../../helpers/earning-values";
 import { priceCurrency } from "../../../helpers/render-price";
 import {
   checkBestIdol,
@@ -42,12 +41,18 @@ import { Large, XLarge, XXLarge } from "../../../themes/font";
 const Container = styled.div`
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   overflow: auto;
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
+
+  @media (max-width: 640px) {
+    display: block;
+    padding: 8px 4px;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -63,9 +68,14 @@ const Container = styled.div`
 
 const ProfileContainer = styled.div`
   flex: 1;
+  min-width: 280px;
   display: flex;
   flex-direction: column;
-  margin: 20px;
+  margin: clamp(8px, 2vw, 20px);
+
+  @media (max-width: 640px) {
+    margin: 4px 0;
+  }
 `;
 
 const InformationContainer = styled.div`
@@ -76,11 +86,12 @@ const InformationContainer = styled.div`
 const AvatarContainer = styled.div`
   position: relative;
   ${center}
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   border-radius: 18px;
   border: solid 5px transparent;
   overflow: hidden;
+  flex-shrink: 0;
   transition: border 0.3s ease-in-out;
 
   &:hover {
@@ -104,8 +115,8 @@ const BadgeIdol = styled(Link)`
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   object-fit: cover;
 `;
 
@@ -113,34 +124,37 @@ const RankIdol = styled.div`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 18vw;
+  width: 100%;
   height: 50px;
   border-radius: 0px 0px 12px 12px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+      : props.$runnerUp
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
   font-size: ${XLarge};
 `;
 
 const Information = styled.div`
+  flex: 1;
+  min-width: 0;
   margin-left: 10px;
   color: ${White};
   font-size: ${Large};
-  line-height: 35px;
+  line-height: clamp(24px, 3.5vh, 35px);
+  overflow: hidden;
 `;
 
 const NameIdol = styled.div`
   font-size: ${XXLarge};
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+      : props.$runnerUp
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 `;
@@ -149,14 +163,18 @@ const PointsIdol = styled.div`
   ${center}
   width: 150px;
   margin-top: 10px;
-  margin-bottom: 50px;
+  margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
+
+  @media (max-width: 640px) {
+    margin-bottom: 8px;
+  }
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right, ${Orange}, ${Pink})`};
+      : props.$runnerUp
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`};
   color: ${Black};
   font-size: ${XLarge};
 `;
@@ -168,12 +186,21 @@ const StylesIdolContainer = styled.div`
 
 const ProductContainer = styled(ProfileContainer)`
   align-items: center;
+
+  @media (max-width: 640px) {
+    align-items: stretch;
+  }
 `;
 
 const TabContent = styled.div`
-  max-height: calc(100vh - 204px);
+  max-height: calc(var(--full-h) - 204px);
   margin-top: 5px;
   overflow: auto;
+
+  @media (max-width: 640px) {
+    max-height: none;
+    overflow: visible;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -189,8 +216,22 @@ const TabContent = styled.div`
 
 const TabContainer = styled.div`
   position: relative;
-  ${center};
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    ${(props) =>
+      props.$dvd ? "clamp(80px, 12vw, 180px)" : "clamp(120px, 18vw, 260px)"}
+  );
+  justify-content: center;
+  align-content: flex-start;
+  gap: clamp(20px, 2.5vw, 26px) clamp(8px, 1.5vw, 16px);
   padding: 15px 0px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 0;
+    gap: 8px;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -207,16 +248,22 @@ const DvdItem = styled.div`
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 12vw;
-  height: 8vw;
+  width: clamp(80px, 12vw, 180px);
+  height: clamp(53px, 8vw, 120px);
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
 `;
 
 const CodeDvd = styled.div`
   margin-top: 5px;
   font-size: ${Large};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -225,7 +272,7 @@ const CodeDvd = styled.div`
 
 const PictureBorder = styled.div`
   ${center}
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   padding: 0px;
   border-radius: 12px;
   border: solid 5px transparent;
@@ -240,16 +287,26 @@ const PictureBorder = styled.div`
 `;
 
 const Picture = styled(Image)`
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   object-fit: cover;
 `;
 
 const EarningContainer = styled.div`
   position: absolute;
-  left: 50px;
-  bottom: 100px;
+  left: clamp(15px, 3vw, 50px);
+  bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
+  margin-bottom: 0px;
+
+  @media (max-width: 640px) {
+    position: static;
+    width: 100%;
+    padding: 8px 4px;
+    box-sizing: border-box;
+    margin-top: 8px;
+    margin-bottom: 80px;
+  }
 `;
 
 const PriceIdol = styled.div`
@@ -286,31 +343,23 @@ function Idol() {
   }, [id, sort]);
 
   const listImages = useMemo(() => {
-    return [get(data, "avatar", "")].concat(
-      get(data, "album", []).map((item) => item.picture)
+    return [data?.avatar ?? ""].concat(
+      (data?.album ?? []).map((item) => item.picture),
     );
-  }, [data]);
-
-  const gridImages = useMemo(() => {
-    return chunk(get(data, "album", []), 2);
-  }, [data]);
-
-  const gridDvds = useMemo(() => {
-    return chunk(get(data, "dvds", []), 3);
   }, [data]);
 
   const earnings = useMemo(() => {
-    const uncensored = get(data, "dvds", []).filter(
-      (item) => item.type === "Uncensored"
+    const uncensored = (data?.dvds ?? []).filter(
+      (item) => item.type === "Uncensored",
     );
     return getEarningIdol(
       id,
-      get(data, "rank", 1000000),
-      get(data, "points", 0),
-      get(data, "styles", []),
+      data?.rank ?? 1000000,
+      data?.points ?? 0,
+      data?.styles ?? [],
       uncensored.length,
-      checkBestIdol(get(data, "idIdol", "")),
-      get(data, "dvds", []).filter((item) => checkVideo(item.code)).length
+      checkBestIdol(data?.idIdol ?? ""),
+      (data?.dvds ?? []).filter((item) => checkVideo(item.code)).length,
     );
   }, [id, data]);
 
@@ -319,7 +368,7 @@ function Idol() {
   }, [earnings]);
 
   const bonus = useMemo(() => {
-    return getBonusEarnings(id) * 4;
+    return getBonusEarnings(id) * BonusRatio;
   }, [id]);
 
   const total = useMemo(() => {
@@ -332,8 +381,8 @@ function Idol() {
 
   const tabs = useMemo(() => {
     return [
-      `Pictures (${get(data, "album.length", 0)})`,
-      `Dvds (${get(data, "dvds.length", 0)})`,
+      `Pictures (${data?.album?.length ?? 0})`,
+      `Dvds (${data?.dvds?.length ?? 0})`,
     ];
   }, [data]);
 
@@ -354,7 +403,7 @@ function Idol() {
       }
       toggleModalDvd();
     },
-    [toggleModalDvd]
+    [toggleModalDvd],
   );
 
   const toggleModalPicture = useCallback(() => {
@@ -374,7 +423,7 @@ function Idol() {
       }
       toggleModalPicture();
     },
-    [toggleModalPicture]
+    [toggleModalPicture],
   );
 
   const handleChangeSort = useCallback(() => {
@@ -382,45 +431,19 @@ function Idol() {
   }, []);
 
   const renderTabContent = useCallback(() => {
-    const tabWidth = window.innerWidth / 2 - 110;
     switch (tab) {
       case 0:
         return (
           <TabContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={2}
-              rowCount={gridImages.length}
-              columnWidth={tabWidth / 2}
-              rowHeight={425}
-              width={tabWidth}
-              height={425 * gridImages.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridImages?.[rowIndex][columnIndex] && (
-                    <PictureBorder>
-                      <Picture
-                        src={gridImages[rowIndex][columnIndex].picture}
-                        onClick={() =>
-                          handleModalPicture(
-                            gridImages[rowIndex][columnIndex].picture
-                          )
-                        }
-                        alt={""}
-                      />
-                    </PictureBorder>
-                  )}
-                </div>
-              )}
-            />
+            {(data?.album ?? []).map((item) => (
+              <PictureBorder key={item.picture}>
+                <Picture
+                  src={item.picture}
+                  onClick={() => handleModalPicture(item.picture)}
+                  alt={""}
+                />
+              </PictureBorder>
+            ))}
           </TabContainer>
         );
 
@@ -443,51 +466,15 @@ function Idol() {
                 onChange={handleChangeSort}
               />
             </div>
-            <TabContainer>
-              <Grid
-                style={{ overflow: "visible" }}
-                containerStyle={{ overflow: "visible" }}
-                columnCount={3}
-                rowCount={gridDvds.length}
-                columnWidth={tabWidth / 3}
-                rowHeight={180}
-                width={tabWidth}
-                height={180 * gridDvds.length}
-                cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                  <div
-                    key={key}
-                    style={{
-                      ...style,
-                      display: "flex",
-                      justifyContent: "center",
-                      width: tabWidth / 3,
-                      height: 180,
-                      left: columnIndex * (tabWidth / 3),
-                      top: rowIndex * 180,
-                    }}
-                  >
-                    {!!gridDvds?.[rowIndex][columnIndex] && (
-                      <DvdItem
-                        onClick={() =>
-                          handleChangeDvd(gridDvds[rowIndex][columnIndex])
-                        }
-                      >
-                        <PosterDvd
-                          src={gridDvds[rowIndex][columnIndex].poster}
-                        />
-                        <CodeDvd
-                          uncensored={
-                            gridDvds[rowIndex][columnIndex].type ===
-                            "Uncensored"
-                          }
-                        >
-                          {gridDvds[rowIndex][columnIndex].code}
-                        </CodeDvd>
-                      </DvdItem>
-                    )}
-                  </div>
-                )}
-              />
+            <TabContainer $dvd>
+              {(data?.dvds ?? []).map((dvd) => (
+                <DvdItem key={dvd.code} onClick={() => handleChangeDvd(dvd)}>
+                  <PosterDvd src={dvd.poster} />
+                  <CodeDvd $uncensored={dvd.type === "Uncensored"}>
+                    {dvd.code}
+                  </CodeDvd>
+                </DvdItem>
+              ))}
             </TabContainer>
           </>
         );
@@ -495,15 +482,7 @@ function Idol() {
       default:
         return null;
     }
-  }, [
-    tab,
-    sort,
-    gridImages,
-    gridDvds,
-    handleModalPicture,
-    handleChangeDvd,
-    handleChangeSort,
-  ]);
+  }, [tab, sort, data, handleModalPicture, handleChangeDvd, handleChangeSort]);
 
   return (
     <Fragment>
@@ -513,55 +492,47 @@ function Idol() {
             <AvatarContainer>
               {checkBestIdol(id) && (
                 <BadgeIdol
-                  to={{
-                    pathname: "/jav/idols",
-                    state: {
-                      ...location.state,
-                      best: true,
-                      page: 1,
-                    },
-                  }}
+                  to="/jav/idols"
+                  state={{ ...location.state, best: true, page: 1 }}
                 >
                   ☿
                 </BadgeIdol>
               )}
               <AvatarIdol
-                src={get(data, "avatar", "")}
-                onClick={() => handleModalPicture(get(data, "avatar", ""))}
+                src={data?.avatar ?? ""}
+                onClick={() => handleModalPicture(data?.avatar ?? "")}
               />
               <RankIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
-                #{get(data, "rank", 0)}
+                #{data?.rank ?? 0}
               </RankIdol>
             </AvatarContainer>
             <Information>
               <NameIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
-                {get(data, "name", "")}{" "}
-                {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+                {data?.name ?? ""}{" "}
+                {(data?.other ?? "") ? `(${data?.other})` : ""}
               </NameIdol>
               <PointsIdol
-                queen={get(data, "rank", "") === 1}
-                runnerUp={get(data, "rank", "") === 2}
+                $queen={(data?.rank ?? "") === 1}
+                $runnerUp={(data?.rank ?? "") === 2}
               >
-                {get(data, "points", 0)} points
+                {data?.points ?? 0} points
               </PointsIdol>
-              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <IdolCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
-              </IdolCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <IdolCup cup={data?.cup ?? ""}>({data?.cup ?? ""})</IdolCup>
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </Information>
           </InformationContainer>
           <StylesIdolContainer>
-            {get(data, "styles", []).map((item) => (
+            {(data?.styles ?? []).map((item) => (
               <IdolStyle
                 key={item.tag}
                 tag={item.tag}

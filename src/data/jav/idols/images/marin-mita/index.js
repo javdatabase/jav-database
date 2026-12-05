@@ -1,14 +1,14 @@
-import marin_mita_1 from "./marin-mita-1.jpeg";
-import marin_mita_2 from "./marin-mita-2.jpeg";
-import marin_mita_3 from "./marin-mita-3.jpeg";
-import marin_mita_4 from "./marin-mita-4.jpeg";
-import marin_mita_5 from "./marin-mita-5.jpeg";
-import marin_mita_6 from "./marin-mita-6.jpeg";
-import marin_mita_7 from "./marin-mita-7.jpeg";
-import marin_mita_8 from "./marin-mita-8.jpeg";
-import marin_mita_9 from "./marin-mita-9.jpeg";
-import marin_mita_10 from "./marin-mita-10.jpeg";
-import marin_mita_11 from "./marin-mita-11.jpeg";
+const marin_mita_1 = "/data/jav/idols/images/marin-mita/marin-mita-1.jpeg";
+const marin_mita_2 = "/data/jav/idols/images/marin-mita/marin-mita-2.jpeg";
+const marin_mita_3 = "/data/jav/idols/images/marin-mita/marin-mita-3.jpeg";
+const marin_mita_4 = "/data/jav/idols/images/marin-mita/marin-mita-4.jpeg";
+const marin_mita_5 = "/data/jav/idols/images/marin-mita/marin-mita-5.jpeg";
+const marin_mita_6 = "/data/jav/idols/images/marin-mita/marin-mita-6.jpeg";
+const marin_mita_7 = "/data/jav/idols/images/marin-mita/marin-mita-7.jpeg";
+const marin_mita_8 = "/data/jav/idols/images/marin-mita/marin-mita-8.jpeg";
+const marin_mita_9 = "/data/jav/idols/images/marin-mita/marin-mita-9.jpeg";
+const marin_mita_10 = "/data/jav/idols/images/marin-mita/marin-mita-10.jpeg";
+const marin_mita_11 = "/data/jav/idols/images/marin-mita/marin-mita-11.jpeg";
 
 export {
   marin_mita_1,

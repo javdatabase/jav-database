@@ -1,5 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { get } from "lodash";
+import React, { useState, useMemo, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -30,6 +29,7 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -40,7 +40,36 @@ const Container = styled.div`
   align-items: center;
   padding: 20px 0px;
   box-sizing: border-box;
+  overflow-y: auto;
   animation: ${fadeIn} 0.8s ease-in-out;
+`;
+
+const MobileTabBar = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+`;
+
+const TabButton = styled.div`
+  flex: 1;
+  ${center}
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: ${(props) =>
+    props.$active
+      ? `linear-gradient(to right, ${Pink}, ${Orange})`
+      : "transparent"};
+  border: solid 1px ${(props) => (props.$active ? "transparent" : White)};
+  cursor: pointer;
+  font-size: ${Large};
+  color: ${(props) => (props.$active ? Black : White)};
 `;
 
 const ButtonLeft = styled.div`
@@ -48,7 +77,7 @@ const ButtonLeft = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
   position: absolute;
@@ -57,11 +86,15 @@ const ButtonLeft = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
     color: ${Black};
+  }
+
+  @media (max-width: 640px) {
+    display: none;
   }
 `;
 
@@ -70,7 +103,7 @@ const ButtonRight = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Pink}, ${Orange})`
       : "transparent"};
   position: absolute;
@@ -79,44 +112,65 @@ const ButtonRight = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Pink}, ${Orange});
     color: ${Black};
   }
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
+
+const MEDIA_TYPES = ["dvds", "videos"];
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(
-    ${(props) =>
-        props.type === "dvds" || props.type === "videos" ? "21vw" : "14vw"} +
-      800px
-  );
-  height: calc(
-    ${(props) =>
-        props.type === "dvds" || props.type === "videos" ? "14vw" : "19.25vw"} +
-      100px
-  );
+  --slide-w: ${(props) =>
+    MEDIA_TYPES.includes(props.type) ? "21vw" : "14vw"};
+  --slide-h: ${(props) =>
+    MEDIA_TYPES.includes(props.type)
+      ? "calc(14vw + 40px)"
+      : "calc(19.25vw + 40px)"};
+  width: 100%;
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: ${(props) =>
+      MEDIA_TYPES.includes(props.type) ? "42vw" : "35vw"};
+    --slide-h: ${(props) =>
+      MEDIA_TYPES.includes(props.type)
+        ? "calc(28vw + 40px)"
+        : "calc(48.125vw + 40px)"};
+  }
 `;
 
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: calc(100vw - 40px);
-`;
+function getRandomDataForType(type) {
+  if (type === "dvds") return getDvdsRandom();
+  if (type === "videos") return getVideosRandom();
+  return getIdolsRandom();
+}
 
 function LuckyBox() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [first, setFirst] = useState(true);
   const [highlight, setHighlight] = useState(0);
   const [data, setData] = useState([]);
 
   const type = useMemo(() => {
     const state = location.state;
-    return get(state, "type", "dvds");
+    return state?.type ?? "dvds";
   }, [location.state]);
+
+  const [dataType, setDataType] = useState(null);
+  if (dataType !== type) {
+    setDataType(type);
+    setData(getRandomDataForType(type));
+    setHighlight(0);
+  }
 
   const customColor = useMemo(() => {
     if (data.length) {
@@ -128,28 +182,15 @@ function LuckyBox() {
         return getIdolRank(data[highlight].idIdol) === 1
           ? `linear-gradient(to right, ${Yellow}, ${Red})`
           : getIdolRank(data[highlight].idIdol) === 2
-          ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-          : checkBestIdol(data[highlight].idIdol)
-          ? `linear-gradient(to right,  ${DarkPurple}, ${LightPurple})`
-          : `linear-gradient(to right,  ${Orange}, ${Pink})`;
+            ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+            : checkBestIdol(data[highlight].idIdol)
+              ? `linear-gradient(to right,  ${DarkPurple}, ${LightPurple})`
+              : `linear-gradient(to right,  ${Orange}, ${Pink})`;
       }
     } else {
       return null;
     }
   }, [type, data, highlight]);
-
-  useEffect(() => {
-    if (first) {
-      if (type === "dvds") {
-        setData(getDvdsRandom());
-      } else if (type === "videos") {
-        setData(getVideosRandom());
-      } else {
-        setData(getIdolsRandom());
-      }
-      setFirst(false);
-    }
-  }, [first, type]);
 
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
@@ -157,63 +198,61 @@ function LuckyBox() {
 
   const changeType = useCallback(
     (value) => {
-      if (value === "dvds") {
-        setData(getDvdsRandom());
-      } else if (value === "videos") {
-        setData(getVideosRandom());
-      } else {
-        setData(getIdolsRandom());
-      }
       navigate(location.pathname, { state: { type: value } });
     },
-    [navigate, location.pathname]
+    [navigate, location.pathname],
   );
 
   const endLoop = useCallback(() => {
-    if (type === "dvds") {
-      setData(getDvdsRandom());
-    } else if (type === "videos") {
-      setData(getVideosRandom());
-    } else {
-      setData(getIdolsRandom());
-    }
+    setData(getRandomDataForType(type));
   }, [type]);
 
   return (
     <Container>
+      <MobileTabBar>
+        <TabButton $active={type === "dvds"} onClick={() => changeType("dvds")}>
+          DVDS
+        </TabButton>
+        <TabButton
+          $active={type === "videos"}
+          onClick={() => changeType("videos")}
+        >
+          VIDEOS
+        </TabButton>
+        <TabButton
+          $active={type === "idols"}
+          onClick={() => changeType("idols")}
+        >
+          IDOLS
+        </TabButton>
+      </MobileTabBar>
       <WaterWheelSliderContainer type={type}>
-        <ButtonLeft active={type === "dvds"} onClick={() => changeType("dvds")}>
+        <ButtonLeft $active={type === "dvds"} onClick={() => changeType("dvds")}>
           DVDS
         </ButtonLeft>
         <ButtonLeft
           style={{ left: "125px" }}
-          active={type === "videos"}
+          $active={type === "videos"}
           onClick={() => changeType("videos")}
         >
           VIDEOS
         </ButtonLeft>
         <ButtonRight
-          active={type === "idols"}
+          $active={type === "idols"}
           onClick={() => changeType("idols")}
         >
           IDOLS
         </ButtonRight>
         <WaterWheelSlider
           highlight={highlight}
-          width={type === "dvds" || type === "videos" ? "21vw" : "14vw"}
-          height={
-            type === "dvds" || type === "videos"
-              ? "calc(14vw + 40px)"
-              : "calc(19.25vw + 40px)"
-          }
           onSelect={changeHighlight}
           endLoop={endLoop}
           customColor={customColor}
         >
           {data.map((item, index) =>
-            type === "dvds" || type === "videos" ? (
+            MEDIA_TYPES.includes(type) ? (
               <NewDvdReleaseCard
-                key={item.idDvd}
+                key={item.code}
                 data={item}
                 active={index === highlight}
               />
@@ -229,15 +268,15 @@ function LuckyBox() {
                     : null
                 }
               />
-            )
+            ),
           )}
         </WaterWheelSlider>
       </WaterWheelSliderContainer>
-      <DetailContainer>
+      <SliderDetailContainer>
         {data.map((item, index) =>
-          type === "dvds" || type === "videos" ? (
+          MEDIA_TYPES.includes(type) ? (
             <NewDvdReleaseDetail
-              key={item.idDvd}
+              key={item.code}
               data={item}
               active={index === highlight}
             />
@@ -253,9 +292,9 @@ function LuckyBox() {
                   : null
               }
             />
-          )
+          ),
         )}
-      </DetailContainer>
+      </SliderDetailContainer>
     </Container>
   );
 }

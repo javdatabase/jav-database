@@ -1,8 +1,6 @@
 import React, { Fragment, useState, useMemo, useCallback } from "react";
-import { get, chunk } from "lodash";
 import styled from "styled-components";
 import { useParams } from "react-router-dom";
-import { Grid } from "react-virtualized";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -22,12 +20,18 @@ import { Large, XLarge, XXLarge } from "../../../themes/font";
 const Container = styled.div`
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   overflow: auto;
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
+
+  @media (max-width: 640px) {
+    display: block;
+    padding: 8px 4px;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -43,9 +47,16 @@ const Container = styled.div`
 
 const ProfileContainer = styled.div`
   flex: 1;
+  min-width: 280px;
   display: flex;
   flex-direction: column;
-  margin: 20px;
+  margin: clamp(8px, 2vw, 20px);
+
+  @media (max-width: 640px) {
+    min-width: 0;
+    width: 100%;
+    margin: 4px 0;
+  }
 `;
 
 const InformationContainer = styled.div`
@@ -56,11 +67,12 @@ const InformationContainer = styled.div`
 const AvatarContainer = styled.div`
   position: relative;
   ${center}
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   border-radius: 18px;
   border: solid 5px transparent;
   overflow: hidden;
+  flex-shrink: 0;
   transition: border 0.3s ease-in-out;
 
   &:hover {
@@ -69,16 +81,19 @@ const AvatarContainer = styled.div`
 `;
 
 const AvatarStar = styled(Image)`
-  width: 18vw;
-  height: 25vw;
+  width: clamp(140px, 18vw, 280px);
+  height: clamp(194px, 25vw, 388px);
   object-fit: cover;
 `;
 
 const Information = styled.div`
+  flex: 1;
+  min-width: 0;
   margin-left: 10px;
   color: ${Grey};
   font-size: ${Large};
-  line-height: 35px;
+  line-height: clamp(24px, 3.5vh, 35px);
+  overflow: hidden;
 `;
 
 const NameStar = styled.div`
@@ -92,8 +107,12 @@ const PointsStar = styled.div`
   ${center}
   width: 150px;
   margin-top: 10px;
-  margin-bottom: 50px;
+  margin-bottom: clamp(12px, 4vh, 50px);
   border-radius: 18px;
+
+  @media (max-width: 640px) {
+    margin-bottom: 8px;
+  }
   background: linear-gradient(to right, ${Grey}, ${Blue});
   color: ${Black};
   font-size: ${XLarge};
@@ -101,12 +120,21 @@ const PointsStar = styled.div`
 
 const ProductContainer = styled(ProfileContainer)`
   align-items: center;
+
+  @media (max-width: 640px) {
+    align-items: stretch;
+  }
 `;
 
 const Content = styled.div`
-  max-height: calc(100vh - 204px);
+  max-height: calc(var(--full-h) - 204px);
   margin-top: 5px;
   overflow: auto;
+
+  @media (max-width: 640px) {
+    max-height: none;
+    overflow: visible;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -121,13 +149,16 @@ const Content = styled.div`
 `;
 
 const TabContainer = styled.div`
-  ${center};
+  display: grid;
+  grid-template-columns: repeat(auto-fill, clamp(120px, 18vw, 260px));
+  justify-content: center;
+  align-content: flex-start;
   padding: 15px 0px;
 `;
 
 const PictureBorder = styled.div`
   ${center}
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   padding: 0px;
   border-radius: 12px;
   border: solid 5px transparent;
@@ -142,16 +173,24 @@ const PictureBorder = styled.div`
 `;
 
 const Picture = styled(Image)`
-  width: 18vw;
+  width: clamp(120px, 18vw, 260px);
   object-fit: cover;
 `;
 
 const EarningContainer = styled.div`
   position: absolute;
-  left: 50px;
-  bottom: 100px;
+  left: clamp(15px, 3vw, 50px);
+  bottom: clamp(20px, 8vh, 100px);
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 640px) {
+    position: static;
+    width: 100%;
+    padding: 8px 4px;
+    box-sizing: border-box;
+    margin-top: 8px;
+  }
 `;
 
 const PriceStar = styled.div`
@@ -173,17 +212,13 @@ function Star() {
   }, [id]);
 
   const listImages = useMemo(() => {
-    return [get(data, "avatar", "")].concat(
-      get(data, "album", []).map((item) => item.picture)
+    return [data?.avatar ?? ""].concat(
+      (data?.album ?? []).map((item) => item.picture)
     );
   }, [data]);
 
-  const gridImages = useMemo(() => {
-    return chunk(get(data, "album", []), 2);
-  }, [data]);
-
   const earnings = useMemo(() => {
-    return getSalaryStar(id, get(data, "points", 0));
+    return getSalaryStar(id, data?.points ?? 0);
   }, [id, data]);
 
   const price = useMemo(() => {
@@ -191,7 +226,7 @@ function Star() {
   }, [earnings]);
 
   const tabs = useMemo(() => {
-    return [`Pictures (${get(data, "album.length", 0)})`];
+    return [`Pictures (${data?.album?.length ?? 0})`];
   }, [data]);
 
   const handleChangeTab = useCallback((value) => {
@@ -225,21 +260,21 @@ function Star() {
           <InformationContainer>
             <AvatarContainer>
               <AvatarStar
-                src={get(data, "avatar", "")}
-                onClick={() => handleModalPicture(get(data, "avatar", ""))}
+                src={data?.avatar ?? ""}
+                onClick={() => handleModalPicture(data?.avatar ?? "")}
               />
             </AvatarContainer>
             <Information>
-              <NameStar>{get(data, "name", "")}</NameStar>
-              <PointsStar>{get(data, "points", 0)} points</PointsStar>● Born:{" "}
-              {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <StarCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
+              <NameStar>{data?.name ?? ""}</NameStar>
+              <PointsStar>{data?.points ?? 0} points</PointsStar>● Born:{" "}
+              {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <StarCup cup={data?.cup ?? ""}>
+                ({data?.cup ?? ""})
               </StarCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </Information>
           </InformationContainer>
         </ProfileContainer>
@@ -254,40 +289,15 @@ function Star() {
             />
             <Content>
               <TabContainer>
-                <Grid
-                  style={{ overflow: "visible" }}
-                  containerStyle={{ overflow: "visible" }}
-                  columnCount={2}
-                  rowCount={gridImages.length}
-                  columnWidth={(window.innerWidth / 2 - 110) / 2}
-                  rowHeight={425}
-                  width={window.innerWidth / 2 - 110}
-                  height={425 * gridImages.length}
-                  cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                    <div
-                      key={key}
-                      style={{
-                        ...style,
-                        display: "flex",
-                        justifyContent: "center",
-                      }}
-                    >
-                      {!!gridImages?.[rowIndex][columnIndex] && (
-                        <PictureBorder>
-                          <Picture
-                            src={gridImages[rowIndex][columnIndex].picture}
-                            onClick={() =>
-                              handleModalPicture(
-                                gridImages[rowIndex][columnIndex].picture
-                              )
-                            }
-                            alt={""}
-                          />
-                        </PictureBorder>
-                      )}
-                    </div>
-                  )}
-                />
+                {(data?.album ?? []).map((item) => (
+                  <PictureBorder key={item.picture}>
+                    <Picture
+                      src={item.picture}
+                      onClick={() => handleModalPicture(item.picture)}
+                      alt={""}
+                    />
+                  </PictureBorder>
+                ))}
               </TabContainer>
             </Content>
           </div>

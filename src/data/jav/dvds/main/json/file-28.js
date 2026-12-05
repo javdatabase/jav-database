@@ -1,4 +1,4 @@
-import { DRC172 } from "../images";
+import { DRC172, DNW021 } from "../images";
 
 const File28 = [
   {
@@ -1835,7 +1835,7 @@ const File28 = [
   {
     code: "DNW-021",
     title: `IF SHE CHANGES INTO UNIFORMS . FOUR`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/118dnw021/118dnw021pl.jpg",
+    poster: DNW021,
     type: "Censored",
     idols: [{ idIdol: "jai142", name: "Ririna Yamaoka" }],
   },

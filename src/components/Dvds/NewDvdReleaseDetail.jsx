@@ -7,7 +7,6 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -45,17 +44,29 @@ const Container = styled.div`
 
 const PosterDvdContainer = styled.div`
   ${center}
-  width: calc(30vw + 6px);
-  height: calc(20vw + 6px);
+  width: calc(clamp(200px, 36vw, 520px) + 6px);
+  height: calc(clamp(133px, 24vw, 347px) + 6px);
+  flex-shrink: 0;
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
+
+  @media (max-width: 640px) {
+    width: calc(min(40vw, 160px) + 6px);
+    height: calc(min(27vw, 107px) + 6px);
+  }
 `;
 
 const PosterDvd = styled(DvdPoster)`
-  width: 30vw;
-  height: 20vw;
+  width: clamp(200px, 36vw, 520px);
+  aspect-ratio: 3 / 2;
+  height: auto;
+
+  @media (max-width: 640px) {
+    width: min(40vw, 160px);
+    height: min(27vw, 107px);
+  }
 `;
 
 const DetailContainer = styled.div`
@@ -64,8 +75,15 @@ const DetailContainer = styled.div`
   justify-content: space-between;
   padding: 20px;
   box-sizing: border-box;
-  width: 30vw;
-  height: calc(20vw + 6px);
+  flex: 1;
+  min-width: 0;
+  height: calc(clamp(133px, 24vw, 347px) + 6px);
+  gap: 10px;
+
+  @media (max-width: 640px) {
+    padding: 10px;
+    height: calc(min(27vw, 107px) + 6px);
+  }
 `;
 
 const CodeDvdContainer = styled.div`
@@ -81,7 +99,7 @@ const CodeDvdContainer = styled.div`
 const CodeDvd = styled.p`
   font-size: ${XLarge};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -110,9 +128,9 @@ const TagIdol = styled(IdolTag)`
   cursor: pointer;
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -127,6 +145,12 @@ const VideoButtonLink = styled(Link)`
   height: 25px;
   border-radius: 25px;
   background: ${Yellow};
+
+  @media (max-width: 640px) {
+    top: auto;
+    bottom: 0px;
+    right: 30px;
+  }
 `;
 
 const WebVideoButtonLink = styled.a`
@@ -139,6 +163,12 @@ const WebVideoButtonLink = styled.a`
   height: 25px;
   border-radius: 25px;
   background: ${Green};
+
+  @media (max-width: 640px) {
+    top: auto;
+    bottom: 0px;
+    right: 0px;
+  }
 `;
 
 const Dot = styled.span`
@@ -157,11 +187,7 @@ function NewDvdReleaseDetail({ data, active }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(
-      VIDEO_CONTENT(get(data, "code", "")),
-      "xid",
-      "",
-    )}`;
+    return `https://vlxx.net/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   useEffect(() => {
@@ -216,7 +242,7 @@ function NewDvdReleaseDetail({ data, active }) {
     <Fragment>
       {active && (
         <Container>
-          <PosterDvdContainer uncensored={data.type === "Uncensored"}>
+          <PosterDvdContainer $uncensored={data.type === "Uncensored"}>
             <PosterDvd src={data.poster} />
           </PosterDvdContainer>
           <DetailContainer>
@@ -229,7 +255,7 @@ function NewDvdReleaseDetail({ data, active }) {
               }}
             >
               <CodeDvdContainer onClick={copyToClipboard}>
-                <CodeDvd uncensored={data.type === "Uncensored"}>
+                <CodeDvd $uncensored={data.type === "Uncensored"}>
                   {data.code}
                 </CodeDvd>
                 <ButtonImage
@@ -256,8 +282,8 @@ function NewDvdReleaseDetail({ data, active }) {
               {data.idols.map((item) => (
                 <TagIdol
                   key={item.idIdol}
-                  queen={getIdolRank(item.idIdol) === 1}
-                  runnerUp={getIdolRank(item.idIdol) === 2}
+                  $queen={getIdolRank(item.idIdol) === 1}
+                  $runnerUp={getIdolRank(item.idIdol) === 2}
                   name={item.name}
                   onClick={() => handleChangeIdol(item)}
                 />

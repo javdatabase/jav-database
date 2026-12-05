@@ -19,20 +19,6 @@ const File35 = [
     ],
   },
   {
-    code: `JUL-220`,
-    title: `MECHA X 100 SOFT ! ! ! J-CUP MARRIED WOMAN BORN TO HOLD JI ○ PORT NOZOMI TAKEI 32 YEARS OLD AV DEBUT ! ! !`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/jul220/jul220pl.jpg`,
-    type: `Censored`,
-    idols: [{ idIdol: "jai167", name: "Nozomi Takei" }],
-  },
-  {
-    code: `CHRV-110`,
-    title: `REAL NTR ! MARRIED WOMAN'S HUGE BREASTS ARE ONLY WORTH SEEING ! I-CUP 106CM NOZOMI I WANT TO SEE HER HUSBAND'S HUSBAND'S AV ACTOR GET SQUIRTED MANY TIMES !`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/chrv110/chrv110pl.jpg`,
-    type: `Censored`,
-    idols: [{ idIdol: "jai167", name: "Nozomi Takei" }],
-  },
-  {
     code: `MIDE-791`,
     title: `I WAS IMPATIENT ... I WAS IMPATIENT ... I WAS EJACULATED AND MANAGED BY SHOKO TAKAHASHI`,
     poster: `http://pics.dmm.co.jp/mono/movie/adult/mide791/mide791pl.jpg`,
@@ -1535,13 +1521,6 @@ const File35 = [
     poster: `http://pics.dmm.co.jp/mono/movie/adult/sqte320so/sqte320sopl.jpg`,
     type: `Censored`,
     idols: [{ idIdol: "jai056", name: "Rui Hiduki" }],
-  },
-  {
-    code: `JJBK-034`,
-    title: `MATURE WOMAN ONLY MATURE WOMAN CAME TO ROOM TAKEAWAY VOYEUR AS IT IS TO AV RELEASE 32 YEARS YOUNGER COLLEGE STUDENT KUN CUM APPEAL! SUPER BIG SLUT WIFE KANA-SAN / I-CUP / 44 YEARS OLD / HEIGHT 174CM KAORI-SAN / K-CUP / 49 YEARS OLD`,
-    poster: `http://pics.dmm.co.jp/mono/movie/adult/jjbk034/jjbk034pl.jpg`,
-    type: `Censored`,
-    idols: [{ idIdol: "jai167", name: "Nozomi Takei" }],
   },
   {
     code: `STARS-270`,

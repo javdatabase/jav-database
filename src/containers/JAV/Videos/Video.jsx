@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 
@@ -24,7 +23,7 @@ import { XXLarge, Large } from "../../../themes/font";
 const Container = styled.div`
   position: relative;
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,14 +45,20 @@ const Container = styled.div`
 `;
 
 const VideoContainer = styled.div`
+  width: 100%;
   max-width: 930px;
   margin-bottom: 30px;
+`;
+
+const IframeWrapper = styled.div`
+  width: 100%;
+  aspect-ratio: 16 / 9;
 `;
 
 const Code = styled.div`
   font-size: ${XXLarge};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -77,9 +82,9 @@ const TagIdol = styled(IdolTag)`
   border: solid 2px ${Black};
   margin-top: 10px;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
 `;
@@ -108,18 +113,18 @@ function Video() {
   }, [code]);
 
   const link = useMemo(() => {
-    return `https://vlxx.moi/${get(data, "xid", "")}`;
+    return `https://vlxx.net/${data?.xid ?? ""}`;
   }, [data]);
 
   return (
     <Container>
       <VideoContainer>
-        <Code uncensored={get(data, "type", "") === "Uncensored"}>
-          {get(data, "code", "")}
+        <Code $uncensored={(data?.type ?? "") === "Uncensored"}>
+          {data?.code ?? ""}
         </Code>
-        <Title>{get(data, "title", "")} </Title>
+        <Title>{data?.title ?? ""} </Title>
         <StarsContainer>
-          {get(data, "idols", []).map((item) =>
+          {(data?.idols ?? []).map((item) =>
             item.idIdol === "jai000" ? (
               <TagIdol
                 key={item.idIdol}
@@ -134,22 +139,24 @@ function Video() {
               >
                 <TagIdol
                   key={item.idIdol}
-                  queen={getIdolRank(item.idIdol) === 1}
-                  runnerUp={getIdolRank(item.idIdol) === 2}
+                  $queen={getIdolRank(item.idIdol) === 1}
+                  $runnerUp={getIdolRank(item.idIdol) === 2}
                   name={item.name}
                 />
               </Link>
             ),
           )}
         </StarsContainer>
-        <iframe
-          title={get(data, "xid", "")}
-          src={link}
-          width={943}
-          height={530}
-          frameborder={0}
-          allowFullScreen={true}
-        />
+        <IframeWrapper>
+          <iframe
+            title={data?.xid ?? ""}
+            src={link}
+            width="100%"
+            height="100%"
+            frameBorder={0}
+            allowFullScreen={true}
+          />
+        </IframeWrapper>
         <LinkVideoContainer>
           <LinkVideo href={link} target={"_blank"} rel={"noreferrer noopener"}>
             {link}

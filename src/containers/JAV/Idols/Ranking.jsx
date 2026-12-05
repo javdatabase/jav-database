@@ -1,110 +1,82 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useMemo, useEffect } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { getAllIdolsDetail } from "../../../services/jav/idols.service";
-
-const ALL_IDOLS_DETAIL = getAllIdolsDetail();
 import IdolRanking from "../../../components/Idols/IdolRanking";
 
 import { Orange, Pink } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
+import { GridItemPadded as IdolItem } from "../../../themes/components";
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
+const COOKIE_KEY = "jav-ranking-scroll";
 
-  & > .ReactVirtualized__List::-webkit-scrollbar {
+const ListWrapper = styled.div`
+  width: 100%;
+  height: calc(var(--full-h) - var(--header-h));
+
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar {
     width: 6px;
     background: transparent;
     border-radius: 12px;
   }
 
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
+  [data-virtuoso-scroller="true"]::-webkit-scrollbar-thumb {
     background: linear-gradient(${Orange}, ${Pink});
     border-radius: 10px;
   }
 `;
 
-const IdolItem = styled.div`
-  ${center};
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function Ranking() {
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+  const allIdolsDetail = useMemo(() => getAllIdolsDetail(), []);
 
   useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
-
-  useEffect(() => {
-    return () => {
-      Cookies.set("scroll", String(scroll));
+    const saveScroll = () => {
+      if (scrollerRef.current) {
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
 
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
-  }, []);
+    let raf;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(saveScroll);
+    };
 
-  const loadMoreRows = useCallback(({ startIndex, stopIndex }) => {
-    return new Promise((resolve) => {
-      resolve(ALL_IDOLS_DETAIL.slice(startIndex, stopIndex));
-    }).then((response) => response);
+    const scroller = scrollerRef.current;
+    scroller?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("beforeunload", saveScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("beforeunload", saveScroll);
+      saveScroll();
+    };
   }, []);
 
   return (
-    <Container>
-      <InfiniteLoader
-        isRowLoaded={isRowLoaded}
-        loadMoreRows={loadMoreRows}
-        rowCount={ALL_IDOLS_DETAIL.length}
-      >
-        {({ onRowsRendered, registerChild }) => (
-          <List
-            style={{ padding: "30px 20px" }}
-            ref={registerChild}
-            width={window.innerWidth}
-            height={window.innerHeight - 100}
-            rowCount={ALL_IDOLS_DETAIL.length}
-            rowHeight={320}
-            scrollTop={scroll}
-            onScroll={handleScroll}
-            onRowsRendered={onRowsRendered}
-            rowRenderer={({ index, key, style }) => (
-              <div
-                key={key}
-                style={{
-                  ...style,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <IdolItem>
-                  <IdolRanking data={ALL_IDOLS_DETAIL[index]} />
-                </IdolItem>
-              </div>
-            )}
-          />
+    <ListWrapper>
+      <Virtuoso
+        style={{ height: "100%" }}
+        data={allIdolsDetail}
+        initialScrollTop={initialScroll}
+        scrollerRef={(ref) => {
+          if (ref) scrollerRef.current = ref;
+        }}
+        components={{
+          Header: () => <div style={{ height: 20 }} />,
+          Footer: () => <div style={{ height: 20 }} />,
+        }}
+        itemContent={(index, idol) => (
+          <IdolItem>
+            <IdolRanking data={idol} />
+          </IdolItem>
         )}
-      </InfiniteLoader>
-    </Container>
+      />
+    </ListWrapper>
   );
 }
 

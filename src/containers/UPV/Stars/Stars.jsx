@@ -1,15 +1,15 @@
 import React, {
   Fragment,
+  forwardRef,
   useState,
   useMemo,
   useEffect,
   useCallback,
 } from "react";
-import { get, chunk } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Grid } from "react-virtualized";
-import ElementResizeEvent from "element-resize-event";
+import { VirtuosoGrid } from "react-virtuoso";
+import { useDebouncedCallback } from "use-debounce";
 
 import SizesCup from "../../../helpers/sizes-cup";
 import { sizeCup } from "../../../helpers/render-color";
@@ -20,199 +20,196 @@ import Pagination from "../../../components/UI/Pagination/Pagination";
 import StarCard from "../../../components/Stars/StarCard";
 import StarDetail from "../../../components/Stars/StarDetail";
 
-import { White, Grey, Blue } from "../../../themes/colors";
-import { Regular } from "../../../themes/font";
-import { center, fadeIn } from "../../../themes/styled";
-
-const FilterStarsContainer = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-bottom: solid 3px ${Blue};
-  box-sizing: border-box;
-`;
-
-const RowFilter = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  min-height: 80px;
-  padding: 20px;
-  box-sizing: border-box;
-`;
+import { Grey, Blue } from "../../../themes/colors";
+import {
+  IdolStarGrid as StarGrid,
+  GridItem as StarItem,
+  PaginationContainer,
+  NotFoundMessage as NotFound,
+  FilterContainer as Container,
+  MobileFilterBar,
+  FilterToggleButton,
+  FilterColumnPanel as FilterStarsContainer,
+  RowFilter,
+  SortBar,
+  SortLabel,
+  SortChip,
+  FilterResult as ResultBar,
+  FilterResultPositioned as Result,
+} from "../../../themes/components";
 
 const SelectCustom = styled(Select)`
-  width: 300px;
+  width: min(300px, 80vw);
 `;
 
-const Result = styled.div`
-  position: absolute;
-  top: 50%;
-  right: 30px;
-  transform: translateY(-50%);
-  color: ${White};
-  font-size: ${Regular};
+const SORT_FIELDS = [
+  { field: "name", label: "Name" },
+  { field: "age", label: "Age" },
+  { field: "height", label: "Height" },
+  { field: "breast", label: "Breast" },
+  { field: "hips", label: "Hips" },
+  { field: "idStar", label: "Newest", activeLabels: { asc: "Oldest", desc: "Newest" } },
+];
+
+const StarListWrapper = styled(StarGrid)`
+  padding-top: 0;
+  padding-bottom: 0;
 `;
 
-const Container = styled.div`
-  position: relative;
-  width: 100%;
-  height: calc(100vh - 100px - ${(props) => props.filterHeight}px);
-  overflow: auto;
-  box-sizing: border-box;
+const StarListComp = forwardRef(({ style, children }, ref) => (
+  <StarListWrapper ref={ref} style={style}>{children}</StarListWrapper>
+));
 
-  &::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
+const StarItemComp = ({ children, context, ...props }) => <StarItem {...props}>{children}</StarItem>;
+const StarGridHeader = () => <div style={{ height: 30 }} />;
+const StarGridFooter = () => <div style={{ height: 30 }} />;
 
-  &::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Grey}, ${Blue});
-    border-radius: 10px;
-  }
-`;
-
-const StarContainer = styled.div`
-  ${center};
-  padding: 30px 0px;
-`;
-
-const StarItem = styled.div`
-  ${center};
-  width: 82%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const PaginationContainer = styled.div`
-  ${center}
-  margin-bottom: 5px;
-`;
-
-const NotFound = styled.div`
-  width: 100%;
-  height: 200px;
-  color: ${White};
-  ${center};
-  font-style: italic;
-`;
+const starGridComponents = {
+  List: StarListComp,
+  Item: StarItemComp,
+  Header: StarGridHeader,
+  Footer: StarGridFooter,
+};
 
 function Stars() {
   const navigate = useNavigate();
   const location = useLocation();
   const [filterHeight, setFilterHeight] = useState(160);
+  const [showFilter, setShowFilter] = useState(false);
   const [show, setShow] = useState(false);
   const [data, setData] = useState(null);
+  const [scrollParent, setScrollParent] = useState(null);
+  const [localName, setLocalName] = useState(location.state?.name ?? "");
+  const [localHeight, setLocalHeight] = useState(location.state?.height ?? "");
+  const [localBreast, setLocalBreast] = useState(location.state?.breast ?? "");
+  const [localHips, setLocalHips] = useState(location.state?.hips ?? "");
+
+  useEffect(() => {
+    setLocalName(location.state?.name ?? "");
+    setLocalHeight(location.state?.height ?? "");
+    setLocalBreast(location.state?.breast ?? "");
+    setLocalHips(location.state?.hips ?? "");
+  }, [location.state?.name, location.state?.height, location.state?.breast, location.state?.hips]);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const stars = useMemo(() => {
-    setShow(false);
     const state = location.state;
-    const result = ALL_STARS_BY_PAGE(
-      get(state, "name", ""),
-      get(state, "cup", null),
-      get(state, "height", ""),
-      get(state, "breast", ""),
-      get(state, "hips", ""),
-      get(state, "page", 1),
+    return ALL_STARS_BY_PAGE(
+      state?.name ?? "",
+      state?.cup ?? null,
+      state?.height ?? "",
+      state?.breast ?? "",
+      state?.hips ?? "",
+      state?.sort ?? "idStar_desc",
+      state?.page ?? 1,
       30
     );
-    return result;
   }, [location.state]);
 
-  const gridStars = useMemo(() => {
-    return chunk(stars.data, 5);
-  }, [stars]);
-
-  const changeFilterHeight = useCallback(() => {
-    const element = document.getElementById("filter-stars");
-    setFilterHeight(element.clientHeight);
-  }, []);
+  useEffect(() => {
+    setShow(false);
+  }, [location.state]);
 
   useEffect(() => {
     const element = document.getElementById("filter-stars");
-    ElementResizeEvent(element, changeFilterHeight);
-    return () => {
-      ElementResizeEvent.unbind(element);
-    };
-  }, [changeFilterHeight]);
+    if (!element) return;
+    const observer = new ResizeObserver(() => setFilterHeight(element.clientHeight));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleChangeName = useCallback(
-    (name) => {
-      const state = { ...location.state, name: name, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
+  const debouncedName = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, name: value, page: 1 } });
+  }, 300);
+
+  const debouncedHeight = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, height: value, page: 1 } });
+  }, 300);
+
+  const debouncedBreast = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, breast: value, page: 1 } });
+  }, 300);
+
+  const debouncedHips = useDebouncedCallback((value) => {
+    navigate(location.pathname, { state: { ...location.state, hips: value, page: 1 } });
+  }, 300);
 
   const handleChangeCup = useCallback(
     (cup) => {
-      const state = { ...location.state, cup: cup, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHeight = useCallback(
-    (height) => {
-      const state = { ...location.state, height: height, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeBreast = useCallback(
-    (breast) => {
-      const state = { ...location.state, breast: breast, page: 1 };
-      navigate(location.pathname, { state });
-    },
-    [navigate, location]
-  );
-
-  const handleChangeHips = useCallback(
-    (hips) => {
-      const state = { ...location.state, hips: hips, page: 1 };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, cup, page: 1 } });
     },
     [navigate, location]
   );
 
   const handleChangePage = useCallback(
     (page) => {
-      const state = {
-        ...location.state,
-        page: page,
-      };
-      navigate(location.pathname, { state });
+      navigate(location.pathname, { state: { ...location.state, page } });
+    },
+    [navigate, location]
+  );
+
+  const [sortField, sortOrder] = (location.state?.sort ?? "idStar_desc").split("_");
+
+  const handleChangeSort = useCallback(
+    (field) => {
+      const [currentField, currentOrder] = (location.state?.sort ?? "idStar_desc").split("_");
+      const nextOrder = currentField === field && currentOrder === "asc" ? "desc" : "asc";
+      navigate(location.pathname, {
+        state: { ...location.state, sort: `${field}_${nextOrder}`, page: 1 },
+      });
     },
     [navigate, location]
   );
 
   const toggleModal = useCallback(() => {
-    setShow(!show);
-  }, [show]);
+    setShow((prev) => !prev);
+  }, []);
 
   const handleChangeData = useCallback(
     (value) => {
-      if (value) {
-        setData(value);
-      } else {
-        setData(null);
-      }
+      setData(value || null);
       toggleModal();
     },
     [toggleModal]
   );
 
+  const starItemContent = useCallback(
+    (index) => {
+      const star = stars.data[index];
+      return (
+        <StarCard
+          data={star}
+          click={() => handleChangeData(star)}
+          sortField={sortField}
+        />
+      );
+    },
+    [stars.data, handleChangeData, sortField]
+  );
+
   return (
     <Fragment>
-      <FilterStarsContainer id={"filter-stars"}>
+      <MobileFilterBar $borderColor={Blue}>
+        <FilterToggleButton $fromColor={Blue} $toColor={Grey} onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <ResultBar>
+          ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
+        </ResultBar>
+      </MobileFilterBar>
+      <FilterStarsContainer id={"filter-stars"} $borderColor={Blue} $showFilter={showFilter}>
         <RowFilter>
           <Input
             placeholder={"Search name..."}
-            value={get(location.state, "name", "")}
-            onChange={(e) => handleChangeName(e.target.value)}
+            value={localName}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalName(v);
+              debouncedName(v);
+            }}
           />
           <SelectCustom
             isMulti={true}
@@ -222,81 +219,82 @@ function Stars() {
               color: sizeCup(item),
             }))}
             placeholder={"Select size cup..."}
-            value={get(location.state, "cup", null)}
-            onChange={(value) => handleChangeCup(value)}
+            value={location.state?.cup ?? null}
+            onChange={handleChangeCup}
           />
         </RowFilter>
         <RowFilter>
           <Input
             placeholder={"Search height..."}
             type={"number"}
-            value={get(location.state, "height", "")}
-            onChange={(e) => handleChangeHeight(e.target.value)}
+            value={localHeight}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHeight(v);
+              debouncedHeight(v);
+            }}
           />
           <Input
             placeholder={"Search breast..."}
             type={"number"}
-            value={get(location.state, "breast", "")}
-            onChange={(e) => handleChangeBreast(e.target.value)}
+            value={localBreast}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalBreast(v);
+              debouncedBreast(v);
+            }}
           />
           <Input
             placeholder={"Search hips..."}
             type={"number"}
-            value={get(location.state, "hips", "")}
-            onChange={(e) => handleChangeHips(e.target.value)}
+            value={localHips}
+            onChange={(e) => {
+              const v = e.target.value;
+              setLocalHips(v);
+              debouncedHips(v);
+            }}
           />
+          <Result>
+            ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
+          </Result>
         </RowFilter>
-        <Result>
-          ( {stars.size + ` ${stars.size > 1 ? "results" : "result"}`} )
-        </Result>
+        <SortBar $borderColor={Blue}>
+          <SortLabel>Sort by</SortLabel>
+          {SORT_FIELDS.map(({ field, label, activeLabels }) => (
+            <SortChip
+              key={field}
+              $active={sortField === field}
+              $fromColor={Blue}
+              $toColor={Grey}
+              onClick={() => handleChangeSort(field)}
+            >
+              {sortField === field && activeLabels ? activeLabels[sortOrder] : label}
+              {sortField === field ? (sortOrder === "asc" ? " ↑" : " ↓") : ""}
+            </SortChip>
+          ))}
+        </SortBar>
       </FilterStarsContainer>
-      <Container filterHeight={filterHeight}>
+      <Container ref={setScrollParent} $filterHeight={filterHeight} $fromColor={Grey} $toColor={Blue}>
         {stars.size === 0 ? (
           <NotFound>Not Found</NotFound>
-        ) : (
-          <StarContainer>
-            <Grid
-              style={{ overflow: "visible" }}
-              containerStyle={{ overflow: "visible" }}
-              columnCount={5}
-              rowCount={gridStars.length}
-              columnWidth={(window.innerWidth - 20) / 5}
-              rowHeight={520}
-              width={window.innerWidth - 20}
-              height={520 * gridStars.length}
-              cellRenderer={({ columnIndex, key, rowIndex, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    justifyContent: "center",
-                  }}
-                >
-                  {!!gridStars?.[rowIndex][columnIndex] && (
-                    <StarItem>
-                      <StarCard
-                        data={gridStars[rowIndex][columnIndex]}
-                        click={() =>
-                          handleChangeData(gridStars[rowIndex][columnIndex])
-                        }
-                      />
-                    </StarItem>
-                  )}
-                </div>
-              )}
-            />
-          </StarContainer>
-        )}
-        <PaginationContainer>
-          <Pagination
-            count={stars.size}
-            page={get(location.state, "page", 1)}
-            size={30}
-            handleChangePage={handleChangePage}
+        ) : scrollParent ? (
+          <VirtuosoGrid
+            customScrollParent={scrollParent}
+            overscan={300}
+            totalCount={stars.data.length}
+            components={starGridComponents}
+            itemContent={starItemContent}
           />
-        </PaginationContainer>
+        ) : null}
       </Container>
+      <PaginationContainer>
+        <Pagination
+          count={stars.size}
+          page={location.state?.page ?? 1}
+          size={30}
+          handleChangePage={handleChangePage}
+        />
+      </PaginationContainer>
       <StarDetail show={show} toggleModal={toggleModal} data={data} />
     </Fragment>
   );

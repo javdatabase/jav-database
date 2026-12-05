@@ -19,13 +19,14 @@ import { Large, XXLarge } from "../../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px 320px;
+  padding: 35px clamp(20px, 5vw, 100px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
+  overflow-x: hidden;
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -49,18 +50,20 @@ const Title = styled.div`
 
 const Content = styled.div`
   position: relative;
-  ${center};
-  margin-bottom: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
 `;
 
 const ButtonType = styled(Link)`
   ${center};
-  width: 150px;
+  width: 180px;
   background: ${(props) => props.background};
   padding: 10px 30px;
   border-radius: 6px;
-  margin: 0px 30px;
-  box-shadow: none;
+  box-sizing: border-box;
   white-space: nowrap;
   color: ${White};
   font-size: ${Large};

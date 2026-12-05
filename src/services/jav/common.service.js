@@ -1,4 +1,4 @@
-import { get, omit, random } from "lodash";
+const rand = (n) => Math.floor(Math.random() * (n + 1));
 
 import Idols from "../../data/jav/idols";
 import MainDvds from "../../data/jav/dvds/main";
@@ -6,26 +6,31 @@ import Videos from "../../data/jav/videos";
 import { BEST_IDOL_IDS } from "../../helpers/best-idol-ids";
 import { createLazy } from "../../utils/lazy";
 
-import { SIZE_MAIN_DVDS } from "./dvds.service";
+
+const idolByIdMap = new Map(Idols.map((idol) => [idol.idIdol, idol]));
+
+const dvdsByIdolMap = MainDvds.reduce((map, dvd) => {
+  dvd.idols.forEach(({ idIdol }) => {
+    if (!map.has(idIdol)) map.set(idIdol, []);
+    map.get(idIdol).push(dvd);
+  });
+  return map;
+}, new Map());
+
+const videoCodeSet = new Set(Videos.map((v) => v.code));
 
 function findIdolById(id) {
-  let detail = undefined;
-  for (let i = 0; i < Idols.length; i++) {
-    if (Idols[i].idIdol === id) {
-      detail = Idols[i];
-    }
-  }
-  return detail;
+  return idolByIdMap.get(id);
 }
 
 function getIdolDetail(id) {
-  const detail = findIdolById(id);
-  return omit(detail, ["album"]);
+  const { album: _album, ...rest } = findIdolById(id);
+  return rest;
 }
 
 function getIdolName(id) {
   const detail = findIdolById(id);
-  return get(detail, "name", "");
+  return detail?.name ?? "";
 }
 
 function findIdolDetail(id) {
@@ -41,12 +46,11 @@ function findIdolDetail(id) {
 
 function getIdolRank(id) {
   const detail = findIdolDetail(id);
-  return get(detail, "rank", "");
+  return detail?.rank ?? "";
 }
 
 function checkBestIdol(id) {
-  const response = BEST_IDOL_IDS.includes(id);
-  return response;
+  return BEST_IDOL_IDS.has(id);
 }
 
 function checkUncensoredIdol(id) {
@@ -80,21 +84,29 @@ function getAllIdolsDetailImpl() {
 
 const getAllIdolsDetail = createLazy(() => getAllIdolsDetailImpl());
 
-function sortIdols(idols) {
+function getIdolSortValue(item, field) {
+  if (field === "age") return item.age === "??" ? -1 : item.age;
+  if (field === "height") return Number(item.height.replace(" cm", ""));
+  if (field === "breast") return Number(item.breast.replace(" cm", ""));
+  if (field === "hips") return Number(item.hips.replace(" cm", ""));
+  if (field === "idIdol") return item.idIdol;
+  return item.name.toUpperCase();
+}
+
+function sortIdols(idols, sortBy = "idIdol_desc") {
+  const [field, order] = sortBy.split("_");
   const response = [...idols].sort((a, b) => {
-    let x = a.name.toUpperCase();
-    let y = b.name.toUpperCase();
+    let x = getIdolSortValue(a, field);
+    let y = getIdolSortValue(b, field);
     if (x < y) return -1;
     else if (x > y) return 1;
     else return 0;
   });
-  return response.reverse();
+  return order === "asc" ? response.reverse() : response;
 }
 
 function getDvdsByIdol(id) {
-  const dvds = MainDvds.filter((item) =>
-    item.idols.find((idol) => idol.idIdol === id),
-  );
+  const dvds = dvdsByIdolMap.get(id) ?? [];
   return {
     size: dvds.length,
     dvds: dvds,
@@ -102,12 +114,12 @@ function getDvdsByIdol(id) {
 }
 
 function getDvdsRandom() {
-  const splitSize = Math.floor(SIZE_MAIN_DVDS / 10);
+  const splitSize = Math.floor(MainDvds.length / 10);
   function generateNewDvd(index) {
     let a = MainDvds.slice(index * splitSize, splitSize * (index + 1) - 1);
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }
@@ -127,9 +139,9 @@ function getVideosRandom() {
 
   function generateNewVideo(index) {
     let a = videos.slice(index * splitSize, splitSize * (index + 1) - 1);
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }
@@ -152,9 +164,9 @@ function getIdolsRandom() {
       index * splitSize,
       splitSize * (index + 1) - 1,
     );
-    let n = random(splitSize - 1);
+    let n = rand(splitSize - 1);
     while (n > a.length - 1) {
-      n = random(splitSize - 1);
+      n = rand(splitSize - 1);
     }
     return a[n];
   }
@@ -180,7 +192,7 @@ function sortDvds(dvds) {
 }
 
 function checkVideo(code) {
-  return !!Videos.find((item) => item.code === code);
+  return videoCodeSet.has(code);
 }
 
 export {

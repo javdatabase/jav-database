@@ -1,14 +1,14 @@
-import angelia_mizuki_1 from "./angelia-mizuki-1.jpg";
-import angelia_mizuki_2 from "./angelia-mizuki-2.jpg";
-import angelia_mizuki_3 from "./angelia-mizuki-3.jpg";
-import angelia_mizuki_4 from "./angelia-mizuki-4.jpg";
-import angelia_mizuki_5 from "./angelia-mizuki-5.jpg";
-import angelia_mizuki_6 from "./angelia-mizuki-6.jpg";
-import angelia_mizuki_7 from "./angelia-mizuki-7.jpg";
-import angelia_mizuki_8 from "./angelia-mizuki-8.jpg";
-import angelia_mizuki_9 from "./angelia-mizuki-9.jpg";
-import angelia_mizuki_10 from "./angelia-mizuki-10.jpg";
-import angelia_mizuki_11 from "./angelia-mizuki-11.jpg";
+const angelia_mizuki_1 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-1.jpg";
+const angelia_mizuki_2 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-2.jpg";
+const angelia_mizuki_3 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-3.jpg";
+const angelia_mizuki_4 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-4.jpg";
+const angelia_mizuki_5 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-5.jpg";
+const angelia_mizuki_6 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-6.jpg";
+const angelia_mizuki_7 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-7.jpg";
+const angelia_mizuki_8 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-8.jpg";
+const angelia_mizuki_9 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-9.jpg";
+const angelia_mizuki_10 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-10.jpg";
+const angelia_mizuki_11 = "/data/jav/idols/images/angelia-mizuki/angelia-mizuki-11.jpg";
 
 export {
   angelia_mizuki_1,

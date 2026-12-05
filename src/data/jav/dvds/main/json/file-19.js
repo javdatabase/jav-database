@@ -1302,7 +1302,10 @@ const File19 = [
     title: `THE PREMIUM VIP PREMIUM 5TH ANNIVERSARY SPECIAL WORK`,
     poster: "http://pics.dmm.co.jp/mono/movie/adult/pgd481/pgd481pl.jpg",
     type: "Censored",
-    idols: [{ idIdol: "jai099", name: "Miku Ohashi" }],
+    idols: [
+      { idIdol: "jai099", name: "Miku Ohashi" },
+      { idIdol: "jai244", name: "Yuma Asami" },
+    ],
   },
   {
     code: "REGA-014",

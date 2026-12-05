@@ -1,14 +1,9 @@
-import React, {
-  useState,
-  useMemo,
-  useEffect,
-  useCallback,
-  Fragment,
-} from "react";
+import React, { useRef, useState, useMemo, useEffect, Fragment } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
+import { BonusRatio } from "../../helpers/earning-values";
 import { priceCurrency } from "../../helpers/render-price";
 import {
   getAllEarningStars,
@@ -18,17 +13,17 @@ import {
   getAllEarningIdols,
   getTotalIdolEarnings,
 } from "../../services/jav/idols.service";
-
-const ALL_EARNING_STARS = getAllEarningStars();
-const STAR_TOTAL_EARNINGS = getTotalStarEarnings();
-const ALL_EARNING_IDOLS = getAllEarningIdols();
-const IDOL_TOTAL_EARNINGS = getTotalIdolEarnings();
 import StarEarning from "../../components/Stars/StarEarning";
 import IdolEarning from "../../components/Idols/IdolEarning";
 
 import { Grey, Blue, White, Pink } from "../../themes/colors";
-import { center, fadeIn } from "../../themes/styled";
 import { XLarge } from "../../themes/font";
+import {
+  GridItemPadded as Item,
+  VirtuosoListWrapper as ListWrapper,
+} from "../../themes/components";
+
+const COOKIE_KEY = "common-top-earnings-scroll";
 
 const FilterStarsContainer = styled.div`
   position: relative;
@@ -36,10 +31,17 @@ const FilterStarsContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 20px 0px;
   border-bottom: solid 3px ${Blue};
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    min-height: 48px;
+    height: 48px;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
 `;
 
 const Total = styled.div`
@@ -47,6 +49,11 @@ const Total = styled.div`
   color: ${White};
   font-size: ${XLarge};
   margin-right: 30px;
+
+  @media (max-width: 640px) {
+    margin-right: 0;
+    font-size: 14px;
+  }
 `;
 
 const Value = styled.span`
@@ -57,76 +64,55 @@ const SubValue = styled.span`
   color: ${Pink};
 `;
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
-
-  & > .ReactVirtualized__List::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Grey}, ${Blue});
-    border-radius: 10px;
-  }
-`;
-
-const Item = styled.div`
-  ${center}
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function TopEarnings() {
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+
+  const allEarningStars = useMemo(() => getAllEarningStars(), []);
+  const allEarningIdols = useMemo(() => getAllEarningIdols(), []);
+  const starTotalEarnings = useMemo(() => getTotalStarEarnings(), []);
+  const idolTotalEarnings = useMemo(() => getTotalIdolEarnings(), []);
 
   const data = useMemo(() => {
     return []
-      .concat(ALL_EARNING_STARS, ALL_EARNING_IDOLS)
-      .sort((a, b) => b.earnings + b.bonus * 4 - (a.earnings + a.bonus * 4))
+      .concat(allEarningStars, allEarningIdols)
+      .sort(
+        (a, b) =>
+          b.earnings +
+          b.bonus * BonusRatio -
+          (a.earnings + a.bonus * BonusRatio),
+      )
       .map((item, index) => ({ ...item, position: index + 1 }));
-  }, []);
+  }, [allEarningStars, allEarningIdols]);
 
   const total = useMemo(() => {
-    return STAR_TOTAL_EARNINGS + IDOL_TOTAL_EARNINGS;
-  }, []);
+    return starTotalEarnings + idolTotalEarnings;
+  }, [starTotalEarnings, idolTotalEarnings]);
 
   useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
-
-  useEffect(() => {
-    return () => {
-      Cookies.set("scroll", String(scroll));
+    const saveScroll = () => {
+      if (scrollerRef.current) {
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
 
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
+    let raf;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(saveScroll);
+    };
+
+    const scroller = scrollerRef.current;
+    scroller?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("beforeunload", saveScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("beforeunload", saveScroll);
+      saveScroll();
+    };
   }, []);
-
-  const loadMoreRows = useCallback(
-    ({ startIndex, stopIndex }) => {
-      return new Promise((resolve) => {
-        resolve(data.slice(startIndex, stopIndex));
-      }).then((response) => response);
-    },
-    [data]
-  );
 
   return (
     <Fragment>
@@ -136,46 +122,29 @@ function TopEarnings() {
           <SubValue>/ {data.length} ❁</SubValue>
         </Total>
       </FilterStarsContainer>
-      <Container>
-        <InfiniteLoader
-          isRowLoaded={isRowLoaded}
-          loadMoreRows={loadMoreRows}
-          rowCount={data.length}
-        >
-          {({ onRowsRendered, registerChild }) => (
-            <List
-              style={{ padding: "30px 20px" }}
-              ref={registerChild}
-              width={window.innerWidth}
-              height={window.innerHeight - 180}
-              rowCount={data.length}
-              rowHeight={320}
-              scrollTop={scroll}
-              onScroll={handleScroll}
-              onRowsRendered={onRowsRendered}
-              rowRenderer={({ index, key, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Item>
-                    {data[index].idStar ? (
-                      <StarEarning data={data[index]} overall={"true"} />
-                    ) : (
-                      <IdolEarning data={data[index]} overall={"true"} />
-                    )}
-                  </Item>
-                </div>
+      <ListWrapper $fromColor={Grey} $toColor={Blue}>
+        <Virtuoso
+          style={{ height: "100%" }}
+          data={data}
+          initialScrollTop={initialScroll}
+          scrollerRef={(ref) => {
+            if (ref) scrollerRef.current = ref;
+          }}
+          components={{
+            Header: () => <div style={{ height: 20 }} />,
+            Footer: () => <div style={{ height: 20 }} />,
+          }}
+          itemContent={(index, item) => (
+            <Item>
+              {item.idStar ? (
+                <StarEarning data={item} overall={"true"} />
+              ) : (
+                <IdolEarning data={item} overall={"true"} />
               )}
-            />
+            </Item>
           )}
-        </InfiniteLoader>
-      </Container>
+        />
+      </ListWrapper>
     </Fragment>
   );
 }

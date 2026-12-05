@@ -1,12 +1,12 @@
 import React, { memo } from "react";
 import styled from "styled-components";
 
-import { Grey } from "../../../themes/colors";
+import { Grey, White } from "../../../themes/colors";
 import { Large } from "../../../themes/font";
 
 const InputCustom = styled.input`
-  width: 300px;
-  min-width: 300px;
+  width: min(300px, 100%);
+  min-width: 0;
   height: 40px;
   border-radius: 6px;
   border: none;
@@ -16,8 +16,19 @@ const InputCustom = styled.input`
   font-size: ${Large};
   outline: none;
 
-  ::placeholder {
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+
+  &::placeholder {
     color: ${Grey};
+    opacity: 1;
+  }
+
+  &:disabled {
+    background: ${White};
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `;
 

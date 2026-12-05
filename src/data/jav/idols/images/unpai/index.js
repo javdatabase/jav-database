@@ -1,14 +1,14 @@
-import unpai_1 from "./unpai-1.jpeg";
-import unpai_2 from "./unpai-2.jpg";
-import unpai_3 from "./unpai-3.jpeg";
-import unpai_4 from "./unpai-4.jpeg";
-import unpai_5 from "./unpai-5.jpg";
-import unpai_6 from "./unpai-6.jpg";
-import unpai_7 from "./unpai-7.jpg";
-import unpai_8 from "./unpai-8.jpeg";
-import unpai_9 from "./unpai-9.jpeg";
-import unpai_10 from "./unpai-10.jpeg";
-import unpai_11 from "./unpai-11.jpeg";
+const unpai_1 = "/data/jav/idols/images/unpai/unpai-1.jpg";
+const unpai_2 = "/data/jav/idols/images/unpai/unpai-2.jpg";
+const unpai_3 = "/data/jav/idols/images/unpai/unpai-3.jpg";
+const unpai_4 = "/data/jav/idols/images/unpai/unpai-4.jpg";
+const unpai_5 = "/data/jav/idols/images/unpai/unpai-5.jpg";
+const unpai_6 = "/data/jav/idols/images/unpai/unpai-6.jpg";
+const unpai_7 = "/data/jav/idols/images/unpai/unpai-7.jpg";
+const unpai_8 = "/data/jav/idols/images/unpai/unpai-8.jpg";
+const unpai_9 = "/data/jav/idols/images/unpai/unpai-9.jpg";
+const unpai_10 = "/data/jav/idols/images/unpai/unpai-10.jpg";
+const unpai_11 = "/data/jav/idols/images/unpai/unpai-11.webp";
 
 export {
   unpai_1,

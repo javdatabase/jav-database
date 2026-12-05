@@ -19,19 +19,11 @@ function IdolCup({ children, cup, ...props }) {
   return (
     <Link
       style={{ textDecoration: "none", color: Black }}
-      to={{
-        pathname: "/jav/idols",
-        state: {
-          ...location.state,
-          cup: [
-            {
-              label: cup,
-              value: cup,
-              color: color,
-            },
-          ],
-          page: 1,
-        },
+      to="/jav/idols"
+      state={{
+        ...location.state,
+        cup: [{ label: cup, value: cup, color: color }],
+        page: 1,
       }}
     >
       <Component color={color} {...props}>

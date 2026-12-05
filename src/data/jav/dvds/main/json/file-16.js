@@ -1,4 +1,13 @@
-import { CWP49, SMD55, AV22913, BT113, HEY015, MKD01, SKY246 } from "../images";
+import {
+  CWP49,
+  SMD55,
+  AV22913,
+  BT113,
+  HEY015,
+  MKD01,
+  SKY246,
+  KIRD141,
+} from "../images";
 
 const File16 = [
   {
@@ -1442,7 +1451,7 @@ const File16 = [
   {
     code: "KIRD-141",
     title: `BIG ORGY 9GALS RESORT ☆ KIRA ☆ KIRA 3 ANNIVERSARY SPECIAL`,
-    poster: "http://pics.dmm.co.jp/mono/movie/adult/kird141/kird141pl.jpg",
+    poster: KIRD141,
     type: "Censored",
     idols: [
       { idIdol: "jai028", name: "Rui Saotome" },

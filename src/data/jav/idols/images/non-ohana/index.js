@@ -1,14 +1,14 @@
-import non_ohana_1 from "./non-ohana-1.jpeg";
-import non_ohana_2 from "./non-ohana-2.jpg";
-import non_ohana_3 from "./non-ohana-3.jpg";
-import non_ohana_4 from "./non-ohana-4.jpeg";
-import non_ohana_5 from "./non-ohana-5.jpeg";
-import non_ohana_6 from "./non-ohana-6.jpeg";
-import non_ohana_7 from "./non-ohana-7.jpeg";
-import non_ohana_8 from "./non-ohana-8.jpeg";
-import non_ohana_9 from "./non-ohana-9.jpeg";
-import non_ohana_10 from "./non-ohana-10.jpeg";
-import non_ohana_11 from "./non-ohana-11.jpeg";
+const non_ohana_1 = "/data/jav/idols/images/non-ohana/non-ohana-1.jpg";
+const non_ohana_2 = "/data/jav/idols/images/non-ohana/non-ohana-2.jpg";
+const non_ohana_3 = "/data/jav/idols/images/non-ohana/non-ohana-3.jpg";
+const non_ohana_4 = "/data/jav/idols/images/non-ohana/non-ohana-4.jpg";
+const non_ohana_5 = "/data/jav/idols/images/non-ohana/non-ohana-5.jpeg";
+const non_ohana_6 = "/data/jav/idols/images/non-ohana/non-ohana-6.jpg";
+const non_ohana_7 = "/data/jav/idols/images/non-ohana/non-ohana-7.jpg";
+const non_ohana_8 = "/data/jav/idols/images/non-ohana/non-ohana-8.jpg";
+const non_ohana_9 = "/data/jav/idols/images/non-ohana/non-ohana-9.jpg";
+const non_ohana_10 = "/data/jav/idols/images/non-ohana/non-ohana-10.jpg";
+const non_ohana_11 = "/data/jav/idols/images/non-ohana/non-ohana-11.jpg";
 
 export {
   non_ohana_1,

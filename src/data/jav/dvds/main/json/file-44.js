@@ -1,4 +1,4 @@
-import { MXX111 } from "../images";
+import { MXX111, UMSO437 } from "../images";
 
 const File44 = [
   {
@@ -688,7 +688,7 @@ const File44 = [
   {
     code: "UMSO-437",
     title: `BEAUTIFUL GIRL'S CUTE ASS SPECIAL 60 PEOPLE`,
-    poster: "https://pics.dmm.co.jp/mono/movie/adult/umso437so/umso437sopl.jpg",
+    poster: UMSO437,
     type: "Censored",
     idols: [{ idIdol: "jai158", name: "Nao Jinguji" }],
   },

@@ -17,11 +17,11 @@ import {
   White,
   Yellow,
   LightBlue,
-  Grey,
   Red,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
-import { Regular, XXLarge } from "../../themes/font";
+import { Regular, XLarge, XXLarge } from "../../themes/font";
+import { DvdsSheetBackdrop, DvdsSheet } from "../../themes/components";
 
 const Container = styled.div`
   width: 100%;
@@ -30,12 +30,12 @@ const Container = styled.div`
   padding: 10px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor ||
-    (props.queen
+    props.$customColor ||
+    (props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
+      : props.$runnerUp
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   animation: ${fadeIn} 1s linear;
 `;
 
@@ -52,44 +52,120 @@ const RankingIdol = styled.div`
   background: ${White};
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: ${Regular};
+    align-self: flex-start;
+    margin-top: 10px;
+  }
 `;
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
+  border-radius: 18px;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
+`;
+
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
 `;
 
 const IdolInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameIdol = styled.div`
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    font-size: ${XLarge};
+  }
 `;
 
 const InformationIdol = styled.div`
   color: ${White};
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+`;
+
+const MobileDvdsBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${Orange}, ${Pink});
+    color: ${Black};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
+`;
+
+const SheetDvdItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+`;
+
+const SheetPosterDvd = styled(DvdPoster)`
+  width: min(25vw, 120px);
+  height: min(17vw, 80px);
 `;
 
 const StylesIdolContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const StyleIdol = styled(IdolStyle)`
@@ -98,12 +174,20 @@ const StyleIdol = styled(IdolStyle)`
 `;
 
 const DvdsContainer = styled.div`
-  width: auto;
+  flex: 1;
+  min-width: 0;
+  height: calc(2 * (5vw + 32px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -117,6 +201,12 @@ const DvdItem = styled.div`
   &:hover {
     transform: translateY(-10px);
   }
+
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(0);
+    }
+  }
 `;
 
 const PosterDvd = styled(DvdPoster)`
@@ -129,7 +219,7 @@ const PosterDvd = styled(DvdPoster)`
 const CodeDvd = styled.div`
   margin-top: 5px;
   font-size: ${Regular};
-  color: ${(props) => (props.uncensored ? Grey : Black)};
+  color: ${Black};
 `;
 
 const Points = styled.div`
@@ -145,28 +235,40 @@ const Points = styled.div`
   font-size: ${XXLarge};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
+
+  @media (max-width: 640px) {
+    width: 46px;
+    min-width: 46px;
+    margin: -10px -10px -10px 0px;
+    font-size: 12px;
+    -webkit-text-stroke-width: 1px;
+  }
 `;
 
 const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.customColor ||
-    (props.queen === "true"
+    props.$customColor ||
+    (props.$queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runner === "true"
-      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-      : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
+      : props.$runner === "true"
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right,  ${Orange}, ${Pink})`)};
   text-decoration: none;
   color: ${Black};
   font-size: ${Regular};
   transition: height 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+  }
 
   ${Container}:hover & {
     height: 30px;
@@ -177,16 +279,27 @@ const ViewProfile = styled(Link)`
 function BestIdolDetail({ data, active, customColor }) {
   const [show, setShow] = useState(false);
   const [dvd, setDvd] = useState(null);
+  const [showDvds, setShowDvds] = useState(false);
+
+  const toggleDvds = useCallback(() => setShowDvds((prev) => !prev), []);
 
   const dvds = useMemo(
     () =>
       data.dvds
         .filter((item, index) => index > data.dvds.length - 13)
         .reverse(),
-    [data.dvds]
+    [data.dvds],
   );
 
   const color = useMemo(() => dvdPoints(data.points), [data.points]);
+
+  const sheetBg =
+    customColor ||
+    (data.rank === 1
+      ? `linear-gradient(to right, ${Yellow}, ${Red})`
+      : data.rank === 2
+        ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+        : `linear-gradient(to right, ${Orange}, ${Pink})`);
 
   const toggleModal = useCallback(() => {
     setShow(!show);
@@ -201,26 +314,26 @@ function BestIdolDetail({ data, active, customColor }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
     <Fragment>
       {active && (
         <Container
-          queen={data.rank === 1}
-          runnerUp={data.rank === 2}
-          customColor={customColor}
+          $queen={data.rank === 1}
+          $runnerUp={data.rank === 2}
+          $customColor={customColor}
         >
           <RankingIdol>{data.rank}</RankingIdol>
-          <div style={{ display: "flex", width: "100%" }}>
+          <InfoWrapper>
             <AvatarContainer>
               <AvatarIdol src={data.avatar} />
               <ViewProfile
                 to={`/jav/idol/${data.idIdol}`}
-                queen={(getIdolRank(data.idIdol) === 1).toString()}
-                runner={(getIdolRank(data.idIdol) === 2).toString()}
-                customColor={customColor}
+                $queen={(getIdolRank(data.idIdol) === 1).toString()}
+                $runner={(getIdolRank(data.idIdol) === 2).toString()}
+                $customColor={customColor}
               >
                 View
               </ViewProfile>
@@ -242,20 +355,42 @@ function BestIdolDetail({ data, active, customColor }) {
                   <StyleIdol key={item.tag} tag={item.tag} />
                 ))}
               </StylesIdolContainer>
+              <MobileDvdsBtn onClick={toggleDvds}>
+                DVDs ({dvds.length})
+              </MobileDvdsBtn>
             </IdolInformationContainer>
             <DvdsContainer>
               {dvds.map((item) => (
-                <DvdItem key={item.idDvd} onClick={() => handleChangeDvd(item)}>
+                <DvdItem key={item.code} onClick={() => handleChangeDvd(item)}>
                   <PosterDvd src={item.poster} />
-                  <CodeDvd uncensored={item.type === "Uncensored"}>
+                  <CodeDvd $uncensored={item.type === "Uncensored"}>
                     {item.code}
                   </CodeDvd>
                 </DvdItem>
               ))}
             </DvdsContainer>
-          </div>
+          </InfoWrapper>
           <Points color={color}>{data.points}p</Points>
         </Container>
+      )}
+      {showDvds && (
+        <>
+          <DvdsSheetBackdrop onClick={toggleDvds} />
+          <DvdsSheet sheetBg={sheetBg}>
+            {dvds.map((item) => (
+              <SheetDvdItem
+                key={item.code}
+                onClick={() => {
+                  setShowDvds(false);
+                  handleChangeDvd(item);
+                }}
+              >
+                <SheetPosterDvd src={item.poster} />
+                <CodeDvd>{item.code}</CodeDvd>
+              </SheetDvdItem>
+            ))}
+          </DvdsSheet>
+        </>
       )}
       <DvdDetail show={show} toggleModal={toggleModal} data={dvd} />
     </Fragment>

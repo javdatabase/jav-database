@@ -1,14 +1,18 @@
 import React, { PureComponent } from "react";
 import styled from "styled-components";
 
-import { White, Red } from "../../themes/colors";
+import { White, Red, Black } from "../../themes/colors";
 import { fadeIn } from "../../themes/styled";
 import { Large, XXLarge } from "../../themes/font";
+import {
+  recoverFromChunkError,
+  isChunkLoadError,
+} from "../../helpers/chunk-error-recovery";
 
 const Container = styled.div`
   width: 100%;
   height: 100%;
-  padding: 35px 320px;
+  padding: 35px clamp(16px, 10vw, 320px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
@@ -24,29 +28,56 @@ const Title = styled.h3`
 const Content = styled.p`
   font-size: ${Large};
   color: ${White};
+  white-space: pre-wrap;
+`;
+
+const ReloadButton = styled.button`
+  margin-top: 30px;
+  padding: 10px 24px;
+  font-size: ${Large};
+  color: ${Black};
+  background: ${White};
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 `;
 
 class ErrorBoundary extends PureComponent {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: undefined };
+    this.state = { hasError: false, recovering: false, error: undefined };
   }
 
-  componentDidCatch(error, errorInfo) {
-    // Catch errors in any components below and re-render with error message
-    // eslint-disable-next-line no-console
-    this.setState({ hasError: true, error: errorInfo });
-    // You can also log error messages to an error reporting service here
+  componentDidCatch(error) {
+    if (isChunkLoadError(error) && recoverFromChunkError()) {
+      this.setState({ hasError: true, recovering: true, error });
+      return;
+    }
+    console.error(error);
+    this.setState({ hasError: true, recovering: false, error });
   }
 
   render() {
     if (this.state.hasError) {
+      if (this.state.recovering) {
+        return (
+          <Container>
+            <Title>Đang tải lại...</Title>
+          </Container>
+        );
+      }
       return (
         <Container>
           <Title>Something went wrong!!!</Title>
           <Content>
-            {this.state.error?.componentStack || "Unknown Error"}
+            {this.state.error?.stack ||
+              this.state.error?.message ||
+              String(this.state.error) ||
+              "Unknown Error"}
           </Content>
+          <ReloadButton onClick={() => window.location.reload()}>
+            Reload
+          </ReloadButton>
         </Container>
       );
     }

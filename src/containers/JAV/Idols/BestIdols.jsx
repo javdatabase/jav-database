@@ -3,8 +3,6 @@ import styled from "styled-components";
 
 import { getIdolRank } from "../../../services/jav/common.service";
 import { getBestIdols } from "../../../services/jav/idols.service";
-
-const BEST_IDOLS = getBestIdols();
 import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Slider";
 import BestIdolCard from "../../../components/Idols/BestIdolCard";
 import BestIdolDetail from "../../../components/Idols/BestIdolDetail";
@@ -22,45 +20,62 @@ const Container = styled.div`
   padding: 20px 0px;
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
+
+  @media (max-width: 640px) {
+    padding: 10px 0px;
+  }
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(14vw + 800px);
-  height: calc(19.25vw + 100px);
+  --slide-w: 14vw;
+  --slide-h: calc(var(--slide-w) * 11 / 8 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: 35vw;
+  }
 `;
 
 const DetailContainer = styled.div`
   ${center}
   width: calc(100vw - 40px);
   margin-top: 20px;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding: 0;
+    margin-top: 10px;
+  }
 `;
 
 function BestIdols() {
   const [highlight, setHighlight] = useState(0);
 
-  const data = useMemo(() => {
-    return BEST_IDOLS || [];
-  }, []);
+  const data = useMemo(() => getBestIdols() || [], []);
 
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
   }, []);
+
+  const current = data[highlight];
+  const customColor = current
+    ? getIdolRank(current.idIdol) === 1
+      ? `linear-gradient(to right, ${Yellow}, ${Red})`
+      : getIdolRank(current.idIdol) === 2
+      ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
+      : `linear-gradient(to right, ${Orange}, ${Pink})`
+    : `linear-gradient(to right, ${Orange}, ${Pink})`;
 
   return (
     <Container>
       <WaterWheelSliderContainer>
         <WaterWheelSlider
           highlight={highlight}
-          width={"14vw"}
-          height={"calc(19.25vw + 40px)"}
           onSelect={changeHighlight}
-          customColor={
-            getIdolRank(data[highlight].idIdol) === 1
-              ? `linear-gradient(to right, ${Yellow}, ${Red})`
-              : getIdolRank(data[highlight].idIdol) === 2
-              ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
-              : `linear-gradient(to right,  ${Orange}, ${Pink})`
-          }
+          customColor={customColor}
         >
           {data.map((item, index) => (
             <BestIdolCard

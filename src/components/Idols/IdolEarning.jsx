@@ -1,8 +1,8 @@
 import React, { Fragment, memo, useState, useMemo, useCallback } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
+import { BonusRatio } from "../../helpers/earning-values";
 import { priceCurrency } from "../../helpers/render-price";
 import { checkBestIdol } from "../../services/jav/common.service";
 import { getPriceOneNight } from "../../services/jav/earnings.service";
@@ -50,62 +50,128 @@ const PositionIdol = styled.div`
   background: ${White};
   color: ${Black};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-width: 2px;
+    font-size: ${Regular};
+    align-self: flex-start;
+    margin-top: 10px;
+  }
 `;
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   overflow: hidden;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
 `;
 
 const BadgeIdol = styled(Link)`
   position: absolute;
-  top: -5px;
-  left: -35px;
+  top: -4px;
+  left: -28px;
   ${center}
-  width: 100px;
-  height: 40px;
+  width: 80px;
+  height: 26px;
   background: linear-gradient(to right, ${LightPurple}, ${DarkPurple});
   transform: rotate(135deg);
   text-align: center;
   text-decoration: none;
-  font-size: ${XLarge};
+  font-size: ${Regular};
   color: ${White};
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 10vw;
-  min-width: 10vw;
-  height: 15vw;
+  width: max(10vw, 70px);
+  min-width: max(10vw, 70px);
+  height: max(15vw, 105px);
   border-radius: 18px;
   object-fit: cover;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+    min-width: max(22vw, 90px);
+    height: max(30vw, 125px);
+  }
+`;
+
+const InfoWrapper = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
 `;
 
 const IdolInformationContainer = styled.div`
   position: relative;
-  width: 450px;
-  min-width: 450px;
+  flex: 1;
+  min-width: 0;
+  max-width: 450px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   margin-left: 10px;
+  gap: 10px;
 `;
 
 const NameIdol = styled.div`
   color: ${Pink};
   font-size: ${XXLarge};
+
+  @media (max-width: 640px) {
+    font-size: ${XLarge};
+  }
 `;
 
 const InformationIdol = styled.div`
   color: ${Black};
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+`;
+
+const MobilePhotosBtn = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, ${LightBlue}, ${DarkBlue});
+    color: ${White};
+    font-size: ${Regular};
+    cursor: pointer;
+    margin-top: 8px;
+  }
 `;
 
 const StylesIdolContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const StyleIdol = styled(IdolStyle)`
@@ -116,11 +182,18 @@ const StyleIdol = styled(IdolStyle)`
 const PicturesContainer = styled.div`
   width: calc(25vw + 50px);
   min-width: calc(25vw + 50px);
+  height: calc(2 * (7.5vw + 10px));
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
+  overflow: hidden;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const PictureBorder = styled.div`
@@ -146,10 +219,18 @@ const Picture = styled(Image)`
 
 const EarningContainer = styled.div`
   flex: 1;
-  padding-left: 50px;
+  min-width: 0;
+  padding-left: clamp(8px, 3vw, 50px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  @media (max-width: 640px) {
+    flex: none;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 8px;
+  }
 `;
 
 const PriceIdol = styled.div`
@@ -161,7 +242,7 @@ const PriceIdol = styled.div`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const BonusContainer = styled.div`
@@ -169,7 +250,7 @@ const BonusContainer = styled.div`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const BonusIdol = styled(PriceIdol)`
@@ -180,7 +261,7 @@ const BonusIdol = styled(PriceIdol)`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const TotalIdol = styled(BonusIdol)`
@@ -190,14 +271,14 @@ const TotalIdol = styled(BonusIdol)`
   font-size: ${Large};
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: ${Black};
-  white-space: nowrap;
+  overflow-wrap: break-word;
 `;
 
 const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 10vw;
+  width: max(10vw, 70px);
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
@@ -207,6 +288,10 @@ const ViewProfile = styled(Link)`
   color: ${Black};
   font-size: ${Regular};
   transition: height 0.3s ease-in-out;
+
+  @media (max-width: 640px) {
+    width: max(22vw, 90px);
+  }
 
   ${Container}:hover & {
     height: 30px;
@@ -224,7 +309,7 @@ function IdolEarning({ data, overall }) {
   }, [data.earnings]);
 
   const total = useMemo(() => {
-    return data.bonus * 4 + data.earnings;
+    return data.bonus * BonusRatio + data.earnings;
   }, [data.bonus, data.earnings]);
 
   const fee = useMemo(() => {
@@ -248,25 +333,19 @@ function IdolEarning({ data, overall }) {
       }
       toggleModal();
     },
-    [toggleModal]
+    [toggleModal],
   );
 
   return (
     <Fragment>
       <Container>
         <PositionIdol>{data.position}</PositionIdol>
-        <div style={{ display: "flex", width: "100%" }}>
+        <InfoWrapper>
           <AvatarContainer>
             {checkBestIdol(data.idIdol) && (
               <BadgeIdol
-                to={{
-                  pathname: "/jav/idols",
-                  state: {
-                    ...location.state,
-                    best: true,
-                    page: 1,
-                  },
-                }}
+                to="/jav/idols"
+                state={{ ...location.state, best: true, page: 1 }}
               >
                 ☿
               </BadgeIdol>
@@ -291,6 +370,13 @@ function IdolEarning({ data, overall }) {
                 <StyleIdol key={item.tag} tag={item.tag} />
               ))}
             </StylesIdolContainer>
+            {data.album.length > 0 && (
+              <MobilePhotosBtn
+                onClick={() => handleModal(data.album[0].picture)}
+              >
+                Photos ({Math.min(data.album.length, 10)})
+              </MobilePhotosBtn>
+            )}
           </IdolInformationContainer>
           <PicturesContainer>
             {data.album
@@ -312,20 +398,20 @@ function IdolEarning({ data, overall }) {
               </PriceIdol>
             ) : (
               <>
-                {!get(location.state, "bonus", false) && (
+                {!(location.state?.bonus ?? false) && (
                   <PriceIdol>
                     {priceCurrency(data.earnings)} ({priceCurrency(price)}) ❂
                   </PriceIdol>
                 )}
                 {!!data.bonus &&
-                  (!get(location.state, "original", false) ||
-                    !!get(location.state, "bonus", false)) &&
-                  (!!get(location.state, "bonus", false) ? (
+                  (!(location.state?.original ?? false) ||
+                    !!(location.state?.bonus ?? false)) &&
+                  (!!(location.state?.bonus ?? false) ? (
                     <BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol>
                   ) : (
                     <BonusContainer>
-                      +<BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol> * 4
-                      =
+                      +<BonusIdol>{priceCurrency(data.bonus)} ❂</BonusIdol> *{" "}
+                      {BonusRatio} =
                       <TotalIdol>
                         {priceCurrency(total)} ({priceCurrency(fee)}) ❂
                       </TotalIdol>
@@ -334,7 +420,7 @@ function IdolEarning({ data, overall }) {
               </>
             )}
           </EarningContainer>
-        </div>
+        </InfoWrapper>
       </Container>
       <IdolPicture
         show={show}

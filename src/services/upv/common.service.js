@@ -1,4 +1,5 @@
-import { get, uniqBy, random } from "lodash";
+const rand = (n) => Math.floor(Math.random() * (n + 1));
+const uniqByKey = (arr, key) => [...new Map(arr.map((item) => [item[key], item])).values()];
 
 import Stars from "../../data/upv/stars";
 import Videos from "../../data/upv/videos";
@@ -19,23 +20,33 @@ function findStarById(id) {
 
 function getStarName(id) {
   const detail = findStarById(id);
-  return get(detail, "name", "");
+  return detail?.name ?? "";
 }
 
 function getStarRank(id) {
   const detail = findStarById(id);
-  return get(detail, "position", "");
+  return detail?.position ?? "";
 }
 
-function sortStars(stars) {
+function getStarSortValue(item, field) {
+  if (field === "age") return item.age === "??" ? -1 : item.age;
+  if (field === "height") return Number(item.height.replace(" cm", ""));
+  if (field === "breast") return Number(item.breast.replace(" in", ""));
+  if (field === "hips") return Number(item.hips.replace(" in", ""));
+  if (field === "idStar") return item.idStar;
+  return item.name.toUpperCase();
+}
+
+function sortStars(stars, sortBy = "idStar_desc") {
+  const [field, order] = sortBy.split("_");
   const response = [...stars].sort((a, b) => {
-    let x = a.name.toUpperCase();
-    let y = b.name.toUpperCase();
+    let x = getStarSortValue(a, field);
+    let y = getStarSortValue(b, field);
     if (x < y) return -1;
     else if (x > y) return 1;
     else return 0;
   });
-  return response.reverse();
+  return order === "asc" ? response.reverse() : response;
 }
 
 function getPicturesRandom(album, size = 10) {
@@ -44,7 +55,7 @@ function getPicturesRandom(album, size = 10) {
       album.length >= size &&
       !!array.find((item) => item.picture === temp.picture)
     ) {
-      return generateNewPicture(array, album[random(album.length - 1)]);
+      return generateNewPicture(array, album[rand(album.length - 1)]);
     }
     return temp;
   }
@@ -54,10 +65,10 @@ function getPicturesRandom(album, size = 10) {
     for (let i = 0; i < pictures.length; i++) {
       pictures[i] = generateNewPicture(
         pictures,
-        album[random(album.length - 1)]
+        album[rand(album.length - 1)]
       );
     }
-    return uniqBy(pictures, "picture");
+    return uniqByKey(pictures, "picture");
   }
 
   return randomPictures();
@@ -66,18 +77,18 @@ function getPicturesRandom(album, size = 10) {
 function getRandomNumber(size) {
   let result = Math.abs(
     Math.floor(
-      (random(size) * random(83) - random(47) + random(13)) /
-        random(69 - size) +
-        random(size + 27)
+      (rand(size) * rand(83) - rand(47) + rand(13)) /
+        rand(69 - size) +
+        rand(size + 27)
     )
   );
 
   while (result < 0 || result > size) {
     result = Math.abs(
       Math.floor(
-        (random(size) * random(83) - random(47) + random(13)) /
-          random(69 - size) +
-          random(size + 27)
+        (rand(size) * rand(83) - rand(47) + rand(13)) /
+          rand(69 - size) +
+          rand(size + 27)
       )
     );
   }
@@ -86,7 +97,7 @@ function getRandomNumber(size) {
 
 function getVideoRandom() {
   const index = getRandomNumber(SIZE_VIDEOS - 1);
-  return Videos[random(index)];
+  return Videos[rand(index)];
 }
 
 function getStarsRandom() {

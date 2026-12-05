@@ -1,10 +1,13 @@
 import React, { Fragment, memo, useEffect, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { get } from "lodash";
 import styled from "styled-components";
 import { Link, useLocation } from "react-router-dom";
 
-import { getIdolRank, checkBestIdol } from "../../services/jav/common.service";
+import {
+  getIdolRank,
+  checkBestIdol,
+  checkVideo,
+} from "../../services/jav/common.service";
 import { IDOL_PROFILE } from "../../services/jav/idols.service";
 import Backdrop from "../UI/Backdrop/Backdrop";
 import Image from "../Image/Image";
@@ -20,26 +23,28 @@ import {
   Yellow,
   LightBlue,
   Red,
-  DarkPurple,
-  LightPurple,
 } from "../../themes/colors";
 import { center, fadeIn } from "../../themes/styled";
 import { Regular, Large, XLarge, XXLarge } from "../../themes/font";
+import { BadgeIdol } from "../../themes/components";
 
 const Container = styled.div`
   position: fixed;
-  z-index: 300;
+  z-index: 520;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  ${center}
-  display: ${(props) => (props.show ? "block" : "none")};
+  display: ${(props) => (props.$show ? "block" : "none")};
   padding: 10px;
   border-radius: 18px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   background: ${(props) =>
-    props.queen
+    props.$queen
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runnerUp
+      : props.$runnerUp
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   animation: ${fadeIn} 0.3s ease-in-out;
@@ -48,46 +53,47 @@ const Container = styled.div`
 const Wrapper = styled.div`
   display: flex;
   margin-bottom: 10px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+  }
 `;
 
 const AvatarContainer = styled.div`
   position: relative;
-  width: 16vw;
-  height: 22vw;
+  width: clamp(180px, 16vw, 280px);
+  aspect-ratio: 8 / 11;
   border-radius: 18px;
   overflow: hidden;
-`;
 
-const BadgeIdol = styled(Link)`
-  position: absolute;
-  top: -5px;
-  left: -35px;
-  ${center}
-  width: 100px;
-  height: 40px;
-  background: linear-gradient(to right, ${LightPurple}, ${DarkPurple});
-  transform: rotate(135deg);
-  text-align: center;
-  text-decoration: none;
-  font-size: ${XLarge};
-  color: ${White};
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+    height: calc(min(80vw, 280px) * 11 / 8);
+  }
 `;
 
 const AvatarIdol = styled(Image)`
-  width: 16vw;
-  height: 22vw;
+  width: 100%;
+  height: 100%;
   border-radius: 18px;
   object-fit: cover;
 `;
 
 const DetailContainer = styled.div`
-  width: 28vw;
-  height: calc(22vw + 6px);
+  width: clamp(180px, 28vw, 450px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 10px 10px 10px 20px;
   box-sizing: border-box;
+  gap: 10px;
+
+  @media (max-width: 600px) {
+    width: min(80vw, 280px);
+    padding: 10px 5px;
+    min-height: 180px;
+  }
 `;
 
 const NameIdol = styled.div`
@@ -113,8 +119,16 @@ const StyleIdol = styled(IdolStyle)`
 
 const DvdWrapper = styled.div`
   display: flex;
+  flex-wrap: wrap;
   padding: 10px 2px 5px;
   gap: 10px;
+
+  @media (max-width: 600px) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
 `;
 
 const DvdItem = styled.div`
@@ -122,11 +136,42 @@ const DvdItem = styled.div`
   flex-direction: column;
 `;
 
+const PosterContainer = styled.div`
+  position: relative;
+
+  @media (max-width: 600px) {
+    width: 100%;
+  }
+`;
+
+const VideoButtonLink = styled(Link)`
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  ${center};
+  width: 25px;
+  height: 25px;
+  border-radius: 25px;
+  background: ${Yellow};
+`;
+
+const Dot = styled.span`
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 10px solid ${Black};
+  margin-left: 3px;
+`;
+
 const PosterDvd = styled(DvdPoster)`
-  width: 7.5vw;
-  max-width: 7.5vw;
-  height: 5vw;
-  max-height: 5vw;
+  width: clamp(60px, 7.5vw, 120px);
+  aspect-ratio: 3 / 2;
+  height: auto;
+
+  @media (max-width: 600px) {
+    width: 100%;
+  }
 `;
 
 const CodeDvd = styled.div`
@@ -140,15 +185,15 @@ const ViewProfile = styled(Link)`
   position: absolute;
   bottom: 0px;
   ${center}
-  width: 16vw;
+  width: 100%;
   height: 0px;
   overflow: hidden;
   border-radius: 0px 0px 18px 18px;
   box-sizing: border-box;
   background: ${(props) =>
-    props.queen === "true"
+    props.$queen === "true"
       ? `linear-gradient(to right, ${Yellow}, ${Red})`
-      : props.runner === "true"
+      : props.$runner === "true"
         ? `linear-gradient(to right, ${LightBlue}, ${Pink})`
         : `linear-gradient(to right,  ${Orange}, ${Pink})`};
   text-decoration: none;
@@ -162,18 +207,18 @@ const ViewProfile = styled(Link)`
   }
 `;
 
-function IdolDetail({ show, toggleModal, data }) {
+function IdolDetail({ show, toggleModal, data, showVideos = false }) {
   const location = useLocation();
 
-  const dvds = useMemo(
-    () =>
-      data
-        ? IDOL_PROFILE(data.idIdol, false).dvds.filter(
-            (_item, index) => index < 6,
-          )
-        : [],
-    [data],
-  );
+  const { dvds, videos } = useMemo(() => {
+    if (!data) return { dvds: [], videos: [] };
+    const all = IDOL_PROFILE(data.idIdol, false).dvds;
+    if (!showVideos) return { dvds: all.slice(0, 6), videos: [] };
+    return {
+      dvds: all.filter((item) => !checkVideo(item.code)).slice(0, 6),
+      videos: all.filter((item) => checkVideo(item.code)).slice(0, 6),
+    };
+  }, [data, showVideos]);
 
   const controlModal = useCallback(
     (event) => {
@@ -214,52 +259,43 @@ function IdolDetail({ show, toggleModal, data }) {
     <Fragment>
       <Backdrop show={show} hiddenModal={toggleModal} />
       <Container
-        queen={getIdolRank(get(data, "idIdol", "")) === 1}
-        runnerUp={getIdolRank(get(data, "idIdol", "")) === 2}
-        show={show}
+        $queen={getIdolRank(data?.idIdol ?? "") === 1}
+        $runnerUp={getIdolRank(data?.idIdol ?? "") === 2}
+        $show={show}
       >
         <Wrapper>
           <AvatarContainer>
-            {checkBestIdol(get(data, "idIdol", "")) && (
+            {checkBestIdol(data?.idIdol ?? "") && (
               <BadgeIdol
-                to={{
-                  pathname: "/jav/idols",
-                  state: {
-                    ...location.state,
-                    best: true,
-                    page: 1,
-                  },
-                }}
+                to="/jav/idols"
+                state={{ ...location.state, best: true, page: 1 }}
               >
                 ☿
               </BadgeIdol>
             )}
-            <AvatarIdol src={get(data, "avatar", null)} />
+            <AvatarIdol src={data?.avatar ?? null} />
             <ViewProfile
-              to={`/jav/idol/${get(data, "idIdol", "")}`}
-              queen={(getIdolRank(get(data, "idIdol", "")) === 1).toString()}
-              runner={(getIdolRank(get(data, "idIdol", "")) === 2).toString()}
+              to={`/jav/idol/${data?.idIdol ?? ""}`}
+              $queen={(getIdolRank(data?.idIdol ?? "") === 1).toString()}
+              $runner={(getIdolRank(data?.idIdol ?? "") === 2).toString()}
             >
               View
             </ViewProfile>
           </AvatarContainer>
           <DetailContainer>
             <NameIdol>
-              {get(data, "name", "")}{" "}
-              {get(data, "other", "") ? `(${get(data, "other")})` : ""}
+              {data?.name ?? ""} {(data?.other ?? "") ? `(${data?.other})` : ""}
             </NameIdol>
             <InformationIdol>
-              ● Born: {get(data, "born", "")} ({get(data, "age", "")} year olds)
-              <br />● Height: {get(data, "height", "")}
-              <br />● Breast: {get(data, "breast", "")}{" "}
-              <IdolCup cup={get(data, "cup", "")}>
-                ({get(data, "cup", "")})
-              </IdolCup>
-              <br />● Waist: {get(data, "waist", "")}
-              <br />● Hips: {get(data, "hips", "")}
+              ● Born: {data?.born ?? ""} ({data?.age ?? ""} year olds)
+              <br />● Height: {data?.height ?? ""}
+              <br />● Breast: {data?.breast ?? ""}{" "}
+              <IdolCup cup={data?.cup ?? ""}>({data?.cup ?? ""})</IdolCup>
+              <br />● Waist: {data?.waist ?? ""}
+              <br />● Hips: {data?.hips ?? ""}
             </InformationIdol>
             <StylesIdolContainer>
-              {get(data, "styles", []).map((item) => (
+              {(data?.styles ?? []).map((item) => (
                 <StyleIdol key={item.tag} tag={item.tag} />
               ))}
             </StylesIdolContainer>
@@ -267,7 +303,7 @@ function IdolDetail({ show, toggleModal, data }) {
         </Wrapper>
         <DvdWrapper>
           {dvds.map((item) => (
-            <DvdItem key={item.idDvd}>
+            <DvdItem key={item.code}>
               <PosterDvd src={item.poster} />
               <CodeDvd onClick={() => copyToClipboard(item.code)}>
                 {item.code}
@@ -275,6 +311,23 @@ function IdolDetail({ show, toggleModal, data }) {
             </DvdItem>
           ))}
         </DvdWrapper>
+        {videos.length > 0 && (
+          <DvdWrapper>
+            {videos.map((item) => (
+              <DvdItem key={item.code}>
+                <PosterContainer>
+                  <PosterDvd src={item.poster} />
+                  <VideoButtonLink to={`/jav/video/${item.code}`}>
+                    <Dot />
+                  </VideoButtonLink>
+                </PosterContainer>
+                <CodeDvd onClick={() => copyToClipboard(item.code)}>
+                  {item.code}
+                </CodeDvd>
+              </DvdItem>
+            ))}
+          </DvdWrapper>
+        )}
       </Container>
     </Fragment>,
     document.body,

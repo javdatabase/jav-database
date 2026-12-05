@@ -1,4 +1,4 @@
-const BEST_IDOL_IDS = [
+const BEST_IDOL_IDS = new Set([
   "jai001",
   "jai002",
   "jai003",
@@ -92,6 +92,18 @@ const BEST_IDOL_IDS = [
   "jai227",
   "jai228",
   "jai230",
-];
+  "jai236",
+  "jai237",
+  "jai238",
+  "jai239",
+  "jai240",
+  "jai241",
+  "jai245",
+  "jai246",
+  "jai249",
+  "jai250",
+  "jai251",
+  "jai258",
+]);
 
 export { BEST_IDOL_IDS };

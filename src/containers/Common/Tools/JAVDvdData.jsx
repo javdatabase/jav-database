@@ -8,10 +8,13 @@ import React, {
 import styled from "styled-components";
 
 import ShortIdols from "../../../helpers/short-idols";
+import { jsString, jsTemplate } from "../../../helpers/js-literal";
 import { getIdolRank } from "../../../services/jav/common.service";
+import { IS_DVD_CODE_EXIST } from "../../../services/jav/dvds/common.service";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -26,14 +29,14 @@ import {
   Green,
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
-import { Large, XLarge, XXLarge } from "../../../themes/font";
+import { Regular, Large, XLarge, XXLarge } from "../../../themes/font";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px 160px;
+  padding: 35px clamp(20px, 8vw, 160px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
@@ -62,6 +65,11 @@ const Row = styled.div`
   flex: 1;
   display: flex;
   margin: 0px -30px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    margin: 0;
+  }
 `;
 
 const Column = styled.div`
@@ -69,6 +77,11 @@ const Column = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0px 30px;
+
+  @media (max-width: 640px) {
+    margin: 0;
+    margin-bottom: 20px;
+  }
 `;
 
 const Content = styled.div`
@@ -83,6 +96,13 @@ const Label = styled.div`
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
+`;
+
+const Error = styled.div`
+  color: ${Red};
+  font-size: ${Regular};
+  font-weight: bold;
+  margin-top: 10px;
 `;
 
 const TextareaCustom = styled(Textarea)`
@@ -100,7 +120,7 @@ const SelectCustom = styled(Select)`
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? Green : Pink};
+    props.$disabled ? Grey : props.$active ? Green : Pink};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -108,12 +128,12 @@ const ButtonCopy = styled.div`
   color: ${White};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : Orange};
+      props.$disabled ? Grey : props.$active ? Green : Orange};
   }
 `;
 
@@ -127,27 +147,43 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-jav-dvd-data";
+
 function JAVDvdDataTool() {
-  const [code, setCode] = useState("");
-  const [title, setTitle] = useState("");
-  const [poster, setPoster] = useState("");
-  const [type, setType] = useState(null);
-  const [idols, setIdols] = useState(null);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [code, setCode] = useState(cache.code ?? "");
+  const [title, setTitle] = useState(cache.title ?? "");
+  const [poster, setPoster] = useState(cache.poster ?? "");
+  const [type, setType] = useState(cache.type ?? null);
+  const [idols, setIdols] = useState(cache.idols ?? null);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
+
+  const isCodeExist = useMemo(() => IS_DVD_CODE_EXIST(code), [code]);
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ code, title, poster, type, idols }),
+    );
+  }, [code, title, poster, type, idols]);
 
   const result = useMemo(() => {
     if (!code && !title && !poster && !type && (!idols || !idols.length)) {
       return "";
     }
     return `{
-      code: "${code}",
-      title: \`${title}\`,
-      poster: "${poster}",
-      type: "${type?.label || ""}",
+      code: ${jsString(code)},
+      title: ${jsTemplate(title)},
+      poster: ${jsString(poster)},
+      type: ${jsString(type?.label)},
       idols: [${
         idols
-          ?.map((item) => `{ idIdol: "${item.value}", name: "${item.label}" }`)
+          ?.map(
+            (item) =>
+              `{ idIdol: ${jsString(item.value)}, name: ${jsString(item.label)} }`,
+          )
           .join(", ") || ""
       }],
 },`;
@@ -174,6 +210,7 @@ function JAVDvdDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -182,7 +219,7 @@ function JAVDvdDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -196,6 +233,7 @@ function JAVDvdDataTool() {
               value={code}
               onChange={(e) => setCode(e.target.value.trim().toUpperCase())}
             />
+            {isCodeExist && <Error>Code is exist</Error>}
           </Content>
           <Content>
             <TextareaCustom
@@ -233,8 +271,8 @@ function JAVDvdDataTool() {
                   getIdolRank(item.idIdol) === 1
                     ? [Yellow, Red]
                     : getIdolRank(item.idIdol) === 2
-                    ? [LightBlue, Pink]
-                    : [Pink, Orange],
+                      ? [LightBlue, Pink]
+                      : [Pink, Orange],
               }))}
               placeholder={"Idols..."}
               value={idols}
@@ -253,17 +291,18 @@ function JAVDvdDataTool() {
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setCode("");
               setTitle("");
               setPoster("");

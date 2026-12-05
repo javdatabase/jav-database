@@ -30,8 +30,8 @@ const CheckMark = styled.span`
   width: 40px;
   background: ${(props) =>
     props.checked
-      ? props.customColor
-        ? props.customColor
+      ? props.$customColor
+        ? props.$customColor
         : `linear-gradient(to right, ${Pink}, ${Orange})`
       : White};
 
@@ -54,8 +54,8 @@ const LabelCheckbox = styled.p`
   font-size: ${Large};
   background: ${(props) =>
     props.checked
-      ? props.customColor
-        ? props.customColor
+      ? props.$customColor
+        ? props.$customColor
         : `linear-gradient(to right, ${Pink}, ${Orange})`
       : White};
   -webkit-background-clip: text;
@@ -66,8 +66,8 @@ function Checkbox({ label, value, onChange, customColor }) {
   return (
     <Label htmlFor={label}>
       <Input id={label} type={"checkbox"} checked={value} onChange={onChange} />
-      <CheckMark customColor={customColor} checked={value} />
-      <LabelCheckbox customColor={customColor} checked={value}>{label}</LabelCheckbox>
+      <CheckMark $customColor={customColor} checked={value} />
+      <LabelCheckbox $customColor={customColor} checked={value}>{label}</LabelCheckbox>
     </Label>
   );
 }

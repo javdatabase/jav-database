@@ -1,5 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from "react";
-import { get } from "lodash";
+import React, { useState, useMemo, useCallback } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
@@ -12,10 +11,12 @@ import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Sli
 import BestStarCard from "../../../components/Stars/BestStarCard";
 import BestStarDetail from "../../../components/Stars/BestStarDetail";
 import RollingIcon from "../../../assets/images/ic_rolling/ic_rolling.svg";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 import { Black, White, Grey, Orange, Blue } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large, XLarge } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -29,12 +30,40 @@ const Container = styled.div`
   animation: ${fadeIn} 0.8s ease-in-out;
 `;
 
+const MobileTabBar = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+`;
+
+const TabButton = styled.div`
+  flex: 1;
+  ${center}
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: ${(props) =>
+    props.$active
+      ? `linear-gradient(to right, ${Blue}, ${Grey})`
+      : "transparent"};
+  border: solid 1px ${(props) => (props.$active ? "transparent" : White)};
+  cursor: pointer;
+  font-size: ${Large};
+  color: ${(props) => (props.$active ? Black : White)};
+`;
+
 const ButtonLeft = styled.div`
   ${center}
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
   position: absolute;
@@ -43,11 +72,15 @@ const ButtonLeft = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Blue}, ${Grey});
     color: ${Black};
+  }
+
+  @media (max-width: 640px) {
+    display: none;
   }
 `;
 
@@ -56,7 +89,7 @@ const ButtonRight = styled.div`
   padding: 5px;
   border-radius: 6px;
   background: ${(props) =>
-    props.active
+    props.$active
       ? `linear-gradient(to right, ${Blue}, ${Grey})`
       : "transparent"};
   position: absolute;
@@ -65,16 +98,24 @@ const ButtonRight = styled.div`
   z-index: 2;
   cursor: pointer;
   font-size: ${Large};
-  color: ${(props) => (props.active ? Black : White)};
+  color: ${(props) => (props.$active ? Black : White)};
 
   &:hover {
     background: linear-gradient(to right, ${Blue}, ${Grey});
     color: ${Black};
   }
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const VideoContainer = styled.div`
+  width: 100%;
+  max-width: 943px;
   margin: 10px 0px 30px;
+  padding: 0 16px;
+  box-sizing: border-box;
 `;
 
 const Title = styled.div`
@@ -99,45 +140,53 @@ const TagStar = styled(StarTag)`
 `;
 
 const VideoContent = styled.div`
-  width: 943px;
-  height: 530px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: solid 1px ${White};
   background: url(${RollingIcon}) center center no-repeat;
+  overflow: hidden;
+
+  iframe {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(14vw + 800px);
-  height: calc(19.25vw + 100px);
+  --slide-w: 14vw;
+  --slide-h: calc(var(--slide-w) * 11 / 8 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    --slide-w: 35vw;
+  }
 `;
 
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: calc(100vw - 40px);
-`;
+function getRandomDataForType(type) {
+  return type === "videos" ? getVideoRandom() : getStarsRandom();
+}
 
 function LuckyBox() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [first, setFirst] = useState(true);
   const [highlight, setHighlight] = useState(0);
   const [data, setData] = useState([]);
 
   const type = useMemo(() => {
     const state = location.state;
-    return get(state, "type", "videos");
+    return state?.type ?? "videos";
   }, [location.state]);
 
-  useEffect(() => {
-    if (first) {
-      if (type === "videos") {
-        setData(getVideoRandom());
-      } else {
-        setData(getStarsRandom());
-      }
-      setFirst(false);
-    }
-  }, [first, type]);
+  const [dataType, setDataType] = useState(null);
+  if (dataType !== type) {
+    setDataType(type);
+    setData(getRandomDataForType(type));
+    setHighlight(0);
+  }
 
   const changeHighlight = useCallback((value) => {
     setHighlight(value);
@@ -145,30 +194,44 @@ function LuckyBox() {
 
   const changeType = useCallback(
     (value) => {
-      if (value === "videos") {
-        setData(getVideoRandom());
-      } else {
-        setData(getStarsRandom());
-      }
       navigate(location.pathname, { state: { type: value } });
     },
-    [navigate, location.pathname]
+    [navigate, location.pathname],
   );
 
   const endLoop = useCallback(() => {
     setData(getStarsRandom());
   }, []);
 
+  const embedUrl = useMemo(
+    () => (type === "videos" ? getSafeEmbedUrl(data?.content) : ""),
+    [type, data],
+  );
+
   return (
     <Container>
+      <MobileTabBar>
+        <TabButton
+          $active={type === "videos"}
+          onClick={() => changeType("videos")}
+        >
+          VIDEOS
+        </TabButton>
+        <TabButton
+          $active={type === "stars"}
+          onClick={() => changeType("stars")}
+        >
+          STARS
+        </TabButton>
+      </MobileTabBar>
       <ButtonLeft
-        active={type === "videos"}
+        $active={type === "videos"}
         onClick={() => changeType("videos")}
       >
         VIDEOS
       </ButtonLeft>
       <ButtonRight
-        active={type === "stars"}
+        $active={type === "stars"}
         onClick={() => changeType("stars")}
       >
         STARS
@@ -176,10 +239,10 @@ function LuckyBox() {
       {type === "videos" ? (
         <VideoContainer>
           <Title>
-            {get(data, "title", "")} <Type>[{get(data, "type", "")}]</Type>
+            {data?.title ?? ""} <Type>[{data?.type ?? ""}]</Type>
           </Title>
           <StarsContainer>
-            {get(data, "stars", []).map((item) =>
+            {(data?.stars ?? []).map((item) =>
               item.idStar === "ups000" ? (
                 <TagStar
                   key={item.idStar}
@@ -194,22 +257,26 @@ function LuckyBox() {
                 >
                   <TagStar name={item.name} />
                 </Link>
-              )
+              ),
             )}
           </StarsContainer>
-          <VideoContent
-            dangerouslySetInnerHTML={{
-              __html: get(data, "content", ""),
-            }}
-          />
+          <VideoContent>
+            {embedUrl && (
+              <iframe
+                key={embedUrl}
+                src={embedUrl}
+                title={data?.title ?? "video"}
+                frameBorder="0"
+                allowFullScreen
+              />
+            )}
+          </VideoContent>
         </VideoContainer>
       ) : (
         <>
           <WaterWheelSliderContainer type={type}>
             <WaterWheelSlider
               highlight={highlight}
-              width={"14vw"}
-              height={"calc(19.25vw + 40px)"}
               onSelect={changeHighlight}
               endLoop={endLoop}
               customColor={`linear-gradient(to right, ${Blue}, ${Grey})`}
@@ -223,7 +290,7 @@ function LuckyBox() {
               ))}
             </WaterWheelSlider>
           </WaterWheelSliderContainer>
-          <DetailContainer>
+          <SliderDetailContainer>
             {data.map((item, index) => (
               <BestStarDetail
                 key={item.idStar}
@@ -231,7 +298,7 @@ function LuckyBox() {
                 active={index === highlight}
               />
             ))}
-          </DetailContainer>
+          </SliderDetailContainer>
         </>
       )}
     </Container>

@@ -1,7 +1,6 @@
-import { toUpper, trim } from "lodash";
-
 import Idols from "../../data/jav/idols";
 import { BEST_IDOL_IDS } from "../../helpers/best-idol-ids";
+import { BonusRatio } from "../../helpers/earning-values";
 import { createLazy } from "../../utils/lazy";
 
 import {
@@ -15,12 +14,10 @@ import { getEarningIdol, getBonusEarnings } from "./earnings.service";
 
 const SIZE_IDOLS = Idols.length;
 
-// --- Lazy computed values (computed on first access, cached forever) ---
-
 const getAllIdolsDetail = createLazy(() => getAllIdolsDetailImpl());
 
 const getBestIdols = createLazy(() =>
-  getAllIdolsDetail().filter((item) => BEST_IDOL_IDS.includes(item.idIdol)),
+  getAllIdolsDetail().filter((item) => BEST_IDOL_IDS.has(item.idIdol)),
 );
 
 const getAllEarningIdols = createLazy(() =>
@@ -33,12 +30,15 @@ const getAllEarningIdols = createLazy(() =>
         item.points,
         item.styles,
         item.dvds.filter((d) => d.type === "Uncensored").length,
-        BEST_IDOL_IDS.includes(item.idIdol),
+        BEST_IDOL_IDS.has(item.idIdol),
         item.dvds.filter((d) => checkVideo(d.code)).length,
       ),
       bonus: getBonusEarnings(item.idIdol),
     }))
-    .sort((a, b) => b.earnings + b.bonus * 4 - (a.earnings + a.bonus * 4))
+    .sort(
+      (a, b) =>
+        b.earnings + b.bonus * BonusRatio - (a.earnings + a.bonus * BonusRatio),
+    )
     .map((item, index) => ({ ...item, position: index + 1 })),
 );
 
@@ -59,7 +59,7 @@ const getAllOriginalIdols = createLazy(() =>
         item.points,
         item.styles,
         item.dvds.filter((d) => d.type === "Uncensored").length,
-        BEST_IDOL_IDS.includes(item.idIdol),
+        BEST_IDOL_IDS.has(item.idIdol),
         item.dvds.filter((d) => checkVideo(d.code)).length,
       ),
       bonus: getBonusEarnings(item.idIdol),
@@ -73,17 +73,18 @@ const getTotalOriginalEarnings = createLazy(() =>
 );
 
 const getTotalBonusEarnings = createLazy(() =>
-  getAllEarningIdols().reduce((acc, item) => acc + (item.bonus || 0) * 4, 0),
-);
-
-const getTotalIdolEarnings = createLazy(() =>
   getAllEarningIdols().reduce(
-    (acc, item) => acc + item.earnings + (item.bonus || 0) * 4,
+    (acc, item) => acc + (item.bonus || 0) * BonusRatio,
     0,
   ),
 );
 
-// --- Service functions (use raw data directly — no lazy needed) ---
+const getTotalIdolEarnings = createLazy(() =>
+  getAllEarningIdols().reduce(
+    (acc, item) => acc + item.earnings + (item.bonus || 0) * BonusRatio,
+    0,
+  ),
+);
 
 const ALL_IDOLS_BY_PAGE = (
   name,
@@ -98,13 +99,16 @@ const ALL_IDOLS_BY_PAGE = (
   normal,
   censored,
   retired,
+  sortBy,
   page,
   pageSize,
 ) => {
-  let temp = sortIdols(Idols);
+  let temp = sortIdols(Idols, sortBy);
   if (name) {
     temp = temp.filter((item) =>
-      toUpper(item.name + " " + item.other).includes(toUpper(trim(name))),
+      (item.name + " " + item.other)
+        .toUpperCase()
+        .includes(name.trim().toUpperCase()),
     );
   }
   if (cup && cup.length > 0) {
@@ -121,10 +125,10 @@ const ALL_IDOLS_BY_PAGE = (
     });
   }
   if (best === true && normal === false) {
-    temp = temp.filter((item) => BEST_IDOL_IDS.includes(item.idIdol));
+    temp = temp.filter((item) => BEST_IDOL_IDS.has(item.idIdol));
   }
   if (best === false && normal === true) {
-    temp = temp.filter((item) => !BEST_IDOL_IDS.includes(item.idIdol));
+    temp = temp.filter((item) => !BEST_IDOL_IDS.has(item.idIdol));
   }
   if (uncensored === true && censored === false) {
     temp = temp.filter((item) => checkUncensoredIdol(item.idIdol));

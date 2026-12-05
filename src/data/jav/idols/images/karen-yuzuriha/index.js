@@ -1,14 +1,14 @@
-import karen_yuzuriha_1 from "./karen-yuzuriha-1.jpeg";
-import karen_yuzuriha_2 from "./karen-yuzuriha-2.jpeg";
-import karen_yuzuriha_3 from "./karen-yuzuriha-3.jpeg";
-import karen_yuzuriha_4 from "./karen-yuzuriha-4.jpeg";
-import karen_yuzuriha_5 from "./karen-yuzuriha-5.jpeg";
-import karen_yuzuriha_6 from "./karen-yuzuriha-6.jpeg";
-import karen_yuzuriha_7 from "./karen-yuzuriha-7.jpeg";
-import karen_yuzuriha_8 from "./karen-yuzuriha-8.jpeg";
-import karen_yuzuriha_9 from "./karen-yuzuriha-9.jpeg";
-import karen_yuzuriha_10 from "./karen-yuzuriha-10.jpeg";
-import karen_yuzuriha_11 from "./karen-yuzuriha-11.jpeg";
+const karen_yuzuriha_1 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-1.jpg";
+const karen_yuzuriha_2 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-2.jpg";
+const karen_yuzuriha_3 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-3.jpg";
+const karen_yuzuriha_4 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-4.jpg";
+const karen_yuzuriha_5 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-5.jpg";
+const karen_yuzuriha_6 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-6.jpg";
+const karen_yuzuriha_7 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-7.jpg";
+const karen_yuzuriha_8 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-8.jpg";
+const karen_yuzuriha_9 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-9.jpg";
+const karen_yuzuriha_10 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-10.jpg";
+const karen_yuzuriha_11 = "/data/jav/idols/images/karen-yuzuriha/karen-yuzuriha-11.jpg";
 
 export {
   karen_yuzuriha_1,

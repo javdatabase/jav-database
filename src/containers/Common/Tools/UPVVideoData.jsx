@@ -11,6 +11,7 @@ import ShortStars from "../../../helpers/short-stars";
 import Input from "../../../components/UI/Input/Input";
 import Textarea from "../../../components/UI/Textarea/Textarea";
 import Select from "../../../components/UI/Select/Select";
+import usePersistedTool from "../../../hooks/usePersistedTool";
 
 import {
   White,
@@ -22,16 +23,19 @@ import {
   LightBlue,
   Blue,
   Green,
+  Red,
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
-import { Large, XLarge, XXLarge } from "../../../themes/font";
+import { Large, Regular, XLarge, XXLarge } from "../../../themes/font";
+import { jsString, jsTemplate } from "../../../helpers/js-literal";
+import { getSafeEmbedUrl } from "../../../helpers/video-embed";
 
 const Container = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(var(--full-h) - var(--header-h));
   display: flex;
   flex-direction: column;
-  padding: 35px 160px;
+  padding: 35px clamp(20px, 8vw, 160px);
   box-sizing: border-box;
   animation: ${fadeIn} 0.8s ease-in-out;
   overflow: auto;
@@ -60,6 +64,11 @@ const Row = styled.div`
   flex: 1;
   display: flex;
   margin: 0px -30px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    margin: 0;
+  }
 `;
 
 const Column = styled.div`
@@ -67,6 +76,11 @@ const Column = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0px 30px;
+
+  @media (max-width: 640px) {
+    margin: 0;
+    margin-bottom: 20px;
+  }
 `;
 
 const Content = styled.div`
@@ -91,6 +105,13 @@ const InputCustom = styled(Input)`
   width: 100%;
 `;
 
+const Error = styled.div`
+  color: ${Red};
+  font-size: ${Regular};
+  font-weight: bold;
+  margin-top: 10px;
+`;
+
 const SelectCustom = styled(Select)`
   width: 100%;
 `;
@@ -98,7 +119,7 @@ const SelectCustom = styled(Select)`
 const ButtonCopy = styled.div`
   ${center};
   background: ${(props) =>
-    props.disabled ? Grey : props.active ? Green : Blue};
+    props.$disabled ? Grey : props.$active ? Green : Blue};
   padding: 10px 30px;
   border-radius: 6px;
   box-shadow: none;
@@ -106,12 +127,12 @@ const ButtonCopy = styled.div`
   color: ${White};
   font-size: ${Large};
   text-align: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   transition: background 0.3s ease-in-out;
 
   &:hover {
     background: ${(props) =>
-      props.disabled ? Grey : props.active ? Green : DarkBlue};
+      props.$disabled ? Grey : props.$active ? Green : DarkBlue};
   }
 `;
 
@@ -125,30 +146,50 @@ const ButtonReset = styled(ButtonCopy)`
   }
 `;
 
+const STORAGE_KEY = "tool-upv-video-data";
+
 function UPVVideoDataTool() {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [stars, setStars] = useState(null);
+  const { cache, markCopied, clearStorage } = usePersistedTool(STORAGE_KEY);
+
+  const [title, setTitle] = useState(cache.title ?? "");
+  const [content, setContent] = useState(cache.content ?? "");
+  const [stars, setStars] = useState(cache.stars ?? null);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
 
+  useEffect(() => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ title, content, stars }),
+    );
+  }, [title, content, stars]);
+
+  // Only a valid https URL is accepted; URL.href percent-encodes quotes and
+  // angle brackets, so it cannot break out of the iframe src attribute.
+  const embedUrl = useMemo(() => getSafeEmbedUrl(content), [content]);
+  const contentError = content && !embedUrl ? "Content must be a valid https URL" : "";
+
   const result = useMemo(() => {
-    if (!title && !content && (!stars || !stars.length)) {
+    if (!title && !embedUrl && (!stars || !stars.length)) {
       return "";
     }
+    const iframe = embedUrl
+      ? `<iframe src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`
+      : "";
     return `{
-        title: \`${title}\`,
-        content: \`<iframe width="943" height="530" src="${content}" frameborder="0" allowfullscreen></iframe>\`,
+        title: ${jsTemplate(title)},
+        content: ${jsTemplate(iframe)},
         type: "US/EU",
         stars: [${
           stars
             ?.map(
-              (item) => `{ idStar: "${item.value}", name: "${item.label}" }`
+              (item) =>
+                `{ idStar: ${jsString(item.value)}, name: ${jsString(item.label)} }`,
             )
             .join(", ") || ""
         }],
   },`;
-  }, [title, content, stars]);
+  }, [title, embedUrl, stars]);
 
   useEffect(() => {
     return () => {
@@ -171,6 +212,7 @@ function UPVVideoDataTool() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
+      markCopied();
       setCopied(true);
       if (timer.current) {
         clearTimeout(timer.current);
@@ -179,7 +221,7 @@ function UPVVideoDataTool() {
         setCopied(false);
       }, 1000);
     }
-  }, [result, copied]);
+  }, [result, copied, markCopied]);
 
   return (
     <Container>
@@ -201,6 +243,7 @@ function UPVVideoDataTool() {
               value={content}
               onChange={(e) => setContent(e.target.value.trim())}
             />
+            {contentError && <Error>{contentError}</Error>}
           </Content>
           <Content>
             <SelectCustom
@@ -227,17 +270,18 @@ function UPVVideoDataTool() {
             />
           </Content>
           <ButtonCopy
-            disabled={!result}
-            active={copied}
+            $disabled={!result}
+            $active={copied}
             type="button"
             onClick={copyToClipboard}
           >
             {copied ? "Copied To Clipboard" : "Copy To Clipboard"}
           </ButtonCopy>
           <ButtonReset
-            disabled={!result}
+            $disabled={!result}
             type="button"
             onClick={() => {
+              clearStorage();
               setTitle("");
               setContent("");
               setStars(null);

@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 
-import { NEW_DVDS_RELEASE } from "../../../services/jav/dvds.service";
+import { NEW_DVDS_RELEASE } from "../../../services/jav/dvds/main.service";
 import WaterWheelSlider from "../../../components/UI/Slider/WaterWheelSlider/Slider";
 import NewDvdReleaseCard from "../../../components/Dvds/NewDvdReleaseCard";
 import NewDvdReleaseDetail from "../../../components/Dvds/NewDvdReleaseDetail";
@@ -17,6 +17,7 @@ import {
 } from "../../../themes/colors";
 import { center, fadeIn } from "../../../themes/styled";
 import { Large } from "../../../themes/font";
+import { SliderDetailContainer } from "../../../themes/components";
 
 const Container = styled.div`
   position: relative;
@@ -27,18 +28,38 @@ const Container = styled.div`
   align-items: center;
   padding: 35px 0px;
   box-sizing: border-box;
+  overflow-y: auto;
   animation: ${fadeIn} 0.8s ease-in-out;
+`;
+
+const ButtonRow = styled.div`
+  position: absolute;
+  top: calc(35px + 20px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(8px, 3vw, 45px);
+  pointer-events: none;
+
+  @media (max-width: 640px) {
+    position: static;
+    pointer-events: auto;
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+  }
 `;
 
 const ButtonLeft = styled.div`
   ${center}
+  pointer-events: all;
   padding: 5px;
   border-radius: 6px;
   background: linear-gradient(to right, ${Pink}, ${Orange});
-  position: absolute;
-  top: 20px;
-  left: 45px;
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   color: ${Black};
@@ -51,13 +72,10 @@ const ButtonLeft = styled.div`
 
 const ButtonRight = styled(Link)`
   ${center}
+  pointer-events: all;
   padding: 5px;
   border-radius: 6px;
   background: transparent;
-  position: absolute;
-  top: 20px;
-  right: 45px;
-  z-index: 2;
   cursor: pointer;
   font-size: ${Large};
   text-decoration: none;
@@ -71,14 +89,16 @@ const ButtonRight = styled(Link)`
 `;
 
 const WaterWheelSliderContainer = styled.div`
-  width: calc(21vw + 800px);
-  height: calc(14vw + 100px);
-`;
+  --slide-w: 21vw;
+  --slide-h: calc(var(--slide-w) * 2 / 3 + 40px);
+  width: min(calc(var(--slide-w) + 800px), 100%);
+  height: calc(var(--slide-h) + 60px);
+  overflow: hidden;
+  position: relative;
 
-const DetailContainer = styled.div`
-  ${center}
-  margin-top: 20px;
-  width: calc(60vw + 50px);
+  @media (max-width: 768px) {
+    --slide-w: 42vw;
+  }
 `;
 
 function Home() {
@@ -90,13 +110,13 @@ function Home() {
 
   return (
     <Container>
-      <WaterWheelSliderContainer>
+      <ButtonRow>
         <ButtonLeft>NEW RELEASE</ButtonLeft>
         <ButtonRight to={"/jav/lucky-box"}>LUCKY BOX</ButtonRight>
+      </ButtonRow>
+      <WaterWheelSliderContainer>
         <WaterWheelSlider
           highlight={highlight}
-          width={"21vw"}
-          height={"calc(14vw + 40px)"}
           onSelect={changeHighlight}
           customColor={
             NEW_DVDS_RELEASE[highlight] &&
@@ -107,22 +127,22 @@ function Home() {
         >
           {NEW_DVDS_RELEASE.map((item, index) => (
             <NewDvdReleaseCard
-              key={item.idDvd}
+              key={item.code}
               data={item}
               active={index === highlight}
             />
           ))}
         </WaterWheelSlider>
       </WaterWheelSliderContainer>
-      <DetailContainer>
+      <SliderDetailContainer>
         {NEW_DVDS_RELEASE.map((item, index) => (
           <NewDvdReleaseDetail
-            key={item.idDvd}
+            key={item.code}
             data={item}
             active={index === highlight}
           />
         ))}
-      </DetailContainer>
+      </SliderDetailContainer>
     </Container>
   );
 }

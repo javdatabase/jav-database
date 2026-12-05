@@ -1,15 +1,15 @@
 import React, {
   Fragment,
+  useRef,
   useState,
   useMemo,
   useEffect,
   useCallback,
 } from "react";
-import { get } from "lodash";
 import styled from "styled-components";
 import { useNavigate, useLocation } from "react-router-dom";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
@@ -20,18 +20,12 @@ import {
   getTotalBonusEarnings,
   getTotalIdolEarnings,
 } from "../../../services/jav/idols.service";
-
-const ALL_EARNING_IDOLS = getAllEarningIdols();
-const ALL_BONUS_IDOLS = getAllBonusIdols();
-const ALL_ORIGINAL_IDOLS = getAllOriginalIdols();
-const TOTAL_ORIGINAL_EARNINGS = getTotalOriginalEarnings();
-const TOTAL_BONUS_EARNINGS = getTotalBonusEarnings();
-const TOTAL_EARNINGS = getTotalIdolEarnings();
 import Checkbox from "../../../components/UI/Checkbox/Checkbox";
 import IdolEarning from "../../../components/Idols/IdolEarning";
 
 import {
   White,
+  Black,
   Orange,
   Pink,
   LightPurple,
@@ -39,8 +33,37 @@ import {
   LightBlue,
   DarkBlue,
 } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
-import { XLarge } from "../../../themes/font";
+import { Regular, XLarge } from "../../../themes/font";
+import {
+  GridItemPadded as IdolItem,
+  VirtuosoListWrapper as ListWrapper,
+} from "../../../themes/components";
+
+const COOKIE_KEY = "jav-top-earnings-scroll";
+
+const MobileFilterBar = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    border-bottom: solid 3px ${Pink};
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+`;
+
+const FilterToggleButton = styled.div`
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: linear-gradient(to right, ${Pink}, ${Orange});
+  color: ${White};
+  cursor: pointer;
+  font-size: ${Regular};
+`;
 
 const FilterIdolsContainer = styled.div`
   position: relative;
@@ -48,15 +71,34 @@ const FilterIdolsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 20px 0px;
   border-bottom: solid 3px ${Pink};
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 520;
+    background: ${Black};
+    max-height: 80vh;
+    overflow-y: auto;
+    border-top: solid 3px ${Pink};
+    border-bottom: none;
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    transform: translateY(${(props) => (props.$showFilter ? "0" : "100%")});
+    transition: transform 0.3s ease-in-out;
+  }
 `;
 
 const CheckboxGroup = styled.div`
   display: flex;
-  margin-left: 30px;
 `;
 
 const Total = styled.div`
@@ -64,80 +106,87 @@ const Total = styled.div`
   color: ${White};
   font-size: ${XLarge};
   margin-right: 30px;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+`;
+
+const MobileTotal = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: center;
+    color: ${White};
+    font-size: 14px;
+  }
 `;
 
 const Value = styled.span`
   color: ${Pink};
 `;
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
-
-  & > .ReactVirtualized__List::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Orange}, ${Pink});
-    border-radius: 10px;
-  }
-`;
-
-const IdolItem = styled.div`
-  ${center};
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function TopEarnings() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+  const [showFilter, setShowFilter] = useState(false);
+
+  const allEarningIdols = useMemo(() => getAllEarningIdols(), []);
+  const allBonusIdols = useMemo(() => getAllBonusIdols(), []);
+  const allOriginalIdols = useMemo(() => getAllOriginalIdols(), []);
+  const totalOriginalEarnings = useMemo(() => getTotalOriginalEarnings(), []);
+  const totalBonusEarnings = useMemo(() => getTotalBonusEarnings(), []);
+  const totalEarnings = useMemo(() => getTotalIdolEarnings(), []);
+
+  const toggleFilter = useCallback(() => {
+    setShowFilter((prev) => !prev);
+  }, []);
 
   const idols = useMemo(() => {
-    if (get(location.state, "bonus", false)) {
-      return ALL_BONUS_IDOLS;
-    } else if (get(location.state, "original", false)) {
-      return ALL_ORIGINAL_IDOLS;
+    if (location.state?.bonus ?? false) {
+      return allBonusIdols;
+    } else if (location.state?.original ?? false) {
+      return allOriginalIdols;
     } else {
-      return ALL_EARNING_IDOLS;
+      return allEarningIdols;
     }
-  }, [location]);
+  }, [location.state, allBonusIdols, allOriginalIdols, allEarningIdols]);
 
   useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
-
-  useEffect(() => {
-    return () => {
-      Cookies.set("scroll", String(scroll));
+    const saveScroll = () => {
+      if (scrollerRef.current) {
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
 
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
+    let raf;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(saveScroll);
+    };
+
+    const scroller = scrollerRef.current;
+    scroller?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("beforeunload", saveScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("beforeunload", saveScroll);
+      saveScroll();
+    };
   }, []);
 
   const handleChangeBonus = useCallback(() => {
     navigate(location.pathname, {
       state: {
         original: false,
-        bonus: !get(location.state, "bonus", false),
+        bonus: !(location.state?.bonus ?? false),
       },
     });
   }, [navigate, location]);
@@ -145,29 +194,39 @@ function TopEarnings() {
   const handleChangeOriginal = useCallback(() => {
     navigate(location.pathname, {
       state: {
-        original: !get(location.state, "original", false),
+        original: !(location.state?.original ?? false),
         bonus: false,
       },
     });
   }, [navigate, location]);
 
-  const loadMoreRows = useCallback(
-    ({ startIndex, stopIndex }) => {
-      return new Promise((resolve) => {
-        resolve(idols.slice(startIndex, stopIndex));
-      }).then((response) => response);
-    },
-    [idols]
+  const totalValue = (
+    <Value>
+      {priceCurrency(
+        (location.state?.original ?? false)
+          ? totalOriginalEarnings
+          : (location.state?.bonus ?? false)
+          ? totalBonusEarnings
+          : totalEarnings
+      )}{" "}
+      ❂ / {idols.length} ❁
+    </Value>
   );
 
   return (
     <Fragment>
-      <FilterIdolsContainer>
-        <div style={{ display: "flex", alignItems: "center" }}>
+      <MobileFilterBar>
+        <FilterToggleButton onClick={toggleFilter}>
+          {showFilter ? "Close" : "Filter"}
+        </FilterToggleButton>
+        <MobileTotal>Total: {totalValue}</MobileTotal>
+      </MobileFilterBar>
+      <FilterIdolsContainer $showFilter={showFilter}>
+        <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
           <CheckboxGroup>
             <Checkbox
               label={"Bonus"}
-              value={get(location.state, "bonus", false)}
+              value={location.state?.bonus ?? false}
               onChange={handleChangeBonus}
               customColor={`linear-gradient(to right, ${LightPurple}, ${DarkPurple})`}
             />
@@ -175,62 +234,33 @@ function TopEarnings() {
           <CheckboxGroup>
             <Checkbox
               label={"Original"}
-              value={get(location.state, "original", false)}
+              value={location.state?.original ?? false}
               onChange={handleChangeOriginal}
               customColor={`linear-gradient(to right, ${LightBlue}, ${DarkBlue})`}
             />
           </CheckboxGroup>
         </div>
-        <Total>
-          Total:{" "}
-          <Value>
-            {priceCurrency(
-              get(location.state, "original", false)
-                ? TOTAL_ORIGINAL_EARNINGS
-                : get(location.state, "bonus", false)
-                ? TOTAL_BONUS_EARNINGS
-                : TOTAL_EARNINGS
-            )}{" "}
-            ❂ / {idols.length} ❁
-          </Value>
-        </Total>
+        <Total>Total: {totalValue}</Total>
       </FilterIdolsContainer>
-      <Container>
-        <InfiniteLoader
-          isRowLoaded={isRowLoaded}
-          loadMoreRows={loadMoreRows}
-          rowCount={idols.length}
-        >
-          {({ onRowsRendered, registerChild }) => (
-            <List
-              style={{ padding: "30px 20px" }}
-              ref={registerChild}
-              width={window.innerWidth}
-              height={window.innerHeight - 180}
-              rowCount={idols.length}
-              rowHeight={320}
-              scrollTop={scroll}
-              onScroll={handleScroll}
-              onRowsRendered={onRowsRendered}
-              rowRenderer={({ index, key, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <IdolItem>
-                    <IdolEarning data={idols[index]} />
-                  </IdolItem>
-                </div>
-              )}
-            />
+      <ListWrapper $fromColor={Orange} $toColor={Pink}>
+        <Virtuoso
+          style={{ height: "100%" }}
+          data={idols}
+          initialScrollTop={initialScroll}
+          scrollerRef={(ref) => {
+            if (ref) scrollerRef.current = ref;
+          }}
+          components={{
+            Header: () => <div style={{ height: 20 }} />,
+            Footer: () => <div style={{ height: 20 }} />,
+          }}
+          itemContent={(index, idol) => (
+            <IdolItem>
+              <IdolEarning data={idol} />
+            </IdolItem>
           )}
-        </InfiniteLoader>
-      </Container>
+        />
+      </ListWrapper>
     </Fragment>
   );
 }

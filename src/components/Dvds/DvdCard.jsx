@@ -18,6 +18,12 @@ const Container = styled.div`
   &:hover {
     transform: translateY(-10px);
   }
+
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(0);
+    }
+  }
 `;
 
 const PosterWrapper = styled.div`
@@ -36,7 +42,7 @@ const CodeDvd = styled.div`
   margin-top: 8px;
   font-size: ${Large};
   background: ${(props) =>
-    props.uncensored
+    props.$uncensored
       ? `linear-gradient(to right, ${DarkBlue}, ${LightBlue})`
       : `linear-gradient(to right, ${Pink}, ${Orange})`};
   -webkit-background-clip: text;
@@ -49,7 +55,7 @@ function DvdCard({ data, click }) {
       <PosterWrapper>
         <PosterDvd src={data.poster} />
       </PosterWrapper>
-      <CodeDvd uncensored={data.type === "Uncensored"}>{data.code}</CodeDvd>
+      <CodeDvd $uncensored={data.type === "Uncensored"}>{data.code}</CodeDvd>
     </Container>
   );
 }

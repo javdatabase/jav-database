@@ -14,9 +14,12 @@ import SexyShadowBackground from "../../assets/images/bg_sexy_shadow/bg_sexy_sha
 import { White } from "../../themes/colors";
 import { center } from "../../themes/styled";
 
+const imageCache = new Set();
+
 const Dummy = styled.div`
   ${center}
   border: solid 1px ${White};
+  border-radius: inherit;
   box-sizing: border-box;
 
   img {
@@ -25,15 +28,27 @@ const Dummy = styled.div`
 `;
 
 function DvdPoster({ src, ...props }) {
-  const [source, setSource] = useState(src || SexyShadowBackground);
-  const [dummy, setDummy] = useState(true);
+  const resolvedSrc = src || SexyShadowBackground;
+  const [source, setSource] = useState(resolvedSrc);
+  const [dummy, setDummy] = useState(() => !imageCache.has(resolvedSrc));
   const [reload, setReload] = useState(false);
+  const [loadKey, setLoadKey] = useState(0);
   const timer = useRef();
 
   useEffect(() => {
+    const newSource = src || SexyShadowBackground;
+
+    if (imageCache.has(newSource)) {
+      setSource(newSource);
+      setDummy(false);
+      return;
+    }
+
     setDummy(true);
+    setReload(false);
     timer.current = setTimeout(() => {
-      setSource(src || SexyShadowBackground);
+      setSource(newSource);
+      setLoadKey((k) => k + 1);
     }, 500);
 
     return () => {
@@ -42,12 +57,15 @@ function DvdPoster({ src, ...props }) {
   }, [src]);
 
   const handleLoad = useCallback(() => {
+    timer.current && clearTimeout(timer.current);
+    if (source && source === (src || SexyShadowBackground)) imageCache.add(source);
     setDummy(false);
-  }, []);
+  }, [source, src]);
 
   const handleError = useCallback(() => {
     if (reload) {
       setSource(SexyShadowBackground);
+      setLoadKey((k) => k + 1);
     } else {
       timer.current && clearTimeout(timer.current);
       setSource("");
@@ -55,6 +73,7 @@ function DvdPoster({ src, ...props }) {
       setReload(true);
       timer.current = setTimeout(() => {
         setSource(src || SexyShadowBackground);
+        setLoadKey((k) => k + 1);
       }, 500);
     }
   }, [reload, src]);
@@ -67,6 +86,7 @@ function DvdPoster({ src, ...props }) {
         </Dummy>
       )}
       <img
+        key={loadKey}
         src={source}
         alt={"error"}
         onLoad={handleLoad}

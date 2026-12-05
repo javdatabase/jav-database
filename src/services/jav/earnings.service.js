@@ -7,193 +7,171 @@ import {
   ActiveEarnings,
 } from "../../helpers/earning-values";
 
-const STAR_IDOL_ID = "jai233";
+const STAR_IDOL_ID = "jai078";
 const SWEET_NIGHT_IDS = [
-  "jai157",
-  "jai233",
-  "jai233",
-  "jai236",
-  "jai236",
+  "jai078",
+  "jai158",
+  "jai189",
   "jai237",
   "jai237",
+  "jai237",
+  "jai240",
+  "jai240",
+  "jai245",
 ];
-const BEST_DVD_IDS = [
+const BEST_DVD_IDS = new Set([
   "jai001",
   "jai002",
+  "jai009",
   "jai016",
+  "jai023",
   "jai026",
-  "jai034",
-  "jai056",
-  "jai113",
-  "jai133",
-  "jai139",
-  "jai140",
-  "jai144",
+  "jai041",
+  "jai067",
+  "jai078",
   "jai148",
   "jai151",
-  "jai157",
-  "jai166",
-  "jai170",
-  "jai185",
-  "jai196",
-  "jai199",
+  "jai172",
+  "jai188",
   "jai200",
-  "jai204",
-  "jai205",
-  "jai207",
-  "jai208",
-  "jai210",
-  "jai212",
+  "jai213",
   "jai215",
   "jai216",
-  "jai217",
   "jai219",
-  "jai225",
-  "jai228",
-  "jai230",
+  "jai226",
   "jai231",
   "jai232",
-  "jai233",
   "jai234",
   "jai236",
   "jai237",
-  "jai238",
   "jai239",
   "jai240",
   "jai241",
-  "jai242",
-];
-const BEST_IDOL_IDS = [
+  "jai243",
+  "jai246",
+  "jai248",
+  "jai249",
+  "jai251",
+  "jai252",
+  "jai254",
+  "jai255",
+  "jai258",
+]);
+const BEST_IDOL_IDS = new Set([
   "jai001",
   "jai002",
+  "jai009",
   "jai016",
-  "jai021",
+  "jai023",
   "jai026",
-  "jai034",
-  "jai056",
-  "jai076",
-  "jai113",
-  "jai133",
-  "jai139",
-  "jai140",
-  "jai144",
+  "jai041",
+  "jai067",
+  "jai078",
   "jai148",
   "jai151",
-  "jai157",
-  "jai166",
-  "jai170",
-  "jai190",
-  "jai196",
-  "jai199",
+  "jai172",
+  "jai188",
   "jai200",
-  "jai204",
-  "jai205",
-  "jai207",
-  "jai208",
-  "jai210",
-  "jai212",
+  "jai213",
   "jai215",
   "jai216",
-  "jai217",
   "jai219",
-  "jai225",
-  "jai227",
-  "jai228",
-  "jai230",
+  "jai226",
   "jai231",
   "jai232",
-  "jai233",
   "jai234",
   "jai236",
   "jai237",
-  "jai238",
   "jai239",
   "jai240",
   "jai241",
-  "jai242",
-];
-const TOP_POINT_GROWTH_IDS = [
+  "jai243",
+  "jai246",
+  "jai248",
+  "jai249",
+  "jai251",
+  "jai252",
+  "jai254",
+  "jai255",
+  "jai258",
+]);
+const TOP_POINT_GROWTH_IDS = new Set([
   "jai001",
   "jai016",
-  "jai021",
-  "jai034",
-  "jai056",
-  "jai076",
-  "jai113",
-  "jai144",
   "jai148",
-  "jai151",
-  "jai157",
-  "jai185",
-  "jai195",
-  "jai196",
-  "jai199",
-  "jai200",
-  "jai204",
-  "jai207",
-  "jai219",
-  "jai227",
-  "jai230",
-  "jai231",
-  "jai233",
-];
-const TOP_IDOL_IDS = ["jai227", "jai230", "jai232", "jai240"];
-const HAS_DVD_IDS = [
-  "jai001",
-  "jai002",
-  "jai016",
-  "jai021",
-  "jai026",
-  "jai034",
-  "jai056",
-  "jai076",
-  "jai113",
+  "jai237",
+  "jai246",
+  "jai249",
+  "jai252",
+  "jai255",
+]);
+const TOP_IDOL_IDS = new Set([
+  "jai009",
+  "jai041",
   "jai133",
-  "jai139",
-  "jai140",
-  "jai144",
-  "jai148",
-  "jai151",
-  "jai157",
-  "jai166",
-  "jai170",
-  "jai185",
-  "jai190",
-  "jai195",
-  "jai196",
-  "jai199",
-  "jai200",
-  "jai204",
-  "jai205",
+  "jai187",
   "jai207",
   "jai208",
-  "jai210",
-  "jai212",
+  "jai228",
+  "jai237",
+  "jai243",
+  "jai246",
+  "jai257",
+]);
+const HAS_DVD_IDS = new Set([
+  "jai001",
+  "jai002",
+  "jai009",
+  "jai016",
+  "jai023",
+  "jai026",
+  "jai041",
+  "jai067",
+  "jai078",
+  "jai148",
+  "jai151",
+  "jai172",
+  "jai188",
+  "jai200",
+  "jai213",
   "jai215",
   "jai216",
-  "jai217",
   "jai219",
-  "jai225",
-  "jai227",
-  "jai228",
-  "jai230",
+  "jai226",
   "jai231",
   "jai232",
-  "jai233",
   "jai234",
   "jai236",
   "jai237",
-  "jai238",
   "jai239",
   "jai240",
   "jai241",
-  "jai242",
-];
-const NEWBIE_IDS = [];
+  "jai243",
+  "jai246",
+  "jai248",
+  "jai249",
+  "jai251",
+  "jai252",
+  "jai254",
+  "jai255",
+  "jai258",
+]);
+const NEWBIE_IDS = new Set([]);
 
 function getStableEarningIdol(id) {
-  const STABLE_IDS = [];
-  return STABLE_IDS.includes(id) ? StableEarnings : 0;
+  const STABLE_IDS = new Set([
+    "jai001",
+    "jai002",
+    "jai016",
+    "jai041",
+    "jai189",
+    "jai196",
+    "jai219",
+    "jai237",
+    "jai243",
+    "jai246",
+  ]);
+  return STABLE_IDS.has(id) ? StableEarnings : 0;
 }
 
 function getEarningIdol(id, rank, points, styles, uncensored, best, video) {
@@ -280,28 +258,29 @@ function getBonusEarnings(id) {
   if (STAR_IDOL_ID === id) {
     bonus = bonus + WeekEarnings.starIdol;
   }
-  if (SWEET_NIGHT_IDS.includes(id)) {
-    bonus =
-      bonus +
-      WeekEarnings.sweetNight *
-        SWEET_NIGHT_IDS.reduce((acc, val) => (val === id ? acc + 1 : acc), 0);
+  const count = SWEET_NIGHT_IDS.reduce(
+    (acc, v) => (v === id ? acc + 1 : acc),
+    0,
+  );
+  if (count > 0) {
+    bonus = bonus + WeekEarnings.sweetNight * count;
   }
-  if (BEST_DVD_IDS.includes(id)) {
+  if (BEST_DVD_IDS.has(id)) {
     bonus = bonus + WeekEarnings.bestDvd;
   }
-  if (BEST_IDOL_IDS.includes(id)) {
+  if (BEST_IDOL_IDS.has(id)) {
     bonus = bonus + WeekEarnings.bestIdol;
   }
-  if (TOP_POINT_GROWTH_IDS.includes(id)) {
+  if (TOP_POINT_GROWTH_IDS.has(id)) {
     bonus = bonus + WeekEarnings.topGrowth;
   }
-  if (TOP_IDOL_IDS.includes(id)) {
+  if (TOP_IDOL_IDS.has(id)) {
     bonus = bonus + WeekEarnings.topIdol;
   }
-  if (HAS_DVD_IDS.includes(id)) {
+  if (HAS_DVD_IDS.has(id)) {
     bonus = bonus + WeekEarnings.hasDvd;
   }
-  if (NEWBIE_IDS.includes(id)) {
+  if (NEWBIE_IDS.has(id)) {
     bonus = bonus + WeekEarnings.newbie;
   }
 

@@ -1,21 +1,23 @@
-import React, { useState, useEffect, useCallback, Fragment } from "react";
+import React, { useRef, useState, useMemo, useEffect, Fragment } from "react";
 import styled from "styled-components";
 import Cookies from "js-cookie";
-import { InfiniteLoader, List } from "react-virtualized";
+import { Virtuoso } from "react-virtuoso";
 
 import { priceCurrency } from "../../../helpers/render-price";
 import {
   getAllEarningStars,
   getTotalStarEarnings,
 } from "../../../services/upv/stars.service";
-
-const ALL_EARNING_STARS = getAllEarningStars();
-const TOTAL_EARNINGS = getTotalStarEarnings();
 import StarEarning from "../../../components/Stars/StarEarning";
 
 import { Grey, Blue, White } from "../../../themes/colors";
-import { center, fadeIn } from "../../../themes/styled";
 import { XLarge } from "../../../themes/font";
+import {
+  GridItemPadded as StarItem,
+  VirtuosoListWrapper as ListWrapper,
+} from "../../../themes/components";
+
+const COOKIE_KEY = "upv-top-earnings-scroll";
 
 const FilterStarsContainer = styled.div`
   position: relative;
@@ -23,10 +25,17 @@ const FilterStarsContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 20px 0px;
   border-bottom: solid 3px ${Blue};
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    min-height: 48px;
+    height: 48px;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
 `;
 
 const Total = styled.div`
@@ -34,67 +43,46 @@ const Total = styled.div`
   color: ${White};
   font-size: ${XLarge};
   margin-right: 30px;
+
+  @media (max-width: 640px) {
+    margin-right: 0;
+    font-size: 14px;
+  }
 `;
 
 const Value = styled.span`
   color: ${Blue};
 `;
 
-const Container = styled.div`
-  ${center};
-  position: relative;
-  box-sizing: border-box;
-
-  & > .ReactVirtualized__List::-webkit-scrollbar {
-    width: 6px;
-    background: transparent;
-    border-radius: 12px;
-  }
-
-  & > .ReactVirtualized__List::-webkit-scrollbar-thumb {
-    background: linear-gradient(${Grey}, ${Blue});
-    border-radius: 10px;
-  }
-`;
-
-const StarItem = styled.div`
-  ${center}
-  width: 100%;
-  animation: ${fadeIn} 1s linear;
-`;
-
-const data = [];
-
-function isRowLoaded({ index }) {
-  return !!data[index];
-}
-
 function TopEarnings() {
-  const [mount, setMount] = useState(false);
-  const [scroll, setScroll] = useState(0);
+  const scrollerRef = useRef(null);
+  const [initialScroll] = useState(() => Number(Cookies.get(COOKIE_KEY) || 0));
+  const allEarningStars = useMemo(() => getAllEarningStars(), []);
+  const totalEarnings = useMemo(() => getTotalStarEarnings(), []);
 
   useEffect(() => {
-    if (!mount) {
-      const scrollCookies = Cookies.get("scroll");
-      setScroll(Number(scrollCookies || 0));
-      setMount(true);
-    }
-  }, [mount]);
-
-  useEffect(() => {
-    return () => {
-      Cookies.set("scroll", String(scroll));
+    const saveScroll = () => {
+      if (scrollerRef.current) {
+        Cookies.set(COOKIE_KEY, String(scrollerRef.current.scrollTop || 0));
+      }
     };
-  }, [scroll]);
 
-  const handleScroll = useCallback(({ scrollTop }) => {
-    setScroll(scrollTop || 0);
-  }, []);
+    let raf;
+    const handleScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(saveScroll);
+    };
 
-  const loadMoreRows = useCallback(({ startIndex, stopIndex }) => {
-    return new Promise((resolve) => {
-      resolve(ALL_EARNING_STARS.slice(startIndex, stopIndex));
-    }).then((response) => response);
+    const scroller = scrollerRef.current;
+    scroller?.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("beforeunload", saveScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("beforeunload", saveScroll);
+      saveScroll();
+    };
   }, []);
 
   return (
@@ -103,46 +91,29 @@ function TopEarnings() {
         <Total>
           Total:{" "}
           <Value>
-            {priceCurrency(TOTAL_EARNINGS)} ❂ / {ALL_EARNING_STARS.length} ❁
+            {priceCurrency(totalEarnings)} ❂ / {allEarningStars.length} ❁
           </Value>
         </Total>
       </FilterStarsContainer>
-      <Container>
-        <InfiniteLoader
-          isRowLoaded={isRowLoaded}
-          loadMoreRows={loadMoreRows}
-          rowCount={ALL_EARNING_STARS.length}
-        >
-          {({ onRowsRendered, registerChild }) => (
-            <List
-              style={{ padding: "30px 20px" }}
-              ref={registerChild}
-              width={window.innerWidth}
-              height={window.innerHeight - 180}
-              rowCount={ALL_EARNING_STARS.length}
-              rowHeight={320}
-              scrollTop={scroll}
-              onScroll={handleScroll}
-              onRowsRendered={onRowsRendered}
-              rowRenderer={({ index, key, style }) => (
-                <div
-                  key={key}
-                  style={{
-                    ...style,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <StarItem>
-                    <StarEarning data={ALL_EARNING_STARS[index]} />
-                  </StarItem>
-                </div>
-              )}
-            />
+      <ListWrapper $fromColor={Grey} $toColor={Blue}>
+        <Virtuoso
+          style={{ height: "100%" }}
+          data={allEarningStars}
+          initialScrollTop={initialScroll}
+          scrollerRef={(ref) => {
+            if (ref) scrollerRef.current = ref;
+          }}
+          components={{
+            Header: () => <div style={{ height: 20 }} />,
+            Footer: () => <div style={{ height: 20 }} />,
+          }}
+          itemContent={(index, star) => (
+            <StarItem>
+              <StarEarning data={star} />
+            </StarItem>
           )}
-        </InfiniteLoader>
-      </Container>
+        />
+      </ListWrapper>
     </Fragment>
   );
 }

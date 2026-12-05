@@ -502,6 +502,7 @@ const File56 = [
       { idIdol: "jai231", name: "Marin Mita" },
       { idIdol: "jai232", name: "Kiho Kanematsu" },
       { idIdol: "jai234", name: "Yuka Murakami" },
+      { idIdol: "jai255", name: "Kokoro Asano" },
     ],
   },
   {
@@ -515,6 +516,7 @@ const File56 = [
       { idIdol: "jai213", name: "Saika Kawakita" },
       { idIdol: "jai231", name: "Marin Mita" },
       { idIdol: "jai232", name: "Kiho Kanematsu" },
+      { idIdol: "jai255", name: "Kokoro Asano" },
     ],
   },
   {

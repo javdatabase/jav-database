@@ -1,14 +1,14 @@
-import yuka_murakami_1 from "./yuka-murakami-1.jpeg";
-import yuka_murakami_2 from "./yuka-murakami-2.jpeg";
-import yuka_murakami_3 from "./yuka-murakami-3.jpeg";
-import yuka_murakami_4 from "./yuka-murakami-4.jpeg";
-import yuka_murakami_5 from "./yuka-murakami-5.jpeg";
-import yuka_murakami_6 from "./yuka-murakami-6.jpeg";
-import yuka_murakami_7 from "./yuka-murakami-7.jpeg";
-import yuka_murakami_8 from "./yuka-murakami-8.jpeg";
-import yuka_murakami_9 from "./yuka-murakami-9.jpeg";
-import yuka_murakami_10 from "./yuka-murakami-10.jpeg";
-import yuka_murakami_11 from "./yuka-murakami-11.jpeg";
+const yuka_murakami_1 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-1.jpg";
+const yuka_murakami_2 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-2.jpg";
+const yuka_murakami_3 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-3.jpg";
+const yuka_murakami_4 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-4.jpg";
+const yuka_murakami_5 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-5.jpg";
+const yuka_murakami_6 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-6.jpg";
+const yuka_murakami_7 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-7.jpg";
+const yuka_murakami_8 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-8.jpg";
+const yuka_murakami_9 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-9.jpg";
+const yuka_murakami_10 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-10.jpg";
+const yuka_murakami_11 = "/data/jav/idols/images/yuka-murakami/yuka-murakami-11.jpg";
 
 export {
   yuka_murakami_1,

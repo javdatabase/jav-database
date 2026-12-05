@@ -14,10 +14,12 @@ import SexyShadowImage from "../../assets/images/img_sexy_shadow/img_sexy_shadow
 import { White } from "../../themes/colors";
 import { center } from "../../themes/styled";
 
+const imageCache = new Set();
+
 const Dummy = styled.div`
   ${center}
   border: solid 1px ${White};
-  border-radius: 18px;
+  border-radius: inherit;
   box-sizing: border-box;
 
   img {
@@ -26,36 +28,82 @@ const Dummy = styled.div`
 `;
 
 function Avatar({ src, lazy, ...props }) {
-  const [source, setSource] = useState(src || SexyShadowImage);
-  const [dummy, setDummy] = useState(true);
+  const resolvedSrc = src || SexyShadowImage;
+  const [source, setSource] = useState(() => imageCache.has(resolvedSrc) ? resolvedSrc : null);
+  const [dummy, setDummy] = useState(() => !imageCache.has(resolvedSrc));
   const [reload, setReload] = useState(false);
-  const timer = useRef();
+  const [loadKey, setLoadKey] = useState(0);
+  const timer = useRef(null);
+  const dummyRef = useRef(null);
 
   useEffect(() => {
-    setDummy(true);
-    timer.current = setTimeout(() => {
-      setSource(src || SexyShadowImage);
-    }, 500);
+    const newSource = src || SexyShadowImage;
 
-    return () => {
-      timer.current && clearTimeout(timer.current);
-    };
+    if (imageCache.has(newSource)) {
+      setSource(newSource);
+      setDummy(false);
+      return;
+    }
+
+    timer.current && clearTimeout(timer.current);
+    timer.current = null;
+    setSource(null);
+    setDummy(true);
+    setReload(false);
   }, [src]);
 
+  useEffect(() => {
+    if (!dummy) return;
+
+    const newSource = src || SexyShadowImage;
+    if (imageCache.has(newSource)) return;
+
+    const el = dummyRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (timer.current) return;
+        timer.current = setTimeout(() => {
+          timer.current = null;
+          setSource(newSource);
+          setLoadKey((k) => k + 1);
+        }, 500);
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      timer.current && clearTimeout(timer.current);
+      timer.current = null;
+    };
+  }, [src, dummy]);
+
   const handleLoad = useCallback(() => {
+    timer.current && clearTimeout(timer.current);
+    timer.current = null;
+    if (source && source === (src || SexyShadowImage)) imageCache.add(source);
     setDummy(false);
-  }, []);
+  }, [source, src]);
 
   const handleError = useCallback(() => {
     if (reload) {
       setSource(SexyShadowImage);
+      setLoadKey((k) => k + 1);
     } else {
       timer.current && clearTimeout(timer.current);
-      setSource("");
+      setSource(null);
       setDummy(true);
       setReload(true);
       timer.current = setTimeout(() => {
+        timer.current = null;
         setSource(src || SexyShadowImage);
+        setLoadKey((k) => k + 1);
       }, 500);
     }
   }, [reload, src]);
@@ -63,18 +111,21 @@ function Avatar({ src, lazy, ...props }) {
   return (
     <Fragment>
       {dummy && (
-        <Dummy className={props.className} style={props.style}>
+        <Dummy ref={dummyRef} className={props.className} style={props.style}>
           <img src={RollingIcon} alt={"error"} onClick={props.onClick} />
         </Dummy>
       )}
-      <img
-        src={source}
-        alt={"error"}
-        onLoad={handleLoad}
-        onError={handleError}
-        style={dummy ? { display: "none", ...props.style } : { ...props.style }}
-        {...props}
-      />
+      {source && (
+        <img
+          key={loadKey}
+          src={source}
+          alt={"error"}
+          onLoad={handleLoad}
+          onError={handleError}
+          style={dummy ? { display: "none", ...props.style } : { ...props.style }}
+          {...props}
+        />
+      )}
     </Fragment>
   );
 }

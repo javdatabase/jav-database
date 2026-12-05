@@ -9,6 +9,7 @@ import Routes from "../routes/Routes";
 import Navbar from "../components/Navbars/Navbar";
 import Header from "../components/Headers/Header";
 import ErrorBoundary from "../components/ErrorBoundary/ErrorBoundary";
+import ScanBadge from "../components/ScanBadge/ScanBadge";
 import BugIcon from "../assets/images/ic_bug/ic_bug.svg";
 import ToolsIcon from "../assets/images/ic_tools/ic_tools.svg";
 
@@ -18,8 +19,10 @@ import { XXLarge } from "../themes/font";
 
 const Container = styled.div`
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100vw;
-  height: 100vh;
+  height: var(--full-h);
   overflow: hidden;
 `;
 
@@ -27,8 +30,35 @@ const Body = styled.div`
   display: flex;
   flex-direction: column;
   width: 100vw;
-  height: 100vh;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   background: ${Black};
+`;
+
+const TopEarningsLink = styled(Link)`
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  ${center};
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background: ${Black};
+  box-shadow: 0px 0px 20px 0px ${Black};
+  font-size: ${XXLarge};
+  text-decoration: none;
+  color: ${Pink};
+
+  &:hover {
+    box-shadow: 0px 0px 20px 0px ${Grey};
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const ButtonLink = styled(Link)`
@@ -53,6 +83,7 @@ const ButtonLink = styled(Link)`
   }
 `;
 
+
 function Layout() {
   const location = useLocation();
   const [show, setShow] = useState(false);
@@ -64,8 +95,13 @@ function Layout() {
       return "Home";
     } else if (matchPath({ path: "/jav/lucky-box" }, path)) {
       return "Lucky Box";
+    } else if (
+      matchPath({ path: "/jav/spin" }, path) ||
+      matchPath({ path: "/upv/spin" }, path)
+    ) {
+      return "Spin";
     } else if (matchPath({ path: "/jav/best-idols" }, path)) {
-      return `${BEST_IDOL_IDS.length} Best Idols`;
+      return `${BEST_IDOL_IDS.size} Best Idols`;
     } else if (matchPath({ path: "/jav/ranking" }, path)) {
       return "Ranking";
     } else if (
@@ -118,23 +154,9 @@ function Layout() {
 
   return (
     <Container>
+      <TopEarningsLink to="/top-earnings">❂</TopEarningsLink>
       <Navbar show={show} toggleMenu={toggleMenu} />
       <Header title={title} toggleMenu={toggleMenu} />
-      <ButtonLink
-        to={"/top-earnings"}
-        style={{
-          bottom: "unset",
-          top: "25px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          fontSize: XXLarge,
-          textDecoration: "none",
-          backgroundColor: Black,
-          color: Pink,
-        }}
-      >
-        ❂
-      </ButtonLink>
       <Body>
         <ErrorBoundary>
           <Routes />
@@ -146,6 +168,7 @@ function Layout() {
       <ButtonLink to={"/tools"} style={{ left: "20px" }}>
         <img src={ToolsIcon} alt={""} />
       </ButtonLink>
+      <ScanBadge />
     </Container>
   );
 }
