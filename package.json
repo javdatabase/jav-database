@@ -40,5 +40,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "resolutions": {
+    "cross-spawn": "^7.1.2",
+    "glob": "^14.0.7",
+    "terser": "^5.51.4"
   }
 }
