@@ -113,7 +113,7 @@ function Video() {
   }, [code]);
 
   const link = useMemo(() => {
-    return `https://vlxx.net/${data?.xid ?? ""}`;
+    return `https://vlxx.luxe/${data?.xid ?? ""}`;
   }, [data]);
 
   return (

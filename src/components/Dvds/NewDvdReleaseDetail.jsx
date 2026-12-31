@@ -187,7 +187,7 @@ function NewDvdReleaseDetail({ data, active }) {
   const timer = useRef();
 
   const link = useMemo(() => {
-    return `https://vlxx.net/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
+    return `https://vlxx.luxe/${VIDEO_CONTENT(data?.code ?? "")?.xid ?? ""}`;
   }, [data]);
 
   useEffect(() => {
