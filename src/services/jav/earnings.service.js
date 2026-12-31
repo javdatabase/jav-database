@@ -150,6 +150,7 @@ const TOP_POINT_GROWTH_IDS = new Set([
   "jai151",
   "jai196",
   "jai208",
+  "jai230",
   "jai237",
   "jai239",
   "jai240",
